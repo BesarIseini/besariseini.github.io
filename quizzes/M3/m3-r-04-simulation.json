@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-r-04-simulation",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "working-with-r",
+  "category": "Practical",
+  "title": {
+    "en": "R 4: simulation and plots"
+  },
+  "description": {
+    "en": "Simulating random variables, comparing the statistical probability with the theoretical one, histograms and density curves: the simulation task of the colloquium."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-28",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "tags": [
+    "R",
+    "Mathematics 3"
+  ],
+  "questions": [
+    {
+      "type": "info",
+      "question": {
+        "en": "Simulate, count, compare"
+      },
+      "points": 0,
+      "content": [
+        {
+          "type": "text",
+          "text": {
+            "en": "<code>r…</code> functions draw random values. The <b>statistical probability</b> of an event is its relative frequency in the simulation, and <code>mean(x &gt;= 3)</code> computes it directly: the comparison gives TRUE/FALSE, and the mean of those is the share of TRUEs. With many values it is close to the <b>theoretical probability</b> (law of large numbers). <code>set.seed(1)</code> makes the random numbers repeatable; in the tasks below the seed is set for you."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "x <- rbinom(10000, size = 10, prob = 0.3)\nmean(x >= 3)                     # statistical probability\n1 - pbinom(2, 10, 0.3)           # theoretical probability\nmean(x); sd(x); median(x)\nhist(x, breaks = seq(-0.5, 10.5, by = 1), col = \"skyblue\", main = \"B(10, 0.3)\")"
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "<code>mean(x &gt;= 3)</code> is the proportion of the simulated values that are at least 3."
+      },
+      "points": 1,
+      "answer": true
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why do discrete histograms use <code>breaks = seq(-0.5, max(x) + 0.5, by = 1)</code>?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "So that every whole number gets its own bar, centred on it"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "To make the bars wider"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Because hist cannot count whole numbers otherwise"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "To hide the value 0"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "question": {
+        "en": "Density curves"
+      },
+      "points": 0,
+      "content": [
+        {
+          "type": "text",
+          "text": {
+            "en": "<code>seq(a, b, length.out = 200)</code> makes 200 points; the density at those points, drawn with <code>type = \"l\"</code>, is a smooth curve. <code>hist(..., freq = FALSE)</code> draws the histogram on the density scale, so <code>curve(..., add = TRUE)</code> can be drawn on top."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "xs <- seq(-4, 4, length.out = 200)\nplot(xs, dnorm(xs), type = \"l\", main = \"N(0, 1) density\")\ny <- rexp(600, rate = 1/5)\nhist(y, freq = FALSE, breaks = 20, col = \"skyblue\")\ncurve(dexp(x, rate = 1/5), add = TRUE, lwd = 2)   # the theoretical density on top"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 3,
+      "problem": "p-m3-r4-servers"
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 3,
+      "problem": "p-m3-r4-arrivals"
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 2,
+      "problem": "p-m3-r4-density"
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 2,
+      "problem": "p-m3-r4-dice"
+    }
+  ]
+}

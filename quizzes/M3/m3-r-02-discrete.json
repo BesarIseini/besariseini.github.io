@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-r-02-discrete",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "working-with-r",
+  "category": "Practical",
+  "title": {
+    "en": "R 2: discrete distributions (d, p, q, r)"
+  },
+  "description": {
+    "en": "Binomial, geometric, negative binomial, hypergeometric and Poisson in R: the four function prefixes, the parameter names, and the traps (failures, ≤ versus <)."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-28",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "tags": [
+    "R",
+    "Mathematics 3"
+  ],
+  "questions": [
+    {
+      "type": "info",
+      "question": {
+        "en": "Four prefixes for every distribution"
+      },
+      "points": 0,
+      "content": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Every distribution has four functions. Put the prefix in front of its name: <code>dbinom</code>, <code>pbinom</code>, <code>qbinom</code>, <code>rbinom</code>."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Prefix</th><th>Gives</th><th>Example</th></tr></thead><tbody><tr><td><code>d</code></td><td>P{X = x} (for continuous X: the density)</td><td><code>dbinom(3, 10, 0.3)</code></td></tr><tr><td><code>p</code></td><td>P{X ≤ x}, R's distribution function</td><td><code>pbinom(3, 10, 0.3)</code></td></tr><tr><td><code>q</code></td><td>quantile: the smallest x with P{X ≤ x} ≥ p</td><td><code>qbinom(0.5, 10, 0.3)</code></td></tr><tr><td><code>r</code></td><td>random values (simulation)</td><td><code>rbinom(5, 10, 0.3)</code></td></tr></tbody></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "<b>≤ versus &lt;.</b> R's <code>p…</code> is P{X ≤ x}. The course writes F(x) = P{X &lt; x}, so for a whole-number X: course F(k) = <code>p…(k - 1)</code>. For \"at least k\": P{X ≥ k} = 1 − P{X ≤ k − 1} = <code>1 - p…(k - 1)</code>."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "n <- 10; p <- 0.3\ndbinom(3, size = n, prob = p)          # P{X = 3}\npbinom(3, size = n, prob = p)          # P{X <= 3}\n1 - pbinom(2, size = n, prob = p)      # P{X >= 3} = 1 - P{X <= 2}\npbinom(2, size = n, prob = p, lower.tail = FALSE)   # the same: P{X > 2}\nqbinom(0.5, size = n, prob = p)        # the median\nrbinom(10, size = n, prob = p)         # 10 simulated values"
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "X ~ B(20, 0.4). Which command gives P{X ≥ 8}?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "<code>1 - pbinom(7, 20, 0.4)</code>"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "<code>1 - pbinom(8, 20, 0.4)</code>"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "<code>pbinom(8, 20, 0.4)</code>"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "<code>dbinom(8, 20, 0.4)</code>"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "question": {
+        "en": "The other discrete distributions, and their traps"
+      },
+      "points": 0,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Distribution</th><th>In R</th><th>Watch out</th></tr></thead><tbody><tr><td>Binomial B(n, p)</td><td><code>binom(x, size = n, prob = p)</code></td><td></td></tr><tr><td>Geometric</td><td><code>geom(x, prob = p)</code></td><td>x = number of <b>failures</b> before the first success</td></tr><tr><td>Negative binomial</td><td><code>nbinom(x, size = r, prob = p)</code></td><td>x = number of <b>failures</b> before the r-th success</td></tr><tr><td>Hypergeometric</td><td><code>hyper(x, m, n, k)</code></td><td>m successes and n failures in the population, k drawn</td></tr><tr><td>Poisson P(λ)</td><td><code>pois(x, lambda)</code></td><td></td></tr><tr><td>Discrete uniform</td><td><code>sample(1:6, size, replace = TRUE)</code></td><td>for simulation</td></tr></tbody></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The course counts the <b>trials</b> up to the first success (geometric) or the r-th success (negative binomial). R counts the <b>failures</b>, so subtract: first success on trial 4 is <code>dgeom(4 - 1, p)</code>."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "dgeom(4 - 1, prob = 0.3)                 # first success on trial 4 = 3 failures first\ndnbinom(10 - 5, size = 5, prob = 0.3)    # 5th success on trial 10 = 5 failures first\ndhyper(2, m = 7, n = 13, k = 5)          # 7 good among 20: exactly 2 good among 5 drawn\ndpois(3, lambda = 2)                     # P{X = 3} for X ~ P(2)\nsample(1:6, size = 10, replace = TRUE)   # 10 rolls of a die"
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "X is the number of the trial on which the first success happens (p = 0.2). Which command gives P{X = 5}?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "<code>dgeom(4, 0.2)</code>"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "<code>dgeom(5, 0.2)</code>"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "<code>pgeom(5, 0.2)</code>"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "<code>dbinom(5, 5, 0.2)</code>"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "X ~ P(3). What is P{X = 2}? Write it with 3 decimals."
+      },
+      "points": 1,
+      "answer": 0.224,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      }
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 2,
+      "problem": "p-m3-r2-binomial"
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 2,
+      "problem": "p-m3-r2-geometric"
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 2,
+      "problem": "p-m3-r2-hypergeometric"
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 2,
+      "problem": "p-m3-r2-poisson"
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 2,
+      "problem": "p-m3-r2-course-f"
+    }
+  ]
+}

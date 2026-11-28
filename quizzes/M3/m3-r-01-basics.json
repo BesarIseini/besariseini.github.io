@@ -1,0 +1,153 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-r-01-basics",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "working-with-r",
+  "category": "Practical",
+  "title": {
+    "en": "R 1: values, vectors and functions"
+  },
+  "description": {
+    "en": "Start here: assigning values, vectors and indexing, the statistics of a vector, and writing your own function. Every example can be run in place."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-28",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "tags": [
+    "R",
+    "Mathematics 3"
+  ],
+  "questions": [
+    {
+      "type": "info",
+      "question": {
+        "en": "R in one page: values and vectors"
+      },
+      "points": 0,
+      "content": [
+        {
+          "type": "text",
+          "text": {
+            "en": "R works with <b>vectors</b>: even a single number is a vector of length 1. <code>&lt;-</code> stores a value under a name, <code>c()</code> combines values, and arithmetic works <b>element by element</b>. Indexing starts at <b>1</b>; a negative index leaves an element out, and a condition in the brackets keeps only the elements where it is TRUE. <code>?mean</code> opens the help of any function. Press <b>Run</b> under the code to see what R prints."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "x <- c(2.6, 4, 5, 6.7, 3.34)   # c() combines values into a vector\nx[2]                           # the second element (indexing starts at 1)\nx[-1]                          # everything except the first\nx[x > 4]                       # only the values greater than 4\nlength(x); sum(x); mean(x)     # ; separates commands on one line\nx * 2                          # element by element\n1:5                            # a sequence of whole numbers\nseq(0, 1, by = 0.25)           # a sequence with any step\nrep(c(1, 2), times = 3)        # repeat a vector"
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "<code>x &lt;- c(4, 8, 15, 16, 23)</code>. What does <code>x[-2]</code> give?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "4 15 16 23: every element except the second"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "8: the second element"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "4 8: the first two elements"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "15 16 23: the elements after the second"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "What does <code>sum(c(2, 7, 1, 8, 2, 8) &gt; 2)</code> print? (A comparison gives TRUE/FALSE; sum counts the TRUEs.)"
+      },
+      "points": 1,
+      "answer": 3.0,
+      "tolerance": {
+        "type": "strict"
+      }
+    },
+    {
+      "type": "info",
+      "question": {
+        "en": "The statistics of a vector, and your own functions"
+      },
+      "points": 0,
+      "content": [
+        {
+          "type": "text",
+          "text": {
+            "en": "<code>mean</code>, <code>median</code>, <code>var</code>, <code>sd</code>, <code>min</code>, <code>max</code>, <code>range</code> and <code>summary</code> describe a vector. <code>var</code> and <code>sd</code> are the <b>sample</b> variance and standard deviation: they divide by <b>n − 1</b>, as in the course. A function is made with <code>function(arguments) { ... }</code>; the value of its last line is what it returns."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "w <- c(7.29, 7.23, 7.11, 6.78, 7.47, 6.69)\nmean(w); median(w); var(w); sd(w)\nrange(w)                       # smallest and largest\nsummary(w)                     # min, quartiles, mean, max\nsort(w, decreasing = TRUE)\ncv <- function(v) {\n  sd(v) / mean(v)              # the last value is returned\n}\ncv(w)"
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "<code>var(x)</code> in R divides the sum of squared deviations by n."
+      },
+      "points": 1,
+      "answer": false
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 2,
+      "problem": "p-m3-r1-vectors"
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 2,
+      "problem": "p-m3-r1-sequences"
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 3,
+      "problem": "p-m3-r1-describe"
+    },
+    {
+      "type": "code",
+      "question": {
+        "en": "Solve it in R. Run shows the output; Check grades it."
+      },
+      "points": 3,
+      "problem": "p-m3-r1-function"
+    }
+  ]
+}
