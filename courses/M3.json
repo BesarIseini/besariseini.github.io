@@ -11,6 +11,32 @@
   "color": "#9333ea",
   "topics": [
     {
+      "id": "functions-of-rv",
+      "title": {
+        "en": "Functions of random variables",
+        "mk": "Функции од случајни променливи",
+        "sq": "Funksione të ndryshoreve të rastit"
+      },
+      "description": {
+        "en": "The distribution of Y = g(X): tables for discrete X, the distribution-function method for continuous X.",
+        "mk": "Распределба на Y = g(X): табели за дискретни, метод со функција на распределба за непрекинати.",
+        "sq": "Shpërndarja e Y = g(X): tabela për X diskrete, metoda e funksionit të shpërndarjes për X të vazhdueshme."
+      }
+    },
+    {
+      "id": "expectation-variance",
+      "title": {
+        "en": "Expectation, variance and covariance",
+        "mk": "Очекување, дисперзија и коваријанса",
+        "sq": "Pritja, dispersioni dhe kovarianca"
+      },
+      "description": {
+        "en": "EX and DX, the linear rules, sums of independent variables, covariance and correlation.",
+        "mk": "EX и DX, линеарни правила, збирови на независни променливи, коваријанса и корелација.",
+        "sq": "EX dhe DX, rregullat lineare, shumat e ndryshoreve të pavarura, kovarianca dhe korrelacioni."
+      }
+    },
+    {
       "id": "working-with-r",
       "title": {
         "en": "Working with R",
@@ -22,6 +48,296 @@
         "mk": "R од нула за вториот колоквиум: вектори, распределби (d, p, q, r), симулација и графици, табели на честоти и дескриптивна статистика. Секој пример и задача се извршуваат директно на страницата.",
         "sq": "R nga zero për kolokviumin e dytë: vektorë, shpërndarje (d, p, q, r), simulim dhe grafikë, tabela frekuencash dhe statistikë përshkruese. Çdo shembull dhe ushtrim ekzekutohet drejtpërdrejt në faqe."
       }
+    },
+    {
+      "id": "chi-t-f",
+      "title": {
+        "en": "χ², t and F distributions",
+        "mk": "χ², t и F распределби",
+        "sq": "Shpërndarjet χ², t dhe F"
+      },
+      "description": {
+        "en": "The distributions used in statistics, critical values and probabilities.",
+        "mk": "Распределбите во статистиката, критични вредности и веројатности.",
+        "sq": "Shpërndarjet e statistikës, vlerat kritike dhe probabilitetet."
+      }
+    },
+    {
+      "id": "samples-clt",
+      "title": {
+        "en": "Samples and the central limit theorem",
+        "mk": "Примероци и централна гранична теорема",
+        "sq": "Mostrat dhe teorema qendrore e limitit"
+      },
+      "description": {
+        "en": "The sample mean and variance, the CLT and the de Moivre–Laplace approximation.",
+        "mk": "Средина и дисперзија на примерок, ЦГТ и апроксимација на Моавр–Лаплас.",
+        "sq": "Mesatarja dhe dispersioni i mostrës, TQL dhe përafrimi i de Moivre–Laplace."
+      }
     }
-  ]
+  ],
+  "references": {
+    "tables": [
+      "normal",
+      "t",
+      "chisq",
+      "f"
+    ],
+    "formulas": [
+      {
+        "title": {
+          "en": "Expectation and variance"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Discrete / continuous"
+            },
+            "tex": "EX=\\sum_i x_i p_i \\qquad EX=\\int_{-\\infty}^{\\infty} x f(x)\\,dx"
+          },
+          {
+            "label": {
+              "en": "Function of X"
+            },
+            "tex": "E\\,g(X)=\\sum_i g(x_i)p_i \\qquad E\\,g(X)=\\int g(x)f(x)\\,dx"
+          },
+          {
+            "label": {
+              "en": "Variance"
+            },
+            "tex": "DX=E(X-EX)^2=EX^2-(EX)^2,\\quad \\sigma=\\sqrt{DX}"
+          },
+          {
+            "label": {
+              "en": "Linear rules"
+            },
+            "tex": "E(aX+b)=aEX+b \\qquad D(aX+b)=a^2DX"
+          },
+          {
+            "label": {
+              "en": "Sums"
+            },
+            "tex": "E(X+Y)=EX+EY \\qquad D(X\\pm Y)=DX+DY\\pm 2\\,\\mathrm{cov}(X,Y)"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Covariance and correlation"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Covariance"
+            },
+            "tex": "\\mathrm{cov}(X,Y)=E(XY)-EX\\cdot EY"
+          },
+          {
+            "label": {
+              "en": "Correlation"
+            },
+            "tex": "\\rho_{XY}=\\frac{\\mathrm{cov}(X,Y)}{\\sigma_X\\sigma_Y},\\quad -1\\le\\rho_{XY}\\le 1"
+          },
+          {
+            "label": {
+              "en": "Independent ⇒ uncorrelated"
+            },
+            "tex": "X,Y \\text{ independent} \\Rightarrow \\mathrm{cov}(X,Y)=0"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Functions of random variables"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Discrete"
+            },
+            "tex": "P\\{Y=y\\}=\\sum_{x:\\,g(x)=y}P\\{X=x\\}"
+          },
+          {
+            "label": {
+              "en": "Monotone g (continuous)"
+            },
+            "tex": "f_Y(y)=f_X\\big(g^{-1}(y)\\big)\\,\\left|\\frac{d}{dy}g^{-1}(y)\\right|"
+          },
+          {
+            "label": {
+              "en": "Via the distribution function"
+            },
+            "tex": "F_Y(y)=P\\{g(X)<y\\},\\qquad f_Y(y)=F_Y'(y)"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Common distributions"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Binomial B(n, p)"
+            },
+            "tex": "P\\{X=k\\}=\\binom{n}{k}p^k(1-p)^{n-k},\\ EX=np,\\ DX=np(1-p)"
+          },
+          {
+            "label": {
+              "en": "Poisson P(λ)"
+            },
+            "tex": "P\\{X=k\\}=\\frac{\\lambda^k}{k!}e^{-\\lambda},\\ EX=DX=\\lambda"
+          },
+          {
+            "label": {
+              "en": "Geometric (trial of 1st success)"
+            },
+            "tex": "P\\{X=k\\}=(1-p)^{k-1}p,\\ EX=\\tfrac1p,\\ DX=\\tfrac{1-p}{p^2}"
+          },
+          {
+            "label": {
+              "en": "Uniform U(a, b)"
+            },
+            "tex": "f(x)=\\tfrac{1}{b-a},\\ EX=\\tfrac{a+b}{2},\\ DX=\\tfrac{(b-a)^2}{12}"
+          },
+          {
+            "label": {
+              "en": "Exponential E(λ)"
+            },
+            "tex": "f(x)=\\lambda e^{-\\lambda x},\\ x>0,\\ EX=\\tfrac1\\lambda,\\ DX=\\tfrac1{\\lambda^2}"
+          },
+          {
+            "label": {
+              "en": "Normal N(m, σ²)"
+            },
+            "tex": "P\\{a<X<b\\}=\\Phi\\!\\left(\\tfrac{b-m}{\\sigma}\\right)-\\Phi\\!\\left(\\tfrac{a-m}{\\sigma}\\right)"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Central limit theorem"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Sum of n i.i.d. (EX = m, DX = σ²)"
+            },
+            "tex": "P\\{S_n<x\\}\\approx\\Phi\\!\\left(\\frac{x-nm}{\\sigma\\sqrt n}\\right)"
+          },
+          {
+            "label": {
+              "en": "Mean"
+            },
+            "tex": "P\\{\\bar X_n<x\\}\\approx\\Phi\\!\\left(\\frac{x-m}{\\sigma/\\sqrt n}\\right)"
+          },
+          {
+            "label": {
+              "en": "De Moivre–Laplace, X ~ B(n, p)"
+            },
+            "tex": "P\\{X<x\\}\\approx\\Phi\\!\\left(\\frac{x-np}{\\sqrt{np(1-p)}}\\right)"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Samples and the χ², t, F distributions"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Sample mean and variance"
+            },
+            "tex": "\\bar X=\\frac1n\\sum_{i=1}^n X_i,\\qquad S^2=\\frac{1}{n-1}\\sum_{i=1}^n (X_i-\\bar X)^2"
+          },
+          {
+            "label": {
+              "en": "Normal sample, σ known"
+            },
+            "tex": "Z=\\frac{\\bar X-m}{\\sigma/\\sqrt n}\\sim N(0,1)"
+          },
+          {
+            "label": {
+              "en": "Normal sample, σ unknown"
+            },
+            "tex": "T=\\frac{\\bar X-m}{S/\\sqrt n}\\sim t_{n-1}"
+          },
+          {
+            "label": {
+              "en": "Variance"
+            },
+            "tex": "\\chi^2=\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2_{n-1}"
+          },
+          {
+            "label": {
+              "en": "Two variances"
+            },
+            "tex": "F=\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F_{n_1-1,\\,n_2-1}"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Estimators"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Unbiased"
+            },
+            "tex": "E\\hat\\theta=\\theta"
+          },
+          {
+            "label": {
+              "en": "Maximum likelihood"
+            },
+            "tex": "L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta),\\qquad \\frac{\\partial \\ln L}{\\partial\\theta}=0"
+          },
+          {
+            "label": {
+              "en": "Method of moments"
+            },
+            "tex": "EX=\\bar X,\\quad EX^2=\\frac1n\\sum X_i^2"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Tests (α to the right of a critical value)"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Mean, σ known: reject H₀ (two-sided)"
+            },
+            "tex": "|z|>z_{\\alpha/2},\\quad z=\\frac{\\bar x-m_0}{\\sigma/\\sqrt n}"
+          },
+          {
+            "label": {
+              "en": "Mean, σ unknown: reject H₀ (two-sided)"
+            },
+            "tex": "|t|>t_{\\alpha/2,\\,n-1},\\quad t=\\frac{\\bar x-m_0}{s/\\sqrt n}"
+          },
+          {
+            "label": {
+              "en": "Variance: reject H₀ (two-sided)"
+            },
+            "tex": "\\chi^2<\\chi^2_{1-\\alpha/2,\\,n-1}\\ \\text{or}\\ \\chi^2>\\chi^2_{\\alpha/2,\\,n-1}"
+          },
+          {
+            "label": {
+              "en": "Pearson χ² (goodness of fit)"
+            },
+            "tex": "\\chi^2=\\sum_{i=1}^k\\frac{(n_i-np_i)^2}{np_i},\\quad \\text{reject if } \\chi^2>\\chi^2_{\\alpha,\\,k-1-r}"
+          },
+          {
+            "label": {
+              "en": "Independence (r × c table)"
+            },
+            "tex": "\\chi^2=\\sum_{i,j}\\frac{(n_{ij}-\\hat n_{ij})^2}{\\hat n_{ij}},\\ \\hat n_{ij}=\\frac{n_{i\\cdot}n_{\\cdot j}}{n},\\ (r-1)(c-1)\\ \\text{df}"
+          }
+        ]
+      }
+    ]
+  }
 }

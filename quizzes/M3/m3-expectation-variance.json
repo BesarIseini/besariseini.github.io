@@ -1,0 +1,661 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-expectation-variance",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "expectation-variance",
+  "category": "Practical",
+  "title": {
+    "en": "Expectation, variance and covariance"
+  },
+  "description": {
+    "en": "EX and DX of discrete and continuous variables, the linear rules, sums of independent variables, covariance and correlation from a joint table. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "$X$ and $Y$ are independent, $EX = {=a}$, $DX = {=b}$, $EY = {=c}$, $DY = {=d}$."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$E({=k}X)$"
+          },
+          "points": 1,
+          "answer": "=k*a",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$E(2X + 3Y - 4)$"
+          },
+          "points": 1,
+          "answer": "=2*a + 3*c - 4",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$D(X - Y)$"
+          },
+          "points": 1,
+          "answer": "=b + d",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$D(X - 3Y)$"
+          },
+          "points": 1,
+          "answer": "=b + 9*d",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$EX^2$"
+          },
+          "points": 1,
+          "answer": "=b + a^2",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "a": {
+          "from": 1,
+          "to": 5
+        },
+        "b": {
+          "from": 1,
+          "to": 4
+        },
+        "c": {
+          "from": 1,
+          "to": 5
+        },
+        "d": {
+          "from": 1,
+          "to": 4
+        },
+        "k": {
+          "pick": [
+            2,
+            3,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "$X$ has the distribution in the table."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$EX$"
+          },
+          "points": 1,
+          "answer": "=sum(x*p)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$EX^2$"
+          },
+          "points": 1,
+          "answer": "=sum(x^2*p)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$DX$"
+          },
+          "points": 1,
+          "answer": "=sum(x^2*p) - sum(x*p)^2",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$E(3X - 1)$"
+          },
+          "points": 1,
+          "answer": "=3*sum(x*p) - 1",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "x": "c(-1, 0, 2, 3)",
+        "p": {
+          "pick": [
+            [
+              0.1,
+              0.3,
+              0.4,
+              0.2
+            ],
+            [
+              0.2,
+              0.2,
+              0.3,
+              0.3
+            ],
+            [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            [
+              0.15,
+              0.35,
+              0.3,
+              0.2
+            ]
+          ]
+        }
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tbody><tr><td>$X$</td><td>$-1$</td><td>$0$</td><td>$2$</td><td>$3$</td></tr><tr><td>$P$</td><td>{=p[1]}</td><td>{=p[2]}</td><td>{=p[3]}</td><td>{=p[4]}</td></tr></tbody></table>"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "$X$ has density $p(x) = {=k+1}x^{{=k}}$ for $x \\in (0, 1)$, and $0$ otherwise. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$EX$"
+          },
+          "points": 1,
+          "answer": "=(k+1)/(k+2)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$EX^2$"
+          },
+          "points": 1,
+          "answer": "=(k+1)/(k+3)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$DX$"
+          },
+          "points": 1,
+          "answer": "=(k+1)/(k+3) - ((k+1)/(k+2))^2",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 4
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A shooter misses the target with probability ${=p}$, independently of the other shots."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "He shoots ${=n}$ times; $X$ is the number of misses. $EX$ = ?"
+          },
+          "points": 1,
+          "answer": "=n*p",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$DX$"
+          },
+          "points": 1,
+          "answer": "=n*p*(1-p)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "He shoots until the first miss; $Y$ is the number of shots. $EY$ = ?"
+          },
+          "points": 1,
+          "answer": "=1/p",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "p": {
+          "pick": [
+            0.05,
+            0.1,
+            0.04,
+            0.2
+          ]
+        },
+        "n": {
+          "pick": [
+            50,
+            100,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A box has ${=w}$ white and ${=bl}$ black balls. Three balls are drawn without replacement; each white ball earns ${=a}$ denars and each black ball ${=b}$ denars. $X$ is the total. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$EX$"
+          },
+          "points": 1,
+          "answer": "=a*3*w/(w+bl) + b*(3 - 3*w/(w+bl))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$DX$"
+          },
+          "points": 1,
+          "answer": "=(a-b)^2 * 3*(w/(w+bl))*(bl/(w+bl))*((w+bl-3)/(w+bl-1))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        }
+      ],
+      "vars": {
+        "w": {
+          "from": 4,
+          "to": 7
+        },
+        "bl": {
+          "from": 2,
+          "to": 4
+        },
+        "a": {
+          "pick": [
+            10,
+            20
+          ]
+        },
+        "b": {
+          "pick": [
+            30,
+            50
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "The joint distribution of $(X, Y)$ is in the table. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$EX$"
+          },
+          "points": 1,
+          "answer": "=sum(c(1,3,5)*(j[1:3] + j[4:6]))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$EY$"
+          },
+          "points": 1,
+          "answer": "=sum(j[1:3]) + 2*sum(j[4:6])",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$E(XY)$"
+          },
+          "points": 1,
+          "answer": "=sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6])",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\mathrm{cov}(X, Y)$"
+          },
+          "points": 1,
+          "answer": "=sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6]) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6]))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\rho_{XY}$"
+          },
+          "points": 1,
+          "answer": "=(sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6]) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6]))) / sqrt((sum(c(1,9,25)*(j[1:3] + j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))^2) * (sum(j[1:3]) + 4*sum(j[4:6]) - (sum(j[1:3]) + 2*sum(j[4:6]))^2))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        }
+      ],
+      "vars": {
+        "j": {
+          "pick": [
+            [
+              0.12,
+              0.18,
+              0.1,
+              0.1,
+              0.11,
+              0.39
+            ],
+            [
+              0.2,
+              0.1,
+              0.1,
+              0.1,
+              0.2,
+              0.3
+            ],
+            [
+              0.05,
+              0.15,
+              0.3,
+              0.25,
+              0.15,
+              0.1
+            ]
+          ]
+        }
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tbody><tr><td>$Y \\backslash X$</td><td>$1$</td><td>$3$</td><td>$5$</td></tr><tr><td>$1$</td><td>{=j[1]}</td><td>{=j[2]}</td><td>{=j[3]}</td></tr><tr><td>$2$</td><td>{=j[4]}</td><td>{=j[5]}</td><td>{=j[6]}</td></tr></tbody></table>"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "$X$ and $Y$ are independent, both $P({=lam})$."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$E(X + Y)$"
+          },
+          "points": 1,
+          "answer": "=2*lam",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$D(X + Y)$"
+          },
+          "points": 1,
+          "answer": "=2*lam",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$E(XY)$"
+          },
+          "points": 1,
+          "answer": "=lam^2",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$D(XY)$ (use $EX^2 = DX + (EX)^2$)"
+          },
+          "points": 1,
+          "answer": "=(lam + lam^2)^2 - lam^4",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "lam": {
+          "from": 1,
+          "to": 5
+        }
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements are true for any random variables $X$, $Y$ with finite variances?"
+      },
+      "points": 2,
+      "negativePoints": 1.0,
+      "options": [
+        {
+          "text": {
+            "en": "$E(X + Y) = EX + EY$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "If $X$ and $Y$ are independent, $\\mathrm{cov}(X, Y) = 0$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "If $\\mathrm{cov}(X, Y) = 0$, then $X$ and $Y$ are independent"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$D(X + Y) = DX + DY$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$|\\rho_{XY}| \\le 1$"
+          },
+          "correct": true
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "For independent $X$ and $Y$: $D(X - Y) = DX - DY$."
+      },
+      "points": 1,
+      "answer": false
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "$\\rho_{XY} = -1$ means that"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "$Y = aX + b$ with $a < 0$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$X$ and $Y$ are independent"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$\\mathrm{cov}(X, Y) = 1$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$DX = DY$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "$X$ and $Y$ have the same distribution, $U = X + Y$ and $V = X - Y$. Show that $\\mathrm{cov}(U, V) = 0$. Then, for two fair dice, show that $U$ and $V$ are not independent."
+      },
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\mathrm{cov}(U,V)=\\mathrm{cov}(X+Y,\\,X-Y)=DX-\\mathrm{cov}(X,Y)+\\mathrm{cov}(Y,X)-DY=DX-DY=0"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "For dice: $P\\{U = 2\\} = 1/36$ and $P\\{V = 0\\} = 6/36$, but $P\\{U = 2, V = 1\\} = 0 \\ne P\\{U = 2\\}P\\{V = 1\\}$ (with $U = 2$ both dice show 1, so $V = 0$). Uncorrelated, but not independent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Bilinearity of the covariance: cov(X+Y, X−Y) = DX − DY"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Same distribution ⇒ DX = DY ⇒ cov = 0"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "A pair of values with P{U = u, V = v} ≠ P{U = u}P{V = v}"
+          },
+          "points": 2
+        }
+      ]
+    }
+  ]
+}

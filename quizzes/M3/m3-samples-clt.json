@@ -1,0 +1,510 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-samples-clt",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "samples-clt",
+  "category": "Practical",
+  "title": {
+    "en": "Samples and the central limit theorem"
+  },
+  "description": {
+    "en": "The sample mean and variance, the central limit theorem and the de Moivre–Laplace approximation: the auditory exercises and the CLT tasks of the January 2026 colloquium, with new numbers on every attempt. Use Φ from the table (z rounded to 2 decimals) or pnorm: both are accepted."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "$\\bar X$ is the mean of ${=N}$ independent, identically distributed variables with expectation ${=a}$ and variance ${=b}$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$E\\bar X$"
+          },
+          "points": 1,
+          "answer": "=a",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$D\\bar X$ (5 decimals)"
+          },
+          "points": 1,
+          "answer": "=b/N",
+          "tolerance": {
+            "type": "absolute",
+            "value": 5e-06
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{{=a - d1} < \\bar X < {=a + d2}\\}$ (CLT)"
+          },
+          "points": 1,
+          "answer": "=pnorm(d2/sqrt(b/N)) - pnorm(-d1/sqrt(b/N))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          }
+        }
+      ],
+      "vars": {
+        "N": {
+          "pick": [
+            400,
+            900,
+            1600,
+            2500,
+            3200
+          ]
+        },
+        "a": {
+          "from": 1,
+          "to": 5
+        },
+        "b": {
+          "from": 1,
+          "to": 4
+        },
+        "d1": "round(sqrt(b/N) * 1.5, 3)",
+        "d2": "round(sqrt(b/N) * 2, 3)"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "(Colloquium, January 2026.) Marija invited ${=n}$ guests. Each guest eats 0, 1 or 2 sandwiches with probabilities ${=pr[1]}$, ${=pr[2]}$ and ${=pr[3]}$, independently. She made ${=K}$ sandwiches. With the central limit theorem, approximate the probability that there are enough sandwiches."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Let $X_i$ be what guest $i$ eats: $EX_i = {=ex}$, $EX_i^2 = {=ex2}$, $DX_i = {=dx}$. The total is $S = X_1 + \\dots + X_{{=n}}$, with $ES = {=n*ex}$ and $DS = {=n*dx}$. By the CLT:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{S\\le {=K}\\}\\approx\\Phi\\!\\left(\\frac{{=K} - {=n*ex}}{\\sqrt{{=n*dx}}}\\right)=\\Phi({=z#2})\\approx{=pnorm(round(z,2))#4}"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The variables X_i with their distribution, EX_i and DX_i"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "ES = n·EX_i and DS = n·DX_i"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The CLT and the standardized bound z"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Φ(z) from the table, the conclusion"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$EX_i =$"
+          },
+          "answer": "=ex",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 1
+        },
+        {
+          "label": {
+            "en": "$DX_i =$"
+          },
+          "answer": "=dx",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 1
+        },
+        {
+          "label": {
+            "en": "$z =$ (2 decimals)"
+          },
+          "answer": "=z",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.006
+          },
+          "points": 1
+        },
+        {
+          "label": {
+            "en": "$P \\approx$"
+          },
+          "answer": "=pnorm(z)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "n": {
+          "pick": [
+            49,
+            64,
+            81,
+            100
+          ]
+        },
+        "pr": {
+          "pick": [
+            [
+              0.25,
+              0.5,
+              0.25
+            ],
+            [
+              0.3,
+              0.4,
+              0.3
+            ],
+            [
+              0.2,
+              0.5,
+              0.3
+            ]
+          ]
+        },
+        "ex": "sum(c(0, 1, 2) * pr)",
+        "ex2": "sum(c(0, 1, 4) * pr)",
+        "dx": "ex2 - ex^2",
+        "K": "round(n * ex + sqrt(n * dx) * u)",
+        "u": {
+          "pick": [
+            0.5,
+            0.8,
+            1,
+            1.2
+          ]
+        },
+        "z": "(K - n*ex)/sqrt(n*dx)"
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "In a casino game you pay 1 denar; with probability 1/2 you win ${=w}$ denars (net), otherwise you lose the denar. A tourist plays ${=n}$ games. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$EX_i$ (the net gain of one game)"
+          },
+          "points": 1,
+          "answer": "=(w - 1)/2",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$DX_i$"
+          },
+          "points": 1,
+          "answer": "=(w^2 + 1)/2 - ((w - 1)/2)^2",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{he leaves with more money}\\} = P\\{S > 0\\}$ (CLT)"
+          },
+          "points": 1,
+          "answer": "=1 - pnorm((0 - n*(w-1)/2)/sqrt(n*((w^2 + 1)/2 - ((w - 1)/2)^2)))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          }
+        }
+      ],
+      "vars": {
+        "w": {
+          "pick": [
+            2,
+            3
+          ]
+        },
+        "n": {
+          "pick": [
+            50,
+            100,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "The number of pedestrians crossing a street in one minute is $P({=lam})$, independently. A traffic light is set if at least ${=T}$ people cross in one hour. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$E\\sum_{i=1}^{60} X_i$"
+          },
+          "points": 1,
+          "answer": "=60*lam",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{the light is set}\\}$ (CLT, without a continuity correction)"
+          },
+          "points": 1,
+          "answer": "=1 - pnorm((T - 60*lam)/sqrt(60*lam))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          }
+        }
+      ],
+      "vars": {
+        "lam": {
+          "pick": [
+            6,
+            8,
+            10
+          ]
+        },
+        "T": "60*lam + off",
+        "off": {
+          "pick": [
+            -30,
+            -10,
+            10,
+            20
+          ]
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "How many independent, identically distributed variables with variance ${=v}$ are needed so that their mean differs from the expectation by at most ${=eps}$ with probability at least $0.9973$ ($\\Phi(3) = 0.99865$)?"
+      },
+      "points": 1,
+      "answer": "=ceiling(9*v/eps^2)",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "v": {
+          "pick": [
+            4,
+            5,
+            9
+          ]
+        },
+        "eps": {
+          "pick": [
+            0.01,
+            0.05,
+            0.1
+          ]
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "$X \\sim B({=n}, {=p})$. With the de Moivre–Laplace theorem, $P\\{X < {=k}\\} \\approx$ ? Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=pnorm((k - n*p)/sqrt(n*p*(1-p)))",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.003
+      },
+      "vars": {
+        "n": {
+          "pick": [
+            100,
+            200,
+            400
+          ]
+        },
+        "p": {
+          "pick": [
+            0.2,
+            0.3,
+            0.5
+          ]
+        },
+        "k": "round(n*p + sqrt(n*p*(1-p)) * s)",
+        "s": {
+          "pick": [
+            -1,
+            0.5,
+            1,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "$X_1, \\dots, X_{{=n}}$ is a sample from $N({=m}, {=s^2})$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$D\\bar X$"
+          },
+          "points": 1,
+          "answer": "=s^2/n",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{|\\bar X - {=m}| < {=c}\\}$ (exact: $\\bar X$ is normal)"
+          },
+          "points": 1,
+          "answer": "=2*pnorm(c/(s/sqrt(n))) - 1",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$ES^2$"
+          },
+          "points": 1,
+          "answer": "=s^2",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "n": {
+          "pick": [
+            9,
+            16,
+            25,
+            36
+          ]
+        },
+        "m": {
+          "from": 10,
+          "to": 50
+        },
+        "s": {
+          "pick": [
+            2,
+            3,
+            4
+          ]
+        },
+        "c": {
+          "pick": [
+            1,
+            1.5,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "The central limit theorem needs the $X_i$ to be normally distributed."
+      },
+      "points": 1,
+      "answer": false
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which is the sample variance $S^2$ used in the course (and by R's var)?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "$\\frac{1}{n-1}\\sum (X_i - \\bar X)^2$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$\\frac1n\\sum (X_i - \\bar X)^2$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$\\frac1n\\sum X_i^2$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$\\sum (X_i - \\bar X)^2$"
+          },
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

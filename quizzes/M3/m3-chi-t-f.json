@@ -1,0 +1,417 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-chi-t-f",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "chi-t-f",
+  "category": "Practical",
+  "title": {
+    "en": "χ², t and F distributions"
+  },
+  "description": {
+    "en": "Where χ², Student's t and Fisher's F come from, critical values (α to the right) and probabilities, read from the tables or computed with R. New numbers on every attempt; the Tables button has the tables."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "$Z_1, \\dots, Z_n$ are independent $N(0, 1)$. Which distribution does $Z_1^2 + \\dots + Z_n^2$ have?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "$\\chi^2_n$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$t_n$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$N(0, n)$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$F_{n,1}$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "$Z \\sim N(0, 1)$ and $X \\sim \\chi^2_n$ are independent. $\\dfrac{Z}{\\sqrt{X/n}}$ has the distribution"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "$t_n$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$\\chi^2_n$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$F_{1,n}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$N(0, 1)$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Critical values for $\\alpha = {=a}$ ($\\alpha$ to the right, as in the tables). Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$t_{\\alpha,{=n}}$"
+          },
+          "points": 1,
+          "answer": "=qt(1 - a, n)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0015
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\chi^2_{\\alpha,{=n}}$"
+          },
+          "points": 1,
+          "answer": "=qchisq(1 - a, n)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0015
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\chi^2_{1-\\alpha,{=n}}$"
+          },
+          "points": 1,
+          "answer": "=qchisq(a, n)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0015
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$z_{\\alpha}$"
+          },
+          "points": 1,
+          "answer": "=qnorm(1 - a)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0015
+          }
+        }
+      ],
+      "vars": {
+        "a": {
+          "pick": [
+            0.1,
+            0.05,
+            0.025,
+            0.01
+          ]
+        },
+        "n": {
+          "from": 5,
+          "to": 30
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "$X \\sim \\chi^2_{{=n}}$ and $T \\sim t_{{=m}}$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$EX$"
+          },
+          "points": 1,
+          "answer": "=n",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$DX$"
+          },
+          "points": 1,
+          "answer": "=2*n",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{X > {=c}\\}$"
+          },
+          "points": 1,
+          "answer": "=1 - pchisq(c, n)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{|T| < {=d}\\}$"
+          },
+          "points": 1,
+          "answer": "=2*pt(d, m) - 1",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        }
+      ],
+      "vars": {
+        "n": {
+          "from": 4,
+          "to": 20
+        },
+        "m": {
+          "from": 5,
+          "to": 25
+        },
+        "c": "round(qchisq(0.9, n), 1)",
+        "d": {
+          "pick": [
+            1.5,
+            2,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "$F \\sim F_{{=n},{=m}}$. Using $f_{1-\\alpha;n,m} = 1/f_{\\alpha;m,n}$, find the value with probability $0.05$ to its left. Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=qf(0.05, n, m)",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.002
+      },
+      "vars": {
+        "n": {
+          "from": 4,
+          "to": 12
+        },
+        "m": {
+          "from": 6,
+          "to": 20
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "The shaded area is under the $t_{{=n}}$ density, outside $\\pm {=qt(1 - a/2, n)#3}$. How large is it (the total, both tails)?"
+      },
+      "points": 1,
+      "answer": "=a",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.002
+      },
+      "vars": {
+        "n": {
+          "from": 5,
+          "to": 25
+        },
+        "a": {
+          "pick": [
+            0.1,
+            0.05,
+            0.02,
+            0.01
+          ]
+        }
+      },
+      "content": [
+        {
+          "type": "chart",
+          "chart": {
+            "kind": "distribution",
+            "dist": "t",
+            "params": [
+              "=n"
+            ],
+            "shade": [
+              {
+                "to": "=-qt(1 - a/2, n)"
+              },
+              {
+                "from": "=qt(1 - a/2, n)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "If $F \\sim F_{n,m}$, then $1/F$ has the distribution"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "$F_{m,n}$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$F_{n,m}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$\\chi^2_{n+m}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$t_{n+m}$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "As the degrees of freedom grow, the $t_n$ distribution approaches $N(0, 1)$."
+      },
+      "points": 1,
+      "answer": true
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "$X_1, \\dots, X_n$ is a sample from $N(m, \\sigma^2)$ and $S^2$ the sample variance. Which distribution does $\\frac{(n-1)S^2}{\\sigma^2}$ have?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "$\\chi^2_{n-1}$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$\\chi^2_n$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$t_{n-1}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$N(0, 1)$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "$T \\sim t_{{=n}}$ with ${=n} > 2$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$ET$"
+          },
+          "points": 1,
+          "answer": "=0",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$DT = \\frac{n}{n-2}$"
+          },
+          "points": 1,
+          "answer": "=n/(n-2)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "n": {
+          "from": 3,
+          "to": 30
+        }
+      }
+    }
+  ]
+}
