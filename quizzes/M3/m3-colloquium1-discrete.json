@@ -1,0 +1,179 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-colloquium1-discrete",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "discrete-rv",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1 tasks: a discrete random variable"
+  },
+  "description": {
+    "en": "Tasks like task 3 of the first colloquium (11 points): the distribution law, the distribution function $F(x) = P\\{X < x\\}$ and a probability."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 1200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "Three runners take part in a race; they finish with probabilities ${=p[1]}$, ${=p[2]}$ and ${=p[3]}$, independently. $X$ is the number of runners who finish. Find (a) the distribution law of $X$; (b) its distribution function; (c) $P\\{1 < X \\le 3\\}$."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $A_i$: runner $i$ finishes. $R_X = \\{0, 1, 2, 3\\}$; by independence, for example $P\\{X = 0\\} = P(\\bar A_1 \\bar A_2 \\bar A_3) = {=1 - p[1]}\\cdot{=1 - p[2]}\\cdot{=1 - p[3]}$, and $X = 1$ is one of three non-overlapping cases:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "X:\\begin{pmatrix}0&1&2&3\\\\ {=prod(1 - p)#4}&{=p[1]*(1 - p[2])*(1 - p[3]) + (1 - p[1])*p[2]*(1 - p[3]) + (1 - p[1])*(1 - p[2])*p[3]#4}&{=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3]#4}&{=prod(p)#4}\\end{pmatrix}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $F(x) = P\\{X < x\\}$ (strict): "
+          }
+        },
+        {
+          "type": "math",
+          "tex": "F(x)=\\begin{cases}0,&x\\le0\\\\ {=prod(1 - p)#4},&0<x\\le1\\\\ {=prod(1 - p) + p[1]*(1 - p[2])*(1 - p[3]) + (1 - p[1])*p[2]*(1 - p[3]) + (1 - p[1])*(1 - p[2])*p[3]#4},&1<x\\le2\\\\ {=1 - prod(p)#4},&2<x\\le3\\\\ 1,&x>3\\end{cases}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $P\\{1 < X \\le 3\\} = P\\{X = 2\\} + P\\{X = 3\\} = {=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3] + prod(p)#4}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Events A_i and independence"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) All four probabilities"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) F with the strict inequality and its pieces"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c) The probability"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 0\\} =$"
+          },
+          "answer": "=prod(1 - p)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 1\\} =$"
+          },
+          "answer": "=p[1]*(1 - p[2])*(1 - p[3]) + (1 - p[1])*p[2]*(1 - p[3]) + (1 - p[1])*(1 - p[2])*p[3]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 2\\} =$"
+          },
+          "answer": "=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 3\\} =$"
+          },
+          "answer": "=prod(p)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": "=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3] + prod(p)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "vars": {
+        "p": {
+          "pick": [
+            [
+              0.4,
+              0.3,
+              0.5
+            ],
+            [
+              0.6,
+              0.5,
+              0.7
+            ],
+            [
+              0.8,
+              0.4,
+              0.5
+            ],
+            [
+              0.3,
+              0.6,
+              0.9
+            ],
+            [
+              0.7,
+              0.2,
+              0.5
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "markdown": true
+}

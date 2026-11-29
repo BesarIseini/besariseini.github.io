@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-colloquium1-combinatorics",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "combinatorics",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1 tasks: combinatorics"
+  },
+  "description": {
+    "en": "Tasks like task 1 of the first colloquium (10 points): solve on paper, type the numbers, then compare with the model solution. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 1200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "A company has ${=N}$ employees: ${=2*k}$ programmers, ${=t}$ testers and ${=f}$ consultants. (a) The testers and consultants are already split into ${=2*k}$ working groups. In how many ways can the programmers join them, exactly one programmer per group? (b) The programmers are split into two groups (group I and group II) of ${=k}$, and every other employee joins one of the two groups. In how many ways?"
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) The first programmer chooses one of ${=2*k}$ groups, the next one of ${=2*k - 1}$, and so on: $({=2*k})! = {=factorial(2*k)}$ (permutations)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) Choose the ${=k}$ programmers of group I: $\\binom{{=2*k}}{{=k}} = {=choose(2*k, k)}$; the rest go to group II. Each of the other ${=t + f}$ employees has 2 choices: $2^{{=t + f}}$ (variations with repetition). By the product rule:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\binom{{=2*k}}{{=k}}\\cdot 2^{{=t + f}}={=choose(2*k, k)*2^(t + f)}"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The product rule / permutations: (2k)!"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Choosing group I: C(2k, k)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) 2 choices for each other employee: 2^(t+f)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) The product rule and the number"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": "=factorial(2*k)",
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": "=choose(2*k, k)*2^(t + f)",
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "vars": {
+        "k": {
+          "from": 3,
+          "to": 5
+        },
+        "t": {
+          "from": 2,
+          "to": 5
+        },
+        "f": {
+          "from": 2,
+          "to": 5
+        },
+        "N": "2*k + t + f"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "A department has ${=m}$ men and ${=w}$ women. (a) In how many ways can a committee of ${=k}$ people be chosen with at least one woman? (b) In how many ways can the committee (with at least one woman) choose its chair and secretary (two different members)?"
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) All committees minus those with no woman: $\\binom{{=m + w}}{{=k}} - \\binom{{=m}}{{=k}} = {=choose(m + w, k) - choose(m, k)}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) For each committee, the chair and secretary: ${=k}\\cdot{=k - 1}$ ways (order matters). Product rule: ${=(choose(m + w, k) - choose(m, k))*k*(k - 1)}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) “At least one” = all minus none"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(a) The numbers"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) k(k − 1) ordered choices"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Product rule"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": "=choose(m + w, k) - choose(m, k)",
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": "=(choose(m + w, k) - choose(m, k))*k*(k - 1)",
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "vars": {
+        "m": {
+          "from": 5,
+          "to": 9
+        },
+        "w": {
+          "from": 3,
+          "to": 6
+        },
+        "k": {
+          "from": 3,
+          "to": 5
+        }
+      }
+    }
+  ],
+  "markdown": true
+}

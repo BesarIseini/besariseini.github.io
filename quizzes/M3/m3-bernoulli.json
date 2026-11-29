@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-bernoulli",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "bernoulli",
+  "category": "Practical",
+  "title": {
+    "en": "Bernoulli trials"
+  },
+  "description": {
+    "en": "Exactly k successes in n independent trials, at least m, at least one, how many trials are needed, the most probable number of successes, and the first or k-th success. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "A shooter hits the target with probability ${=p}$ and shoots ${=n}$ times independently. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{exactly } {=k} \\text{ hits}\\}$"
+          },
+          "points": 1,
+          "answer": "=dbinom(k, n, p)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{at least } {=k} \\text{ hits}\\}$"
+          },
+          "points": 1,
+          "answer": "=1 - pbinom(k - 1, n, p)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{at least one hit}\\}$"
+          },
+          "points": 1,
+          "answer": "=1 - (1 - p)^n",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The most probable number of hits $k_0$ ($np - q \\le k_0 \\le np + p$; if two numbers fit, type the smaller)"
+          },
+          "points": 1,
+          "answer": "=ceiling(round(n*p - (1 - p), 9))",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "p": {
+          "pick": [
+            0.6,
+            0.7,
+            0.75,
+            0.8
+          ]
+        },
+        "n": {
+          "from": 5,
+          "to": 10
+        },
+        "k": {
+          "from": 2,
+          "to": 4
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A shooter misses with probability ${=q}$. How many shots are needed so that he hits at least once with probability at least ${=g}$?"
+      },
+      "points": 1,
+      "answer": "=ceiling(log(1 - g)/log(q))",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "q": {
+          "pick": [
+            0.3,
+            0.4,
+            0.5,
+            0.6
+          ]
+        },
+        "g": {
+          "pick": [
+            0.95,
+            0.99,
+            0.999
+          ]
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A coin is tossed ${=n}$ times. What is the probability that heads appears at least ${=m}$ times? Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=1 - pbinom(m - 1, n, 0.5)",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      },
+      "vars": {
+        "n": {
+          "from": 8,
+          "to": 12
+        },
+        "m": {
+          "from": 4,
+          "to": 7
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Two dice are thrown ${=n}$ times. What is the probability that at least once both show a six? Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=1 - (35/36)^n",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      },
+      "vars": {
+        "n": {
+          "from": 3,
+          "to": 24
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "An experiment succeeds with probability ${=p}$; it is repeated until success. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{the first success is on trial } {=i}\\}$"
+          },
+          "points": 1,
+          "answer": "=(1 - p)^(i - 1)*p",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{the } {=k}\\text{-th success is on trial } {=i}\\}$"
+          },
+          "points": 1,
+          "answer": "=choose(i - 1, k - 1)*p^k*(1 - p)^(i - k)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "p": {
+          "pick": [
+            0.2,
+            0.3,
+            0.4
+          ]
+        },
+        "i": {
+          "from": 4,
+          "to": 7
+        },
+        "k": {
+          "from": 2,
+          "to": 3
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A series of 5 independent trials; $X$ is the number of successes and $p$ the probability of success. We test H₀: $p = {=p0}$ against Hₐ: $p > {=p0}$ and reject H₀ if $X \\ge {=c}$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The probability of rejecting H₀ when it is true"
+          },
+          "points": 1,
+          "answer": "=1 - pbinom(c - 1, 5, p0)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The probability of rejecting H₀ when in fact $p = {=p1}$"
+          },
+          "points": 1,
+          "answer": "=1 - pbinom(c - 1, 5, p1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "p0": {
+          "pick": [
+            0.2,
+            0.3
+          ]
+        },
+        "p1": {
+          "pick": [
+            0.4,
+            0.5,
+            0.6
+          ]
+        },
+        "c": {
+          "from": 3,
+          "to": 4
+        }
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which of these is **not** a Bernoulli scheme?"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "Drawing 5 cards from a deck without replacement and counting aces"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "Tossing a coin 10 times and counting heads"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Rolling a die 6 times and counting sixes"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Asking 20 random voters, with replacement, if they voted"
+          },
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "markdown": true
+}

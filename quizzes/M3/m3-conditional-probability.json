@@ -1,0 +1,451 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-conditional-probability",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "conditional-probability",
+  "category": "Practical",
+  "title": {
+    "en": "Conditional probability, independence and Bayes"
+  },
+  "description": {
+    "en": "Conditional probability, the multiplication rule, independent events and systems, total probability and Bayes' formula. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "$P(A) = {=a}$, $P(B \\mid A) = {=b}$ and $P(B \\mid \\bar A) = {=c}$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P(A \\cap B)$"
+          },
+          "points": 1,
+          "answer": "=a*b",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P(B)$"
+          },
+          "points": 1,
+          "answer": "=a*b + (1 - a)*c",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P(A \\mid B)$"
+          },
+          "points": 1,
+          "answer": "=a*b/(a*b + (1 - a)*c)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "a": {
+          "pick": [
+            0.04,
+            0.05,
+            0.1,
+            0.2
+          ]
+        },
+        "b": {
+          "pick": [
+            0.9,
+            0.85,
+            0.95
+          ]
+        },
+        "c": {
+          "pick": [
+            0.1,
+            0.05,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "${=d}$% of flights depart on time, ${=r}$% arrive on time, and ${=b}$% both depart and arrive on time. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{arrives on time} \\mid \\text{departed on time}\\}$"
+          },
+          "points": 1,
+          "answer": "=b/d",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{departed on time} \\mid \\text{arrived on time}\\}$"
+          },
+          "points": 1,
+          "answer": "=b/r",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{arrives on time} \\mid \\text{did not depart on time}\\}$"
+          },
+          "points": 1,
+          "answer": "=(r - b)/(100 - d)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "d": {
+          "pick": [
+            90,
+            85,
+            88
+          ]
+        },
+        "r": {
+          "pick": [
+            80,
+            78,
+            82
+          ]
+        },
+        "b": {
+          "pick": [
+            75,
+            72
+          ]
+        }
+      },
+      "where": [
+        "b <= r",
+        "b <= d"
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Three machines make ${=s[1]}$%, ${=s[2]}$% and ${=s[3]}$% of a factory's products; ${=f[1]}$%, ${=f[2]}$% and ${=f[3]}$% of their products are defective. A product is chosen at random. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{defective}\\}$ (total probability)"
+          },
+          "points": 1,
+          "answer": "=sum(s*f)/10000",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "It is defective. $P\\{\\text{made by machine 1}\\}$ (Bayes)"
+          },
+          "points": 1,
+          "answer": "=s[1]*f[1]/sum(s*f)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "s": {
+          "pick": [
+            [
+              50,
+              30,
+              20
+            ],
+            [
+              40,
+              35,
+              25
+            ],
+            [
+              25,
+              35,
+              40
+            ]
+          ]
+        },
+        "f": {
+          "pick": [
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              3,
+              2,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A student knows the answer to a question with probability ${=p}$; otherwise he guesses one of ${=m}$ options. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{the answer is right}\\}$"
+          },
+          "points": 1,
+          "answer": "=p + (1 - p)/m",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The answer is right. $P\\{\\text{he knew it}\\}$"
+          },
+          "points": 1,
+          "answer": "=p/(p + (1 - p)/m)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "p": {
+          "pick": [
+            0.5,
+            0.6,
+            0.7,
+            0.8
+          ]
+        },
+        "m": {
+          "pick": [
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A device has three independent parts that work with probabilities ${=p1}$, ${=p2}$ and ${=p3}$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "It works if all three work (a series system)."
+          },
+          "points": 1,
+          "answer": "=p1*p2*p3",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "It works if at least one works (a parallel system)."
+          },
+          "points": 1,
+          "answer": "=1 - (1 - p1)*(1 - p2)*(1 - p3)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "It works if part 1 works and at least one of parts 2, 3 works."
+          },
+          "points": 1,
+          "answer": "=p1*(1 - (1 - p2)*(1 - p3))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "p1": {
+          "pick": [
+            0.9,
+            0.95,
+            0.8
+          ]
+        },
+        "p2": {
+          "pick": [
+            0.7,
+            0.8,
+            0.85
+          ]
+        },
+        "p3": {
+          "pick": [
+            0.6,
+            0.75,
+            0.9
+          ]
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A box has ${=r}$ red and ${=b}$ blue balls. Three are drawn one by one without replacement. What is the probability that all three are red? Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=r/(r + b)*(r - 1)/(r + b - 1)*(r - 2)/(r + b - 2)",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      },
+      "vars": {
+        "r": {
+          "from": 4,
+          "to": 8
+        },
+        "b": {
+          "from": 3,
+          "to": 6
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Die A has ${=ra}$ red and ${=6 - ra}$ white sides, die B ${=rb}$ red and ${=6 - rb}$ white. A coin is tossed: heads → die A is thrown, tails → die B. What is the probability that red appears? Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=(ra/6 + rb/6)/2",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      },
+      "vars": {
+        "ra": {
+          "from": 2,
+          "to": 5
+        },
+        "rb": {
+          "from": 1,
+          "to": 4
+        }
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "Mutually exclusive events with positive probabilities are independent."
+      },
+      "points": 1,
+      "answer": false
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "If $A$ and $B$ are independent, then so are $\\bar A$ and $B$."
+      },
+      "points": 1,
+      "answer": true
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Pairwise independent events $A$, $B$, $C$ are"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "not always mutually independent (the tetrahedron example)"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "always mutually independent"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "never mutually independent"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "mutually exclusive"
+          },
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "markdown": true
+}

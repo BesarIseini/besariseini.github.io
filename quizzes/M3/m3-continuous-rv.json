@@ -1,0 +1,400 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-continuous-rv",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "continuous-rv",
+  "category": "Practical",
+  "title": {
+    "en": "Continuous random variables"
+  },
+  "description": {
+    "en": "Densities and distribution functions, unknown constants, the uniform, exponential and normal distributions, and descriptive statistics of data. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "$X$ has density $p(x) = \\frac{x}{k}$ for $0 \\le x \\le {=c}$, and $0$ otherwise. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$k$"
+          },
+          "points": 1,
+          "answer": "=c^2/2",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$F({=c + 3}) = P\\{X < {=c + 3}\\}$"
+          },
+          "points": 1,
+          "answer": "=1",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{X < 1\\}$"
+          },
+          "points": 1,
+          "answer": "=1/c^2",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{1 \\le X \\le {=b}\\}$"
+          },
+          "points": 1,
+          "answer": "=(b^2 - 1)/c^2",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$EX$"
+          },
+          "points": 1,
+          "answer": "=2*c/3",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "c": {
+          "from": 2,
+          "to": 4
+        },
+        "b": "c - 0.5"
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "If $p(1) = 0.5$ for a continuous $X$, then $P\\{X = 1\\} = 0.5$."
+      },
+      "points": 1,
+      "answer": false
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "$X$ has density $p(x) = a x^{{=m}}$ on $(0, {=c})$ and $0$ elsewhere. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$a$"
+          },
+          "points": 1,
+          "answer": "=(m + 1)/c^(m + 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{X > {=c/2}\\}$"
+          },
+          "points": 1,
+          "answer": "=1 - 0.5^(m + 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "m": {
+          "from": 1,
+          "to": 3
+        },
+        "c": {
+          "pick": [
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A bus comes every ${=T}$ minutes; you arrive at a random moment ($X \\sim U(0, {=T})$ waiting time). What is the probability of waiting more than ${=t}$ minutes? Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=(T - t)/T",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      },
+      "vars": {
+        "T": {
+          "pick": [
+            10,
+            15,
+            20
+          ]
+        },
+        "t": {
+          "pick": [
+            3,
+            5,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "The lifetime of a component is exponential with mean ${=mu}$ hours. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{X > {=t}\\}$"
+          },
+          "points": 1,
+          "answer": "=exp(-t/mu)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "It has worked ${=s}$ hours. $P\\{\\text{it works } {=t} \\text{ more}\\}$ (memoryless)"
+          },
+          "points": 1,
+          "answer": "=exp(-t/mu)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The median lifetime"
+          },
+          "points": 1,
+          "answer": "=mu*log(2)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "vars": {
+        "mu": {
+          "pick": [
+            100,
+            200,
+            500
+          ]
+        },
+        "t": {
+          "pick": [
+            50,
+            100,
+            150
+          ]
+        },
+        "s": {
+          "pick": [
+            200,
+            300
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "$X \\sim N({=m}, {=s^2})$ (mean ${=m}$, standard deviation ${=s}$). Use the table of $\\Phi$ (z with 2 decimals) or pnorm. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{X < {=m + d}\\}$"
+          },
+          "points": 1,
+          "answer": "=pnorm(d/s)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{|X - {=m}| < {=2*s}\\}$"
+          },
+          "points": 1,
+          "answer": "=2*pnorm(2) - 1",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{X > {=m - d}\\}$"
+          },
+          "points": 1,
+          "answer": "=pnorm(d/s)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          }
+        }
+      ],
+      "vars": {
+        "m": {
+          "pick": [
+            10,
+            50,
+            100
+          ]
+        },
+        "s": {
+          "pick": [
+            2,
+            4,
+            5
+          ]
+        },
+        "d": {
+          "pick": [
+            1,
+            3,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "$X \\sim N(10, \\sigma^2)$ and $P\\{10 < X < 20\\} = {=r}$. Find $P\\{X > 20\\}$. Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=0.5 - r",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      },
+      "vars": {
+        "r": {
+          "pick": [
+            0.3,
+            0.35,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Data: ${=x}$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The mean $\\bar x$"
+          },
+          "points": 1,
+          "answer": "=mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The sample variance $s^2$ (divide by $n - 1$)"
+          },
+          "points": 1,
+          "answer": "=var(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The median"
+          },
+          "points": 1,
+          "answer": "=median(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The range"
+          },
+          "points": 1,
+          "answer": "=max(x) - min(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "x": "round(rnorm(9, 70, 5))"
+      }
+    }
+  ],
+  "markdown": true
+}

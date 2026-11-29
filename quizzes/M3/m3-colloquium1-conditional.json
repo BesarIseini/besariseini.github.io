@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-colloquium1-conditional",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "conditional-probability",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1 tasks: total probability and Bayes"
+  },
+  "description": {
+    "en": "Tasks like task 2 of the first colloquium (14 points): hypotheses, total probability, Bayes and repeated independent experiments. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 1200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "Die A has ${=ra}$ red and ${=6 - ra}$ white sides, die B has ${=rb}$ red and ${=6 - rb}$ white sides. A coin is tossed: heads → die A is thrown, tails → die B. (a) Find the probability that red appears. (b) The experiment is repeated ${=n}$ times and red appeared every time. Find the probability that die B was thrown at least once."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Hypotheses $H_1$: tails (die B), $H_2$: heads (die A), $P(H_1) = P(H_2) = \\frac12$; $C$: red. $P(C \\mid H_1) = \\frac{{=rb}}{6}$, $P(C \\mid H_2) = \\frac{{=ra}}{6}$. Total probability:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(C)=\\tfrac12\\cdot\\tfrac{{=rb}}{6}+\\tfrac12\\cdot\\tfrac{{=ra}}{6}={=(ra + rb)/12#4}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $B$: die B thrown at least once; $\\bar B$: die A every time. The repetitions are independent, so $P(\\bar B) = (\\frac12)^{{=n}}$, $P(C_1 \\cdots C_{{=n}} \\mid \\bar B) = (\\frac{{=ra}}{6})^{{=n}}$ and $P(C_1 \\cdots C_{{=n}}) = P(C)^{{=n}}$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(B\\mid C_1\\cdots C_{n})=1-\\frac{(\\frac{{=ra}}{6})^{{=n}}(\\frac12)^{{=n}}}{P(C)^{{=n}}}=1-\\left(\\frac{{=ra}}{{=ra + rb}}\\right)^{{=n}}={=1 - (ra/(ra + rb))^n#4}"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Hypotheses and their probabilities"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) Conditional probabilities of red"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) Total probability formula and value"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) The complement: die A every time"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) Independence of the repetitions"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) Conditional probability (Bayes) and the result"
+          },
+          "points": 4
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P(C) =$"
+          },
+          "answer": "=(ra + rb)/12",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": "=1 - (ra/(ra + rb))^n",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "vars": {
+        "ra": {
+          "from": 3,
+          "to": 5
+        },
+        "rb": {
+          "from": 1,
+          "to": 4
+        },
+        "n": {
+          "from": 2,
+          "to": 5
+        }
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "Products come from three lines with shares ${=s[1]}$%, ${=s[2]}$%, ${=s[3]}$%; their defect rates are ${=f[1]}$%, ${=f[2]}$%, ${=f[3]}$%. (a) A product is chosen at random: find the probability that it is defective. (b) It is defective: find the probability that it comes from line 3. (c) Two products are chosen independently; both are defective. Find the probability that both come from line 3."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Hypotheses $H_i$: from line $i$. Total probability: $P(D) = \\sum P(H_i)P(D \\mid H_i) = {=sum(s*f)/10000#4}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) Bayes: $P(H_3 \\mid D) = \\frac{P(H_3)P(D\\mid H_3)}{P(D)} = {=s[3]*f[3]/sum(s*f)#4}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) The two choices are independent: $P(H_3 \\mid D)^2 = {=(s[3]*f[3]/sum(s*f))^2#4}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Hypotheses and total probability"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Bayes' formula"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(c) Independence of the two choices"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Numbers"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": "=sum(s*f)/10000",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": "=s[3]*f[3]/sum(s*f)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": "=(s[3]*f[3]/sum(s*f))^2",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "vars": {
+        "s": {
+          "pick": [
+            [
+              50,
+              30,
+              20
+            ],
+            [
+              40,
+              35,
+              25
+            ],
+            [
+              30,
+              30,
+              40
+            ]
+          ]
+        },
+        "f": {
+          "pick": [
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              3,
+              2,
+              6
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "markdown": true
+}

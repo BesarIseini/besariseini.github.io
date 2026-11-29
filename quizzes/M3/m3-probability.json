@@ -1,0 +1,475 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-probability",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "probability",
+  "category": "Practical",
+  "title": {
+    "en": "Events and probability"
+  },
+  "description": {
+    "en": "Sample spaces and events, De Morgan's laws, σ-algebras, the rules of probability and the classical formula. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Let $\\Omega = \\{E_1, E_2, E_3, E_4\\}$. Which families are σ-algebras on $\\Omega$? (Wrong choices cost points.)"
+      },
+      "points": 2,
+      "negativePoints": 1.0,
+      "options": [
+        {
+          "text": {
+            "en": "$\\{\\emptyset, \\Omega\\}$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$\\{\\emptyset, \\Omega, \\{E_1\\}, \\{E_2, E_3, E_4\\}\\}$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$\\{\\emptyset, \\Omega, \\{E_1, E_2\\}, \\{E_3, E_4\\}\\}$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$\\{\\emptyset, \\Omega, \\{E_1, E_2\\}, \\{E_3, E_4\\}, \\{E_1, E_2, E_3\\}\\}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$\\{\\Omega, \\{E_1\\}, \\{E_2, E_3, E_4\\}\\}$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "“None of the events $A$, $B$, $C$ happens” is"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "$\\bar A \\bar B \\bar C$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$\\overline{ABC}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$\\bar A \\cup \\bar B \\cup \\bar C$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$A \\cup B \\cup C$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "By De Morgan, “at least one of $A$, $B$” is the complement of"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "$\\bar A \\bar B$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$\\bar A \\cup \\bar B$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$AB$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$A\\bar B$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "$P(A) = {=a}$, $P(B) = {=b}$ and $P(AB) = {=c}$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P(A \\cup B)$"
+          },
+          "points": 1,
+          "answer": "=a + b - c",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P(A\\bar B)$ ($A$ but not $B$)"
+          },
+          "points": 1,
+          "answer": "=a - c",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P(\\bar A \\bar B)$ (neither)"
+          },
+          "points": 1,
+          "answer": "=1 - (a + b - c)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P(A\\bar B \\cup \\bar A B)$ (exactly one of them)"
+          },
+          "points": 1,
+          "answer": "=a + b - 2*c",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "a": {
+          "pick": [
+            0.3,
+            0.4,
+            0.5
+          ]
+        },
+        "b": {
+          "pick": [
+            0.2,
+            0.35,
+            0.45
+          ]
+        },
+        "c": {
+          "pick": [
+            0.1,
+            0.15
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A box has ${=w}$ white and ${=r}$ red balls. ${=k}$ balls are drawn at once. $A$: exactly ${=k - 2}$ white and 2 red balls; $B$: at least one red ball."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The number of possible outcomes"
+          },
+          "points": 1,
+          "answer": "=choose(w + r, k)",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The number of outcomes favourable to $A$"
+          },
+          "points": 1,
+          "answer": "=choose(w, k - 2)*choose(r, 2)",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P(A)$. Round to 3 decimals."
+          },
+          "points": 1,
+          "answer": "=choose(w, k - 2)*choose(r, 2)/choose(w + r, k)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P(B)$. Round to 3 decimals."
+          },
+          "points": 1,
+          "answer": "=1 - choose(w, k)/choose(w + r, k)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "w": {
+          "from": 6,
+          "to": 9
+        },
+        "r": {
+          "from": 3,
+          "to": 5
+        },
+        "k": {
+          "from": 3,
+          "to": 4
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Two fair dice are thrown. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{the sum is } {=s}\\}$"
+          },
+          "points": 1,
+          "answer": "=(6 - abs(s - 7))/36",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{both numbers are at most } {=m}\\}$"
+          },
+          "points": 1,
+          "answer": "=m^2/36",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$P\\{\\text{at least one six}\\}$"
+          },
+          "points": 1,
+          "answer": "=11/36",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "s": {
+          "from": 3,
+          "to": 11
+        },
+        "m": {
+          "from": 2,
+          "to": 5
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A shop has ${=k}$ working and ${=m}$ defective bulbs. A customer takes 2 at random. What is the probability that both work? Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=choose(k, 2)/choose(k + m, 2)",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      },
+      "vars": {
+        "k": {
+          "from": 6,
+          "to": 12
+        },
+        "m": {
+          "from": 2,
+          "to": 5
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "${=n}$ people sit at a round table at random. What is the probability that three particular people sit next to each other? Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=factorial(3)*factorial(n - 3)/factorial(n - 1)",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      },
+      "vars": {
+        "n": {
+          "from": 7,
+          "to": 15
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Of ${=N}$ employees, ${=E}$ speak English, ${=R}$ Russian and ${=B}$ both. One is chosen at random. What is the probability that they speak at least one of the two languages? Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=(E + R - B)/N",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      },
+      "vars": {
+        "N": {
+          "pick": [
+            100,
+            120
+          ]
+        },
+        "E": {
+          "from": 35,
+          "to": 50
+        },
+        "R": {
+          "from": 25,
+          "to": 35
+        },
+        "B": {
+          "from": 10,
+          "to": 20
+        }
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "If $P(A) = 0$, then $A$ is the impossible event."
+      },
+      "points": 1,
+      "answer": false
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "Infinitely many outcomes can't all be equally likely."
+      },
+      "points": 1,
+      "answer": true
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "Prove that for any events $A_1$, $A_2$: $P(A_1\\bar A_2 \\cup A_2 \\bar A_1) = P(A_1) + P(A_2) - 2P(A_1A_2)$."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The events $A_1\\bar A_2$ and $A_2\\bar A_1$ can't happen together, so their probabilities add up:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A_1\\bar A_2\\cup A_2\\bar A_1)=P(A_1\\bar A_2)+P(A_2\\bar A_1)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "From $A_1 = A_1A_2 + A_1\\bar A_2$ (non-overlapping pieces): $P(A_1\\bar A_2) = P(A_1) - P(A_1A_2)$, and the same for $A_2$. Adding:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A_1)-P(A_1A_2)+P(A_2)-P(A_1A_2)=P(A_1)+P(A_2)-2P(A_1A_2)"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The two pieces are mutually exclusive, so the probabilities add"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "P(A₁Ā₂) = P(A₁) − P(A₁A₂) from splitting A₁"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Adding both and concluding"
+          },
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "markdown": true
+}

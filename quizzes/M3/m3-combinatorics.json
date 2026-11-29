@@ -1,0 +1,383 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-combinatorics",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "combinatorics",
+  "category": "Practical",
+  "title": {
+    "en": "Combinatorics: the art of counting"
+  },
+  "description": {
+    "en": "The product and sum rules, variations, permutations and combinations (with and without repetition), identical items, round tables, stars and bars, and inclusion–exclusion. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A survey has ${=a}$ questions with 2 possible answers and ${=b}$ questions with 5 possible answers. In how many ways can it be filled in (every question answered)?"
+      },
+      "points": 1,
+      "answer": "=2^a*5^b",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "a": {
+          "from": 2,
+          "to": 5
+        },
+        "b": {
+          "from": 2,
+          "to": 4
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "How many three-digit numbers can be formed from the digits $1, 2, \\dots, {=d}$, if"
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "digits may repeat?"
+          },
+          "points": 1,
+          "answer": "=d^3",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "all three digits are different?"
+          },
+          "points": 1,
+          "answer": "=d*(d - 1)*(d - 2)",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "all three digits are different and the number is even?"
+          },
+          "points": 1,
+          "answer": "=floor(d/2)*(d - 1)*(d - 2)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "d": {
+          "from": 6,
+          "to": 9
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A club has ${=n}$ members."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "In how many ways can a president, a vice-president and a secretary be chosen (three different people)?"
+          },
+          "points": 1,
+          "answer": "=n*(n - 1)*(n - 2)",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "In how many ways can a committee of ${=k}$ members be chosen?"
+          },
+          "points": 1,
+          "answer": "=choose(n, k)",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "In how many ways can a committee of ${=k}$ be chosen if two particular members refuse to serve together?"
+          },
+          "points": 1,
+          "answer": "=choose(n, k) - choose(n - 2, k - 2)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "n": {
+          "from": 8,
+          "to": 14
+        },
+        "k": {
+          "from": 3,
+          "to": 5
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "From a deck of 52 cards, 3 are chosen. In how many ways can this be done so that exactly ${=a}$ of them are aces?"
+      },
+      "points": 1,
+      "answer": "=choose(4, a)*choose(48, 3 - a)",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "a": {
+          "from": 1,
+          "to": 2
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "${=r}$ red, ${=g}$ green and ${=b}$ blue flags are arranged on a mast (flags of one colour are identical). How many different signals are there?"
+      },
+      "points": 1,
+      "answer": "=factorial(r + g + b)/(factorial(r)*factorial(g)*factorial(b))",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "r": {
+          "from": 2,
+          "to": 4
+        },
+        "g": {
+          "from": 1,
+          "to": 3
+        },
+        "b": {
+          "from": 1,
+          "to": 3
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "In how many ways can ${=n}$ people sit at a round table (only who sits next to whom matters)?"
+      },
+      "points": 1,
+      "answer": "=factorial(n - 1)",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "n": {
+          "from": 5,
+          "to": 9
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "${=k}$ identical candies are shared among ${=n}$ children."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "In how many ways (a child may get none)?"
+          },
+          "points": 1,
+          "answer": "=choose(n + k - 1, k)",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "In how many ways if every child gets at least one?"
+          },
+          "points": 1,
+          "answer": "=choose(k - 1, n - 1)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "n": {
+          "from": 3,
+          "to": 5
+        },
+        "k": {
+          "from": 6,
+          "to": 10
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Of ${=N}$ employees, ${=E}$ speak English, ${=R}$ speak Russian and ${=B}$ speak both. How many speak neither?"
+      },
+      "points": 1,
+      "answer": "=N - (E + R - B)",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "N": {
+          "pick": [
+            100,
+            120
+          ]
+        },
+        "E": {
+          "from": 35,
+          "to": 50
+        },
+        "R": {
+          "from": 25,
+          "to": 35
+        },
+        "B": {
+          "from": 10,
+          "to": 20
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "In a chess tournament every two players played each other once, and ${=g}$ games were played. How many players were there?"
+      },
+      "points": 1,
+      "answer": "=n",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "n": {
+          "from": 6,
+          "to": 12
+        },
+        "g": "n*(n - 1)/2"
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A password has ${=L}$ characters, each a lowercase letter (26) or a digit (10). How many passwords contain at least one digit?"
+      },
+      "points": 1,
+      "answer": "=36^L - 26^L",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "L": {
+          "from": 3,
+          "to": 5
+        }
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "You choose 4 of 10 books to take on a trip (the order doesn't matter, no book twice). Which formula counts the choices?"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "$\\binom{10}{4}$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$10^4$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$\\frac{10!}{6!}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$\\binom{13}{4}$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "You fill 5 boxes with 12 identical balls, a box may stay empty. The number of ways is"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "$\\binom{16}{4}$ (stars and bars)"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$\\binom{12}{5}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$5^{12}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$12^5$"
+          },
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "markdown": true
+}
