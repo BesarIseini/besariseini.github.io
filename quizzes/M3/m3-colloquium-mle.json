@@ -1,0 +1,249 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-colloquium-mle",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "estimators",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium tasks: maximum likelihood in R"
+  },
+  "description": {
+    "en": "Tasks like task 9 of the second colloquium (5 points): write the negative log-likelihood and find the estimate with mle (stats4). Log in to run R in the panel. New data on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 1200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics",
+    "R"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "Crayfish are checked in samples of ${=n}$; each is infected with an unknown probability $p$. The numbers of infected crayfish in ${=length(x)}$ samples were ${=x}$. Find the maximum likelihood estimate in R with mle."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The model is $X \\sim B(n, p)$. The negative log-likelihood is minus the sum of the logs of the probabilities (densities) of the data; mle from stats4 minimises it."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "library(stats4)\nn <- {=n}\nx <- c({=x})\nnll <- function(p) {\n  -sum(log(dbinom(x, size = n, prob = p)))\n}\nresult <- mle(nll, start = 0.5, lower = 0.001, upper = 0.999)\nresult\nmean(x) / n   # the closed form, for comparison"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The estimate is ${=mean(x)/n#4}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "nll written as minus the sum of log-probabilities (or log-densities)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "mle(nll, start = …) with sensible start and bounds"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "The estimate read from the output"
+          },
+          "points": 1
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "the estimate"
+          },
+          "answer": "=mean(x)/n",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "x": "rbinom(5, n, p0)",
+        "n": {
+          "pick": [
+            15,
+            20
+          ]
+        },
+        "p0": {
+          "pick": [
+            0.1,
+            0.2,
+            0.3
+          ]
+        }
+      },
+      "r": {
+        "starter": "library(stats4)\nn <- {=n}\nx <- c({=x})\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "The waiting times (minutes) of ${=length(x)}$ vehicles at an inspection: ${=x}$. They are exponential with an unknown rate $\\lambda$. Find the maximum likelihood estimate in R with mle."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The model is $X \\sim E(\\lambda)$. The negative log-likelihood is minus the sum of the logs of the probabilities (densities) of the data; mle from stats4 minimises it."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "library(stats4)\nx <- c({=x})\nnll <- function(lambda) {\n  -sum(log(dexp(x, rate = lambda)))\n}\nresult <- mle(nll, start = 1, lower = 0.0001)\nresult\n1 / mean(x)   # the closed form, for comparison"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The estimate is ${=1/mean(x)#4}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "nll written as minus the sum of log-probabilities (or log-densities)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "mle(nll, start = …) with sensible start and bounds"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "The estimate read from the output"
+          },
+          "points": 1
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "the estimate"
+          },
+          "answer": "=1/mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "x": "round(rexp(12, l0), 2)",
+        "l0": {
+          "pick": [
+            0.25,
+            0.4
+          ]
+        }
+      },
+      "r": {
+        "starter": "library(stats4)\nx <- c({=x})\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "The numbers of calls per day at a support centre in ${=length(x)}$ days: ${=x}$. They are Poisson with an unknown $\\lambda$. Find the maximum likelihood estimate in R with mle."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The model is $X \\sim P(\\lambda)$. The negative log-likelihood is minus the sum of the logs of the probabilities (densities) of the data; mle from stats4 minimises it."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "library(stats4)\nx <- c({=x})\nnll <- function(lambda) {\n  -sum(log(dpois(x, lambda)))\n}\nresult <- mle(nll, start = 10, lower = 0.001)\nresult\nmean(x)   # the closed form, for comparison"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The estimate is ${=mean(x)#4}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "nll written as minus the sum of log-probabilities (or log-densities)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "mle(nll, start = …) with sensible start and bounds"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "The estimate read from the output"
+          },
+          "points": 1
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "the estimate"
+          },
+          "answer": "=mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "x": "rpois(15, l0)",
+        "l0": {
+          "pick": [
+            8,
+            12,
+            20
+          ]
+        }
+      },
+      "r": {
+        "starter": "library(stats4)\nx <- c({=x})\n"
+      }
+    }
+  ]
+}

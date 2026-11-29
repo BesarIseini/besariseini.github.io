@@ -74,6 +74,45 @@
         "mk": "Средина и дисперзија на примерок, ЦГТ и апроксимација на Моавр–Лаплас.",
         "sq": "Mesatarja dhe dispersioni i mostrës, TQL dhe përafrimi i de Moivre–Laplace."
       }
+    },
+    {
+      "id": "estimators",
+      "title": {
+        "en": "Estimators",
+        "mk": "Оценувачи",
+        "sq": "Vlerësuesit"
+      },
+      "description": {
+        "en": "The method of moments, maximum likelihood (on paper and with mle in R), unbiased estimators.",
+        "mk": "Метод на моменти, максимална веродостојност (на хартија и со mle во R), непристрасни оценувачи.",
+        "sq": "Metoda e momenteve, gjasa maksimale (në letër dhe me mle në R), vlerësuesit e paanshëm."
+      }
+    },
+    {
+      "id": "parametric-tests",
+      "title": {
+        "en": "Parametric tests",
+        "mk": "Параметарски тестови",
+        "sq": "Testet parametrike"
+      },
+      "description": {
+        "en": "Hypotheses, type I and II errors, z, t, χ² and F tests, two means, p-values, t.test and z.test in R.",
+        "mk": "Хипотези, грешки од прв и втор вид, z, t, χ² и F тестови, две очекувања, p-вредност, t.test и z.test во R.",
+        "sq": "Hipotezat, gabimet e llojit I dhe II, testet z, t, χ² dhe F, dy pritje, vlera p, t.test dhe z.test në R."
+      }
+    },
+    {
+      "id": "chi-square-tests",
+      "title": {
+        "en": "χ² tests",
+        "mk": "χ² тестови",
+        "sq": "Testet χ²"
+      },
+      "description": {
+        "en": "Pearson's goodness-of-fit test and the independence test for contingency tables, chisq.test in R.",
+        "mk": "Пирсонов тест за согласност и тест за независност во контингенциски табели, chisq.test во R.",
+        "sq": "Testi i Pearson-it për përshtatje dhe testi i pavarësisë në tabela kontigjence, chisq.test në R."
+      }
     }
   ],
   "references": {
@@ -283,21 +322,27 @@
         "items": [
           {
             "label": {
-              "en": "Unbiased"
+              "en": "Unbiased; consistent (enough)"
             },
-            "tex": "E\\hat\\theta=\\theta"
-          },
-          {
-            "label": {
-              "en": "Maximum likelihood"
-            },
-            "tex": "L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta),\\qquad \\frac{\\partial \\ln L}{\\partial\\theta}=0"
+            "tex": "E\\hat\\theta=\\theta;\\qquad E\\hat\\theta=\\theta\\ \\text{and}\\ D\\hat\\theta\\to0"
           },
           {
             "label": {
               "en": "Method of moments"
             },
-            "tex": "EX=\\bar X,\\quad EX^2=\\frac1n\\sum X_i^2"
+            "tex": "EX=\\bar X,\\quad EX^2=\\tfrac1n\\textstyle\\sum X_i^2,\\ \\dots"
+          },
+          {
+            "label": {
+              "en": "Maximum likelihood"
+            },
+            "tex": "L(\\theta)=\\prod_{i=1}^n p(x_i,\\theta),\\quad \\ell=\\ln L,\\quad \\ell'(\\theta)=0"
+          },
+          {
+            "label": {
+              "en": "Standard estimators"
+            },
+            "tex": "B(m,p):\\ \\bar X/m;\\ \\ \\mathrm{Geo}(p):\\ 1/\\bar X;\\ \\ P(\\lambda):\\ \\bar X;\\ \\ E(\\lambda):\\ 1/\\bar X;\\ \\ N:\\ \\bar X,\\ M_2"
           }
         ]
       },
@@ -308,36 +353,158 @@
         "items": [
           {
             "label": {
-              "en": "Mean, σ known: reject H₀ (two-sided)"
+              "en": "Mean, σ known (normal, or n ≥ 30 with S)"
             },
-            "tex": "|z|>z_{\\alpha/2},\\quad z=\\frac{\\bar x-m_0}{\\sigma/\\sqrt n}"
+            "tex": "Z_0=\\frac{\\bar X-\\mu_0}{\\sigma}\\sqrt n\\sim N(0,1)"
           },
           {
             "label": {
-              "en": "Mean, σ unknown: reject H₀ (two-sided)"
+              "en": "Mean, σ unknown (normal, small n)"
             },
-            "tex": "|t|>t_{\\alpha/2,\\,n-1},\\quad t=\\frac{\\bar x-m_0}{s/\\sqrt n}"
+            "tex": "T_0=\\frac{\\bar X-\\mu_0}{S}\\sqrt n\\sim t_{n-1}"
           },
           {
             "label": {
-              "en": "Variance: reject H₀ (two-sided)"
+              "en": "Variance (normal)"
             },
-            "tex": "\\chi^2<\\chi^2_{1-\\alpha/2,\\,n-1}\\ \\text{or}\\ \\chi^2>\\chi^2_{\\alpha/2,\\,n-1}"
+            "tex": "\\chi^2_0=\\frac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2_{n-1}"
           },
           {
             "label": {
-              "en": "Pearson χ² (goodness of fit)"
+              "en": "Two variances"
             },
-            "tex": "\\chi^2=\\sum_{i=1}^k\\frac{(n_i-np_i)^2}{np_i},\\quad \\text{reject if } \\chi^2>\\chi^2_{\\alpha,\\,k-1-r}"
+            "tex": "F_0=\\frac{S_X^2}{S_Y^2}\\sim F_{n-1,m-1},\\quad f_{1-\\alpha,n,m}=\\frac{1}{f_{\\alpha,m,n}}"
           },
           {
             "label": {
-              "en": "Independence (r × c table)"
+              "en": "Two means, σ's known (or n, m ≥ 30 with S's)"
             },
-            "tex": "\\chi^2=\\sum_{i,j}\\frac{(n_{ij}-\\hat n_{ij})^2}{\\hat n_{ij}},\\ \\hat n_{ij}=\\frac{n_{i\\cdot}n_{\\cdot j}}{n},\\ (r-1)(c-1)\\ \\text{df}"
+            "tex": "Z_0=\\frac{\\bar X-\\bar Y}{\\sqrt{\\sigma_X^2/n+\\sigma_Y^2/m}}\\sim N(0,1)"
+          },
+          {
+            "label": {
+              "en": "Two means, equal unknown variances"
+            },
+            "tex": "T_0=\\frac{\\bar X-\\bar Y}{S_p\\sqrt{\\frac1n+\\frac1m}}\\sim t_{n+m-2},\\ S_p^2=\\frac{(n-1)S_X^2+(m-1)S_Y^2}{n+m-2}"
+          },
+          {
+            "label": {
+              "en": "Critical domains"
+            },
+            "tex": "\\ne:\\ |z|>z_{\\alpha/2};\\quad >:\\ z>z_\\alpha;\\quad <:\\ z<-z_\\alpha"
+          },
+          {
+            "label": {
+              "en": "p-value (reject H₀ if p < α)"
+            },
+            "tex": "\\ne:\\ 2(1-\\Phi(|z_0|));\\quad >:\\ 1-\\Phi(z_0);\\quad <:\\ \\Phi(z_0)"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "χ² tests"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Goodness of fit"
+            },
+            "tex": "\\chi^2=\\sum_{k=1}^r\\frac{(N_k-np_k)^2}{np_k}\\sim\\chi^2_{r-p-1}\\ \\ (p\\ \\text{estimated parameters})"
+          },
+          {
+            "label": {
+              "en": "Rule"
+            },
+            "tex": "np_k\\ge5\\ \\text{(merge classes otherwise)},\\quad C=(\\chi^2_{\\alpha,\\,df},\\infty)"
+          },
+          {
+            "label": {
+              "en": "Independence (r × k table)"
+            },
+            "tex": "\\chi^2=n\\Big(\\sum_{i,j}\\frac{n_{ij}^2}{n_{i\\cdot}n_{\\cdot j}}-1\\Big)\\sim\\chi^2_{(r-1)(k-1)},\\ E_{ij}=\\frac{n_{i\\cdot}n_{\\cdot j}}{n}"
+          },
+          {
+            "label": {
+              "en": "Contingency coefficient"
+            },
+            "tex": "C=\\sqrt{\\frac{\\chi^2}{\\chi^2+n}}"
           }
         ]
       }
     ]
-  }
+  },
+  "exams": [
+    {
+      "id": "midterm-2",
+      "title": {
+        "en": "Midterm 2",
+        "mk": "Втор колоквиум",
+        "sq": "Kolokviumi i dytë"
+      },
+      "description": {
+        "en": "Like the second colloquium: CLT, a function of a random variable, a parametric test (paper and R), a χ² test (paper and R), maximum likelihood in R and a simulation in R. 6 tasks, 120 minutes. Log in to run R; the paper parts are self-graded with the rubric.",
+        "mk": "Како вториот колоквиум: ЦГТ, функција од случајна променлива, параметарски тест (хартија и R), χ² тест (хартија и R), максимална веродостојност во R и симулација во R. 6 задачи, 120 минути. Најавете се за да извршувате R; деловите на хартија се самооценуваат според рубриката.",
+        "sq": "Si kolokviumi i dytë: TQL, funksion i një ndryshoreje të rastit, test parametrik (letër dhe R), test χ² (letër dhe R), gjasa maksimale në R dhe simulim në R. 6 detyra, 120 minuta. Hyni për të ekzekutuar R; pjesët në letër vetëvlerësohen me rubrikën."
+      },
+      "questions": 6,
+      "minutes": 120,
+      "parts": [
+        {
+          "topics": [
+            "samples-clt"
+          ],
+          "categories": [
+            "Midterm"
+          ],
+          "questions": 1
+        },
+        {
+          "topics": [
+            "functions-of-rv"
+          ],
+          "categories": [
+            "Midterm"
+          ],
+          "questions": 1
+        },
+        {
+          "topics": [
+            "parametric-tests"
+          ],
+          "categories": [
+            "Midterm"
+          ],
+          "questions": 1
+        },
+        {
+          "topics": [
+            "chi-square-tests"
+          ],
+          "categories": [
+            "Midterm"
+          ],
+          "questions": 1
+        },
+        {
+          "topics": [
+            "estimators"
+          ],
+          "categories": [
+            "Midterm"
+          ],
+          "questions": 1
+        },
+        {
+          "topics": [
+            "working-with-r"
+          ],
+          "categories": [
+            "Midterm"
+          ],
+          "questions": 1
+        }
+      ]
+    }
+  ]
 }

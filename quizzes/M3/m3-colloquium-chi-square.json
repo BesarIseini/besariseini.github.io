@@ -1,0 +1,582 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-colloquium-chi-square",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "chi-square-tests",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium tasks: χ² tests (paper and R)"
+  },
+  "description": {
+    "en": "Tasks like task 7 of the second colloquium (9 + 5 points): Pearson's test on paper, then in R with chisq.test. Log in to run R in the panel. New data on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics",
+    "R"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "A factory makes fruit candies “Mix” with four flavours. A controller took a pack and counted ${=o[1]}$ pineapple, ${=o[2]}$ mango, ${=o[3]}$ strawberry and ${=o[4]}$ peach candies. At the 5% level, does the distribution follow the claimed ratio ${=r[1]}:{=r[2]}:{=r[3]}:{=r[4]}$? (a) Solve it on paper. (b) Solve it in R."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Pearson's test. H₀: the distribution is as claimed; Hₐ: it is not. $p_k$ = ratio / sum, $np_k$ the expected counts:"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>$S_k$</th><th>$N_k$</th><th>$p_k$</th><th>$np_k$</th><th>$\\frac{(N_k-np_k)^2}{np_k}$</th></tr></thead><tbody><tr><td>pineapple</td><td>{=o[1]}</td><td>{=r[1]/sum(r)#4}</td><td>{=n*r[1]/sum(r)#2}</td><td>{=(o[1] - n*r[1]/sum(r))^2/(n*r[1]/sum(r))#3}</td></tr><tr><td>mango</td><td>{=o[2]}</td><td>{=r[2]/sum(r)#4}</td><td>{=n*r[2]/sum(r)#2}</td><td>{=(o[2] - n*r[2]/sum(r))^2/(n*r[2]/sum(r))#3}</td></tr><tr><td>strawberry</td><td>{=o[3]}</td><td>{=r[3]/sum(r)#4}</td><td>{=n*r[3]/sum(r)#2}</td><td>{=(o[3] - n*r[3]/sum(r))^2/(n*r[3]/sum(r))#3}</td></tr><tr><td>peach</td><td>{=o[4]}</td><td>{=r[4]/sum(r)#4}</td><td>{=n*r[4]/sum(r)#2}</td><td>{=(o[4] - n*r[4]/sum(r))^2/(n*r[4]/sum(r))#3}</td></tr></tbody></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = {=sum((o - n*r/sum(r))^2/(n*r/sum(r)))#3}$; nothing was estimated, so $r - 1 = 3$ degrees of freedom: $C = ({=qchisq(0.95, 3)#3}, \\infty)$. {?sum((o - n*r/sum(r))^2/(n*r/sum(r))) > qchisq(0.95, 3)|$\\chi^2_0 \\in C$: H₀ is rejected, the distribution differs from the claim.|$\\chi^2_0 \\notin C$: H₀ is not rejected, the distribution is as claimed.}"
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "observed <- c({=o})\nratios <- c({=r})\nprobabilities <- ratios / sum(ratios)\nalpha <- 0.05\ntest_result <- chisq.test(x = observed, p = probabilities)\ntest_result\ntest_result$p.value > alpha   # TRUE: H0 is not rejected"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) H₀ and Hₐ"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "(a) p_k and np_k for every class"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) The χ² statistic"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) Degrees of freedom, critical domain, decision"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) chisq.test(observed, p = probabilities)"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\chi^2_0 =$"
+          },
+          "answer": "=sum((o - n*r/sum(r))^2/(n*r/sum(r)))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 2
+        },
+        {
+          "label": {
+            "en": "(a) $\\chi^2_{0.05,\\,r-1} =$"
+          },
+          "answer": "=qchisq(0.95, 3)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 1
+        },
+        {
+          "label": {
+            "en": "(b) the p-value"
+          },
+          "answer": "=1 - pchisq(sum((o - n*r/sum(r))^2/(n*r/sum(r))), 3)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 2
+        }
+      ],
+      "vars": {
+        "r": {
+          "pick": [
+            [
+              8,
+              5,
+              4,
+              3
+            ],
+            [
+              6,
+              5,
+              5,
+              4
+            ],
+            [
+              7,
+              6,
+              4,
+              3
+            ]
+          ]
+        },
+        "n": {
+          "pick": [
+            200,
+            300,
+            500
+          ]
+        },
+        "e": "round(n*r/sum(r) + rnorm(4, 0, sqrt(n)/2.5))",
+        "o": "c(e[1], e[2], e[3], n - e[1] - e[2] - e[3])"
+      },
+      "where": [
+        "min(o) > 0",
+        "min(n*r/sum(r)) >= 5"
+      ],
+      "r": {
+        "starter": "observed <- c({=o})\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "In a video game, mystery packs give common, strong, epic and legendary heroes. A player opened packs and got ${=o[1]}$, ${=o[2]}$, ${=o[3]}$ and ${=o[4]}$ of them. At the 5% level, does the distribution follow the claimed ratio ${=r[1]}:{=r[2]}:{=r[3]}:{=r[4]}$? (a) Solve it on paper. (b) Solve it in R."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Pearson's test. H₀: the distribution is as claimed; Hₐ: it is not. $p_k$ = ratio / sum, $np_k$ the expected counts:"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>$S_k$</th><th>$N_k$</th><th>$p_k$</th><th>$np_k$</th><th>$\\frac{(N_k-np_k)^2}{np_k}$</th></tr></thead><tbody><tr><td>common</td><td>{=o[1]}</td><td>{=r[1]/sum(r)#4}</td><td>{=n*r[1]/sum(r)#2}</td><td>{=(o[1] - n*r[1]/sum(r))^2/(n*r[1]/sum(r))#3}</td></tr><tr><td>strong</td><td>{=o[2]}</td><td>{=r[2]/sum(r)#4}</td><td>{=n*r[2]/sum(r)#2}</td><td>{=(o[2] - n*r[2]/sum(r))^2/(n*r[2]/sum(r))#3}</td></tr><tr><td>epic</td><td>{=o[3]}</td><td>{=r[3]/sum(r)#4}</td><td>{=n*r[3]/sum(r)#2}</td><td>{=(o[3] - n*r[3]/sum(r))^2/(n*r[3]/sum(r))#3}</td></tr><tr><td>legendary</td><td>{=o[4]}</td><td>{=r[4]/sum(r)#4}</td><td>{=n*r[4]/sum(r)#2}</td><td>{=(o[4] - n*r[4]/sum(r))^2/(n*r[4]/sum(r))#3}</td></tr></tbody></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = {=sum((o - n*r/sum(r))^2/(n*r/sum(r)))#3}$; nothing was estimated, so $r - 1 = 3$ degrees of freedom: $C = ({=qchisq(0.95, 3)#3}, \\infty)$. {?sum((o - n*r/sum(r))^2/(n*r/sum(r))) > qchisq(0.95, 3)|$\\chi^2_0 \\in C$: H₀ is rejected, the distribution differs from the claim.|$\\chi^2_0 \\notin C$: H₀ is not rejected, the distribution is as claimed.}"
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "observed <- c({=o})\nratios <- c({=r})\nprobabilities <- ratios / sum(ratios)\nalpha <- 0.05\ntest_result <- chisq.test(x = observed, p = probabilities)\ntest_result\ntest_result$p.value > alpha   # TRUE: H0 is not rejected"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) H₀ and Hₐ"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "(a) p_k and np_k for every class"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) The χ² statistic"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) Degrees of freedom, critical domain, decision"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) chisq.test(observed, p = probabilities)"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\chi^2_0 =$"
+          },
+          "answer": "=sum((o - n*r/sum(r))^2/(n*r/sum(r)))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 2
+        },
+        {
+          "label": {
+            "en": "(a) $\\chi^2_{0.05,\\,r-1} =$"
+          },
+          "answer": "=qchisq(0.95, 3)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 1
+        },
+        {
+          "label": {
+            "en": "(b) the p-value"
+          },
+          "answer": "=1 - pchisq(sum((o - n*r/sum(r))^2/(n*r/sum(r))), 3)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 2
+        }
+      ],
+      "vars": {
+        "r": {
+          "pick": [
+            [
+              10,
+              6,
+              3,
+              1
+            ],
+            [
+              12,
+              5,
+              2,
+              1
+            ],
+            [
+              8,
+              6,
+              4,
+              2
+            ]
+          ]
+        },
+        "n": {
+          "pick": [
+            200,
+            300,
+            500
+          ]
+        },
+        "e": "round(n*r/sum(r) + rnorm(4, 0, sqrt(n)/2.5))",
+        "o": "c(e[1], e[2], e[3], n - e[1] - e[2] - e[3])"
+      },
+      "where": [
+        "min(o) > 0",
+        "min(n*r/sum(r)) >= 5"
+      ],
+      "r": {
+        "starter": "observed <- c({=o})\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "A shop sells three sizes of a T-shirt; the supplier claims the demand is in a fixed ratio. Last month it sold ${=o[1]}$ S, ${=o[2]}$ M and ${=o[3]}$ L shirts. At the 5% level, does the distribution follow the claimed ratio ${=r[1]}:{=r[2]}:{=r[3]}$? (a) Solve it on paper. (b) Solve it in R."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Pearson's test. H₀: the distribution is as claimed; Hₐ: it is not. $p_k$ = ratio / sum, $np_k$ the expected counts:"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>$S_k$</th><th>$N_k$</th><th>$p_k$</th><th>$np_k$</th><th>$\\frac{(N_k-np_k)^2}{np_k}$</th></tr></thead><tbody><tr><td>S</td><td>{=o[1]}</td><td>{=r[1]/sum(r)#4}</td><td>{=n*r[1]/sum(r)#2}</td><td>{=(o[1] - n*r[1]/sum(r))^2/(n*r[1]/sum(r))#3}</td></tr><tr><td>M</td><td>{=o[2]}</td><td>{=r[2]/sum(r)#4}</td><td>{=n*r[2]/sum(r)#2}</td><td>{=(o[2] - n*r[2]/sum(r))^2/(n*r[2]/sum(r))#3}</td></tr><tr><td>L</td><td>{=o[3]}</td><td>{=r[3]/sum(r)#4}</td><td>{=n*r[3]/sum(r)#2}</td><td>{=(o[3] - n*r[3]/sum(r))^2/(n*r[3]/sum(r))#3}</td></tr></tbody></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = {=sum((o - n*r/sum(r))^2/(n*r/sum(r)))#3}$; nothing was estimated, so $r - 1 = 2$ degrees of freedom: $C = ({=qchisq(0.95, 2)#3}, \\infty)$. {?sum((o - n*r/sum(r))^2/(n*r/sum(r))) > qchisq(0.95, 2)|$\\chi^2_0 \\in C$: H₀ is rejected, the distribution differs from the claim.|$\\chi^2_0 \\notin C$: H₀ is not rejected, the distribution is as claimed.}"
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "observed <- c({=o})\nratios <- c({=r})\nprobabilities <- ratios / sum(ratios)\nalpha <- 0.05\ntest_result <- chisq.test(x = observed, p = probabilities)\ntest_result\ntest_result$p.value > alpha   # TRUE: H0 is not rejected"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) H₀ and Hₐ"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "(a) p_k and np_k for every class"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) The χ² statistic"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) Degrees of freedom, critical domain, decision"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) chisq.test(observed, p = probabilities)"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\chi^2_0 =$"
+          },
+          "answer": "=sum((o - n*r/sum(r))^2/(n*r/sum(r)))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 2
+        },
+        {
+          "label": {
+            "en": "(a) $\\chi^2_{0.05,\\,r-1} =$"
+          },
+          "answer": "=qchisq(0.95, 2)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 1
+        },
+        {
+          "label": {
+            "en": "(b) the p-value"
+          },
+          "answer": "=1 - pchisq(sum((o - n*r/sum(r))^2/(n*r/sum(r))), 2)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 2
+        }
+      ],
+      "vars": {
+        "r": {
+          "pick": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              3,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        "n": {
+          "pick": [
+            200,
+            300,
+            500
+          ]
+        },
+        "e": "round(n*r/sum(r) + rnorm(3, 0, sqrt(n)/2.5))",
+        "o": "c(e[1], e[2], n - e[1] - e[2])"
+      },
+      "where": [
+        "min(o) > 0",
+        "min(n*r/sum(r)) >= 5"
+      ],
+      "r": {
+        "starter": "observed <- c({=o})\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "${=sum(t)}$ students chose an elective; by study programme: SIIS ${=t[1]}$, ${=t[2]}$, ${=t[3]}$ and KNI ${=t[4]}$, ${=t[5]}$, ${=t[6]}$ for the electives A, B and C. At $\\alpha = 0.05$, does the choice depend on the programme? (a) On paper. (b) In R."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) H₀: the choice and the programme are independent. With the simplified formula"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2=n\\left(\\sum_{i,j}\\frac{n_{ij}^2}{n_{i\\cdot}n_{\\cdot j}}-1\\right)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2 = {=sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)#3}$ with $(2-1)(3-1) = 2$ degrees of freedom; $\\chi^2_{0.05,2} = 5.991$. {?sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1) > qchisq(0.95, 2)|H₀ is rejected: the choice depends on the programme.|H₀ is not rejected: the choice is independent of the programme.}"
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "tab <- matrix(c({=t}), nrow = 2, byrow = TRUE)\nres <- chisq.test(tab, correct = FALSE)\nres\nsqrt(res$statistic / (res$statistic + sum(tab)))   # contingency coefficient"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) H₀ independence, Hₐ"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "(a) Expected counts or the simplified formula"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) χ² value"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) (r − 1)(k − 1) = 2 and the decision"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) chisq.test on the matrix"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) The contingency coefficient"
+          },
+          "points": 1
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\chi^2 =$"
+          },
+          "answer": "=sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 2
+        },
+        {
+          "label": {
+            "en": "(b) the p-value"
+          },
+          "answer": "=1 - pchisq(sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1), 2)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 2
+        }
+      ],
+      "vars": {
+        "t": {
+          "pick": [
+            [
+              30,
+              25,
+              15,
+              20,
+              35,
+              25
+            ],
+            [
+              40,
+              30,
+              20,
+              25,
+              30,
+              35
+            ],
+            [
+              22,
+              28,
+              30,
+              28,
+              22,
+              20
+            ],
+            [
+              35,
+              20,
+              15,
+              25,
+              30,
+              25
+            ]
+          ]
+        }
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tbody><tr><td></td><td>A</td><td>B</td><td>C</td></tr><tr><td>SIIS</td><td>{=t[1]}</td><td>{=t[2]}</td><td>{=t[3]}</td></tr><tr><td>KNI</td><td>{=t[4]}</td><td>{=t[5]}</td><td>{=t[6]}</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "r": {
+        "starter": "tab <- matrix(c({=t}), nrow = 2, byrow = TRUE)\n"
+      }
+    }
+  ]
+}

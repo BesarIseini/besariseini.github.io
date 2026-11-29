@@ -1,0 +1,788 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-estimators",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "estimators",
+  "category": "Practical",
+  "title": {
+    "en": "Estimators: method of moments and maximum likelihood"
+  },
+  "description": {
+    "en": "Estimating a parameter from data: the method of moments, maximum likelihood, and unbiasedness. Every task has a new sample on each attempt; the derivations are solved on paper and checked against the model solution."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "The times between server crashes (hours) are exponential, $X \\sim E(\\lambda)$. A sample: ${=x}$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\bar x$"
+          },
+          "points": 1,
+          "answer": "=mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The method-of-moments estimate $\\hat\\lambda$ (from $EX = 1/\\lambda$)"
+          },
+          "points": 1,
+          "answer": "=1/mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The maximum likelihood estimate $\\hat\\lambda$"
+          },
+          "points": 1,
+          "answer": "=length(x)/sum(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        }
+      ],
+      "vars": {
+        "lam": {
+          "pick": [
+            0.25,
+            0.4,
+            0.5
+          ]
+        },
+        "x": "round(rexp(7, lam), 2)"
+      },
+      "where": [
+        "min(x) > 0"
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "The numbers of calls per day at a help desk are Poisson, $X \\sim P(\\lambda)$. In ${=length(x)}$ days: ${=x}$."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\hat\\lambda$ (maximum likelihood; the same as the method of moments)"
+          },
+          "points": 1,
+          "answer": "=mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "With this estimate, the probability of no calls in a day, $P\\{X = 0\\}$. Round to 3 decimals."
+          },
+          "points": 1,
+          "answer": "=exp(-mean(x))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0015
+          }
+        }
+      ],
+      "vars": {
+        "lam": {
+          "pick": [
+            2,
+            3,
+            4
+          ]
+        },
+        "x": "rpois(10, lam)"
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Each of ${=length(x)}$ boxes holds ${=m}$ chips; the numbers of defective chips were ${=x}$. A chip is defective with an unknown probability $p$, so $X \\sim B({=m}, p)$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\bar x$"
+          },
+          "points": 1,
+          "answer": "=mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\hat p$ (maximum likelihood: $\\hat p = \\bar X / m$)"
+          },
+          "points": 1,
+          "answer": "=mean(x)/m",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          }
+        }
+      ],
+      "vars": {
+        "m": {
+          "pick": [
+            15,
+            20,
+            25
+          ]
+        },
+        "p0": {
+          "pick": [
+            0.1,
+            0.15,
+            0.2
+          ]
+        },
+        "x": "rbinom(5, m, p0)"
+      },
+      "where": [
+        "sum(x) > 0"
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A program is run until the first error; the numbers of runs in ${=length(x)}$ projects were ${=x}$. The number of runs is geometric, $P\\{X = k\\} = p(1-p)^{k-1}$, $k = 1, 2, \\dots$ Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The method-of-moments estimate $\\hat p$ (from $EX = 1/p$)"
+          },
+          "points": 1,
+          "answer": "=1/mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The maximum likelihood estimate $\\hat p$"
+          },
+          "points": 1,
+          "answer": "=length(x)/sum(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          }
+        }
+      ],
+      "vars": {
+        "p0": {
+          "pick": [
+            0.2,
+            0.25,
+            0.3
+          ]
+        },
+        "x": "rgeom(5, p0) + 1"
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Heights (cm) are $N(\\mu, \\sigma^2)$ with both parameters unknown. A sample: ${=x}$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\hat\\mu$"
+          },
+          "points": 1,
+          "answer": "=mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\hat\\sigma^2$ by the method of moments (and maximum likelihood): $M_2 = \\frac1n\\sum (x_i - \\bar x)^2$"
+          },
+          "points": 1,
+          "answer": "=mean((x - mean(x))^2)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The sample variance $s^2$ (divides by $n - 1$)"
+          },
+          "points": 1,
+          "answer": "=var(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "vars": {
+        "x": "round(rnorm(7, 174, 5))"
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "$X$ takes the value ${=a}$ with probability $\\theta$ and ${=b}$ with probability $1 - \\theta$. The sample has ${=k}$ values equal to ${=a}$ and ${=n - k}$ equal to ${=b}$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\bar x$"
+          },
+          "points": 1,
+          "answer": "=(k*a + (n - k)*b)/n",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\hat\\theta$ by the method of moments (from $EX = {=a}\\theta + {=b}(1 - \\theta)$)"
+          },
+          "points": 1,
+          "answer": "=(b - (k*a + (n - k)*b)/n)/(b - a)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\hat\\theta$ by maximum likelihood ($L = \\theta^{{=k}}(1-\\theta)^{{=n - k}}$)"
+          },
+          "points": 1,
+          "answer": "=k/n",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        }
+      ],
+      "vars": {
+        "a": {
+          "pick": [
+            1,
+            2,
+            3
+          ]
+        },
+        "b": {
+          "pick": [
+            5,
+            6,
+            7
+          ]
+        },
+        "n": {
+          "from": 8,
+          "to": 12
+        },
+        "k": {
+          "from": 2,
+          "to": 7
+        }
+      },
+      "where": [
+        "k < n"
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "$X$ has density $p(x) = \\theta x^{\\theta - 1}$ on $(0, 1)$, $\\theta > 0$. The sample is ${=x}$. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\hat\\theta$ by the method of moments ($EX = \\frac{\\theta}{\\theta + 1}$)"
+          },
+          "points": 1,
+          "answer": "=mean(x)/(1 - mean(x))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\hat\\theta$ by maximum likelihood ($\\hat\\theta = -n / \\sum \\ln x_i$)"
+          },
+          "points": 1,
+          "answer": "=-length(x)/sum(log(x))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          }
+        }
+      ],
+      "vars": {
+        "x": {
+          "pick": [
+            [
+              0.4,
+              0.7,
+              0.9
+            ],
+            [
+              0.5,
+              0.6,
+              0.8
+            ],
+            [
+              0.3,
+              0.8,
+              0.9
+            ],
+            [
+              0.6,
+              0.7,
+              0.95
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "$X_1, X_2, X_3$ is a random sample with $EX = {=k}\\theta$. For which $c$ is $Y = c({=a1}X_1 + {=a2}X_2 - {=a3}X_3)$ an unbiased estimator of $\\theta$? Round to 3 decimals."
+      },
+      "points": 1,
+      "answer": "=1/((a1 + a2 - a3)*k)",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      },
+      "vars": {
+        "k": {
+          "pick": [
+            2,
+            3
+          ]
+        },
+        "a1": {
+          "from": 1,
+          "to": 3
+        },
+        "a2": {
+          "from": 1,
+          "to": 3
+        },
+        "a3": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "where": [
+        "a1 + a2 - a3 != 0"
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements are true for a random sample $X_1, \\dots, X_n$ with $EX = \\mu$ and $DX = \\sigma^2$?"
+      },
+      "points": 2,
+      "negativePoints": 1.0,
+      "options": [
+        {
+          "text": {
+            "en": "$\\bar X$ is an unbiased estimator of $\\mu$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$S^2 = \\frac{1}{n-1}\\sum (X_i - \\bar X)^2$ is unbiased for $\\sigma^2$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$M_2 = \\frac{1}{n}\\sum (X_i - \\bar X)^2$ is unbiased for $\\sigma^2$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "An unbiased estimator with $D\\hat\\theta \\to 0$ is consistent"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "The method of moments and maximum likelihood always give the same estimator"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why do we maximise $\\ln L(\\theta)$ instead of $L(\\theta)$?"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "$\\ln$ is increasing, so both have the maximum at the same $\\theta$, and a sum is easier to differentiate than a product"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$\\ln L$ is always larger than $L$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$L$ has no maximum"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Because $\\ln L$ is unbiased"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "For $X \\sim E(\\lambda)$ the maximum likelihood estimator of $\\lambda$ is"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "$1/\\bar X$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$\\bar X$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$S^2$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$n/\\bar X$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "The waiting time at a counter has density $p(x;\\theta) = \\frac{x}{\\theta^2} e^{-x/\\theta}$ for $x > 0$ ($\\theta > 0$). Find the maximum likelihood estimator of $\\theta$, and the estimate for the sample ${=x}$. Is it unbiased? ($EX = 2\\theta$.)"
+      },
+      "solution": [
+        {
+          "type": "math",
+          "tex": "L(\\theta)=\\prod_{i=1}^n \\frac{x_i}{\\theta^2}e^{-x_i/\\theta}=\\frac{\\prod x_i}{\\theta^{2n}}\\,e^{-\\frac1\\theta\\sum x_i}"
+        },
+        {
+          "type": "math",
+          "tex": "\\ell(\\theta)=\\ln\\prod x_i-2n\\ln\\theta-\\frac1\\theta\\sum x_i,\\qquad \\ell'(\\theta)=-\\frac{2n}{\\theta}+\\frac{1}{\\theta^2}\\sum x_i=0"
+        },
+        {
+          "type": "math",
+          "tex": "\\hat\\theta=\\frac{1}{2n}\\sum X_i=\\frac{\\bar X}{2}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Here $n = {=length(x)}$, $\\bar x = {=mean(x)#4}$, so $\\hat\\theta = {=mean(x)/2#4}$. Unbiased: $E\\hat\\theta = \\frac12 E\\bar X = \\frac12 \\cdot 2\\theta = \\theta$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "L(θ) as the product of the densities, simplified"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "ℓ = ln L and its derivative"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "θ̂ = X̄ / 2"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "The estimate from the data"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Unbiased: Eθ̂ = θ"
+          },
+          "points": 1
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat\\theta =$"
+          },
+          "answer": "=mean(x)/2",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "x": "round(rgamma(6, 2, 0.5), 1)"
+      },
+      "where": [
+        "min(x) > 0"
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "$X \\sim U(0, b)$ with $b$ unknown. Find the method-of-moments estimator of $b$ and the estimate for the sample ${=x}$. Is it unbiased?"
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "One parameter, one equation: $EX = \\frac b2 = \\bar X$, so $\\hat b = 2\\bar X$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x = {=mean(x)#4}$, $\\hat b = {=2*mean(x)#4}$. Unbiased: $E\\hat b = 2E\\bar X = 2 \\cdot \\frac b2 = b$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "EX = b/2 (from the uniform distribution)"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "EX = X̄ solved: b̂ = 2X̄"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "The estimate"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Unbiased"
+          },
+          "points": 1
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat b =$"
+          },
+          "answer": "=2*mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "b0": {
+          "pick": [
+            4,
+            5,
+            6
+          ]
+        },
+        "x": "round(runif(5, 0, b0), 1)"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "$X$ takes the values $0$, $2$ and $3$ with probabilities $\\frac{3p}{7}$, $\\frac{4p}{7}$ and $1 - p$. A sample had these values with frequencies ${=f[1]}$, ${=f[2]}$ and ${=f[3]}$. Estimate $p$ (a) by the method of moments, (b) by maximum likelihood."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $EX = 0\\cdot\\frac{3p}{7} + 2\\cdot\\frac{4p}{7} + 3(1-p) = \\frac{21 - 13p}{7}$. Setting $EX = \\bar X$: $\\hat p = \\frac{21 - 7\\bar X}{13}$. Here $n = {=sum(f)}$, $\\bar x = {=(2*f[2] + 3*f[3])/sum(f)#4}$, so $\\hat p = {=(21 - 7*(2*f[2] + 3*f[3])/sum(f))/13#4}$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "L(p)=\\left(\\tfrac{3p}{7}\\right)^{f_0}\\left(\\tfrac{4p}{7}\\right)^{f_2}(1-p)^{f_3}=C\\,p^{f_0+f_2}(1-p)^{f_3}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $\\ell'(p) = \\frac{f_0 + f_2}{p} - \\frac{f_3}{1 - p} = 0$, so $\\hat p = \\frac{f_0 + f_2}{n} = {=(f[1] + f[2])/sum(f)#4}$. Every observation counts: the frequencies are the exponents."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "EX as a function of p"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "MoM: p̂ = (21 − 7X̄)/13 and its value"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "L(p) with the frequencies as exponents"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "ℓ′(p) = 0 solved: p̂ = (f₀ + f₂)/n"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\hat p =$"
+          },
+          "answer": "=(21 - 7*(2*f[2] + 3*f[3])/sum(f))/13",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 1
+        },
+        {
+          "label": {
+            "en": "(b) $\\hat p =$"
+          },
+          "answer": "=(f[1] + f[2])/sum(f)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "f": {
+          "pick": [
+            [
+              20,
+              23,
+              25
+            ],
+            [
+              18,
+              30,
+              22
+            ],
+            [
+              25,
+              20,
+              30
+            ],
+            [
+              15,
+              25,
+              20
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

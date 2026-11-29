@@ -1,0 +1,660 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-chi-square-tests",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "chi-square-tests",
+  "category": "Practical",
+  "title": {
+    "en": "Pearson's χ² tests"
+  },
+  "description": {
+    "en": "Goodness of fit (given probabilities, estimated parameters, merging classes) and independence in contingency tables. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "A bag of candies should have four flavours in the ratio ${=r[1]}:{=r[2]}:{=r[3]}:{=r[4]}$. A bag of ${=n}$ candies had ${=o[1]}$, ${=o[2]}$, ${=o[3]}$ and ${=o[4]}$ of them. At $\\alpha = 0.05$, does the bag follow the ratio? Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The expected count of the first flavour, $np_1$"
+          },
+          "points": 1,
+          "answer": "=n*r[1]/sum(r)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\chi^2 = \\sum \\frac{(N_k - np_k)^2}{np_k}$"
+          },
+          "points": 1,
+          "answer": "=sum((o - n*r/sum(r))^2/(n*r/sum(r)))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The degrees of freedom"
+          },
+          "points": 1,
+          "answer": "=3",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The critical value $\\chi^2_{0.05,\\,3}$"
+          },
+          "points": 1,
+          "answer": "=qchisq(0.95, 3)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Decision: type 1 if H₀ is rejected, 0 if it is not."
+          },
+          "points": 1,
+          "answer": "=ifelse(sum((o - n*r/sum(r))^2/(n*r/sum(r))) > qchisq(0.95, 3), 1, 0)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "r": {
+          "pick": [
+            [
+              8,
+              5,
+              4,
+              3
+            ],
+            [
+              10,
+              6,
+              3,
+              1
+            ],
+            [
+              4,
+              3,
+              2,
+              1
+            ],
+            [
+              5,
+              5,
+              6,
+              4
+            ]
+          ]
+        },
+        "n": {
+          "pick": [
+            200,
+            400
+          ]
+        },
+        "e": "round(n*r/sum(r) + rnorm(4, 0, sqrt(n)/2.5))",
+        "o": "c(e[1], e[2], e[3], n - e[1] - e[2] - e[3])"
+      },
+      "where": [
+        "min(o) > 0"
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A die is rolled ${=n}$ times; the faces 1–6 appear ${=o}$ times. At $\\alpha = {=a}$, is the die fair? Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\chi^2$"
+          },
+          "points": 1,
+          "answer": "=sum((o - n/6)^2/(n/6))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The critical value"
+          },
+          "points": 1,
+          "answer": "=qchisq(1 - a, 5)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Decision: type 1 if H₀ is rejected, 0 if it is not."
+          },
+          "points": 1,
+          "answer": "=ifelse(sum((o - n/6)^2/(n/6)) > qchisq(1 - a, 5), 1, 0)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "n": {
+          "pick": [
+            120,
+            180,
+            240
+          ]
+        },
+        "a": {
+          "pick": [
+            0.05,
+            0.01
+          ]
+        },
+        "e": "round(n/6 + rnorm(6, 0, sqrt(n/6)))",
+        "o": "c(e[1], e[2], e[3], e[4], e[5], n - e[1] - e[2] - e[3] - e[4] - e[5])"
+      },
+      "where": [
+        "min(o) > 0"
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Is the following sample of size ${=n}$ binomial $B(4, p)$? The values 0–4 appeared ${=N}$ times. $p$ is estimated by maximum likelihood, $\\hat p = \\bar X / 4$. ($\\alpha = 0.05$.) Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\hat p$"
+          },
+          "points": 1,
+          "answer": "=sum(c(0, 1, 2, 3, 4)*N)/n/4",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\chi^2$ (with the estimated $p$)"
+          },
+          "points": 1,
+          "answer": "=sum((N - n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))^2/(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4)))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The degrees of freedom (5 classes, 1 estimated parameter)"
+          },
+          "points": 1,
+          "answer": "=3",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The degrees of freedom R's chisq.test would use"
+          },
+          "points": 1,
+          "answer": "=4",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Decision: type 1 if H₀ is rejected, 0 if it is not."
+          },
+          "points": 1,
+          "answer": "=ifelse(sum((N - n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))^2/(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))) > qchisq(0.95, 3), 1, 0)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "n": {
+          "pick": [
+            160,
+            200
+          ]
+        },
+        "p0": {
+          "pick": [
+            0.45,
+            0.5,
+            0.55
+          ]
+        },
+        "x": "rbinom(n, 4, p0)",
+        "N": "c(sum(x == 0), sum(x == 1), sum(x == 2), sum(x == 3), sum(x == 4))"
+      },
+      "where": [
+        "min(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4)) >= 5"
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "${=sum(t)}$ car owners by gender and model. At $\\alpha = 0.05$, does the model depend on the gender? Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The expected count of (male, model 1), $E_{11} = \\frac{n_{1\\cdot} n_{\\cdot 1}}{n}$"
+          },
+          "points": 1,
+          "answer": "=(t[1] + t[2] + t[3])*(t[1] + t[4])/sum(t)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\chi^2$"
+          },
+          "points": 1,
+          "answer": "=sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The degrees of freedom"
+          },
+          "points": 1,
+          "answer": "=2",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The contingency coefficient $C = \\sqrt{\\chi^2 / (\\chi^2 + n)}$"
+          },
+          "points": 1,
+          "answer": "=sqrt((sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1))/(sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1) + sum(t)))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        }
+      ],
+      "vars": {
+        "t": {
+          "pick": [
+            [
+              40,
+              80,
+              30,
+              30,
+              120,
+              50
+            ],
+            [
+              35,
+              60,
+              25,
+              45,
+              90,
+              45
+            ],
+            [
+              50,
+              70,
+              40,
+              30,
+              110,
+              50
+            ],
+            [
+              30,
+              90,
+              30,
+              40,
+              100,
+              60
+            ]
+          ]
+        }
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tbody><tr><td></td><td>106</td><td>206</td><td>306</td></tr><tr><td>male</td><td>{=t[1]}</td><td>{=t[2]}</td><td>{=t[3]}</td></tr><tr><td>female</td><td>{=t[4]}</td><td>{=t[5]}</td><td>{=t[6]}</td></tr></tbody></table>"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Election: ${=sum(t)}$ voters by gender and the candidate they chose. At $\\alpha = {=a}$, does the gender of the voter influence the vote? (No continuity correction, as in the course.) Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\chi^2$"
+          },
+          "points": 1,
+          "answer": "=sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The critical value $\\chi^2_{\\alpha,1}$"
+          },
+          "points": 1,
+          "answer": "=qchisq(1 - a, 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Decision: type 1 if H₀ is rejected, 0 if it is not."
+          },
+          "points": 1,
+          "answer": "=ifelse(sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1) > qchisq(1 - a, 1), 1, 0)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "t": {
+          "pick": [
+            [
+              220,
+              270,
+              260,
+              250
+            ],
+            [
+              180,
+              220,
+              240,
+              210
+            ],
+            [
+              300,
+              200,
+              250,
+              250
+            ],
+            [
+              150,
+              150,
+              120,
+              180
+            ]
+          ]
+        },
+        "a": {
+          "pick": [
+            0.01,
+            0.05
+          ]
+        }
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tbody><tr><td>voter \\ candidate</td><td>woman</td><td>man</td></tr><tr><td>women</td><td>{=t[1]}</td><td>{=t[2]}</td></tr><tr><td>men</td><td>{=t[3]}</td><td>{=t[4]}</td></tr></tbody></table>"
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A goodness-of-fit test has ${=r}$ classes (after merging) and H₀ is a distribution with ${=p}$ parameter(s) estimated from the sample. How many degrees of freedom does the χ² statistic have?"
+      },
+      "points": 1,
+      "answer": "=r - p - 1",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "r": {
+          "from": 5,
+          "to": 9
+        },
+        "p": {
+          "pick": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Some expected frequencies $np_k$ are below 5. What do you do?"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "Merge those classes with neighbouring classes (add the observed and expected counts) and count the classes again"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "Drop those classes"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Use more decimals"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Nothing: the test still holds"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "R's chisq.test(obs, p = probs) knows when parameters were estimated from the data and lowers the degrees of freedom."
+      },
+      "points": 1,
+      "answer": false
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "For a 2 × 2 table the course's χ² has no continuity correction, so in R we write chisq.test(tab, correct = FALSE)."
+      },
+      "points": 1,
+      "answer": true
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "The χ² goodness-of-fit test is always right-sided."
+      },
+      "points": 1,
+      "answer": true
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "Students: ${=sum(t)}$ students, of whom ${=t[1]}$ of ${=t[1] + t[2]}$ men and ${=t[3]}$ of ${=t[3] + t[4]}$ women passed an exam. At $\\alpha = 0.05$, are passing and gender independent? Solve it by hand."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "H₀: passing and gender are independent; Hₐ: they are not. The table and its totals:"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tbody><tr><td></td><td>passed</td><td>failed</td><td>total</td></tr><tr><td>men</td><td>{=t[1]}</td><td>{=t[2]}</td><td>{=t[1] + t[2]}</td></tr><tr><td>women</td><td>{=t[3]}</td><td>{=t[4]}</td><td>{=t[3] + t[4]}</td></tr><tr><td>total</td><td>{=t[1] + t[3]}</td><td>{=t[2] + t[4]}</td><td>{=sum(t)}</td></tr></tbody></table>"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2=n\\left(\\sum_{i,j}\\frac{n_{ij}^2}{n_{i\\cdot}n_{\\cdot j}}-1\\right)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2 = {=sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1)#3}$ with $(2-1)(2-1) = 1$ degree of freedom; $\\chi^2_{0.05,1} = 3.841$. {?sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1) > qchisq(0.95, 1)|The value is in C: H₀ is rejected, passing depends on gender.|The value is not in C: H₀ is not rejected, passing and gender can be taken as independent.}"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "H₀ (independent) and Hₐ"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Row and column totals, expected counts or the simplified formula"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The value of χ²"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(r − 1)(k − 1) = 1 degree of freedom and χ²₀.₀₅,₁"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Decision and conclusion"
+          },
+          "points": 1
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2 =$"
+          },
+          "answer": "=sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "t": {
+          "pick": [
+            [
+              60,
+              40,
+              40,
+              60
+            ],
+            [
+              55,
+              45,
+              48,
+              52
+            ],
+            [
+              70,
+              30,
+              50,
+              50
+            ],
+            [
+              45,
+              35,
+              40,
+              40
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

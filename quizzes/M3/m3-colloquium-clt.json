@@ -1,0 +1,558 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-colloquium-clt",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "samples-clt",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium tasks: the central limit theorem"
+  },
+  "description": {
+    "en": "Tasks like task 1 of the second colloquium (12 points): a sum of many independent variables, solved on paper with the CLT. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "Marija invited ${=n}$ guests. Each guest eats 0, 1 or 2 sandwiches with probabilities ${=pr[1]}$, ${=pr[2]}$ and ${=pr[3]}$, independently. She made ${=K}$ sandwiches. With the central limit theorem, approximate the probability that there are enough sandwiches."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Let $X_i$ be the number of sandwiches guest $i$ eats. Its distribution is in the task, so $EX_i = {=ex#4}$, $EX_i^2 = {=ex2#4}$ and $DX_i = EX_i^2 - (EX_i)^2 = {=dx#4}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The total is $S = X_1 + \\dots + X_{{=n}}$, a sum of independent, identically distributed variables: $ES = {=n*ex#2}$, $DS = {=n*dx#3}$. By the central limit theorem $S \\approx N(ES, DS)$, so"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{S\\le {=K}\\}\\approx\\Phi\\!\\left(\\frac{{=K}-{=n*ex#2}}{\\sqrt{{=n*dx#3}}}\\right)=\\Phi({=z#2})\\approx{=pnorm(round(z, 2))#4}"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The variables X_i and their distribution"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "EX_i and DX_i"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "ES and DS for the sum"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The CLT, standardising the bound"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Φ(z) and the answer"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$EX_i =$"
+          },
+          "answer": "=ex",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0.5
+        },
+        {
+          "label": {
+            "en": "$DX_i =$"
+          },
+          "answer": "=dx",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0.5
+        },
+        {
+          "label": {
+            "en": "$z =$ (2 decimals)"
+          },
+          "answer": "=z",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.006
+          },
+          "points": 0.5
+        },
+        {
+          "label": {
+            "en": "$P \\approx$"
+          },
+          "answer": "=pnorm(z)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 0.5
+        }
+      ],
+      "vars": {
+        "n": {
+          "pick": [
+            49,
+            64,
+            81,
+            100
+          ]
+        },
+        "pr": {
+          "pick": [
+            [
+              0.25,
+              0.5,
+              0.25
+            ],
+            [
+              0.3,
+              0.4,
+              0.3
+            ],
+            [
+              0.2,
+              0.5,
+              0.3
+            ]
+          ]
+        },
+        "vals": "c(0, 1, 2)",
+        "ex": "sum(vals*pr)",
+        "ex2": "sum(vals^2*pr)",
+        "dx": "ex2 - ex^2",
+        "u": {
+          "pick": [
+            -0.8,
+            0.5,
+            0.8,
+            1.2,
+            1.5
+          ]
+        },
+        "K": "round(n*ex + sqrt(n*dx)*u)",
+        "z": "(K - n*ex)/sqrt(n*dx)"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "A bus carries ${=n}$ passengers. Each passenger has 0, 1 or 2 suitcases with probabilities ${=pr[1]}$, ${=pr[2]}$ and ${=pr[3]}$, independently. The luggage compartment takes ${=K}$ suitcases. Approximate the probability that all suitcases fit."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Let $X_i$ be the number of suitcases of passenger $i$. Its distribution is in the task, so $EX_i = {=ex#4}$, $EX_i^2 = {=ex2#4}$ and $DX_i = EX_i^2 - (EX_i)^2 = {=dx#4}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The total is $S = X_1 + \\dots + X_{{=n}}$, a sum of independent, identically distributed variables: $ES = {=n*ex#2}$, $DS = {=n*dx#3}$. By the central limit theorem $S \\approx N(ES, DS)$, so"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{S\\le {=K}\\}\\approx\\Phi\\!\\left(\\frac{{=K}-{=n*ex#2}}{\\sqrt{{=n*dx#3}}}\\right)=\\Phi({=z#2})\\approx{=pnorm(round(z, 2))#4}"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The variables X_i and their distribution"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "EX_i and DX_i"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "ES and DS for the sum"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The CLT, standardising the bound"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Φ(z) and the answer"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$EX_i =$"
+          },
+          "answer": "=ex",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0.5
+        },
+        {
+          "label": {
+            "en": "$DX_i =$"
+          },
+          "answer": "=dx",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0.5
+        },
+        {
+          "label": {
+            "en": "$z =$ (2 decimals)"
+          },
+          "answer": "=z",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.006
+          },
+          "points": 0.5
+        },
+        {
+          "label": {
+            "en": "$P \\approx$"
+          },
+          "answer": "=pnorm(z)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 0.5
+        }
+      ],
+      "vars": {
+        "n": {
+          "pick": [
+            64,
+            81,
+            100
+          ]
+        },
+        "pr": {
+          "pick": [
+            [
+              0.2,
+              0.6,
+              0.2
+            ],
+            [
+              0.3,
+              0.5,
+              0.2
+            ],
+            [
+              0.1,
+              0.6,
+              0.3
+            ]
+          ]
+        },
+        "vals": "c(0, 1, 2)",
+        "ex": "sum(vals*pr)",
+        "ex2": "sum(vals^2*pr)",
+        "dx": "ex2 - ex^2",
+        "u": {
+          "pick": [
+            -0.8,
+            0.5,
+            0.8,
+            1.2,
+            1.5
+          ]
+        },
+        "K": "round(n*ex + sqrt(n*dx)*u)",
+        "z": "(K - n*ex)/sqrt(n*dx)"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "A shop sells a product in packs of 1, 2 or 3; a customer buys one pack, of these sizes with probabilities ${=pr[1]}$, ${=pr[2]}$ and ${=pr[3]}$, independently of the others. ${=n}$ customers come in a day and the shop has ${=K}$ pieces. Approximate the probability that the stock is enough."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Let $X_i$ be the number of pieces customer $i$ buys. Its distribution is in the task, so $EX_i = {=ex#4}$, $EX_i^2 = {=ex2#4}$ and $DX_i = EX_i^2 - (EX_i)^2 = {=dx#4}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The total is $S = X_1 + \\dots + X_{{=n}}$, a sum of independent, identically distributed variables: $ES = {=n*ex#2}$, $DS = {=n*dx#3}$. By the central limit theorem $S \\approx N(ES, DS)$, so"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{S\\le {=K}\\}\\approx\\Phi\\!\\left(\\frac{{=K}-{=n*ex#2}}{\\sqrt{{=n*dx#3}}}\\right)=\\Phi({=z#2})\\approx{=pnorm(round(z, 2))#4}"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The variables X_i and their distribution"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "EX_i and DX_i"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "ES and DS for the sum"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The CLT, standardising the bound"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Φ(z) and the answer"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$EX_i =$"
+          },
+          "answer": "=ex",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0.5
+        },
+        {
+          "label": {
+            "en": "$DX_i =$"
+          },
+          "answer": "=dx",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0.5
+        },
+        {
+          "label": {
+            "en": "$z =$ (2 decimals)"
+          },
+          "answer": "=z",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.006
+          },
+          "points": 0.5
+        },
+        {
+          "label": {
+            "en": "$P \\approx$"
+          },
+          "answer": "=pnorm(z)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 0.5
+        }
+      ],
+      "vars": {
+        "n": {
+          "pick": [
+            100,
+            144,
+            196
+          ]
+        },
+        "pr": {
+          "pick": [
+            [
+              0.5,
+              0.3,
+              0.2
+            ],
+            [
+              0.4,
+              0.4,
+              0.2
+            ],
+            [
+              0.3,
+              0.5,
+              0.2
+            ]
+          ]
+        },
+        "vals": "c(1, 2, 3)",
+        "ex": "sum(vals*pr)",
+        "ex2": "sum(vals^2*pr)",
+        "dx": "ex2 - ex^2",
+        "u": {
+          "pick": [
+            -0.8,
+            0.5,
+            0.8,
+            1.2,
+            1.5
+          ]
+        },
+        "K": "round(n*ex + sqrt(n*dx)*u)",
+        "z": "(K - n*ex)/sqrt(n*dx)"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "${=n}$ dice are rolled. Approximate the probability that the sum of the numbers is at most ${=K}$."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X_i$ is the number on die $i$: $EX_i = 3.5$, $EX_i^2 = \\frac{91}{6}$, $DX_i = \\frac{35}{12} = 2.9167$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$S = X_1 + \\dots + X_{{=n}}$: $ES = {=3.5*n}$, $DS = {=35/12*n#3}$; by the CLT"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{S\\le {=K}\\}\\approx\\Phi\\!\\left(\\frac{{=K}-{=3.5*n}}{\\sqrt{{=35/12*n#3}}}\\right)=\\Phi({=(K - 3.5*n)/sqrt(35/12*n)#2})\\approx{=pnorm(round((K - 3.5*n)/sqrt(35/12*n), 2))#4}"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "X_i, EX_i = 3.5 and DX_i = 35/12"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "ES and DS"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "CLT and standardising"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Φ(z)"
+          },
+          "points": 2
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$DX_i =$"
+          },
+          "answer": "=35/12",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 1
+        },
+        {
+          "label": {
+            "en": "$P \\approx$"
+          },
+          "answer": "=pnorm((K - 3.5*n)/sqrt(35/12*n))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "n": {
+          "pick": [
+            50,
+            80,
+            100
+          ]
+        },
+        "u": {
+          "pick": [
+            -1,
+            0.5,
+            1,
+            1.5
+          ]
+        },
+        "K": "round(3.5*n + u*sqrt(35/12*n))"
+      }
+    }
+  ]
+}

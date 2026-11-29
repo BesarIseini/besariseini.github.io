@@ -1,0 +1,1107 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-parametric-tests",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "parametric-tests",
+  "category": "Practical",
+  "title": {
+    "en": "Parametric tests"
+  },
+  "description": {
+    "en": "Hypotheses and the two kinds of errors, tests for a mean (z and t), a variance (χ²), two variances (F) and two means, p-values. Every task has new numbers on each attempt; the Tables button has the z, t, χ² and F tables."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "A test has ${=n}$ true/false questions. We test H₀: the student guesses, against Hₐ: the student knows the answers. Rule: H₀ is rejected if the student answers at least ${=k}$ questions correctly. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The probability of a type I error, $\\alpha$"
+          },
+          "points": 1,
+          "answer": "=1 - pbinom(k - 1, n, 0.5)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The probability of a type II error, $\\beta$, if a student who knows the answers is right with probability ${=p1}$"
+          },
+          "points": 1,
+          "answer": "=pbinom(k - 1, n, p1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The power of the test, $1 - \\beta$"
+          },
+          "points": 1,
+          "answer": "=1 - pbinom(k - 1, n, p1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        }
+      ],
+      "vars": {
+        "n": {
+          "from": 8,
+          "to": 12
+        },
+        "k": "n - 2",
+        "p1": {
+          "pick": [
+            0.7,
+            0.75,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A bank wants to show that a new counter shortened the mean waiting time, which was 5 minutes. Which hypotheses?"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "H₀: μ = 5, Hₐ: μ < 5"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "H₀: μ < 5, Hₐ: μ = 5"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "H₀: μ = 5, Hₐ: μ ≠ 5"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "H₀: μ = 5, Hₐ: μ > 5"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A factory checks whether its bars deviate from the standard length of 80 cm. Which alternative?"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "Hₐ: μ ≠ 80 (two-sided)"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "Hₐ: μ > 80"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Hₐ: μ < 80"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Hₐ: μ = 80"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A normal feature, $\\sigma$ unknown, a sample of $n = 12$. Which statistic tests H₀: μ = μ₀?"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "$T_0 = \\frac{\\bar X - \\mu_0}{S}\\sqrt n \\sim t_{11}$"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$Z_0 = \\frac{\\bar X - \\mu_0}{\\sigma}\\sqrt n \\sim N(0, 1)$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$\\chi^2_0 = \\frac{(n-1)S^2}{\\sigma_0^2} \\sim \\chi^2_{11}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$T_0 \\sim t_{12}$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Two normal features with unknown but equal variances, samples of sizes $n$ and $m$. The statistic for H₀: μX = μY has the distribution"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "$t_{n+m-2}$ (with the pooled $S_p$)"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "$t_{n+m}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$F_{n-1,m-1}$"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$N(0, 1)$ always"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A sample of $n = 80$ from an unknown distribution, $\\sigma$ unknown. Testing H₀: μ = μ₀ uses"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "$Z_0 = \\frac{\\bar X - \\mu_0}{S}\\sqrt n$, approximately $N(0, 1)$ (CLT)"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "a χ² test"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$t_{79}$ only if the feature is normal, otherwise no test"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "$F_{79,1}$"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Bottles should contain ${=m0}$ ml; the amount is normal with $\\sigma = {=s}$ ml. A sample of ${=length(x)}$ bottles: ${=x}$. At $\\alpha = {=a}$, is there less than prescribed? Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\bar x$"
+          },
+          "points": 1,
+          "answer": "=mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$z_0 = \\frac{\\bar x - \\mu_0}{\\sigma}\\sqrt n$"
+          },
+          "points": 1,
+          "answer": "=(mean(x) - m0)/s*sqrt(length(x))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The critical value $z_\\alpha$ (the critical domain is $(-\\infty, -z_\\alpha)$)"
+          },
+          "points": 1,
+          "answer": "=qnorm(1 - a)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The p-value $\\Phi(z_0)$"
+          },
+          "points": 1,
+          "answer": "=pnorm((mean(x) - m0)/s*sqrt(length(x)))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Decision: type 1 if H₀ is rejected, 0 if it is not."
+          },
+          "points": 1,
+          "answer": "=ifelse((mean(x) - m0)/s*sqrt(length(x)) < -qnorm(1 - a), 1, 0)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "m0": {
+          "pick": [
+            300,
+            500
+          ]
+        },
+        "s": {
+          "pick": [
+            2,
+            3
+          ]
+        },
+        "a": {
+          "pick": [
+            0.01,
+            0.05
+          ]
+        },
+        "d": {
+          "pick": [
+            -3,
+            -2,
+            -1,
+            0
+          ]
+        },
+        "x": "round(rnorm(6, m0 + d, s), 1)"
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Metal bars should be ${=m0}$ cm long on average (normal lengths). A sample: ${=x}$. At $\\alpha = {=a}$, does the production deviate from the standard? Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\bar x$"
+          },
+          "points": 1,
+          "answer": "=mean(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$s$"
+          },
+          "points": 1,
+          "answer": "=sd(x)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$t_0$"
+          },
+          "points": 1,
+          "answer": "=(mean(x) - m0)/sd(x)*sqrt(length(x))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$t_{\\alpha/2,\\,n-1}$"
+          },
+          "points": 1,
+          "answer": "=qt(1 - a/2, length(x) - 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The p-value"
+          },
+          "points": 1,
+          "answer": "=2*(1 - pt(abs((mean(x) - m0)/sd(x)*sqrt(length(x))), length(x) - 1))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Decision: type 1 if H₀ is rejected, 0 if it is not."
+          },
+          "points": 1,
+          "answer": "=ifelse(abs((mean(x) - m0)/sd(x)*sqrt(length(x))) > qt(1 - a/2, length(x) - 1), 1, 0)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "m0": {
+          "pick": [
+            80,
+            120
+          ]
+        },
+        "a": {
+          "pick": [
+            0.05,
+            0.1
+          ]
+        },
+        "d": {
+          "pick": [
+            0,
+            2,
+            4,
+            6
+          ]
+        },
+        "x": "round(rnorm(10, m0 + d, 4))"
+      },
+      "content": [
+        {
+          "type": "chart",
+          "chart": {
+            "kind": "distribution",
+            "dist": "t",
+            "params": [
+              "=length(x) - 1"
+            ],
+            "shade": [
+              {
+                "to": "=-qt(1 - a/2, length(x) - 1)"
+              },
+              {
+                "from": "=qt(1 - a/2, length(x) - 1)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A factory claims its candies contain ${=m0}$ g of honey. In ${=n}$ candies the average was ${=xb}$ g with standard deviation ${=s}$ g. At $\\alpha = 0.05$, is more honey added? (A large sample.) Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$z_0$"
+          },
+          "points": 1,
+          "answer": "=(xb - m0)/s*sqrt(n)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The p-value $1 - \\Phi(z_0)$"
+          },
+          "points": 1,
+          "answer": "=1 - pnorm((xb - m0)/s*sqrt(n))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Decision: type 1 if H₀ is rejected, 0 if it is not."
+          },
+          "points": 1,
+          "answer": "=ifelse(1 - pnorm((xb - m0)/s*sqrt(n)) < 0.05, 1, 0)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "m0": {
+          "pick": [
+            2,
+            5
+          ]
+        },
+        "n": {
+          "pick": [
+            36,
+            51,
+            64
+          ]
+        },
+        "s": {
+          "pick": [
+            0.12,
+            0.141,
+            0.2
+          ]
+        },
+        "d": {
+          "pick": [
+            0.01,
+            0.03,
+            0.05,
+            0.07
+          ]
+        },
+        "xb": "m0 + d"
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "The weight of packages is normal; its standard deviation used to be ${=s0}$ g. A sample of ${=n}$ packages has standard deviation ${=s}$ g. At $\\alpha = {=a}$, has the standard deviation increased? Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$\\chi^2_0 = \\frac{(n-1)s^2}{\\sigma_0^2}$"
+          },
+          "points": 1,
+          "answer": "=(n - 1)*s^2/s0^2",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The critical value $\\chi^2_{\\alpha,\\,n-1}$"
+          },
+          "points": 1,
+          "answer": "=qchisq(1 - a, n - 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Decision: type 1 if H₀ is rejected, 0 if it is not."
+          },
+          "points": 1,
+          "answer": "=ifelse((n - 1)*s^2/s0^2 > qchisq(1 - a, n - 1), 1, 0)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "s0": {
+          "pick": [
+            0.25,
+            0.5
+          ]
+        },
+        "n": {
+          "pick": [
+            15,
+            20,
+            25
+          ]
+        },
+        "a": {
+          "pick": [
+            0.01,
+            0.05
+          ]
+        },
+        "r": {
+          "pick": [
+            1.1,
+            1.28,
+            1.4
+          ]
+        },
+        "s": "round(s0*r, 2)"
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Two types of test strips: ${=n}$ strips of type A have sample variance ${=v1}$, ${=m}$ strips of type B have ${=v2}$ (normal features). At $\\alpha = {=a}$, are the variances equal (two-sided)? Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$f_0 = s_A^2 / s_B^2$"
+          },
+          "points": 1,
+          "answer": "=v1/v2",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The upper critical value $f_{\\alpha/2,\\,n-1,\\,m-1}$"
+          },
+          "points": 1,
+          "answer": "=qf(1 - a/2, n - 1, m - 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The lower critical value $f_{1-\\alpha/2,\\,n-1,\\,m-1} = 1/f_{\\alpha/2,\\,m-1,\\,n-1}$"
+          },
+          "points": 1,
+          "answer": "=qf(a/2, n - 1, m - 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Decision: type 1 if H₀ is rejected, 0 if it is not."
+          },
+          "points": 1,
+          "answer": "=ifelse(v1/v2 > qf(1 - a/2, n - 1, m - 1) || v1/v2 < qf(a/2, n - 1, m - 1), 1, 0)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "n": {
+          "from": 10,
+          "to": 20
+        },
+        "m": {
+          "from": 12,
+          "to": 24
+        },
+        "a": {
+          "pick": [
+            0.05,
+            0.1
+          ]
+        },
+        "v1": {
+          "pick": [
+            2.09,
+            1.8,
+            3.5
+          ]
+        },
+        "v2": {
+          "pick": [
+            1.1,
+            1.5,
+            0.9
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Battery life: ${=n}$ laptops with a CD burner worked on average ${=x1}$ h (standard deviation ${=s1}$), ${=m}$ without it ${=x2}$ h (standard deviation ${=s2}$). Normal, equal variances. At $\\alpha = 0.05$, does the burner shorten battery life? Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The pooled $s_p$"
+          },
+          "points": 1,
+          "answer": "=sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$t_0$"
+          },
+          "points": 1,
+          "answer": "=(x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The critical value $t_{\\alpha,\\,n+m-2}$ (the domain is $(-\\infty, -t_\\alpha)$)"
+          },
+          "points": 1,
+          "answer": "=qt(0.95, n + m - 2)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Decision: type 1 if H₀ is rejected, 0 if it is not."
+          },
+          "points": 1,
+          "answer": "=ifelse((x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m)) < -qt(0.95, n + m - 2), 1, 0)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "n": {
+          "from": 10,
+          "to": 15
+        },
+        "m": {
+          "from": 14,
+          "to": 20
+        },
+        "x1": {
+          "pick": [
+            4.2,
+            4.5,
+            4.8
+          ]
+        },
+        "x2": {
+          "pick": [
+            5.3,
+            5.6
+          ]
+        },
+        "s1": {
+          "pick": [
+            1.2,
+            1.6
+          ]
+        },
+        "s2": {
+          "pick": [
+            1.1,
+            1.4
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "An algorithm ran ${=n}$ times on server A (mean ${=x1}$ s, standard deviation ${=s1}$) and ${=m}$ times on server B (mean ${=x2}$ s, standard deviation ${=s2}$). At $\\alpha = 0.05$, is A faster? (Large samples.) Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "$z_0 = \\frac{\\bar x - \\bar y}{\\sqrt{s_X^2/n + s_Y^2/m}}$"
+          },
+          "points": 1,
+          "answer": "=(x1 - x2)/sqrt(s1^2/n + s2^2/m)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The p-value $\\Phi(z_0)$"
+          },
+          "points": 1,
+          "answer": "=pnorm((x1 - x2)/sqrt(s1^2/n + s2^2/m))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Decision: type 1 if H₀ is rejected, 0 if it is not."
+          },
+          "points": 1,
+          "answer": "=ifelse((x1 - x2)/sqrt(s1^2/n + s2^2/m) < -qnorm(0.95), 1, 0)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "n": {
+          "pick": [
+            60,
+            80,
+            100
+          ]
+        },
+        "m": {
+          "pick": [
+            50,
+            80
+          ]
+        },
+        "x1": {
+          "pick": [
+            6.7,
+            7.1,
+            7.3
+          ]
+        },
+        "x2": {
+          "pick": [
+            7.2,
+            7.5
+          ]
+        },
+        "s1": {
+          "pick": [
+            0.6,
+            0.9
+          ]
+        },
+        "s2": {
+          "pick": [
+            1.2,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A z-test gave $z_0 = {=z}$. Find the p-value for each alternative. Round to 3 decimals."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Hₐ: μ ≠ μ₀"
+          },
+          "points": 1,
+          "answer": "=2*(1 - pnorm(abs(z)))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Hₐ: μ > μ₀"
+          },
+          "points": 1,
+          "answer": "=1 - pnorm(z)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Hₐ: μ < μ₀"
+          },
+          "points": 1,
+          "answer": "=pnorm(z)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          }
+        }
+      ],
+      "vars": {
+        "z": {
+          "pick": [
+            -2.39,
+            -1.5,
+            1.2,
+            1.96,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "Not rejecting H₀ proves that H₀ is true."
+      },
+      "points": 1,
+      "answer": false
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "In a two-sided z-test at $\\alpha = 0.05$ the critical value is $z_{0.025} = 1.96$."
+      },
+      "points": 1,
+      "answer": true
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "The lower critical value of a two-sided χ² test for the variance is $-\\chi^2_{\\alpha/2,\\,n-1}$."
+      },
+      "points": 1,
+      "answer": false
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A test at level $\\alpha$ has p-value $0.034$. Then"
+      },
+      "points": 1,
+      "negativePoints": 0.25,
+      "options": [
+        {
+          "text": {
+            "en": "H₀ is rejected at α = 0.05 but not at α = 0.01"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "H₀ is rejected at both α = 0.05 and α = 0.01"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "H₀ is not rejected at α = 0.05"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "the probability that H₀ is true is 0.034"
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "Fuel consumption of a car model is normal with mean ${=m0}$ l/100 km. ${=n}$ cars of a new series have average ${=xb}$ and standard deviation ${=s}$. At $\\alpha = {=a}$, is the consumption higher than predicted? Solve it with the 8 steps."
+      },
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "H₀: $\\mu = {=m0}$, Hₐ: $\\mu > {=m0}$ (one-sided), $\\alpha = {=a}$. $\\sigma$ is unknown and the sample is small, so"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "T_0=\\frac{\\bar X-\\mu_0}{S}\\sqrt n\\sim t_{n-1},\\qquad C=(t_{\\alpha,\\,n-1},\\ \\infty)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$t_0 = \\frac{{=xb} - {=m0}}{{=s}}\\sqrt{{=n}} = {=(xb - m0)/s*sqrt(n)#3}$ and $t_{{=a},{=n - 1}} = {=qt(1 - a, n - 1)#3}$, so $C = ({=qt(1 - a, n - 1)#3}, \\infty)$. {?(xb - m0)/s*sqrt(n) > qt(1 - a, n - 1)|$t_0 \\in C$: H₀ is rejected, the consumption is higher than predicted.|$t_0 \\notin C$: H₀ is not rejected, the data do not show a higher consumption.}"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "H₀ and a one-sided Hₐ: μ > μ₀"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "The T statistic with n − 1 degrees of freedom (σ unknown)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Critical domain (t_α, ∞)"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "The value t₀"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Decision and conclusion in words"
+          },
+          "points": 1
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$t_0 =$"
+          },
+          "answer": "=(xb - m0)/s*sqrt(n)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 1
+        },
+        {
+          "label": {
+            "en": "$t_{\\alpha,\\,n-1} =$"
+          },
+          "answer": "=qt(1 - a, n - 1)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "m0": {
+          "pick": [
+            6,
+            7,
+            8
+          ]
+        },
+        "n": {
+          "from": 10,
+          "to": 20
+        },
+        "a": {
+          "pick": [
+            0.01,
+            0.05
+          ]
+        },
+        "d": {
+          "pick": [
+            0.2,
+            0.4,
+            0.8
+          ]
+        },
+        "xb": "m0 + d",
+        "s": {
+          "pick": [
+            0.6,
+            0.9,
+            1.1
+          ]
+        }
+      }
+    }
+  ]
+}

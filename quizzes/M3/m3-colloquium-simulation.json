@@ -1,0 +1,203 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-colloquium-simulation",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "working-with-r",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium tasks: simulation in R"
+  },
+  "description": {
+    "en": "Tasks like task 11 of the second colloquium (5 points): simulate a random variable in R, draw a histogram and compare the statistical probability with the theoretical one. Log in to run R in the panel."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-11-29",
+  "duration": 1200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "tags": [
+    "Mathematics 3",
+    "statistics",
+    "R"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "A data centre has ${=N}$ servers, ${=M}$ of them infected; the administrator checks ${=k}$ at random. $X$ is the number of infected servers found. In R: (1) simulate ${=S}$ values of $X$; (2) draw a histogram; (3) find the statistical and the theoretical probability of finding at least ${=j}$ infected servers; (4) the mean, standard deviation and median of the simulation."
+      },
+      "solution": [
+        {
+          "type": "code",
+          "language": "r",
+          "code": "x <- rhyper({=S}, m = {=M}, n = {=N - M}, k = {=k})\nhist(x, breaks = seq(-0.5, max(x) + 0.5, by = 1), col = \"skyblue\")\nmean(x >= {=j})                      # statistical\n1 - phyper({=j - 1}, m = {=M}, n = {=N - M}, k = {=k})   # theoretical\nmean(x); sd(x); median(x)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The theoretical probability is $P\\{X \\ge {=j}\\} = 1 - P\\{X \\le {=j - 1}\\} = {=1 - phyper(j - 1, M, N - M, k)#4}$; the simulated one is close to it."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "rhyper with the right m, n, k"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "A histogram"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "The statistical probability mean(x >= j)"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Mean, standard deviation and median"
+          },
+          "points": 1
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "the theoretical probability"
+          },
+          "answer": "=1 - phyper(j - 1, M, N - M, k)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "N": {
+          "pick": [
+            50,
+            60
+          ]
+        },
+        "M": {
+          "pick": [
+            8,
+            10
+          ]
+        },
+        "k": {
+          "pick": [
+            12,
+            15
+          ]
+        },
+        "S": {
+          "pick": [
+            500,
+            600
+          ]
+        },
+        "j": {
+          "pick": [
+            2,
+            3
+          ]
+        }
+      },
+      "r": {}
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "Guests enter a restaurant at random; the mean time between two guests is ${=mu}$ minutes. $X$ is the time between two consecutive guests. In R: (1) simulate ${=S}$ values of $X$; (2) draw a histogram; (3) the statistical and the theoretical probability that the next guest comes at least ${=c}$ minutes later; (4) the mean, standard deviation and median of the simulation."
+      },
+      "solution": [
+        {
+          "type": "code",
+          "language": "r",
+          "code": "x <- rexp({=S}, rate = 1/{=mu})\nhist(x, breaks = 20, col = \"skyblue\")\nmean(x >= {=c})              # statistical\n1 - pexp({=c}, rate = 1/{=mu})   # theoretical\nmean(x); sd(x); median(x)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Theoretical: $P\\{X \\ge {=c}\\} = e^{-{=c}/{=mu}} = {=exp(-c/mu)#4}$. The simulated mean is close to ${=mu}$ (and so is the standard deviation, since $DX = 1/\\lambda^2$); the median is close to ${=mu}\\ln 2 = {=mu*log(2)#3}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "rexp with rate = 1/mean"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "A histogram"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "The statistical probability"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Mean, standard deviation and median"
+          },
+          "points": 1
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "the theoretical probability"
+          },
+          "answer": "=exp(-c/mu)",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 1
+        }
+      ],
+      "vars": {
+        "mu": {
+          "pick": [
+            4,
+            5,
+            6
+          ]
+        },
+        "S": {
+          "pick": [
+            500,
+            600
+          ]
+        },
+        "c": {
+          "pick": [
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "r": {}
+    }
+  ]
+}
