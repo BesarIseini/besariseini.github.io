@@ -45,7 +45,24 @@
           "from": 2,
           "to": 4
         }
-      }
+      },
+      "explanation": {
+        "en": "Product rule: each question is an independent choice. ${=a}$ questions with 2 answers give $2^{{=a}}$, ${=b}$ with 5 give $5^{{=b}}$: $2^{{=a}} \\cdot 5^{{=b}} = {=2^a*5^b}$."
+      },
+      "traps": [
+        {
+          "answer": "=2*a + 5*b",
+          "note": {
+            "en": "Choices multiply, they don't add: every answer to one question combines with every answer to the others."
+          }
+        },
+        {
+          "answer": "=2^a + 5^b",
+          "note": {
+            "en": "Both parts are filled in together, so multiply $2^{{=a}} \\cdot 5^{{=b}}$."
+          }
+        }
+      ]
     },
     {
       "type": "group",
@@ -62,7 +79,24 @@
           "answer": "=d^3",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "Each of the 3 places can be any of the ${=d}$ digits: ${=d}^3 = {=d^3}$ (variations with repetition)."
+          },
+          "traps": [
+            {
+              "answer": "=d*(d - 1)*(d - 2)",
+              "note": {
+                "en": "That's with different digits; here repeating is allowed."
+              }
+            },
+            {
+              "answer": "=choose(d, 3)",
+              "note": {
+                "en": "Order matters (123 ≠ 321) and digits may repeat: ${=d}^3$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -73,7 +107,24 @@
           "answer": "=d*(d - 1)*(d - 2)",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "${=d}$ choices for the first place, ${=d - 1}$ for the second, ${=d - 2}$ for the third: $V_{{=d}}^3 = {=d*(d - 1)*(d - 2)}$."
+          },
+          "traps": [
+            {
+              "answer": "=choose(d, 3)",
+              "note": {
+                "en": "That counts sets of digits; 123 and 321 are different numbers, so order matters."
+              }
+            },
+            {
+              "answer": "=d^3",
+              "note": {
+                "en": "That allows repeated digits."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -84,7 +135,24 @@
           "answer": "=floor(d/2)*(d - 1)*(d - 2)",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "Start with the last digit: it must be even, ${=floor(d/2)}$ choices (2, 4, …). Then ${=d - 1}$ for the first place and ${=d - 2}$ for the middle: ${=floor(d/2)} \\cdot {=d - 1} \\cdot {=d - 2} = {=floor(d/2)*(d - 1)*(d - 2)}$."
+          },
+          "traps": [
+            {
+              "answer": "=d*(d - 1)*(d - 2)/2",
+              "note": {
+                "en": "Not exactly half: among $1, \\dots, {=d}$ there are ${=floor(d/2)}$ even digits. Fix the last digit first."
+              }
+            },
+            {
+              "answer": "=floor(d/2)*d*d",
+              "note": {
+                "en": "The digits must all be different: $({=d} - 1)$ and $({=d} - 2)$ choices for the other places."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -92,6 +160,9 @@
           "from": 6,
           "to": 9
         }
+      },
+      "explanation": {
+        "en": "Fill the three places one by one and multiply the number of choices for each (product rule)."
       }
     },
     {
@@ -109,7 +180,18 @@
           "answer": "=n*(n - 1)*(n - 2)",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "The roles differ, so order matters: ${=n} \\cdot {=n - 1} \\cdot {=n - 2} = {=n*(n - 1)*(n - 2)}$."
+          },
+          "traps": [
+            {
+              "answer": "=choose(n, 3)",
+              "note": {
+                "en": "The three roles are different: choosing A as president and B as secretary differs from the reverse. Multiply by $3!$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -120,7 +202,18 @@
           "answer": "=choose(n, k)",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "A committee has no order: $\\binom{{=n}}{{=k}} = {=choose(n, k)}$."
+          },
+          "traps": [
+            {
+              "answer": "=factorial(n)/factorial(n - k)",
+              "note": {
+                "en": "That counts ordered choices; a committee is a set, so divide by ${=k}!$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -131,7 +224,24 @@
           "answer": "=choose(n, k) - choose(n - 2, k - 2)",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "All committees minus those with both: with both in, choose the other ${=k - 2}$ from ${=n - 2}$. $\\binom{{=n}}{{=k}} - \\binom{{=n - 2}}{{=k - 2}} = {=choose(n, k) - choose(n - 2, k - 2)}$."
+          },
+          "traps": [
+            {
+              "answer": "=choose(n - 2, k)",
+              "note": {
+                "en": "That leaves both of them out, but committees with just one of the two are allowed."
+              }
+            },
+            {
+              "answer": "=choose(n, k) - choose(n - 2, k - 1)",
+              "note": {
+                "en": "With both of them in, ${=k - 2}$ places remain, not ${=k - 1}$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -143,6 +253,9 @@
           "from": 3,
           "to": 5
         }
+      },
+      "explanation": {
+        "en": "If the chosen people get different roles, order matters (variations); for a committee it doesn't (combinations)."
       }
     },
     {
@@ -160,7 +273,24 @@
           "from": 1,
           "to": 2
         }
-      }
+      },
+      "explanation": {
+        "en": "Choose the ${=a}$ aces from the 4 aces and the other ${=3 - a}$ cards from the 48 non-aces: $\\binom{4}{{=a}}\\binom{48}{{=3 - a}} = {=choose(4, a)*choose(48, 3 - a)}$."
+      },
+      "traps": [
+        {
+          "answer": "=choose(4, a)*choose(52, 3 - a)",
+          "note": {
+            "en": "The other cards must not be aces: choose them from 48, otherwise you'd get more than ${=a}$ aces."
+          }
+        },
+        {
+          "answer": "=choose(4, a)",
+          "note": {
+            "en": "The remaining ${=3 - a}$ cards have to be chosen too."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -185,7 +315,18 @@
           "from": 1,
           "to": 3
         }
-      }
+      },
+      "explanation": {
+        "en": "Permutations with repetition: ${=r + g + b}$ flags, of which ${=r}$, ${=g}$ and ${=b}$ are identical: $\\frac{{=r + g + b}!}{{=r}!\\,{=g}!\\,{=b}!} = {=factorial(r + g + b)/(factorial(r)*factorial(g)*factorial(b))}$."
+      },
+      "traps": [
+        {
+          "answer": "=factorial(r + g + b)",
+          "note": {
+            "en": "Swapping two identical flags gives the same signal: divide by ${=r}!\\,{=g}!\\,{=b}!$."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -202,7 +343,18 @@
           "from": 5,
           "to": 9
         }
-      }
+      },
+      "explanation": {
+        "en": "Rotating everybody gives the same seating, so fix one person and arrange the others: $({=n} - 1)! = {=factorial(n - 1)}$."
+      },
+      "traps": [
+        {
+          "answer": "=factorial(n)",
+          "note": {
+            "en": "The ${=n}$ rotations of one seating are the same at a round table: divide by ${=n}$."
+          }
+        }
+      ]
     },
     {
       "type": "group",
@@ -219,7 +371,24 @@
           "answer": "=choose(n + k - 1, k)",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "Arrange ${=k}$ stars and ${=n - 1}$ bars: $\\binom{{=k} + {=n} - 1}{{=k}} = \\binom{{=n + k - 1}}{{=k}} = {=choose(n + k - 1, k)}$."
+          },
+          "traps": [
+            {
+              "answer": "=n^k",
+              "note": {
+                "en": "That's for different candies; identical candies only count how many each child gets."
+              }
+            },
+            {
+              "answer": "=choose(k - 1, n - 1)",
+              "note": {
+                "en": "That's when every child gets at least one."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -230,7 +399,18 @@
           "answer": "=choose(k - 1, n - 1)",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "Put the ${=n - 1}$ bars into the ${=k - 1}$ gaps between the stars, at most one per gap: $\\binom{{=k - 1}}{{=n - 1}} = {=choose(k - 1, n - 1)}$. (Or give each child one candy first and share the remaining ${=k - n}$ freely.)"
+          },
+          "traps": [
+            {
+              "answer": "=choose(n + k - 1, k)",
+              "note": {
+                "en": "That allows empty hands; give each child one candy first and share the remaining ${=k - n}$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -242,6 +422,9 @@
           "from": 6,
           "to": 10
         }
+      },
+      "explanation": {
+        "en": "Stars and bars: ${=k}$ identical stars split by ${=n - 1}$ bars into ${=n}$ groups."
       }
     },
     {
@@ -273,7 +456,24 @@
           "from": 10,
           "to": 20
         }
-      }
+      },
+      "explanation": {
+        "en": "Inclusion–exclusion: $|E \\cup R| = |E| + |R| - |E \\cap R| = {=E} + {=R} - {=B} = {=E + R - B}$, so neither: ${=N} - {=E + R - B} = {=N - (E + R - B)}$."
+      },
+      "traps": [
+        {
+          "answer": "=N - (E + R)",
+          "note": {
+            "en": "The ${=B}$ who speak both were counted twice: subtract them once."
+          }
+        },
+        {
+          "answer": "=N - (E + R + B)",
+          "note": {
+            "en": "Subtract the overlap, don't add it: $|E \\cup R| = |E| + |R| - |E \\cap R|$."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -291,7 +491,18 @@
           "to": 12
         },
         "g": "n*(n - 1)/2"
-      }
+      },
+      "explanation": {
+        "en": "Every pair plays once: $\\binom{n}{2} = \\frac{n(n-1)}{2} = {=g}$, so $n(n - 1) = {=2*g}$ and $n = {=n}$."
+      },
+      "traps": [
+        {
+          "answer": "=2*g",
+          "note": {
+            "en": "That's $n(n-1)$; solve $n(n - 1) = {=2*g}$ for $n$."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -308,7 +519,24 @@
           "from": 3,
           "to": 5
         }
-      }
+      },
+      "explanation": {
+        "en": "Complement: all passwords minus those without digits: $36^{{=L}} - 26^{{=L}} = {=36^L - 26^L}$."
+      },
+      "traps": [
+        {
+          "answer": "=36^L",
+          "note": {
+            "en": "That's all passwords; remove those with letters only ($26^{{=L}}$)."
+          }
+        },
+        {
+          "answer": "=10*36^(L - 1)",
+          "note": {
+            "en": "That counts passwords with several digits more than once. Use the complement: $36^L - 26^L$."
+          }
+        }
+      ]
     },
     {
       "type": "single_choice",
@@ -322,27 +550,42 @@
           "text": {
             "en": "$\\binom{10}{4}$"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Unordered selection of 4 different books."
+          }
         },
         {
           "text": {
             "en": "$10^4$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's with order **and** repetition (the same book could be chosen 4 times)."
+          }
         },
         {
           "text": {
             "en": "$\\frac{10!}{6!}$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's ordered ($V_{10}^4$): it counts each choice $4! = 24$ times."
+          }
         },
         {
           "text": {
             "en": "$\\binom{13}{4}$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's combinations with repetition (a book could be taken twice)."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "No order and no repetition: combinations, $\\binom{10}{4} = 210$."
+      }
     },
     {
       "type": "single_choice",
@@ -356,27 +599,42 @@
           "text": {
             "en": "$\\binom{16}{4}$ (stars and bars)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "12 identical balls and 4 separators in a row."
+          }
         },
         {
           "text": {
             "en": "$\\binom{12}{5}$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That chooses 5 of 12 different objects; here the balls are identical and boxes may be empty."
+          }
         },
         {
           "text": {
             "en": "$5^{12}$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's for 12 **different** balls (each picks a box)."
+          }
         },
         {
           "text": {
             "en": "$12^5$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's for 5 different objects each choosing one of 12 values."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "Stars and bars: 12 stars and $5 - 1 = 4$ bars, $\\binom{12 + 4}{4} = \\binom{16}{4} = 1820$."
+      }
     }
   ],
   "markdown": true

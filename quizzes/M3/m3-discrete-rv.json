@@ -101,6 +101,9 @@
           "tableN": {
             "rows": 1,
             "columns": 4
+          },
+          "explanation": {
+            "en": "$P\\{X = 0\\} = {=prod(1 - p)#3}$, $P\\{X = 1\\} = {=p[1]*(1 - p[2])*(1 - p[3]) + (1 - p[1])*p[2]*(1 - p[3]) + (1 - p[1])*(1 - p[2])*p[3]#3}$, $P\\{X = 2\\} = {=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3]#3}$, $P\\{X = 3\\} = {=prod(p)#3}$ (they add up to 1)."
           }
         },
         {
@@ -113,7 +116,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$P\\{X < 2\\} = P\\{X = 0\\} + P\\{X = 1\\} = {=prod(1 - p) + p[1]*(1 - p[2])*(1 - p[3]) + (1 - p[1])*p[2]*(1 - p[3]) + (1 - p[1])*(1 - p[2])*p[3]#3}$ (strictly less: $X = 2$ isn't included)."
+          },
+          "traps": [
+            {
+              "answer": "=1 - prod(p)",
+              "note": {
+                "en": "That's $P\\{X \\le 2\\}$. The course's $F(x) = P\\{X < x\\}$ leaves out $X = 2$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -125,7 +139,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$X = 2$ or $X = 3$: ${=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3]#3} + {=prod(p)#3} = {=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3] + prod(p)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1 - prod(1 - p)",
+              "note": {
+                "en": "$1 < X$ excludes $X = 1$: only 2 and 3."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -153,6 +178,9 @@
             ]
           ]
         }
+      },
+      "explanation": {
+        "en": "List which runners finish: $X = 0$ needs all three to fail, $X = 1$ has three cases (one finishes), $X = 2$ three cases, $X = 3$ all finish. Multiply within a case (independence), add the cases. In the course $F(x) = P\\{X < x\\}$."
       }
     },
     {
@@ -216,6 +244,9 @@
           "tableN": {
             "rows": 1,
             "columns": 3
+          },
+          "explanation": {
+            "en": "$P\\{X = 0\\} = {=1 - a} \\cdot {=1 - b} = {=(1 - a)*(1 - b)#3}$, $P\\{X = 1\\} = {=a} \\cdot {=1 - b} + {=1 - a} \\cdot {=b} = {=a*(1 - b) + (1 - a)*b#3}$, $P\\{X = 2\\} = {=a*b#3}$."
           }
         },
         {
@@ -228,7 +259,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$X < 1.5$ means $X = 0$ or $X = 1$: $1 - P\\{X = 2\\} = {=1 - a*b#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=(1 - a)*(1 - b)",
+              "note": {
+                "en": "$X = 1$ is also below 1.5."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -246,6 +288,9 @@
             0.7
           ]
         }
+      },
+      "explanation": {
+        "en": "$X = 0$: both tails; $X = 1$: exactly one head (two cases); $X = 2$: both heads."
       }
     },
     {
@@ -264,7 +309,18 @@
           "from": 3,
           "to": 6
         }
-      }
+      },
+      "explanation": {
+        "en": "Probabilities add up to 1: $a(1 + 2 + \\dots + {=k}) = a \\cdot \\frac{{=k} \\cdot {=k + 1}}{2} = 1$, so $a = \\frac{2}{{=k*(k + 1)}} = {=2/(k*(k + 1))#3}$."
+      },
+      "traps": [
+        {
+          "answer": "=1/k",
+          "note": {
+            "en": "The probabilities are $a, 2a, \\dots$, not equal: their sum is $a \\cdot \\frac{k(k+1)}{2}$."
+          }
+        }
+      ]
     },
     {
       "type": "group",
@@ -282,7 +338,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "The jump at ${=v[2]}$: ${=c[2]} - {=c[1]} = {=c[2] - c[1]}$."
+          },
+          "traps": [
+            {
+              "answer": "=c[2]",
+              "note": {
+                "en": "That's $F$ after the jump, $P\\{X \\le {=v[2]}\\}$; the jump is the difference."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -294,6 +361,9 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
+          },
+          "explanation": {
+            "en": "The last jump: $1 - {=c[2]} = {=1 - c[2]}$."
           }
         },
         {
@@ -306,7 +376,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$F({=v[3]}) = {=c[2]}$ (the value on $({=v[2]}, {=v[3]}]$) and $F({=v[1]}) = 0$, so ${=c[2]}$."
+          },
+          "traps": [
+            {
+              "answer": "=1 - c[1]",
+              "note": {
+                "en": "$F({=v[3]}) = P\\{X < {=v[3]}\\}$ doesn't include $X = {=v[3]}$, and $F({=v[1]}) = 0$ (not ${=c[1]}$)."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -345,6 +426,9 @@
             ]
           ]
         }
+      },
+      "explanation": {
+        "en": "With $F(x) = P\\{X < x\\}$, $F$ jumps **just after** each value: the jump at $x_i$ is $P\\{X = x_i\\}$. Here $P\\{X = {=v[1]}\\} = {=c[1]}$, $P\\{X = {=v[2]}\\} = {=c[2] - c[1]}$, $P\\{X = {=v[3]}\\} = {=1 - c[2]}$."
       }
     },
     {
@@ -363,7 +447,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$\\binom{{=n}}{1} \\cdot {=q/100} \\cdot {=1 - q/100}^{{=n - 1}} = {=dbinom(1, n, q/100)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=(q/100)*(1 - q/100)^(n - 1)",
+              "note": {
+                "en": "Any of the ${=n}$ components can be the defective one: multiply by ${=n}$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -375,7 +470,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$1 - P\\{X = 0\\} - P\\{X = 1\\} = {=1 - pbinom(1, n, q/100)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1 - dbinom(0, n, q/100)",
+              "note": {
+                "en": "That's $P\\{X \\ge 1\\}$; also subtract $P\\{X = 1\\}$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -393,6 +499,9 @@
             30
           ]
         }
+      },
+      "explanation": {
+        "en": "Independent components with the same defect probability: $X \\sim B({=n}, {=q/100})$."
       }
     },
     {
@@ -411,7 +520,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$\\frac{{=lam}^{{=k}}}{{=k}!}e^{-{=lam}} = {=dpois(k, lam)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=ppois(k, lam)",
+              "note": {
+                "en": "That's $P\\{X \\le {=k}\\}$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -423,7 +543,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$1 - P\\{X = 0\\} - P\\{X = 1\\} = 1 - e^{-{=lam}}(1 + {=lam}) = {=1 - ppois(1, lam)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1 - dpois(0, lam)",
+              "note": {
+                "en": "That's at least one; also subtract $P\\{X = 1\\}$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -435,7 +566,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "Half an hour: $\\lambda = {=lam/2}$, so $P\\{X = 0\\} = e^{-{=lam/2}} = {=exp(-lam/2)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=exp(-lam)",
+              "note": {
+                "en": "That's a whole hour; half an hour has rate ${=lam/2}$."
+              }
+            },
+            {
+              "answer": "=exp(-lam)/2",
+              "note": {
+                "en": "Halve the rate, not the probability: $e^{-\\lambda/2}$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -451,6 +599,9 @@
           "from": 2,
           "to": 6
         }
+      },
+      "explanation": {
+        "en": "$X \\sim P(\\lambda)$ with $P\\{X = k\\} = \\frac{\\lambda^k}{k!}e^{-\\lambda}$, $\\lambda = {=lam}$ per hour. The rate scales with time: half an hour has $\\lambda = {=lam/2}$."
       }
     },
     {
@@ -469,7 +620,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "All ${=n}$ from the ${=N - M}$ clean ones: $\\frac{\\binom{{=N - M}}{{=n}}}{\\binom{{=N}}{{=n}}} = {=dhyper(0, M, N - M, n)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=(1 - M/N)^n",
+              "note": {
+                "en": "That's with replacement (binomial); here the servers are checked without replacement."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -481,7 +643,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$1 - P\\{X = 0\\} - P\\{X = 1\\} = {=1 - phyper(1, M, N - M, n)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1 - pbinom(1, n, M/N)",
+              "note": {
+                "en": "That's the binomial (with replacement); use the hypergeometric distribution."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -506,6 +679,9 @@
             10
           ]
         }
+      },
+      "explanation": {
+        "en": "Without replacement from a finite batch: hypergeometric, $P\\{X = k\\} = \\frac{\\binom{M}{k}\\binom{N - M}{n - k}}{\\binom{N}{n}}$ with $N = {=N}$, $M = {=M}$, $n = {=n}$."
       }
     },
     {
@@ -527,7 +703,24 @@
             0.7
           ]
         }
-      }
+      },
+      "explanation": {
+        "en": "$X = 2$: pass the first two lights, then stop at the third: ${=p}^2(1 - {=p}) = {=p^2*(1 - p)#3}$."
+      },
+      "traps": [
+        {
+          "answer": "=p^2",
+          "note": {
+            "en": "Passing two isn't enough: the car must stop at the third light."
+          }
+        },
+        {
+          "answer": "=choose(4, 2)*p^2*(1 - p)^2",
+          "note": {
+            "en": "Order matters: the first two pass and the third stops; the fourth doesn't matter."
+          }
+        }
+      ]
     },
     {
       "type": "single_choice",
@@ -541,27 +734,42 @@
           "text": {
             "en": "a staircase, continuous from the left, with jumps $p_i$ at the values"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Constant between values, a jump of $p_i$ at each value, left-continuous (because of the strict $<$)."
+          }
         },
         {
           "text": {
             "en": "continuous everywhere"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A discrete distribution has jumps."
+          }
         },
         {
           "text": {
             "en": "a staircase, continuous from the right"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Right-continuous is the convention $F(x) = P\\{X \\le x\\}$; the course uses $<$."
+          }
         },
         {
           "text": {
             "en": "always equal to the density"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A discrete variable has no density; it has a distribution law."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "$F(x) = P\\{X < x\\}$ is constant between the values and jumps by $p_i$ just after each value $x_i$; at $x_i$ itself it still has the old value, so it is continuous from the left."
+      }
     }
   ],
   "markdown": true

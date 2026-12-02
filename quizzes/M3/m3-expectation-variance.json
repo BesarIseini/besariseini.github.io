@@ -41,6 +41,9 @@
           "answer": "=k*a",
           "tolerance": {
             "type": "strict"
+          },
+          "explanation": {
+            "en": "${=k} \\cdot {=a} = {=k*a}$."
           }
         },
         {
@@ -52,7 +55,18 @@
           "answer": "=2*a + 3*c - 4",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "$2 \\cdot {=a} + 3 \\cdot {=c} - 4 = {=2*a + 3*c - 4}$."
+          },
+          "traps": [
+            {
+              "answer": "=2*a + 3*c",
+              "note": {
+                "en": "The constant stays in the expectation: $-4$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -63,7 +77,24 @@
           "answer": "=b + d",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "$D(X - Y) = DX + (-1)^2 DY = {=b} + {=d} = {=b + d}$: variances always add for independent variables."
+          },
+          "traps": [
+            {
+              "answer": "=b - d",
+              "note": {
+                "en": "The factor $-1$ is squared: $D(X - Y) = DX + DY$."
+              }
+            },
+            {
+              "answer": "=abs(b - d)",
+              "note": {
+                "en": "Variances add: $(-1)^2 = 1$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -74,7 +105,24 @@
           "answer": "=b + 9*d",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "$DX + (-3)^2 DY = {=b} + 9 \\cdot {=d} = {=b + 9*d}$."
+          },
+          "traps": [
+            {
+              "answer": "=b + 3*d",
+              "note": {
+                "en": "The factor goes in squared: $(-3)^2 = 9$."
+              }
+            },
+            {
+              "answer": "=b - 9*d",
+              "note": {
+                "en": "$(-3)^2 = +9$: variances never subtract."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -85,7 +133,24 @@
           "answer": "=b + a^2",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "$DX = EX^2 - (EX)^2$, so $EX^2 = DX + (EX)^2 = {=b} + {=a}^2 = {=b + a^2}$."
+          },
+          "traps": [
+            {
+              "answer": "=a^2",
+              "note": {
+                "en": "That's $(EX)^2$; $EX^2 = DX + (EX)^2$."
+              }
+            },
+            {
+              "answer": "=b - a^2",
+              "note": {
+                "en": "$EX^2 = DX + (EX)^2$, plus."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -112,6 +177,9 @@
             5
           ]
         }
+      },
+      "explanation": {
+        "en": "$E$ is linear: $E(aX + bY + c) = aEX + bEY + c$ (always). For independent $X$, $Y$: $D(aX + bY + c) = a^2DX + b^2DY$ (constants vanish, factors are squared, signs disappear)."
       }
     },
     {
@@ -130,7 +198,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$-1 \\cdot {=p[1]} + 0 \\cdot {=p[2]} + 2 \\cdot {=p[3]} + 3 \\cdot {=p[4]} = {=sum(x*p)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=sum(x)/4",
+              "note": {
+                "en": "That's the plain average of the values; weight each by its probability."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -142,7 +221,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$1 \\cdot {=p[1]} + 0 + 4 \\cdot {=p[3]} + 9 \\cdot {=p[4]} = {=sum(x^2*p)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=sum(x*p)^2",
+              "note": {
+                "en": "That's $(EX)^2$; $EX^2$ squares the values first, then averages."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -154,7 +244,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.001
-          }
+          },
+          "explanation": {
+            "en": "$EX^2 - (EX)^2 = {=sum(x^2*p)#3} - {=sum(x*p)#3}^2 = {=sum(x^2*p) - sum(x*p)^2#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=sum(x^2*p)",
+              "note": {
+                "en": "That's $EX^2$; subtract $(EX)^2$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -166,7 +267,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$3EX - 1 = 3 \\cdot {=sum(x*p)#3} - 1 = {=3*sum(x*p) - 1#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=3*sum(x*p)",
+              "note": {
+                "en": "The constant stays: $-1$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -207,7 +319,10 @@
             "en": "<table><tbody><tr><td>$X$</td><td>$-1$</td><td>$0$</td><td>$2$</td><td>$3$</td></tr><tr><td>$P$</td><td>{=p[1]}</td><td>{=p[2]}</td><td>{=p[3]}</td><td>{=p[4]}</td></tr></tbody></table>"
           }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "$EX = \\sum x_i p_i$, $EX^2 = \\sum x_i^2 p_i$, $DX = EX^2 - (EX)^2$, and $E(aX + b) = aEX + b$."
+      }
     },
     {
       "type": "group",
@@ -225,7 +340,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$\\int_0^1 {=k+1}x^{{=k + 1}}dx = \\frac{{=k+1}}{{=k+2}} = {=(k+1)/(k+2)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=0.5",
+              "note": {
+                "en": "The density isn't flat; it puts more mass near 1."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -237,7 +363,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$\\int_0^1 {=k+1}x^{{=k + 2}}dx = \\frac{{=k+1}}{{=k+3}} = {=(k+1)/(k+3)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=((k+1)/(k+2))^2",
+              "note": {
+                "en": "That's $(EX)^2$; integrate $x^2 p(x)$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -249,6 +386,9 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
+          },
+          "explanation": {
+            "en": "$\\frac{{=k+1}}{{=k+3}} - \\left(\\frac{{=k+1}}{{=k+2}}\\right)^2 = {=(k+1)/(k+3) - ((k+1)/(k+2))^2#4}$."
           }
         }
       ],
@@ -257,6 +397,9 @@
           "from": 1,
           "to": 4
         }
+      },
+      "explanation": {
+        "en": "$EX = \\int x\\,p(x)\\,dx$, $EX^2 = \\int x^2 p(x)\\,dx$, $DX = EX^2 - (EX)^2$."
       }
     },
     {
@@ -275,6 +418,9 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
+          },
+          "explanation": {
+            "en": "$EX = np = {=n} \\cdot {=p} = {=n*p}$."
           }
         },
         {
@@ -287,7 +433,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$npq = {=n} \\cdot {=p} \\cdot {=1-p} = {=n*p*(1-p)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=n*p",
+              "note": {
+                "en": "That's $EX$; the variance has the factor $q = {=1-p}$ too."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -299,7 +456,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$Y$ counts shots up to and including the first miss: $EY = \\frac1p = \\frac{1}{{=p}} = {=1/p}$."
+          },
+          "traps": [
+            {
+              "answer": "=(1 - p)/p",
+              "note": {
+                "en": "That counts only the hits before the miss; $Y$ includes the missed shot: $1/p$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -318,6 +486,9 @@
             200
           ]
         }
+      },
+      "explanation": {
+        "en": "Misses in a fixed number of shots: binomial, $EX = np$, $DX = npq$. Shots until the first miss (counting it): geometric, $EY = 1/p$."
       }
     },
     {
@@ -336,6 +507,9 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
+          },
+          "explanation": {
+            "en": "$EW = {=(3*w/(w + bl))#4}$, so $EX = {=a} \\cdot {=(3*w/(w + bl))#4} + {=b}(3 - {=(3*w/(w + bl))#4}) = {=a*3*w/(w+bl) + b*(3 - 3*w/(w+bl))#3}$."
           }
         },
         {
@@ -348,7 +522,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.002
-          }
+          },
+          "explanation": {
+            "en": "$DW = {=3*(w/(w+bl))*(bl/(w+bl))*((w+bl-3)/(w+bl-1))#4}$ and $DX = ({=a - b})^2 \\cdot DW = {=(a-b)^2 * 3*(w/(w+bl))*(bl/(w+bl))*((w+bl-3)/(w+bl-1))#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=(a-b)^2 * 3*(w/(w+bl))*(bl/(w+bl))",
+              "note": {
+                "en": "That's with replacement; without it the variance has the factor $\\frac{N - n}{N - 1}$."
+              }
+            },
+            {
+              "answer": "=(a-b) * 3*(w/(w+bl))*(bl/(w+bl))*((w+bl-3)/(w+bl-1))",
+              "note": {
+                "en": "The factor $({=a - b})$ goes in squared."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -372,6 +563,9 @@
             50
           ]
         }
+      },
+      "explanation": {
+        "en": "Let $W$ be the number of white balls drawn (hypergeometric): $X = {=a}W + {=b}(3 - W) = {=3*b} + {=a - b}W$. So $EX = {=3*b} + {=a - b}\\,EW$ and $DX = ({=a - b})^2 DW$, with $EW = 3\\frac{{=w}}{{=w + bl}}$ and $DW = 3 \\cdot \\frac{{=w}}{{=w + bl}} \\cdot \\frac{{=bl}}{{=w + bl}} \\cdot \\frac{{=w + bl} - 3}{{=w + bl} - 1}$."
       }
     },
     {
@@ -390,6 +584,9 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
+          },
+          "explanation": {
+            "en": "$P\\{X = 1, 3, 5\\} = {=j[1] + j[4]}, {=j[2] + j[5]}, {=j[3] + j[6]}$: $EX = {=sum(c(1,3,5)*(j[1:3] + j[4:6]))#3}$."
           }
         },
         {
@@ -402,6 +599,9 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
+          },
+          "explanation": {
+            "en": "$P\\{Y = 1\\} = {=sum(j[1:3])}$, $P\\{Y = 2\\} = {=sum(j[4:6])}$: $EY = {=(sum(j[1:3]) + 2*sum(j[4:6]))#3}$."
           }
         },
         {
@@ -414,7 +614,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$\\sum xy\\,p(x,y) = {=(sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6]))#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6]))",
+              "note": {
+                "en": "That's $EX \\cdot EY$, which equals $E(XY)$ only without correlation. Sum $xy\\,p(x,y)$ over the cells."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -426,7 +637,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.001
-          }
+          },
+          "explanation": {
+            "en": "${=(sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6]))#3} - {=sum(c(1,3,5)*(j[1:3] + j[4:6]))#3} \\cdot {=(sum(j[1:3]) + 2*sum(j[4:6]))#3} = {=((sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6])))#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=(sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6]))",
+              "note": {
+                "en": "That's $E(XY)$; subtract $EX\\,EY$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -438,7 +660,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.002
-          }
+          },
+          "explanation": {
+            "en": "$DX = {=(sum(c(1,9,25)*(j[1:3] + j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))^2)#4}$, $DY = {=(sum(j[1:3]) + 4*sum(j[4:6]) - (sum(j[1:3]) + 2*sum(j[4:6]))^2)#4}$, $\\rho = \\frac{{=((sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6])))#4}}{\\sqrt{{=(sum(c(1,9,25)*(j[1:3] + j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))^2)#4} \\cdot {=(sum(j[1:3]) + 4*sum(j[4:6]) - (sum(j[1:3]) + 2*sum(j[4:6]))^2)#4}}} = {=((sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6])))/sqrt((sum(c(1,9,25)*(j[1:3] + j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))^2)*(sum(j[1:3]) + 4*sum(j[4:6]) - (sum(j[1:3]) + 2*sum(j[4:6]))^2))#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=((sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6])))/((sum(c(1,9,25)*(j[1:3] + j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))^2)*(sum(j[1:3]) + 4*sum(j[4:6]) - (sum(j[1:3]) + 2*sum(j[4:6]))^2))",
+              "note": {
+                "en": "Divide by $\\sqrt{DX\\,DY}$, the product of the standard deviations."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -478,7 +711,10 @@
             "en": "<table><tbody><tr><td>$Y \\backslash X$</td><td>$1$</td><td>$3$</td><td>$5$</td></tr><tr><td>$1$</td><td>{=j[1]}</td><td>{=j[2]}</td><td>{=j[3]}</td></tr><tr><td>$2$</td><td>{=j[4]}</td><td>{=j[5]}</td><td>{=j[6]}</td></tr></tbody></table>"
           }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "Marginals: add the columns for $X$, the rows for $Y$. $E(XY) = \\sum x y\\,p(x, y)$ over all cells, $\\mathrm{cov} = E(XY) - EX\\,EY$, $\\rho = \\frac{\\mathrm{cov}}{\\sqrt{DX\\,DY}}$."
+      }
     },
     {
       "type": "group",
@@ -495,6 +731,9 @@
           "answer": "=2*lam",
           "tolerance": {
             "type": "strict"
+          },
+          "explanation": {
+            "en": "$2 \\cdot {=lam} = {=2*lam}$."
           }
         },
         {
@@ -506,6 +745,9 @@
           "answer": "=2*lam",
           "tolerance": {
             "type": "strict"
+          },
+          "explanation": {
+            "en": "$DX + DY = 2 \\cdot {=lam} = {=2*lam}$ (for Poisson the variance equals the mean)."
           }
         },
         {
@@ -517,6 +759,9 @@
           "answer": "=lam^2",
           "tolerance": {
             "type": "strict"
+          },
+          "explanation": {
+            "en": "Independent: $EX \\cdot EY = {=lam}^2 = {=lam^2}$."
           }
         },
         {
@@ -528,7 +773,18 @@
           "answer": "=(lam + lam^2)^2 - lam^4",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "$D(XY) = E(X^2Y^2) - (EXY)^2 = EX^2\\,EY^2 - (EX\\,EY)^2$, with $EX^2 = \\lambda + \\lambda^2 = {=lam + lam^2}$: ${=lam + lam^2}^2 - {=lam}^4 = {=(lam + lam^2)^2 - lam^4}$."
+          },
+          "traps": [
+            {
+              "answer": "=lam^2",
+              "note": {
+                "en": "That's $DX \\cdot DY$; for a product use $EX^2EY^2 - (EX\\,EY)^2$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -536,6 +792,9 @@
           "from": 1,
           "to": 5
         }
+      },
+      "explanation": {
+        "en": "For $P(\\lambda)$: $EX = DX = \\lambda$. Independence gives $D(X + Y) = DX + DY$ and $E(XY) = EX\\,EY$."
       }
     },
     {
@@ -550,33 +809,51 @@
           "text": {
             "en": "$E(X + Y) = EX + EY$"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Linearity holds for any variables, dependent or not."
+          }
         },
         {
           "text": {
             "en": "If $X$ and $Y$ are independent, $\\mathrm{cov}(X, Y) = 0$"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "$E(XY) = EX\\,EY$ for independent variables, so the covariance is 0."
+          }
         },
         {
           "text": {
             "en": "If $\\mathrm{cov}(X, Y) = 0$, then $X$ and $Y$ are independent"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Zero covariance only rules out a **linear** relation: $Y = X^2$ with symmetric $X$ has $\\mathrm{cov} = 0$ but is dependent."
+          }
         },
         {
           "text": {
             "en": "$D(X + Y) = DX + DY$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "In general $D(X + Y) = DX + DY + 2\\,\\mathrm{cov}(X, Y)$."
+          }
         },
         {
           "text": {
             "en": "$|\\rho_{XY}| \\le 1$"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Cauchy–Schwarz: $|\\mathrm{cov}| \\le \\sqrt{DX\\,DY}$."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "Linearity of $E$ always holds; variances add only without correlation. Independence implies zero covariance, but not the other way round. $|\\rho| \\le 1$ by the Cauchy–Schwarz inequality."
+      }
     },
     {
       "type": "true_false",
@@ -584,7 +861,10 @@
         "en": "For independent $X$ and $Y$: $D(X - Y) = DX - DY$."
       },
       "points": 1,
-      "answer": false
+      "answer": false,
+      "explanation": {
+        "en": "False: $D(X - Y) = DX + (-1)^2DY = DX + DY$. A difference varies **more**, not less."
+      }
     },
     {
       "type": "single_choice",
@@ -597,27 +877,42 @@
           "text": {
             "en": "$Y = aX + b$ with $a < 0$"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "$\\rho = \\pm 1$ means an exact line; $-1$ a falling one."
+          }
         },
         {
           "text": {
             "en": "$X$ and $Y$ are independent"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Independent variables have $\\rho = 0$."
+          }
         },
         {
           "text": {
             "en": "$\\mathrm{cov}(X, Y) = 1$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The covariance has units; $\\rho = -1$ says nothing about it being 1 (it's negative)."
+          }
         },
         {
           "text": {
             "en": "$DX = DY$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "$\\rho = -1$ fixes the relation, not the spreads: $Y = -2X$ has $DY = 4DX$."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "$|\\rho| = 1$ exactly when $Y$ is a linear function of $X$ (with probability 1); the sign of $\\rho$ is the sign of the slope."
+      }
     },
     {
       "type": "written",
@@ -655,7 +950,10 @@
           },
           "points": 2
         }
-      ]
+      ],
+      "explanation": {
+        "en": "$\\mathrm{cov}(X + Y, X - Y) = \\mathrm{cov}(X, X) - \\mathrm{cov}(X, Y) + \\mathrm{cov}(Y, X) - \\mathrm{cov}(Y, Y) = DX - DY = 0$ (same distribution). For dice: $P\\{U = 2\\} = \\frac{1}{36}$ and $P\\{V = 1\\} = \\frac{5}{36}$, but $U = 2$ forces $V = 0$, so $P\\{U = 2, V = 1\\} = 0 \\ne \\frac{1}{36} \\cdot \\frac{5}{36}$: uncorrelated but dependent."
+      }
     }
   ]
 }

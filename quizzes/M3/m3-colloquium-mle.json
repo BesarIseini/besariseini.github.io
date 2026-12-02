@@ -81,7 +81,15 @@
             "type": "absolute",
             "value": 0.002
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=mean(x)",
+              "note": {
+                "en": "That's infected crayfish per sample; divide by the ${=n}$ crayfish in a sample."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -102,6 +110,9 @@
       },
       "r": {
         "starter": "library(stats4)\nn <- {=n}\nx <- c({=x})\n"
+      },
+      "explanation": {
+        "en": "Each sample is $B({=n}, p)$. `nll(p) = -sum(log(dbinom(x, size = n, prob = p)))`, then `mle(nll, start = 0.5, lower = 0.001, upper = 0.999)` (bounds keep $p$ a probability). The result matches the closed form $\\hat p = \\bar x / {=n} = {=mean(x)/n#4}$."
       }
     },
     {
@@ -158,7 +169,15 @@
             "type": "absolute",
             "value": 0.002
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=mean(x)",
+              "note": {
+                "en": "That's $\\bar x$, the mean waiting time $1/\\lambda$; the rate is its reciprocal."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -172,6 +191,9 @@
       },
       "r": {
         "starter": "library(stats4)\nx <- c({=x})\n"
+      },
+      "explanation": {
+        "en": "`nll(l) = -sum(log(dexp(x, rate = l)))`, `mle(nll, start = 1, lower = 0.0001)` (a rate must stay positive). The closed form is $\\hat\\lambda = 1/\\bar x = {=1/mean(x)#4}$."
       }
     },
     {
@@ -228,7 +250,15 @@
             "type": "absolute",
             "value": 0.002
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=var(x)",
+              "note": {
+                "en": "For Poisson $EX = DX = \\lambda$, but the maximum likelihood estimate is the mean $\\bar x$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -243,6 +273,9 @@
       },
       "r": {
         "starter": "library(stats4)\nx <- c({=x})\n"
+      },
+      "explanation": {
+        "en": "`nll(l) = -sum(log(dpois(x, lambda = l)))`, `mle(nll, start = 1, lower = 0.0001)`. The closed form is $\\hat\\lambda = \\bar x = {=mean(x)#4}$."
       }
     }
   ]

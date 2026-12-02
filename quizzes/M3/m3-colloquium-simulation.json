@@ -81,7 +81,21 @@
             "type": "absolute",
             "value": 0.001
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=1 - phyper(j, M, N - M, k)",
+              "note": {
+                "en": "\"At least {=j}\" includes {=j}: subtract $P\\{X \\le {=j - 1}\\}$."
+              }
+            },
+            {
+              "answer": "=1 - pbinom(j - 1, k, M/N)",
+              "note": {
+                "en": "Checking without replacement is hypergeometric, not binomial."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -116,7 +130,10 @@
           ]
         }
       },
-      "r": {}
+      "r": {},
+      "explanation": {
+        "en": "$X$ is hypergeometric: `x <- rhyper({=S}, m = {=M}, n = {=N - M}, k = {=k})` ({=M} infected, {=N - M} clean, {=k} checked). `hist(x)`; the statistical probability is `mean(x >= {=j})`, the theoretical one `1 - phyper({=j - 1}, {=M}, {=N - M}, {=k})` $= {=1 - phyper(j - 1, M, N - M, k)#4}$. Then `mean(x)`, `sd(x)`, `median(x)`."
+      }
     },
     {
       "type": "written",
@@ -172,7 +189,21 @@
             "type": "absolute",
             "value": 0.001
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=exp(-c*mu)",
+              "note": {
+                "en": "The rate is $1/{=mu}$, not ${=mu}$."
+              }
+            },
+            {
+              "answer": "=1 - exp(-c/mu)",
+              "note": {
+                "en": "That's arriving **within** {=c} minutes."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -197,7 +228,10 @@
           ]
         }
       },
-      "r": {}
+      "r": {},
+      "explanation": {
+        "en": "Times between random arrivals are exponential; mean ${=mu}$ means `rate = 1/{=mu}`: `x <- rexp({=S}, rate = 1/{=mu})`. The statistical probability is `mean(x >= {=c})`, the theoretical $P\\{X \\ge {=c}\\} = e^{-{=c}/{=mu}} = {=exp(-c/mu)#4}$."
+      }
     }
   ]
 }

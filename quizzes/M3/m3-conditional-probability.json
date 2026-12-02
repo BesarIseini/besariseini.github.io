@@ -42,7 +42,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$P(AB) = P(A)P(B \\mid A) = {=a} \\cdot {=b} = {=a*b#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=b",
+              "note": {
+                "en": "That's $P(B \\mid A)$; multiply by $P(A)$ to get $P(AB)$."
+              }
+            },
+            {
+              "answer": "=a*c",
+              "note": {
+                "en": "Use $P(B \\mid A)$, not $P(B \\mid \\bar A)$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -54,7 +71,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "Total probability: $P(B) = P(A)P(B \\mid A) + P(\\bar A)P(B \\mid \\bar A) = {=a} \\cdot {=b} + {=1 - a} \\cdot {=c} = {=a*b + (1 - a)*c#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=a*b + a*c",
+              "note": {
+                "en": "The second term uses $P(\\bar A) = {=1 - a}$, not $P(A)$."
+              }
+            },
+            {
+              "answer": "=b + c",
+              "note": {
+                "en": "Weight each conditional probability by the probability of its condition."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -66,7 +100,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "Bayes: $P(A \\mid B) = \\frac{P(AB)}{P(B)} = \\frac{{=a*b#4}}{{=a*b + (1 - a)*c#4}} = {=a*b/(a*b + (1 - a)*c)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=b",
+              "note": {
+                "en": "That's $P(B \\mid A)$; the condition is reversed in Bayes' formula."
+              }
+            },
+            {
+              "answer": "=a*b",
+              "note": {
+                "en": "That's $P(AB)$; divide by $P(B)$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -92,6 +143,9 @@
             0.2
           ]
         }
+      },
+      "explanation": {
+        "en": "Multiplication rule $P(AB) = P(A)P(B \\mid A)$, total probability over $A$ and $\\bar A$, then Bayes for the reverse condition."
       }
     },
     {
@@ -110,7 +164,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$P(R \\mid D) = \\frac{P(RD)}{P(D)} = \\frac{{=b/100}}{{=d/100}} = {=b/d#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=b/r",
+              "note": {
+                "en": "That divides by $P(R)$; the condition is \"departed\", so divide by $P(D)$."
+              }
+            },
+            {
+              "answer": "=b/100",
+              "note": {
+                "en": "That's $P(RD)$; divide by $P(D)$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -122,7 +193,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$P(D \\mid R) = \\frac{{=b/100}}{{=r/100}} = {=b/r#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=b/d",
+              "note": {
+                "en": "The condition is \"arrived\": divide by $P(R)$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -134,7 +216,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$P(R\\bar D) = P(R) - P(RD) = {=(r - b)/100}$ and $P(\\bar D) = {=(100 - d)/100}$, so $P(R \\mid \\bar D) = \\frac{{=(r - b)/100}}{{=(100 - d)/100}} = {=(r - b)/(100 - d)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1 - b/d",
+              "note": {
+                "en": "That's $P(\\bar R \\mid D)$. The condition here is $\\bar D$."
+              }
+            },
+            {
+              "answer": "=(r - b)/100",
+              "note": {
+                "en": "That's $P(R\\bar D)$; divide by $P(\\bar D)$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -162,7 +261,10 @@
       "where": [
         "b <= r",
         "b <= d"
-      ]
+      ],
+      "explanation": {
+        "en": "$P(X \\mid Y) = \\frac{P(XY)}{P(Y)}$: divide the \"both\" share by the share of the condition. Let $D$ = departs on time, $R$ = arrives on time."
+      }
     },
     {
       "type": "group",
@@ -180,7 +282,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$\\sum P(H_i)P(D \\mid H_i) = {=s[1]/100} \\cdot {=f[1]/100} + {=s[2]/100} \\cdot {=f[2]/100} + {=s[3]/100} \\cdot {=f[3]/100} = {=sum(s*f)/10000#4}$."
+          },
+          "traps": [
+            {
+              "answer": "=sum(f)/300",
+              "note": {
+                "en": "The machines make different shares: weight each defect rate by its machine's share."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -192,7 +305,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$P(H_1 \\mid D) = \\frac{{=s[1]/100} \\cdot {=f[1]/100}}{{=sum(s*f)/10000#4}} = {=s[1]*f[1]/sum(s*f)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=s[1]/100",
+              "note": {
+                "en": "That's the prior share; knowing the product is defective changes it (Bayes)."
+              }
+            },
+            {
+              "answer": "=s[1]*f[1]/10000",
+              "note": {
+                "en": "That's $P(H_1 D)$; divide by $P(D)$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -234,6 +364,9 @@
             ]
           ]
         }
+      },
+      "explanation": {
+        "en": "The machines split all products into disjoint groups (a complete system of hypotheses): total probability, then Bayes."
       }
     },
     {
@@ -252,7 +385,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$P(\\text{right}) = {=p} \\cdot 1 + {=1 - p} \\cdot \\frac{1}{{=m}} = {=p + (1 - p)/m#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=p",
+              "note": {
+                "en": "Guessing is sometimes right too: add $(1 - p)/{=m}$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -264,7 +408,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "Bayes: $\\frac{{=p}}{{=p + (1 - p)/m#4}} = {=p/(p + (1 - p)/m)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=p",
+              "note": {
+                "en": "That's before seeing the answer; a right answer makes \"he knew it\" more likely."
+              }
+            },
+            {
+              "answer": "=(1 - p)/m/(p + (1 - p)/m)",
+              "note": {
+                "en": "That's the probability he guessed."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -283,6 +444,9 @@
             5
           ]
         }
+      },
+      "explanation": {
+        "en": "Hypotheses: he knows ($p = {=p}$) or guesses (${=1 - p}$, then right with $1/{=m}$)."
       }
     },
     {
@@ -301,7 +465,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "${=p1} \\cdot {=p2} \\cdot {=p3} = {=p1*p2*p3#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=p1 + p2 + p3",
+              "note": {
+                "en": "Probabilities of \"and\" multiply (for independent events)."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -313,7 +488,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$1 - ({=1 - p1})({=1 - p2})({=1 - p3}) = {=1 - (1 - p1)*(1 - p2)*(1 - p3)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=(1 - p1)*(1 - p2)*(1 - p3)",
+              "note": {
+                "en": "That's the probability that all three fail."
+              }
+            },
+            {
+              "answer": "=p1*p2*p3",
+              "note": {
+                "en": "That's the series system (all three work)."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -325,7 +517,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "${=p1} \\cdot [1 - ({=1 - p2})({=1 - p3})] = {=p1*(1 - (1 - p2)*(1 - p3))#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=p1*p2*p3",
+              "note": {
+                "en": "Parts 2 and 3 are in parallel: one of them is enough."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -350,6 +553,9 @@
             0.9
           ]
         }
+      },
+      "explanation": {
+        "en": "Independent parts: \"all work\" multiplies probabilities; \"at least one works\" is $1 - P(\\text{all fail})$."
       }
     },
     {
@@ -372,7 +578,18 @@
           "from": 3,
           "to": 6
         }
-      }
+      },
+      "explanation": {
+        "en": "Multiplication rule, each time one red ball fewer: $\\frac{{=r}}{{=r + b}} \\cdot \\frac{{=r - 1}}{{=r + b - 1}} \\cdot \\frac{{=r - 2}}{{=r + b - 2}} = {=r/(r + b)*(r - 1)/(r + b - 1)*(r - 2)/(r + b - 2)#3}$ (the same as $\\binom{{=r}}{3} / \\binom{{=r + b}}{3}$)."
+      },
+      "traps": [
+        {
+          "answer": "=(r/(r + b))^3",
+          "note": {
+            "en": "Without replacement the box changes after each draw."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -394,7 +611,24 @@
           "from": 1,
           "to": 4
         }
-      }
+      },
+      "explanation": {
+        "en": "Total probability over the coin: $\\frac12 \\cdot \\frac{{=ra}}{6} + \\frac12 \\cdot \\frac{{=rb}}{6} = {=(ra/6 + rb/6)/2#3}$."
+      },
+      "traps": [
+        {
+          "answer": "=ra/6 + rb/6",
+          "note": {
+            "en": "Each die is used only half the time: multiply each by $\\frac12$."
+          }
+        },
+        {
+          "answer": "=ra/6*rb/6",
+          "note": {
+            "en": "Only one die is thrown, not both."
+          }
+        }
+      ]
     },
     {
       "type": "true_false",
@@ -402,7 +636,10 @@
         "en": "Mutually exclusive events with positive probabilities are independent."
       },
       "points": 1,
-      "answer": false
+      "answer": false,
+      "explanation": {
+        "en": "False. Exclusive means $P(AB) = 0$, but independence needs $P(AB) = P(A)P(B) > 0$. Knowing $A$ happened tells you $B$ didn't: they're strongly dependent."
+      }
     },
     {
       "type": "true_false",
@@ -410,7 +647,10 @@
         "en": "If $A$ and $B$ are independent, then so are $\\bar A$ and $B$."
       },
       "points": 1,
-      "answer": true
+      "answer": true,
+      "explanation": {
+        "en": "True: $P(\\bar A B) = P(B) - P(AB) = P(B) - P(A)P(B) = P(\\bar A)P(B)$."
+      }
     },
     {
       "type": "single_choice",
@@ -424,27 +664,42 @@
           "text": {
             "en": "not always mutually independent (the tetrahedron example)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Pairwise independence doesn't give $P(ABC) = P(A)P(B)P(C)$."
+          }
         },
         {
           "text": {
             "en": "always mutually independent"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The tetrahedron is a counterexample."
+          }
         },
         {
           "text": {
             "en": "never mutually independent"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "They can be: e.g. three independent coin tosses."
+          }
         },
         {
           "text": {
             "en": "mutually exclusive"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Exclusive events with positive probabilities are never independent."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "Mutual independence also needs $P(ABC) = P(A)P(B)P(C)$, which doesn't follow from the pairs. Bernstein's tetrahedron (faces red, green, blue and one with all three colours): each pair is independent, the three together aren't."
+      }
     }
   ],
   "markdown": true

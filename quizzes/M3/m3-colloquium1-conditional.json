@@ -101,7 +101,15 @@
             "type": "absolute",
             "value": 0.0005
           },
-          "points": 0
+          "points": 0,
+          "traps": [
+            {
+              "answer": "=(ra + rb)/6",
+              "note": {
+                "en": "Each die is thrown only half the time: multiply each by $\\frac12$."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -112,7 +120,21 @@
             "type": "absolute",
             "value": 0.0005
           },
-          "points": 0
+          "points": 0,
+          "traps": [
+            {
+              "answer": "=1 - (1/2)^n",
+              "note": {
+                "en": "Given that red appeared, die A is more likely than $\\frac12$ (it has more red sides): use Bayes, $\\frac{{=ra}}{{=ra + rb}}$."
+              }
+            },
+            {
+              "answer": "=(rb/(ra + rb))^n",
+              "note": {
+                "en": "That's die B **every** time; \"at least once\" is the complement of \"A every time\"."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -128,6 +150,9 @@
           "from": 2,
           "to": 5
         }
+      },
+      "explanation": {
+        "en": "(a) Hypotheses $H_A$, $H_B$ with probability $\\frac12$ each. $P(C \\mid H_A) = \\frac{{=ra}}{6}$, $P(C \\mid H_B) = \\frac{{=rb}}{6}$, so $P(C) = \\frac12 \\cdot \\frac{{=ra}}{6} + \\frac12 \\cdot \\frac{{=rb}}{6} = \\frac{{=ra + rb}}{12} = {=(ra + rb)/12#4}$. (b) Bayes for one repetition: $P(H_A \\mid C) = \\frac{{=ra}/12}{{=ra + rb}/12} = \\frac{{=ra}}{{=ra + rb}}$. The repetitions are independent, so $P(\\text{A every time} \\mid \\text{red every time}) = \\left(\\frac{{=ra}}{{=ra + rb}}\\right)^{{=n}}$, and B at least once: $1 - \\left(\\frac{{=ra}}{{=ra + rb}}\\right)^{{=n}} = {=1 - (ra/(ra + rb))^n#4}$."
       }
     },
     {
@@ -202,7 +227,15 @@
             "type": "absolute",
             "value": 0.0005
           },
-          "points": 0
+          "points": 0,
+          "traps": [
+            {
+              "answer": "=s[3]/100",
+              "note": {
+                "en": "That's the share before knowing it's defective; Bayes updates it."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -213,7 +246,21 @@
             "type": "absolute",
             "value": 0.0005
           },
-          "points": 0
+          "points": 0,
+          "traps": [
+            {
+              "answer": "=(s[3]/100)^2",
+              "note": {
+                "en": "Condition on \"defective\": square $P(H_3 \\mid D)$, not $P(H_3)$."
+              }
+            },
+            {
+              "answer": "=s[3]*f[3]/sum(s*f)",
+              "note": {
+                "en": "That's for one product; two independent ones: square it."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -255,6 +302,9 @@
             ]
           ]
         }
+      },
+      "explanation": {
+        "en": "(a) Total probability: $\\sum P(H_i)P(D \\mid H_i) = {=sum(s*f)/10000#4}$. (b) Bayes: $P(H_3 \\mid D) = \\frac{{=s[3]/100} \\cdot {=f[3]/100}}{{=sum(s*f)/10000#4}} = {=s[3]*f[3]/sum(s*f)#4}$. (c) The two products are chosen independently, so $P(\\text{both from line 3} \\mid \\text{both defective}) = P(H_3 \\mid D)^2 = {=(s[3]*f[3]/sum(s*f))^2#4}$."
       }
     }
   ],

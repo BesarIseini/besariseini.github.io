@@ -42,7 +42,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$\\int_0^{{=c}} \\frac{x}{k}dx = \\frac{{=c}^2}{2k} = 1$, so $k = \\frac{{=c^2}}{2} = {=c^2/2}$."
+          },
+          "traps": [
+            {
+              "answer": "=c^2",
+              "note": {
+                "en": "$\\int_0^c x\\,dx = c^2/2$, so $k = c^2/2$."
+              }
+            },
+            {
+              "answer": "=c/2",
+              "note": {
+                "en": "Integrate $x$, don't just average: $\\int_0^c x\\,dx = c^2/2$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -54,7 +71,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "${=c + 3}$ is beyond the last value ${=c}$, so all the probability is below it: $F = 1$."
+          },
+          "traps": [
+            {
+              "answer": "=0",
+              "note": {
+                "en": "$F$ accumulates probability from the left: after ${=c}$ it is 1."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -66,7 +94,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$\\int_0^1 \\frac{x}{{=c^2/2}}dx = \\frac{1}{{=c^2}} = {=1/c^2#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1/(c^2/2)",
+              "note": {
+                "en": "That's the density at 1, $p(1)$; the probability is the area, $\\int_0^1 p$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -78,7 +117,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$F({=b}) - F(1) = \\frac{{=b}^2 - 1}{{=c^2}} = {=(b^2 - 1)/c^2#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=(b - 1)/c",
+              "note": {
+                "en": "The density isn't flat: use $F(x) = x^2/{=c^2}$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -90,7 +140,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$EX = \\int_0^{{=c}} x \\cdot \\frac{2x}{{=c^2}}dx = \\frac{2 \\cdot {=c}^3}{3 \\cdot {=c^2}} = \\frac{2 \\cdot {=c}}{3} = {=2*c/3#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=c/2",
+              "note": {
+                "en": "That's the midpoint; the density grows with $x$, so the mean is closer to ${=c}$: $2c/3$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -99,6 +160,9 @@
           "to": 4
         },
         "b": "c - 0.5"
+      },
+      "explanation": {
+        "en": "A density integrates to 1; probabilities are areas under it: $P\\{a < X < b\\} = \\int_a^b p(x)\\,dx$. Here $F(x) = \\frac{x^2}{{=c}^2}$ on $[0, {=c}]$."
       }
     },
     {
@@ -107,7 +171,10 @@
         "en": "If $p(1) = 0.5$ for a continuous $X$, then $P\\{X = 1\\} = 0.5$."
       },
       "points": 1,
-      "answer": false
+      "answer": false,
+      "explanation": {
+        "en": "False. For a continuous variable every single value has probability 0: $P\\{X = 1\\} = \\int_1^1 p = 0$. The density is probability **per unit length**, not a probability."
+      }
     },
     {
       "type": "group",
@@ -125,7 +192,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$a = \\frac{{=m + 1}}{{=c}^{{=m + 1}}} = {=(m + 1)/c^(m + 1)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1/c^(m + 1)",
+              "note": {
+                "en": "$\\int x^m dx = \\frac{x^{m+1}}{m+1}$: the factor ${=m + 1}$ goes into $a$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -137,7 +215,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$1 - F({=c/2}) = 1 - \\left(\\frac12\\right)^{{=m + 1}} = {=1 - 0.5^(m + 1)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=0.5",
+              "note": {
+                "en": "The density isn't symmetric: more mass lies near ${=c}$."
+              }
+            },
+            {
+              "answer": "=0.5^(m + 1)",
+              "note": {
+                "en": "That's $P\\{X < {=c/2}\\}$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -152,6 +247,9 @@
             3
           ]
         }
+      },
+      "explanation": {
+        "en": "Normalise: $\\int_0^{{=c}} a x^{{=m}}dx = a\\frac{{=c}^{{=m + 1}}}{{=m + 1}} = 1$. Then $F(x) = (x/{=c})^{{=m + 1}}$."
       }
     },
     {
@@ -180,7 +278,18 @@
             7
           ]
         }
-      }
+      },
+      "explanation": {
+        "en": "Uniform: probability = length / total length. Waiting more than ${=t}$ means $X \\in ({=t}, {=T})$: $\\frac{{=T} - {=t}}{{=T}} = {=(T - t)/T#3}$."
+      },
+      "traps": [
+        {
+          "answer": "=t/T",
+          "note": {
+            "en": "That's waiting less than ${=t}$ minutes."
+          }
+        }
+      ]
     },
     {
       "type": "group",
@@ -198,7 +307,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$e^{-{=t}/{=mu}} = {=exp(-t/mu)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=exp(-t*mu)",
+              "note": {
+                "en": "The mean is $1/\\lambda$: $\\lambda = 1/{=mu}$, not ${=mu}$."
+              }
+            },
+            {
+              "answer": "=1 - exp(-t/mu)",
+              "note": {
+                "en": "That's failing before ${=t}$ hours."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -210,7 +336,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$P\\{X > {=s} + {=t} \\mid X > {=s}\\} = \\frac{e^{-({=s} + {=t})/{=mu}}}{e^{-{=s}/{=mu}}} = e^{-{=t}/{=mu}} = {=exp(-t/mu)#3}$: the past doesn't matter."
+          },
+          "traps": [
+            {
+              "answer": "=exp(-(s + t)/mu)",
+              "note": {
+                "en": "That's $P\\{X > {=s + t}\\}$ from new; given it already worked ${=s}$ hours, divide by $P\\{X > {=s}\\}$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -222,7 +359,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.01
-          }
+          },
+          "explanation": {
+            "en": "$1 - e^{-x/{=mu}} = \\frac12$ gives $x = {=mu}\\ln 2 = {=mu*log(2)#2}$ hours (below the mean: the distribution is skewed right)."
+          },
+          "traps": [
+            {
+              "answer": "=mu",
+              "note": {
+                "en": "That's the mean; for the exponential the median is $\\mu\\ln 2 \\approx 0.693\\mu$."
+              }
+            },
+            {
+              "answer": "=mu/2",
+              "note": {
+                "en": "Solve $F(x) = 1/2$: $x = \\mu\\ln 2$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -246,6 +400,9 @@
             300
           ]
         }
+      },
+      "explanation": {
+        "en": "Mean ${=mu}$ means $\\lambda = 1/{=mu}$; $P\\{X > x\\} = e^{-\\lambda x}$."
       }
     },
     {
@@ -264,7 +421,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.003
-          }
+          },
+          "explanation": {
+            "en": "$\\Phi\\!\\left(\\frac{{=d}}{{=s}}\\right) = \\Phi({=d/s#2}) = {=pnorm(d/s)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=pnorm(d/s^2)",
+              "note": {
+                "en": "Divide by the standard deviation ${=s}$, not the variance."
+              }
+            },
+            {
+              "answer": "=1 - pnorm(d/s)",
+              "note": {
+                "en": "That's $P\\{X > {=m + d}\\}$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -276,7 +450,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.003
-          }
+          },
+          "explanation": {
+            "en": "Two standard deviations either side: $2\\Phi(2) - 1 = {=2*pnorm(2) - 1#3}$ (the \"95%\" rule)."
+          },
+          "traps": [
+            {
+              "answer": "=pnorm(2)",
+              "note": {
+                "en": "Both sides: $\\Phi(2) - \\Phi(-2) = 2\\Phi(2) - 1$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -288,7 +473,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.003
-          }
+          },
+          "explanation": {
+            "en": "$1 - \\Phi\\!\\left(\\frac{-{=d}}{{=s}}\\right) = \\Phi({=d/s#2}) = {=pnorm(d/s)#3}$ (symmetry)."
+          },
+          "traps": [
+            {
+              "answer": "=1 - pnorm(d/s)",
+              "note": {
+                "en": "$1 - \\Phi(-z) = \\Phi(z)$: the sign of $z$ is negative here."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -313,6 +509,9 @@
             5
           ]
         }
+      },
+      "explanation": {
+        "en": "Standardise: $P\\{X < x\\} = \\Phi\\!\\left(\\frac{x - {=m}}{{=s}}\\right)$, and $\\Phi(-z) = 1 - \\Phi(z)$."
       }
     },
     {
@@ -334,7 +533,24 @@
             0.4
           ]
         }
-      }
+      },
+      "explanation": {
+        "en": "The normal density is symmetric around its mean 10, so $P\\{X > 10\\} = 0.5$. Then $P\\{X > 20\\} = 0.5 - P\\{10 < X < 20\\} = 0.5 - {=r} = {=0.5 - r}$."
+      },
+      "traps": [
+        {
+          "answer": "=1 - r",
+          "note": {
+            "en": "Only the half above the mean 10 counts: $P\\{X > 10\\} = 0.5$."
+          }
+        },
+        {
+          "answer": "=r",
+          "note": {
+            "en": "That's the part between 10 and 20."
+          }
+        }
+      ]
     },
     {
       "type": "group",
@@ -352,6 +568,9 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
+          },
+          "explanation": {
+            "en": "$\\bar x = \\frac{{=sum(x)}}{9} = {=mean(x)#3}$."
           }
         },
         {
@@ -364,7 +583,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.001
-          }
+          },
+          "explanation": {
+            "en": "$s^2 = \\frac{1}{8}\\sum (x_i - \\bar x)^2 = \\frac{{=sum((x - mean(x))^2)#3}}{8} = {=var(x)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=mean((x - mean(x))^2)",
+              "note": {
+                "en": "That divides by $n = 9$; the sample variance divides by $n - 1 = 8$."
+              }
+            },
+            {
+              "answer": "=sd(x)",
+              "note": {
+                "en": "That's $s$; square it."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -376,7 +612,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "Sorted, the 5th of the 9 values: ${=median(x)}$."
+          },
+          "traps": [
+            {
+              "answer": "=x[5]",
+              "note": {
+                "en": "Sort the data first: the median is the middle of the **sorted** values."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -388,11 +635,17 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
+          },
+          "explanation": {
+            "en": "${=max(x)} - {=min(x)} = {=max(x) - min(x)}$."
           }
         }
       ],
       "vars": {
         "x": "round(rnorm(9, 70, 5))"
+      },
+      "explanation": {
+        "en": "Mean: sum / $n$. Sample variance: squared deviations from $\\bar x$, divided by $n - 1$. Median: the middle value of the sorted data ($n = 9$: the 5th). Range: max − min."
       }
     }
   ],

@@ -84,7 +84,15 @@
           "tolerance": {
             "type": "strict"
           },
-          "points": 0
+          "points": 0,
+          "traps": [
+            {
+              "answer": "=choose(2*k, 2*k)",
+              "note": {
+                "en": "The groups are different, so which programmer goes where matters: $({=2*k})!$."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -94,7 +102,27 @@
           "tolerance": {
             "type": "strict"
           },
-          "points": 0
+          "points": 0,
+          "traps": [
+            {
+              "answer": "=choose(2*k, k)*2^(t + f)/2",
+              "note": {
+                "en": "Group I and group II have names, so swapping them gives a different split: don't divide by 2."
+              }
+            },
+            {
+              "answer": "=choose(2*k, k)",
+              "note": {
+                "en": "The ${=t + f}$ other employees also choose a group: multiply by $2^{{=t + f}}$."
+              }
+            },
+            {
+              "answer": "=choose(2*k, k)*(t + f)^2",
+              "note": {
+                "en": "Each employee has 2 choices: $2^{{=t + f}}$, not $({=t + f})^2$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -111,6 +139,9 @@
           "to": 5
         },
         "N": "2*k + t + f"
+      },
+      "explanation": {
+        "en": "(a) The ${=2*k}$ groups are distinct and each gets exactly one of the ${=2*k}$ programmers: that's an arrangement, $({=2*k})! = {=factorial(2*k)}$. (b) Choose the ${=k}$ programmers of group I: $\\binom{{=2*k}}{{=k}}$ (the rest form group II; the groups are named, so no division by 2). Each of the ${=t + f}$ other employees then picks one of the two groups: $2^{{=t + f}}$. Product: $\\binom{{=2*k}}{{=k}} \\cdot 2^{{=t + f}} = {=choose(2*k, k)*2^(t + f)}$."
       }
     },
     {
@@ -167,7 +198,21 @@
           "tolerance": {
             "type": "strict"
           },
-          "points": 0
+          "points": 0,
+          "traps": [
+            {
+              "answer": "=w*choose(m + w - 1, k - 1)",
+              "note": {
+                "en": "Fixing \"one woman\" first counts committees with several women several times. Use all minus none."
+              }
+            },
+            {
+              "answer": "=choose(m + w, k)",
+              "note": {
+                "en": "That includes the all-men committees."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -177,7 +222,15 @@
           "tolerance": {
             "type": "strict"
           },
-          "points": 0
+          "points": 0,
+          "traps": [
+            {
+              "answer": "=(choose(m + w, k) - choose(m, k))*choose(k, 2)",
+              "note": {
+                "en": "Chair and secretary are different roles: order matters, $k(k - 1)$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -193,6 +246,9 @@
           "from": 3,
           "to": 5
         }
+      },
+      "explanation": {
+        "en": "(a) \"At least one woman\" = all committees minus the all-men ones: $\\binom{{=m + w}}{{=k}} - \\binom{{=m}}{{=k}} = {=choose(m + w, k) - choose(m, k)}$. (b) For each such committee, choose the chair and then the secretary: ${=k} \\cdot {=k - 1}$ ordered ways. Total ${=choose(m + w, k) - choose(m, k)} \\cdot {=k*(k - 1)} = {=(choose(m + w, k) - choose(m, k))*k*(k - 1)}$."
       }
     }
   ],

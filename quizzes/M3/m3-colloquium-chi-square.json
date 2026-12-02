@@ -99,7 +99,15 @@
             "type": "absolute",
             "value": 0.02
           },
-          "points": 2
+          "points": 2,
+          "traps": [
+            {
+              "answer": "=sum((o - n*r/sum(r))^2/o)",
+              "note": {
+                "en": "Divide by the expected counts $np_k$, not the observed ones."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -110,7 +118,21 @@
             "type": "absolute",
             "value": 0.005
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=qchisq(0.95, 4)",
+              "note": {
+                "en": "4 classes give 3 degrees of freedom."
+              }
+            },
+            {
+              "answer": "=qchisq(0.975, 3)",
+              "note": {
+                "en": "The χ² test is right-sided: the whole 5% is in the upper tail."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -121,7 +143,15 @@
             "type": "absolute",
             "value": 0.001
           },
-          "points": 2
+          "points": 2,
+          "traps": [
+            {
+              "answer": "=pchisq(sum((o - n*r/sum(r))^2/(n*r/sum(r))), 3)",
+              "note": {
+                "en": "The p-value is the upper tail: $1 - F(\\chi^2_0)$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -163,6 +193,9 @@
       ],
       "r": {
         "starter": "observed <- c({=o})\n"
+      },
+      "explanation": {
+        "en": "H₀: the counts follow the ratio, $p_k = r_k / {=sum(r)}$. Expected counts $np_k$; $\\chi^2_0 = \\sum \\frac{(N_k - np_k)^2}{np_k} = {=sum((o - n*r/sum(r))^2/(n*r/sum(r)))#3}$ with 4 − 1 = 3 degrees of freedom (nothing estimated), $\\chi^2_{0.05,3} = {=qchisq(0.95, 3)#3}$: {?sum((o - n*r/sum(r))^2/(n*r/sum(r))) > qchisq(0.95, 3)|H₀ is rejected, the distribution doesn't follow the ratio.|H₀ is not rejected.} In R: `chisq.test(c(...), p = c(...)/{=sum(r)})` prints the same $\\chi^2$ and the p-value ${=1 - pchisq(sum((o - n*r/sum(r))^2/(n*r/sum(r))), 3)#4}$."
       }
     },
     {
@@ -237,7 +270,15 @@
             "type": "absolute",
             "value": 0.02
           },
-          "points": 2
+          "points": 2,
+          "traps": [
+            {
+              "answer": "=sum((o - n*r/sum(r))^2/o)",
+              "note": {
+                "en": "Divide by the expected counts $np_k$, not the observed ones."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -248,7 +289,21 @@
             "type": "absolute",
             "value": 0.005
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=qchisq(0.95, 4)",
+              "note": {
+                "en": "4 classes give 3 degrees of freedom."
+              }
+            },
+            {
+              "answer": "=qchisq(0.975, 3)",
+              "note": {
+                "en": "The χ² test is right-sided: the whole 5% is in the upper tail."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -259,7 +314,15 @@
             "type": "absolute",
             "value": 0.001
           },
-          "points": 2
+          "points": 2,
+          "traps": [
+            {
+              "answer": "=pchisq(sum((o - n*r/sum(r))^2/(n*r/sum(r))), 3)",
+              "note": {
+                "en": "The p-value is the upper tail: $1 - F(\\chi^2_0)$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -301,6 +364,9 @@
       ],
       "r": {
         "starter": "observed <- c({=o})\n"
+      },
+      "explanation": {
+        "en": "H₀: the counts follow the ratio, $p_k = r_k / {=sum(r)}$. Expected counts $np_k$; $\\chi^2_0 = \\sum \\frac{(N_k - np_k)^2}{np_k} = {=sum((o - n*r/sum(r))^2/(n*r/sum(r)))#3}$ with 4 − 1 = 3 degrees of freedom (nothing estimated), $\\chi^2_{0.05,3} = {=qchisq(0.95, 3)#3}$: {?sum((o - n*r/sum(r))^2/(n*r/sum(r))) > qchisq(0.95, 3)|H₀ is rejected, the distribution doesn't follow the ratio.|H₀ is not rejected.} In R: `chisq.test(c(...), p = c(...)/{=sum(r)})` prints the same $\\chi^2$ and the p-value ${=1 - pchisq(sum((o - n*r/sum(r))^2/(n*r/sum(r))), 3)#4}$."
       }
     },
     {
@@ -375,7 +441,15 @@
             "type": "absolute",
             "value": 0.02
           },
-          "points": 2
+          "points": 2,
+          "traps": [
+            {
+              "answer": "=sum((o - n*r/sum(r))^2/o)",
+              "note": {
+                "en": "Divide by the expected counts $np_k$, not the observed ones."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -386,7 +460,21 @@
             "type": "absolute",
             "value": 0.005
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=qchisq(0.95, 3)",
+              "note": {
+                "en": "3 classes give 2 degrees of freedom."
+              }
+            },
+            {
+              "answer": "=qchisq(0.975, 2)",
+              "note": {
+                "en": "The χ² test is right-sided: the whole 5% is in the upper tail."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -397,7 +485,15 @@
             "type": "absolute",
             "value": 0.001
           },
-          "points": 2
+          "points": 2,
+          "traps": [
+            {
+              "answer": "=pchisq(sum((o - n*r/sum(r))^2/(n*r/sum(r))), 2)",
+              "note": {
+                "en": "The p-value is the upper tail: $1 - F(\\chi^2_0)$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -436,6 +532,9 @@
       ],
       "r": {
         "starter": "observed <- c({=o})\n"
+      },
+      "explanation": {
+        "en": "H₀: the counts follow the ratio, $p_k = r_k / {=sum(r)}$. Expected counts $np_k$; $\\chi^2_0 = \\sum \\frac{(N_k - np_k)^2}{np_k} = {=sum((o - n*r/sum(r))^2/(n*r/sum(r)))#3}$ with 3 − 1 = 2 degrees of freedom (nothing estimated), $\\chi^2_{0.05,2} = {=qchisq(0.95, 2)#3}$: {?sum((o - n*r/sum(r))^2/(n*r/sum(r))) > qchisq(0.95, 2)|H₀ is rejected, the distribution doesn't follow the ratio.|H₀ is not rejected.} In R: `chisq.test(c(...), p = c(...)/{=sum(r)})` prints the same $\\chi^2$ and the p-value ${=1 - pchisq(sum((o - n*r/sum(r))^2/(n*r/sum(r))), 2)#4}$."
       }
     },
     {
@@ -514,7 +613,15 @@
             "type": "absolute",
             "value": 0.02
           },
-          "points": 2
+          "points": 2,
+          "traps": [
+            {
+              "answer": "=sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)/sum(t)",
+              "note": {
+                "en": "The shortcut is $n(\\sum \\dots - 1)$: multiply by $n$."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -525,7 +632,15 @@
             "type": "absolute",
             "value": 0.001
           },
-          "points": 2
+          "points": 2,
+          "traps": [
+            {
+              "answer": "=1 - pchisq(sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1), 5)",
+              "note": {
+                "en": "Degrees of freedom $(r-1)(k-1) = 2$, not cells − 1."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -576,6 +691,9 @@
       ],
       "r": {
         "starter": "tab <- matrix(c({=t}), nrow = 2, byrow = TRUE)\n"
+      },
+      "explanation": {
+        "en": "H₀: the choice is independent of the programme. Expected counts $E_{ij} = \\frac{n_{i\\cdot}n_{\\cdot j}}{n}$, or the shortcut $\\chi^2 = n\\left(\\sum\\frac{n_{ij}^2}{n_{i\\cdot}n_{\\cdot j}} - 1\\right) = {=sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)#3}$ with $(2-1)(3-1) = 2$ degrees of freedom, $\\chi^2_{0.05,2} = 5.991$: {?sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1) > qchisq(0.95, 2)|H₀ is rejected, the choice depends on the programme.|H₀ is not rejected.} In R: `chisq.test(matrix(c(...), nrow = 2, byrow = TRUE))`, p-value ${=1 - pchisq(sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1), 2)#4}$; contingency coefficient $C = \\sqrt{\\chi^2/(\\chi^2 + n)}$."
       }
     }
   ]

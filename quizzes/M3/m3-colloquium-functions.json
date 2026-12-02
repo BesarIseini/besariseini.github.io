@@ -101,7 +101,21 @@
             "type": "absolute",
             "value": 0.002
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=1/a",
+              "note": {
+                "en": "That's the density of $X$. $Y = X^2$ needs the chain rule: the factor $\\frac{1}{2\\sqrt y}$."
+              }
+            },
+            {
+              "answer": "=1/a^2",
+              "note": {
+                "en": "$Y$ is not uniform on $(0, a^2)$: squaring crowds values near $0$."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -112,7 +126,21 @@
             "type": "absolute",
             "value": 0.002
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=c/a",
+              "note": {
+                "en": "$P\\{X^2 < c\\} = P\\{X < \\sqrt c\\}$, not $P\\{X < c\\}$."
+              }
+            },
+            {
+              "answer": "=c/a^2",
+              "note": {
+                "en": "$Y$ is not uniform on $(0, a^2)$: use $F_Y(y) = \\sqrt y / a$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -130,6 +158,9 @@
             3
           ]
         }
+      },
+      "explanation": {
+        "en": "$Y = X^2$ takes values in $(0, {=a^2})$. For $0 < y < {=a^2}$: $F_Y(y) = P\\{X^2 < y\\} = P\\{X < \\sqrt y\\} = \\frac{\\sqrt y}{{=a}}$ (here $X > 0$, so only the positive root). Differentiating: $p_Y(y) = \\frac{1}{2 \\cdot {=a}\\sqrt y}$. So $p_Y({=c}) = \\frac{1}{2 \\cdot {=a}\\sqrt{{=c}}} = {=1/(2*a*sqrt(c))#4}$ and $P\\{Y < {=c}\\} = \\frac{\\sqrt{{=c}}}{{=a}} = {=sqrt(c)/a#4}$."
       }
     },
     {
@@ -201,10 +232,27 @@
             "type": "absolute",
             "value": 0.002
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=3*1.5/(20*sqrt(0.5))",
+              "note": {
+                "en": "Only one root: $X = \\sqrt{1-y}$ and $X = -\\sqrt{1-y}$ both give the same $Y$, so both densities add up."
+              }
+            },
+            {
+              "answer": "=3*1.5/10",
+              "note": {
+                "en": "The chain-rule factor $\\frac{1}{2\\sqrt{1-y}}$ (times two roots) is missing."
+              }
+            }
+          ]
         }
       ],
-      "vars": {}
+      "vars": {},
+      "explanation": {
+        "en": "$Y \\in (0, 1]$. For $0 < y < 1$: $Y < y \\iff X^2 > 1 - y \\iff |X| > \\sqrt{1 - y}$, so $F_Y(y) = 1 - F_X(\\sqrt{1-y}) + F_X(-\\sqrt{1-y})$. Both roots contribute $\\frac{p_X(\\pm\\sqrt{1-y})}{2\\sqrt{1-y}}$, and $p_X$ is even, so $p_Y(y) = \\frac{2 \\cdot \\frac{3}{10}(2 - (1 - y))}{2\\sqrt{1-y}} = \\frac{3(1 + y)}{10\\sqrt{1 - y}}$. At $y = 0.5$: $\\frac{3 \\cdot 1.5}{10\\sqrt{0.5}} \\approx 0.636$."
+      }
     },
     {
       "type": "written",
@@ -269,10 +317,21 @@
             "type": "absolute",
             "value": 0.002
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=3*1.5/(20*sqrt(0.5))",
+              "note": {
+                "en": "Only one root: $\\pm\\sqrt{y-1}$ both give the same $Y$, so both densities add up."
+              }
+            }
+          ]
         }
       ],
-      "vars": {}
+      "vars": {},
+      "explanation": {
+        "en": "$Y \\in [1, 2)$. For $1 < y < 2$: $Y < y \\iff X^2 < y - 1 \\iff |X| < \\sqrt{y - 1}$, so $F_Y(y) = F_X(\\sqrt{y-1}) - F_X(-\\sqrt{y-1})$ and $p_Y(y) = \\frac{2\\,p_X(\\sqrt{y-1})}{2\\sqrt{y-1}} = \\frac{3(3 - y)}{10\\sqrt{y - 1}}$. At $y = 1.5$: $\\frac{3 \\cdot 1.5}{10\\sqrt{0.5}} \\approx 0.636$."
+      }
     },
     {
       "type": "written",
@@ -331,7 +390,15 @@
             "type": "absolute",
             "value": 0.002
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=lam*exp(-lam)",
+              "note": {
+                "en": "The inner derivative of $y^2$ is missing: $\\frac{d}{dy}(1 - e^{-\\lambda y^2}) = 2\\lambda y\\,e^{-\\lambda y^2}$."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -342,7 +409,15 @@
             "type": "absolute",
             "value": 0.002
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=1 - exp(-lam/2)",
+              "note": {
+                "en": "$\\sqrt X < 1$ means $X < 1$: $P\\{Y < 1\\} = F_X(1) = 1 - e^{-\\lambda}$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -353,6 +428,9 @@
             3
           ]
         }
+      },
+      "explanation": {
+        "en": "For $y > 0$: $F_Y(y) = P\\{\\sqrt X < y\\} = P\\{X < y^2\\} = 1 - e^{-{=lam}y^2}$, and $F_Y(y) = 0$ for $y \\le 0$. Then $p_Y(y) = 2 \\cdot {=lam}\\,y\\,e^{-{=lam}y^2}$. At $y = 1$: $p_Y(1) = {=2*lam}e^{-{=lam}} = {=2*lam*exp(-lam)#4}$ and $P\\{Y < 1\\} = 1 - e^{-{=lam}} = {=1 - exp(-lam)#4}$."
       }
     },
     {
@@ -422,7 +500,15 @@
             "type": "absolute",
             "value": 0.002
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=1/(2*(a + 1)*0.5)",
+              "note": {
+                "en": "For $y \\le 1$ both roots $\\pm\\sqrt y$ are possible: the two densities add up."
+              }
+            }
+          ]
         },
         {
           "label": {
@@ -433,7 +519,21 @@
             "type": "absolute",
             "value": 0.002
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=2*sqrt(c)/(a + 1)",
+              "note": {
+                "en": "For $y > 1$ the negative root $-\\sqrt y < -1$ is impossible: only $(-1, \\sqrt y)$ counts."
+              }
+            },
+            {
+              "answer": "=sqrt(c)/(a + 1)",
+              "note": {
+                "en": "$X$ starts at $-1$: $P\\{-1 < X < \\sqrt c\\} = \\frac{\\sqrt c + 1}{a + 1}$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -452,7 +552,10 @@
       },
       "where": [
         "c < a^2"
-      ]
+      ],
+      "explanation": {
+        "en": "$Y = X^2 \\in [0, {=a^2})$, but the roots behave differently on two pieces. For $0 < y \\le 1$ both $\\pm\\sqrt y$ lie in $(-1, {=a})$: $F_Y(y) = P\\{-\\sqrt y < X < \\sqrt y\\} = \\frac{2\\sqrt y}{{=a + 1}}$, $p_Y(y) = \\frac{1}{{=a + 1}\\sqrt y}$. For $1 < y < {=a^2}$ only $X = \\sqrt y$ is possible: $F_Y(y) = P\\{-1 < X < \\sqrt y\\} = \\frac{\\sqrt y + 1}{{=a + 1}}$, $p_Y(y) = \\frac{1}{2 \\cdot {=a + 1}\\sqrt y}$. So $p_Y(0.25) = \\frac{1}{{=a + 1} \\cdot 0.5} = {=1/((a + 1)*0.5)#4}$ and $P\\{Y < {=c}\\} = \\frac{\\sqrt{{=c}} + 1}{{=a + 1}} = {=(sqrt(c) + 1)/(a + 1)#4}$."
+      }
     }
   ]
 }

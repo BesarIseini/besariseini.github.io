@@ -42,7 +42,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$\\binom{{=n}}{{=k}} {=p}^{{=k}} \\cdot {=1 - p}^{{=n - k}} = {=dbinom(k, n, p)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=p^k*(1 - p)^(n - k)",
+              "note": {
+                "en": "That's one particular order of hits and misses; there are $\\binom{{=n}}{{=k}}$ orders."
+              }
+            },
+            {
+              "answer": "=1 - pbinom(k - 1, n, p)",
+              "note": {
+                "en": "That's \"at least {=k}\"."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -54,7 +71,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$\\sum_{j={=k}}^{{=n}} P_{{=n}}(j) = 1 - P\\{X \\le {=k - 1}\\} = {=1 - pbinom(k - 1, n, p)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1 - pbinom(k, n, p)",
+              "note": {
+                "en": "\"At least {=k}\" includes {=k}: subtract $P\\{X \\le {=k - 1}\\}$."
+              }
+            },
+            {
+              "answer": "=dbinom(k, n, p)",
+              "note": {
+                "en": "That's exactly {=k}."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -66,7 +100,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "Complement of \"all miss\": $1 - q^{{=n}} = 1 - {=1 - p}^{{=n}} = {=1 - (1 - p)^n#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=n*p*(1 - p)^(n - 1)",
+              "note": {
+                "en": "That's exactly one hit."
+              }
+            },
+            {
+              "answer": "=(1 - p)^n",
+              "note": {
+                "en": "That's no hit at all."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -77,7 +128,18 @@
           "answer": "=ceiling(round(n*p - (1 - p), 9))",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "$np - q = {=n*p - (1 - p)#2}$ and $np + p = {=n*p + p#2}$: the integer between them is $k_0 = {=ceiling(round(n*p - (1 - p), 9))}$ (if both ends are integers, both are most probable; the smaller is asked)."
+          },
+          "traps": [
+            {
+              "answer": "=round(n*p)",
+              "note": {
+                "en": "Close, but use the rule $np - q \\le k_0 \\le np + p$; rounding $np$ can miss."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -97,6 +159,9 @@
           "from": 2,
           "to": 4
         }
+      },
+      "explanation": {
+        "en": "Independent shots with the same hit probability: a Bernoulli scheme, $P_n(k) = \\binom{n}{k}p^k q^{n-k}$ with $q = 1 - p = {=1 - p}$."
       }
     },
     {
@@ -125,7 +190,24 @@
             0.999
           ]
         }
-      }
+      },
+      "explanation": {
+        "en": "$P\\{\\text{at least one hit in } n\\} = 1 - {=q}^n \\ge {=g}$ means ${=q}^n \\le {=1 - g}$, so $n \\ge \\frac{\\ln {=1 - g}}{\\ln {=q}} = {=log(1 - g)/log(q)#2}$. The smallest whole number: ${=ceiling(log(1 - g)/log(q))}$. (Dividing by $\\ln q < 0$ flips the inequality.)"
+      },
+      "traps": [
+        {
+          "answer": "=floor(log(1 - g)/log(q))",
+          "note": {
+            "en": "Round **up**: a smaller $n$ doesn't reach the probability ${=g}$."
+          }
+        },
+        {
+          "answer": "=ceiling(log(g)/log(1 - q))",
+          "note": {
+            "en": "Use the complement: \"at least one hit\" fails only if all shots miss, $q^n \\le 1 - {=g}$."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -147,7 +229,24 @@
           "from": 4,
           "to": 7
         }
-      }
+      },
+      "explanation": {
+        "en": "$X \\sim B({=n}, 0.5)$: $P\\{X \\ge {=m}\\} = 1 - P\\{X \\le {=m - 1}\\} = \\frac{1}{2^{{=n}}}\\sum_{j={=m}}^{{=n}} \\binom{{=n}}{j} = {=1 - pbinom(m - 1, n, 0.5)#3}$."
+      },
+      "traps": [
+        {
+          "answer": "=1 - pbinom(m, n, 0.5)",
+          "note": {
+            "en": "\"At least {=m}\" includes {=m}."
+          }
+        },
+        {
+          "answer": "=dbinom(m, n, 0.5)",
+          "note": {
+            "en": "That's exactly {=m}."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -165,7 +264,24 @@
           "from": 3,
           "to": 24
         }
-      }
+      },
+      "explanation": {
+        "en": "One throw gives a double six with $p = \\frac{1}{36}$. In ${=n}$ throws: $1 - \\left(\\frac{35}{36}\\right)^{{=n}} = {=1 - (35/36)^n#3}$."
+      },
+      "traps": [
+        {
+          "answer": "=n/36",
+          "note": {
+            "en": "Probabilities of \"at least once\" don't add up like that (they could exceed 1). Use the complement."
+          }
+        },
+        {
+          "answer": "=1 - (5/6)^n",
+          "note": {
+            "en": "Both dice must show six: $p = 1/36$, not $1/6$."
+          }
+        }
+      ]
     },
     {
       "type": "group",
@@ -183,7 +299,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$q^{{=i - 1}} p = {=1 - p}^{{=i - 1}} \\cdot {=p} = {=(1 - p)^(i - 1)*p#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=(1 - p)^i*p",
+              "note": {
+                "en": "Before trial {=i} there are ${=i - 1}$ failures, not ${=i}$."
+              }
+            },
+            {
+              "answer": "=1 - (1 - p)^i",
+              "note": {
+                "en": "That's \"by trial {=i}\" (at most {=i} trials)."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -195,7 +328,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$\\binom{{=i - 1}}{{=k - 1}} p^{{=k}} q^{{=i - k}} = {=choose(i - 1, k - 1)*p^k*(1 - p)^(i - k)#3}$: the last trial is the {=k}-th success, the other ${=k - 1}$ successes are anywhere in the first ${=i - 1}$."
+          },
+          "traps": [
+            {
+              "answer": "=choose(i, k)*p^k*(1 - p)^(i - k)",
+              "note": {
+                "en": "That's {=k} successes in {=i} trials anywhere; the last trial must be a success, so $\\binom{{=i - 1}}{{=k - 1}}$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -214,6 +358,9 @@
           "from": 2,
           "to": 3
         }
+      },
+      "explanation": {
+        "en": "The first success on trial $i$ needs $i - 1$ failures first (geometric). The $k$-th success on trial $i$: $k - 1$ successes in the first $i - 1$ trials, then a success (Pascal)."
       }
     },
     {
@@ -232,7 +379,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "The type I error: $P\\{X \\ge {=c} \\mid p = {=p0}\\} = {=1 - pbinom(c - 1, 5, p0)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1 - pbinom(c, 5, p0)",
+              "note": {
+                "en": "\"$X \\ge {=c}$\" includes {=c}."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -244,7 +402,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "The power at $p = {=p1}$: $P\\{X \\ge {=c} \\mid p = {=p1}\\} = {=1 - pbinom(c - 1, 5, p1)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=pbinom(c - 1, 5, p1)",
+              "note": {
+                "en": "That's not rejecting (the type II error)."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -265,6 +434,9 @@
           "from": 3,
           "to": 4
         }
+      },
+      "explanation": {
+        "en": "$X \\sim B(5, p)$. Rejecting means $X \\ge {=c}$; compute it with $p = {=p0}$ (H₀ true) and with $p = {=p1}$."
       }
     },
     {
@@ -279,27 +451,42 @@
           "text": {
             "en": "Drawing 5 cards from a deck without replacement and counting aces"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Without replacement the trials depend on each other (that's hypergeometric)."
+          }
         },
         {
           "text": {
             "en": "Tossing a coin 10 times and counting heads"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Independent tosses, $p = 1/2$ each time."
+          }
         },
         {
           "text": {
             "en": "Rolling a die 6 times and counting sixes"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Independent rolls, $p = 1/6$ each time."
+          }
         },
         {
           "text": {
             "en": "Asking 20 random voters, with replacement, if they voted"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "With replacement, every answer is independent with the same $p$."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "A Bernoulli scheme needs independent trials with the same success probability. Drawing without replacement changes the deck after each card."
+      }
     }
   ],
   "markdown": true
