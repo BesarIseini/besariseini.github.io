@@ -1,0 +1,1 @@
+import{g as e}from"./sync-DuRCdruq.js";import{l as a}from"./Courses-_HfHehe8.js";function r(t){return a(t.title,e(),t.defaultLanguage)}function o(t){return a(t.description,e(),t.defaultLanguage)}export{o as a,r as q};
