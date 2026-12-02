@@ -36,7 +36,7 @@ start(api + "/code/problems", omit(4000));
 }
 if (data.indexOf("courses") >= 0) start(api + "/catalog/courses", omit(3000));
 if (data.indexOf("featured") >= 0) start(api + "/catalog/featured", omit(4000));
-})({"api":"","base":"/","build":"mx6etwvb","data":["quizzes","courses","featured"]});</script>
+})({"api":"","base":"/","build":"mx6jg0x9","data":["quizzes","courses","featured"]});</script>
     <title>SeisHub</title>
     <style>
         /* This animation runs the moment the <details> element is opened */
@@ -63,24 +63,25 @@ if (data.indexOf("featured") >= 0) start(api + "/catalog/featured", omit(4000));
             }
         }
     </style>
-  <script type="module" crossorigin src="/assets/about-bBM_EfAF.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/sync-DrjnDD6g.js">
-  <link rel="modulepreload" crossorigin href="/assets/htmlGuard-CpC6Fe0A.js">
-  <link rel="modulepreload" crossorigin href="/assets/Courses-Dn4qwaeY.js">
-  <link rel="modulepreload" crossorigin href="/assets/Quizzes-mkmY8O7q.js">
+  <script type="module" crossorigin src="/assets/about-Bi7QzIiE.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/sync-CsCw_jew.js">
+  <link rel="modulepreload" crossorigin href="/assets/htmlGuard-BYYfobfT.js">
+  <link rel="modulepreload" crossorigin href="/assets/Courses-CgpR2XgP.js">
+  <link rel="modulepreload" crossorigin href="/assets/Quizzes-CstkfbAZ.js">
   <link rel="modulepreload" crossorigin href="/assets/mockTopic-SwN6d1d6.js">
-  <link rel="modulepreload" crossorigin href="/assets/fingerprint-nkW4V9ot.js">
-  <link rel="modulepreload" crossorigin href="/assets/study-DMQCo7_j.js">
-  <link rel="modulepreload" crossorigin href="/assets/courseNameById-Dlf9Ebwa.js">
-  <link rel="modulepreload" crossorigin href="/assets/reviewSettings-DeHXR22Z.js">
-  <link rel="modulepreload" crossorigin href="/assets/reviewOptions-DdBnQ6Kv.js">
+  <link rel="modulepreload" crossorigin href="/assets/resume-BNwXKGDe.js">
+  <link rel="modulepreload" crossorigin href="/assets/study-CmcnabRb.js">
+  <link rel="modulepreload" crossorigin href="/assets/QuestionType-Dd6fPJhI.js">
+  <link rel="modulepreload" crossorigin href="/assets/courseNameById-l4n8U6mS.js">
+  <link rel="modulepreload" crossorigin href="/assets/reviewSettings-BAy-yVUv.js">
+  <link rel="modulepreload" crossorigin href="/assets/reviewOptions-SJdlG13D.js">
   <link rel="modulepreload" crossorigin href="/assets/markdown-C_GIcaEB.js">
-  <link rel="modulepreload" crossorigin href="/assets/richText-DA26qW6X.js">
-  <link rel="modulepreload" crossorigin href="/assets/quizText-C8Y5reti.js">
-  <link rel="modulepreload" crossorigin href="/assets/status-BcUNEkkL.js">
-  <link rel="modulepreload" crossorigin href="/assets/featured-Z89sx5nI.js">
-  <link rel="modulepreload" crossorigin href="/assets/accountUi-EseAFqUt.js">
-  <link rel="stylesheet" crossorigin href="/assets/sync-5eAU6Lyd.css">
+  <link rel="modulepreload" crossorigin href="/assets/richText-Dmae137m.js">
+  <link rel="modulepreload" crossorigin href="/assets/quizText--zxMpTLW.js">
+  <link rel="modulepreload" crossorigin href="/assets/status-BPdMIQ2D.js">
+  <link rel="modulepreload" crossorigin href="/assets/featured-DR2CASVb.js">
+  <link rel="modulepreload" crossorigin href="/assets/accountUi-DpRZZhKM.js">
+  <link rel="stylesheet" crossorigin href="/assets/sync-DieHE-SA.css">
 </head>
 <body>
 <script>
@@ -299,6 +300,18 @@ if (data.indexOf("featured") >= 0) start(api + "/catalog/featured", omit(4000));
                 <p class="text-muted-foreground" data-language-id="SELECTION_TEXT">
                     Select a quiz to begin. Choose your preferred mode and settings before starting.
                 </p>
+            </div>
+
+<!--            6.0 Pt5: an unfinished quiz in this browser -->
+            <div id="continue-quiz" style="display: none" class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/40 bg-card p-4">
+                <div class="min-w-0">
+                    <p class="font-semibold text-foreground"><span data-language-id="CONTINUE_TITLE">Unfinished quiz</span>: <span id="continue-quiz-title"></span></p>
+                    <p class="text-sm text-muted-foreground" id="continue-quiz-progress"></p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="continue-quiz-discard" class="inline-flex items-center justify-center rounded-md border border-border px-3 h-10 text-sm font-medium text-foreground hover:bg-muted" data-language-id="CONTINUE_DISCARD">Discard</button>
+                    <button type="button" id="continue-quiz-go" class="inline-flex items-center justify-center rounded-md bg-primary px-4 h-10 text-sm font-medium text-primary-foreground hover:bg-primary/90" data-language-id="CONTINUE_GO">Continue</button>
+                </div>
             </div>
 
 <!--            4.3: questions due for review (spaced repetition) -->
@@ -902,6 +915,7 @@ if (data.indexOf("featured") >= 0) start(api + "/catalog/featured", omit(4000));
                                     <button type="button" id="selection-code-login" style="display: none" class="inline-flex items-center justify-center rounded-md border border-border bg-background px-3 h-9 text-sm font-medium hover:bg-muted transition-colors" data-language-id="ACCOUNT_LOGIN_DISCORD">Log in with Discord</button>
                                 </div>
 
+                                <button type="button" id="continue-btn" style="display: none" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors border-2 border-primary text-primary hover:bg-primary/10 h-11 px-8 w-full mt-6"></button>
                                 <button id="submit-btn" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8 w-full mt-6">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mr-2"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                                     <span data-language-id="SELECTION_SUMMARY_START_QUIZ"></span>
