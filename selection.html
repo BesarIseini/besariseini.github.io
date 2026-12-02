@@ -36,7 +36,7 @@ start(api + "/code/problems", omit(4000));
 }
 if (data.indexOf("courses") >= 0) start(api + "/catalog/courses", omit(3000));
 if (data.indexOf("featured") >= 0) start(api + "/catalog/featured", omit(4000));
-})({"api":"","base":"/","build":"mx1y29rn","data":["quizzes","courses","featured"]});</script>
+})({"api":"","base":"/","build":"mx694yed","data":["quizzes","courses","featured"]});</script>
     <title>SeisHub</title>
     <style>
         /* This animation runs the moment the <details> element is opened */
@@ -63,19 +63,24 @@ if (data.indexOf("featured") >= 0) start(api + "/catalog/featured", omit(4000));
             }
         }
     </style>
-  <script type="module" crossorigin src="/assets/about-DtjynA78.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/sync-CfxL6X8J.js">
-  <link rel="modulepreload" crossorigin href="/assets/htmlGuard-Bph6hvad.js">
-  <link rel="modulepreload" crossorigin href="/assets/Quizzes-KOlX43_3.js">
-  <link rel="modulepreload" crossorigin href="/assets/quizText-iwurGtmf.js">
+  <script type="module" crossorigin src="/assets/about-FXELAxKN.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/sync-iHR8e7fi.js">
+  <link rel="modulepreload" crossorigin href="/assets/htmlGuard-LXvROCl-.js">
+  <link rel="modulepreload" crossorigin href="/assets/Courses-DB9pZ4e6.js">
+  <link rel="modulepreload" crossorigin href="/assets/Quizzes-32FkJv4J.js">
+  <link rel="modulepreload" crossorigin href="/assets/mockTopic-SwN6d1d6.js">
   <link rel="modulepreload" crossorigin href="/assets/fingerprint-CYmwzM8S.js">
-  <link rel="modulepreload" crossorigin href="/assets/study-BIrV-7sQ.js">
-  <link rel="modulepreload" crossorigin href="/assets/markdown-JGiC74xD.js">
-  <link rel="modulepreload" crossorigin href="/assets/richText-srShnBtH.js">
-  <link rel="modulepreload" crossorigin href="/assets/status-DSgS6sdI.js">
-  <link rel="modulepreload" crossorigin href="/assets/featured-XXCnCiJQ.js">
-  <link rel="modulepreload" crossorigin href="/assets/accountUi-vFho9HOZ.js">
-  <link rel="stylesheet" crossorigin href="/assets/sync-CDm2F55-.css">
+  <link rel="modulepreload" crossorigin href="/assets/study-4yHGwOFi.js">
+  <link rel="modulepreload" crossorigin href="/assets/courseNameById-BMrBxrGy.js">
+  <link rel="modulepreload" crossorigin href="/assets/reviewSettings-D2H0xSw_.js">
+  <link rel="modulepreload" crossorigin href="/assets/reviewOptions-BqyNsjtY.js">
+  <link rel="modulepreload" crossorigin href="/assets/markdown-C_GIcaEB.js">
+  <link rel="modulepreload" crossorigin href="/assets/richText-N2xuCT1I.js">
+  <link rel="modulepreload" crossorigin href="/assets/quizText-IsT5QPTN.js">
+  <link rel="modulepreload" crossorigin href="/assets/status-BUHwg8U-.js">
+  <link rel="modulepreload" crossorigin href="/assets/featured-BNkIZAU0.js">
+  <link rel="modulepreload" crossorigin href="/assets/accountUi-wjTnf8l6.js">
+  <link rel="stylesheet" crossorigin href="/assets/sync-BDM9g-Zi.css">
 </head>
 <body>
 <script>
@@ -298,11 +303,16 @@ if (data.indexOf("featured") >= 0) start(api + "/catalog/featured", omit(4000));
 
 <!--            4.3: questions due for review (spaced repetition) -->
             <div id="review-today" style="display: none" class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
-                <div>
+                <div class="min-w-0">
                     <p class="font-semibold text-foreground"><span data-language-id="REVIEW_TODAY_TITLE">Review today</span> (<span id="review-today-count">0</span>)</p>
                     <p class="text-sm text-muted-foreground" data-language-id="REVIEW_TODAY_TEXT">Questions you got wrong come back after 1, 3 and 7 days, until you get them right 3 times in a row.</p>
+                    <p id="review-today-more" class="text-xs text-muted-foreground mt-1" style="display: none"></p>
                 </div>
-                <button type="button" id="review-today-start" class="inline-flex items-center justify-center rounded-md bg-primary px-4 h-10 text-sm font-medium text-primary-foreground hover:bg-primary/90" data-language-id="REVIEW_TODAY_START">Start review</button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="review-today-snooze" class="inline-flex items-center justify-center rounded-md border border-border px-3 h-10 text-sm font-medium text-foreground hover:bg-muted" data-language-id="REVIEW_NOT_TODAY">Not today</button>
+                    <button type="button" id="review-today-options" class="inline-flex items-center justify-center rounded-md border border-border px-3 h-10 text-sm font-medium text-foreground hover:bg-muted" data-language-id="REVIEW_OPTIONS">Options</button>
+                    <button type="button" id="review-today-start" class="inline-flex items-center justify-center rounded-md bg-primary px-4 h-10 text-sm font-medium text-primary-foreground hover:bg-primary/90" data-language-id="REVIEW_TODAY_START">Start review</button>
+                </div>
             </div>
 
 <!--            5.0 step 5: featured quizzes (the admin's picks, then the most taken lately) -->
