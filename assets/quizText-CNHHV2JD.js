@@ -1,0 +1,1 @@
+import{g as e}from"./sync-DY_QI6fv.js";import{l as a}from"./Courses-CVzb-b_D.js";function r(t){return a(t.title,e(),t.defaultLanguage)}function o(t){return a(t.description,e(),t.defaultLanguage)}export{o as a,r as q};
