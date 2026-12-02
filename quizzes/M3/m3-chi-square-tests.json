@@ -42,7 +42,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.001
-          }
+          },
+          "explanation": {
+            "en": "$np_1 = {=n} \\cdot \\frac{{=r[1]}}{{=sum(r)}} = {=n*r[1]/sum(r)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=n/4",
+              "note": {
+                "en": "The flavours aren't equally likely: $p_1 = {=r[1]}/{=sum(r)}$ from the ratio."
+              }
+            },
+            {
+              "answer": "=r[1]/sum(r)",
+              "note": {
+                "en": "That's $p_1$; the expected **count** is $n p_1$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -54,7 +71,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.01
-          }
+          },
+          "explanation": {
+            "en": "$\\chi^2 = \\sum_{k=1}^{4} \\frac{(N_k - np_k)^2}{np_k} = {=sum((o - n*r/sum(r))^2/(n*r/sum(r)))#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=sum((o - n*r/sum(r))^2/o)",
+              "note": {
+                "en": "Divide by the **expected** counts $np_k$, not by the observed ones."
+              }
+            },
+            {
+              "answer": "=sum((o - n*r/sum(r))^2)",
+              "note": {
+                "en": "Each squared difference is divided by its expected count $np_k$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -65,7 +99,24 @@
           "answer": "=3",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "4 classes, no parameter estimated (the ratio is given): $4 - 1 = 3$."
+          },
+          "traps": [
+            {
+              "answer": "=4",
+              "note": {
+                "en": "One degree of freedom is lost because the counts add up to $n$: classes − 1."
+              }
+            },
+            {
+              "answer": "=2",
+              "note": {
+                "en": "No parameter was estimated here; the ratio is given. Only the one for $\\sum N_k = n$ is lost."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -77,7 +128,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.005
-          }
+          },
+          "explanation": {
+            "en": "Table row 3, column 0.05: $7.815$ (the test is right-sided)."
+          },
+          "traps": [
+            {
+              "answer": "=qchisq(0.975, 3)",
+              "note": {
+                "en": "The χ² test is right-sided: the whole $\\alpha$ is in the upper tail."
+              }
+            },
+            {
+              "answer": "=qchisq(0.95, 4)",
+              "note": {
+                "en": "3 degrees of freedom, not 4."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -88,7 +156,18 @@
           "answer": "=ifelse(sum((o - n*r/sum(r))^2/(n*r/sum(r))) > qchisq(0.95, 3), 1, 0)",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "${=sum((o - n*r/sum(r))^2/(n*r/sum(r)))#3}$ {?sum((o - n*r/sum(r))^2/(n*r/sum(r))) > qchisq(0.95, 3)|>|≤} $7.815$."
+          },
+          "traps": [
+            {
+              "answer": "=1 - ifelse(sum((o - n*r/sum(r))^2/(n*r/sum(r))) > qchisq(0.95, 3), 1, 0)",
+              "note": {
+                "en": "Reject when $\\chi^2 = {=sum((o - n*r/sum(r))^2/(n*r/sum(r)))#3}$ is above $7.815$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -131,7 +210,10 @@
       },
       "where": [
         "min(o) > 0"
-      ]
+      ],
+      "explanation": {
+        "en": "Pearson's statistic $\\chi^2 = \\sum \\frac{(N_k - np_k)^2}{np_k}$ compares observed and expected counts; under H₀ it is about $\\chi^2$ with (classes − 1 − estimated parameters) degrees of freedom. Large values speak against H₀, so the test is right-sided.\n\nHere $p_k = r_k / {=sum(r)}$, the expected counts are ${=n*r[1]/sum(r)#2}, {=n*r[2]/sum(r)#2}, {=n*r[3]/sum(r)#2}, {=n*r[4]/sum(r)#2}$, $\\chi^2 = {=sum((o - n*r/sum(r))^2/(n*r/sum(r)))#3}$ with $4 - 1 = 3$ degrees of freedom, and $\\chi^2_{0.05,3} = 7.815$: {?sum((o - n*r/sum(r))^2/(n*r/sum(r))) > qchisq(0.95, 3)|H₀ is rejected, the bag doesn't follow the ratio.|H₀ is not rejected, the bag is consistent with the ratio.}"
+      }
     },
     {
       "type": "group",
@@ -149,7 +231,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.01
-          }
+          },
+          "explanation": {
+            "en": "$\\chi^2 = \\sum \\frac{(N_k - {=n/6})^2}{{=n/6}} = {=sum((o - n/6)^2/(n/6))#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=sum((o - n/6)^2/o)",
+              "note": {
+                "en": "Divide by the expected count ${=n/6}$, not by the observed counts."
+              }
+            },
+            {
+              "answer": "=sum((o - n/6)^2)",
+              "note": {
+                "en": "Each squared difference is divided by the expected count ${=n/6}$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -161,7 +260,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.005
-          }
+          },
+          "explanation": {
+            "en": "$6 - 1 = 5$ degrees of freedom, right-sided: $\\chi^2_{{=a},5} = {=qchisq(1 - a, 5)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=qchisq(1 - a, 6)",
+              "note": {
+                "en": "6 classes give $6 - 1 = 5$ degrees of freedom."
+              }
+            },
+            {
+              "answer": "=qchisq(1 - a/2, 5)",
+              "note": {
+                "en": "The χ² test is right-sided: use $\\alpha$, not $\\alpha/2$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -172,7 +288,18 @@
           "answer": "=ifelse(sum((o - n/6)^2/(n/6)) > qchisq(1 - a, 5), 1, 0)",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "${=sum((o - n/6)^2/(n/6))#3}$ {?sum((o - n/6)^2/(n/6)) > qchisq(1 - a, 5)|>|≤} ${=qchisq(1 - a, 5)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1 - ifelse(sum((o - n/6)^2/(n/6)) > qchisq(1 - a, 5), 1, 0)",
+              "note": {
+                "en": "Reject when $\\chi^2 = {=sum((o - n/6)^2/(n/6))#3}$ is above ${=qchisq(1 - a, 5)#3}$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -194,7 +321,10 @@
       },
       "where": [
         "min(o) > 0"
-      ]
+      ],
+      "explanation": {
+        "en": "Pearson's statistic $\\chi^2 = \\sum \\frac{(N_k - np_k)^2}{np_k}$ compares observed and expected counts; under H₀ it is about $\\chi^2$ with (classes − 1 − estimated parameters) degrees of freedom. Large values speak against H₀, so the test is right-sided.\n\nA fair die: $p_k = 1/6$, each expected count ${=n}/6 = {=n/6}$; 6 classes, nothing estimated: $5$ degrees of freedom. $\\chi^2 = {=sum((o - n/6)^2/(n/6))#3}$ against $\\chi^2_{{=a},5} = {=qchisq(1 - a, 5)#3}$: {?sum((o - n/6)^2/(n/6)) > qchisq(1 - a, 5)|H₀ is rejected, the die doesn't look fair.|H₀ is not rejected.}"
+      }
     },
     {
       "type": "group",
@@ -212,7 +342,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.001
-          }
+          },
+          "explanation": {
+            "en": "$\\bar x = \\frac{\\sum k N_k}{n} = {=sum(c(0, 1, 2, 3, 4)*N)/n#3}$, so $\\hat p = \\bar x / 4 = {=sum(c(0, 1, 2, 3, 4)*N)/n/4#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=sum(c(0, 1, 2, 3, 4)*N)/n",
+              "note": {
+                "en": "That's $\\bar x$, which estimates $EX = 4p$: divide by 4."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -224,7 +365,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.01
-          }
+          },
+          "explanation": {
+            "en": "Expected counts $n\\binom{4}{k}\\hat p^k(1 - \\hat p)^{4-k}$: ${=n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4)#1}$; $\\chi^2 = {=sum((N - n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))^2/(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4)))#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=sum((N - n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))^2/N)",
+              "note": {
+                "en": "Divide by the expected counts, not by the observed ones."
+              }
+            },
+            {
+              "answer": "=sum((N - n*dbinom(0:4, 4, 0.5))^2/(n*dbinom(0:4, 4, 0.5)))",
+              "note": {
+                "en": "Use the estimated $\\hat p = {=sum(c(0, 1, 2, 3, 4)*N)/n/4#3}$, not $0.5$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -235,7 +393,18 @@
           "answer": "=3",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "classes − 1 − estimated parameters $= 5 - 1 - 1 = 3$."
+          },
+          "traps": [
+            {
+              "answer": "=4",
+              "note": {
+                "en": "The estimated $p$ costs one more: $5 - 1 - 1 = 3$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -246,7 +415,18 @@
           "answer": "=4",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "`chisq.test(obs, p = probs)` only sees the probabilities, not that $p$ came from the data, so it uses $5 - 1 = 4$. That's why the course computes the p-value by hand with $3$: `1 - pchisq(X2, 3)`."
+          },
+          "traps": [
+            {
+              "answer": "=3",
+              "note": {
+                "en": "That's the correct number, but R doesn't know $p$ was estimated: it uses $k - 1 = 4$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -257,7 +437,18 @@
           "answer": "=ifelse(sum((N - n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))^2/(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))) > qchisq(0.95, 3), 1, 0)",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "${=sum((N - n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))^2/(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4)))#3}$ {?sum((N - n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))^2/(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))) > qchisq(0.95, 3)|>|≤} $7.815$ (3 degrees of freedom)."
+          },
+          "traps": [
+            {
+              "answer": "=1 - ifelse(sum((N - n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))^2/(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))) > qchisq(0.95, 3), 1, 0)",
+              "note": {
+                "en": "Reject when $\\chi^2 = {=sum((N - n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))^2/(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4)))#3}$ is above $\\chi^2_{0.05,3} = 7.815$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -279,7 +470,10 @@
       },
       "where": [
         "min(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4)) >= 5"
-      ]
+      ],
+      "explanation": {
+        "en": "Pearson's statistic $\\chi^2 = \\sum \\frac{(N_k - np_k)^2}{np_k}$ compares observed and expected counts; under H₀ it is about $\\chi^2$ with (classes − 1 − estimated parameters) degrees of freedom. Large values speak against H₀, so the test is right-sided.\n\nHere $p$ is estimated from the data, which costs one more degree of freedom: $5 - 1 - 1 = 3$. $\\hat p = {=sum(c(0, 1, 2, 3, 4)*N)/n/4#3}$, $\\chi^2 = {=sum((N - n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))^2/(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4)))#3}$, $\\chi^2_{0.05,3} = 7.815$: {?sum((N - n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))^2/(n*dbinom(0:4, 4, sum(c(0, 1, 2, 3, 4)*N)/n/4))) > qchisq(0.95, 3)|H₀ is rejected.|H₀ is not rejected; the binomial model fits.}"
+      }
     },
     {
       "type": "group",
@@ -297,7 +491,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.01
-          }
+          },
+          "explanation": {
+            "en": "Row total ${=t[1] + t[2] + t[3]}$, column total ${=t[1] + t[4]}$, $n = {=sum(t)}$: $E_{11} = \\frac{{=t[1] + t[2] + t[3]} \\cdot {=t[1] + t[4]}}{{=sum(t)}} = {=(t[1] + t[2] + t[3])*(t[1] + t[4])/sum(t)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=sum(t)/6",
+              "note": {
+                "en": "Cells aren't equally likely: under independence $E_{ij} = n_{i\\cdot}n_{\\cdot j}/n$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -309,7 +514,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.01
-          }
+          },
+          "explanation": {
+            "en": "$\\chi^2 = n\\left(\\sum \\frac{n_{ij}^2}{n_{i\\cdot}n_{\\cdot j}} - 1\\right) = {=sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)/sum(t)",
+              "note": {
+                "en": "The shortcut is $n(\\sum \\dots - 1)$: multiply by $n = {=sum(t)}$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -320,7 +536,24 @@
           "answer": "=2",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "$(r - 1)(k - 1) = (2 - 1)(3 - 1) = 2$."
+          },
+          "traps": [
+            {
+              "answer": "=5",
+              "note": {
+                "en": "Not cells − 1: the row and column totals are fixed, so $(r-1)(k-1) = 2$."
+              }
+            },
+            {
+              "answer": "=6",
+              "note": {
+                "en": "$(r - 1)(k - 1) = 1 \\cdot 2 = 2$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -332,7 +565,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.002
-          }
+          },
+          "explanation": {
+            "en": "$C = \\sqrt{\\frac{\\chi^2}{\\chi^2 + n}} = \\sqrt{\\frac{{=sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)#3}}{{=sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)#3} + {=sum(t)}}} = {=sqrt((sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1))/((sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)) + sum(t)))#3}$. Values near 0 mean a weak dependence."
+          },
+          "traps": [
+            {
+              "answer": "=sqrt((sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1))/sum(t))",
+              "note": {
+                "en": "The denominator is $\\chi^2 + n$, not $n$."
+              }
+            },
+            {
+              "answer": "=(sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1))/((sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)) + sum(t))",
+              "note": {
+                "en": "Take the square root."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -380,7 +630,10 @@
             "en": "<table><tbody><tr><td></td><td>106</td><td>206</td><td>306</td></tr><tr><td>male</td><td>{=t[1]}</td><td>{=t[2]}</td><td>{=t[3]}</td></tr><tr><td>female</td><td>{=t[4]}</td><td>{=t[5]}</td><td>{=t[6]}</td></tr></tbody></table>"
           }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "H₀: model and gender are independent. For a contingency table, $E_{ij} = \\frac{n_{i\\cdot}\\,n_{\\cdot j}}{n}$ and $\\chi^2 = \\sum \\frac{(n_{ij} - E_{ij})^2}{E_{ij}} = n\\left(\\sum \\frac{n_{ij}^2}{n_{i\\cdot}\\,n_{\\cdot j}} - 1\\right)$, with $(r - 1)(k - 1)$ degrees of freedom. Here $(2-1)(3-1) = 2$ and $\\chi^2 = {=sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1)#3}$ against $\\chi^2_{0.05,2} = 5.991$: {?sum(t)*(t[1]^2/((t[1] + t[2] + t[3])*(t[1] + t[4])) + t[2]^2/((t[1] + t[2] + t[3])*(t[2] + t[5])) + t[3]^2/((t[1] + t[2] + t[3])*(t[3] + t[6])) + t[4]^2/((t[4] + t[5] + t[6])*(t[1] + t[4])) + t[5]^2/((t[4] + t[5] + t[6])*(t[2] + t[5])) + t[6]^2/((t[4] + t[5] + t[6])*(t[3] + t[6])) - 1) > qchisq(0.95, 2)|H₀ is rejected, the model depends on the gender.|H₀ is not rejected.}"
+      }
     },
     {
       "type": "group",
@@ -398,7 +651,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.01
-          }
+          },
+          "explanation": {
+            "en": "Row totals ${=t[1] + t[2]}$ and ${=t[3] + t[4]}$, column totals ${=t[1] + t[3]}$ and ${=t[2] + t[4]}$: $\\chi^2 = {=sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1)#3}$ (no continuity correction)."
+          },
+          "traps": [
+            {
+              "answer": "=sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1)/sum(t)",
+              "note": {
+                "en": "The shortcut is $n(\\sum \\dots - 1)$: multiply by $n$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -410,7 +674,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.005
-          }
+          },
+          "explanation": {
+            "en": "$(2-1)(2-1) = 1$ degree of freedom, right-sided: ${=qchisq(1 - a, 1)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=qchisq(1 - a, 3)",
+              "note": {
+                "en": "A $2 \\times 2$ table has $(2-1)(2-1) = 1$ degree of freedom, not $4 - 1$."
+              }
+            },
+            {
+              "answer": "=qchisq(1 - a/2, 1)",
+              "note": {
+                "en": "Right-sided: use $\\alpha$, not $\\alpha/2$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -421,7 +702,18 @@
           "answer": "=ifelse(sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1) > qchisq(1 - a, 1), 1, 0)",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "${=sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1)#3}$ {?sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1) > qchisq(1 - a, 1)|>|≤} ${=qchisq(1 - a, 1)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1 - ifelse(sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1) > qchisq(1 - a, 1), 1, 0)",
+              "note": {
+                "en": "Reject when $\\chi^2 = {=sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1)#3}$ is above ${=qchisq(1 - a, 1)#3}$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -467,7 +759,10 @@
             "en": "<table><tbody><tr><td>voter \\ candidate</td><td>woman</td><td>man</td></tr><tr><td>women</td><td>{=t[1]}</td><td>{=t[2]}</td></tr><tr><td>men</td><td>{=t[3]}</td><td>{=t[4]}</td></tr></tbody></table>"
           }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "H₀: gender and vote are independent. For a contingency table, $E_{ij} = \\frac{n_{i\\cdot}\\,n_{\\cdot j}}{n}$ and $\\chi^2 = \\sum \\frac{(n_{ij} - E_{ij})^2}{E_{ij}} = n\\left(\\sum \\frac{n_{ij}^2}{n_{i\\cdot}\\,n_{\\cdot j}} - 1\\right)$, with $(r - 1)(k - 1)$ degrees of freedom. A $2 \\times 2$ table has $1$ degree of freedom. $\\chi^2 = {=sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1)#3}$ against $\\chi^2_{{=a},1} = {=qchisq(1 - a, 1)#3}$: {?sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1) > qchisq(1 - a, 1)|H₀ is rejected, the gender influences the vote.|H₀ is not rejected.}"
+      }
     },
     {
       "type": "numeric",
@@ -491,7 +786,30 @@
             2
           ]
         }
-      }
+      },
+      "explanation": {
+        "en": "classes − 1 − estimated parameters $= {=r} - 1 - {=p} = {=r - p - 1}$: one for $\\sum N_k = n$, one per parameter estimated from the same data."
+      },
+      "traps": [
+        {
+          "answer": "=r - 1",
+          "note": {
+            "en": "Each parameter estimated from the sample costs one more degree of freedom."
+          }
+        },
+        {
+          "answer": "=r - p",
+          "note": {
+            "en": "The counts add up to $n$, which costs one more: $r - p - 1$."
+          }
+        },
+        {
+          "answer": "=r",
+          "note": {
+            "en": "Subtract one for $\\sum N_k = n$ and one per estimated parameter."
+          }
+        }
+      ]
     },
     {
       "type": "single_choice",
@@ -505,27 +823,42 @@
           "text": {
             "en": "Merge those classes with neighbouring classes (add the observed and expected counts) and count the classes again"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The rule: $np_k \\ge 5$ after merging, and fewer classes mean fewer degrees of freedom."
+          }
         },
         {
           "text": {
             "en": "Drop those classes"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Dropping classes throws away observations and changes $n$."
+          }
         },
         {
           "text": {
             "en": "Use more decimals"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The problem is the approximation, not rounding."
+          }
         },
         {
           "text": {
             "en": "Nothing: the test still holds"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "With small expected counts the χ² distribution is a poor approximation."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "The χ² approximation needs expected counts of at least about 5. Merge small classes with their neighbours (add both the observed and the expected counts), then count the classes again for the degrees of freedom."
+      }
     },
     {
       "type": "true_false",
@@ -533,7 +866,10 @@
         "en": "R's chisq.test(obs, p = probs) knows when parameters were estimated from the data and lowers the degrees of freedom."
       },
       "points": 1,
-      "answer": false
+      "answer": false,
+      "explanation": {
+        "en": "False. `chisq.test` only sees the counts and the probabilities; it always uses $k - 1$ degrees of freedom. When parameters were estimated, compute the p-value yourself: `1 - pchisq(X2, k - 1 - s)`."
+      }
     },
     {
       "type": "true_false",
@@ -541,7 +877,10 @@
         "en": "For a 2 × 2 table the course's χ² has no continuity correction, so in R we write chisq.test(tab, correct = FALSE)."
       },
       "points": 1,
-      "answer": true
+      "answer": true,
+      "explanation": {
+        "en": "True. For $2 \\times 2$ tables R applies Yates' continuity correction by default, which gives a different (smaller) value. `correct = FALSE` gives the course's statistic."
+      }
     },
     {
       "type": "true_false",
@@ -549,7 +888,10 @@
         "en": "The χ² goodness-of-fit test is always right-sided."
       },
       "points": 1,
-      "answer": true
+      "answer": true,
+      "explanation": {
+        "en": "True. $\\chi^2$ grows with the differences between observed and expected counts, so only large values speak against H₀."
+      }
     },
     {
       "type": "written",
@@ -622,7 +964,15 @@
             "type": "absolute",
             "value": 0.01
           },
-          "points": 1
+          "points": 1,
+          "traps": [
+            {
+              "answer": "=sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1)/sum(t)",
+              "note": {
+                "en": "The shortcut is $n(\\sum \\frac{n_{ij}^2}{n_{i\\cdot}n_{\\cdot j}} - 1)$: multiply by $n$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -654,6 +1004,9 @@
             ]
           ]
         }
+      },
+      "explanation": {
+        "en": "H₀: passing and gender are independent. Row totals ${=t[1] + t[2]}$ (men) and ${=t[3] + t[4]}$ (women), column totals ${=t[1] + t[3]}$ (passed) and ${=t[2] + t[4]}$, $n = {=sum(t)}$. Expected counts $E_{ij} = \\frac{n_{i\\cdot} n_{\\cdot j}}{n}$, e.g. $E_{11} = {=(t[1] + t[2])*(t[1] + t[3])/sum(t)#2}$. $\\chi^2 = {=sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1)#3}$ with $(2-1)(2-1) = 1$ degree of freedom; $\\chi^2_{0.05,1} = 3.841$: {?sum(t)*(t[1]^2/((t[1] + t[2])*(t[1] + t[3])) + t[2]^2/((t[1] + t[2])*(t[2] + t[4])) + t[3]^2/((t[3] + t[4])*(t[1] + t[3])) + t[4]^2/((t[3] + t[4])*(t[2] + t[4])) - 1) > qchisq(0.95, 1)|H₀ is rejected, passing depends on the gender.|H₀ is not rejected; the data are consistent with independence.}"
       }
     }
   ]

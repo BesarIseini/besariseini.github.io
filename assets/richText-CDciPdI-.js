@@ -1,0 +1,1 @@
+import{r as a,a as i}from"./markdown-C_GIcaEB.js";import{e}from"./htmlGuard-DP_iSswA.js";function u(n,r,t){if(!t){n.textContent=r;return}n.innerHTML=a(r,{math:!0}),n.classList.add("[&>*:first-child]:mt-0","[&>*:last-child]:mb-0")}function d(n,r,t){if(!t){n.innerText=r;return}n.innerHTML=i(r,{math:!0})}function f(n,r){return r?i(n,{math:!0}):e(n)}export{u as a,f as i,d as s};

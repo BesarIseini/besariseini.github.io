@@ -37,27 +37,42 @@
           "text": {
             "en": "$\\chi^2_n$"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "By definition: $n$ independent squared $N(0, 1)$ variables."
+          }
         },
         {
           "text": {
             "en": "$t_n$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "$t_n$ is $Z / \\sqrt{\\chi^2_n / n}$, a ratio; a sum of squares can't be negative, $t$ can."
+          }
         },
         {
           "text": {
             "en": "$N(0, n)$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "$N(0, n)$ is the sum $Z_1 + \\dots + Z_n$ without squaring; squares are never negative."
+          }
         },
         {
           "text": {
             "en": "$F_{n,1}$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "$F$ is a ratio of two $\\chi^2$ variables, each divided by its degrees of freedom."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "That's the definition of $\\chi^2_n$: the sum of the squares of $n$ independent standard normal variables. The number of squares is the number of degrees of freedom."
+      }
     },
     {
       "type": "single_choice",
@@ -70,27 +85,42 @@
           "text": {
             "en": "$t_n$"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "By definition: $Z / \\sqrt{X/n}$ with independent $Z \\sim N(0,1)$ and $X \\sim \\chi^2_n$."
+          }
         },
         {
           "text": {
             "en": "$\\chi^2_n$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "$\\chi^2_n$ is never negative; this ratio is negative whenever $Z < 0$."
+          }
         },
         {
           "text": {
             "en": "$F_{1,n}$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "$F_{1,n}$ is the **square** of this ratio: $Z^2 / (X/n)$."
+          }
         },
         {
           "text": {
             "en": "$N(0, 1)$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Dividing by the random $\\sqrt{X/n}$ makes the tails heavier than $N(0, 1)$; that's why $t$ exists."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "That's the definition of Student's $t_n$: a standard normal variable divided by the square root of an independent $\\chi^2_n$ divided by its degrees of freedom."
+      }
     },
     {
       "type": "group",
@@ -108,7 +138,30 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0015
-          }
+          },
+          "explanation": {
+            "en": "$P\\{T > t_{\\alpha,n}\\} = {=a}$: the $t_{{=n}}$ table, row ${=n}$, column ${=a}$ gives ${=qt(1 - a, n)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=qt(1 - a/2, n)",
+              "note": {
+                "en": "That's $t_{\\alpha/2}$ (two-sided). Here $\\alpha = {=a}$ is all on the right."
+              }
+            },
+            {
+              "answer": "=qt(a, n)",
+              "note": {
+                "en": "That's the value with $\\alpha$ to the **left** (negative). Tables give $\\alpha$ to the right."
+              }
+            },
+            {
+              "answer": "=qnorm(1 - a)",
+              "note": {
+                "en": "That's $z_\\alpha$ from the normal table; the $t$ table gives a larger value for small $n$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -120,7 +173,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0015
-          }
+          },
+          "explanation": {
+            "en": "$P\\{X > \\chi^2_{\\alpha,n}\\} = {=a}$: the $\\chi^2$ table, row ${=n}$, column ${=a}$: ${=qchisq(1 - a, n)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=qchisq(a, n)",
+              "note": {
+                "en": "That's $\\chi^2_{1-\\alpha}$, with ${=a}$ to the left. The table's $\\alpha$ is to the right."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -132,7 +196,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0015
-          }
+          },
+          "explanation": {
+            "en": "$\\chi^2_{1-\\alpha,n}$ has $1 - \\alpha$ to its right, so $\\alpha = {=a}$ to its left: the table's column $1 - \\alpha = {=1 - a}$ gives ${=qchisq(a, n)#3}$. Unlike $t$ and $N(0,1)$, $\\chi^2$ isn't symmetric, so this is **not** $-\\chi^2_{\\alpha,n}$."
+          },
+          "traps": [
+            {
+              "answer": "=qchisq(1 - a, n)",
+              "note": {
+                "en": "That's $\\chi^2_{\\alpha}$ (right tail). $\\chi^2_{1-\\alpha}$ is the small value, from column ${=1 - a}$."
+              }
+            },
+            {
+              "answer": "=-qchisq(1 - a, n)",
+              "note": {
+                "en": "$\\chi^2$ isn't symmetric (and never negative): read column $1-\\alpha$ instead."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -144,7 +225,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0015
-          }
+          },
+          "explanation": {
+            "en": "$1 - \\Phi(z_\\alpha) = {=a}$, so $\\Phi(z_\\alpha) = {=1 - a}$ and $z_{{=a}} = {=qnorm(1 - a)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=qnorm(1 - a/2)",
+              "note": {
+                "en": "That's $z_{\\alpha/2}$, the two-sided value."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -160,6 +252,9 @@
           "from": 5,
           "to": 30
         }
+      },
+      "explanation": {
+        "en": "In the tables, $x_{\\alpha}$ has probability $\\alpha$ to its **right**, so $x_\\alpha$ is the $(1-\\alpha)$-quantile: in R `qt(1 - α, n)`, `qchisq(1 - α, n)`, `qnorm(1 - α)`."
       }
     },
     {
@@ -177,7 +272,18 @@
           "answer": "=n",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "$EX = n = {=n}$ (each $Z_i^2$ has mean $1$)."
+          },
+          "traps": [
+            {
+              "answer": "=n - 1",
+              "note": {
+                "en": "The mean equals the degrees of freedom, $n = {=n}$; $n-1$ appears with $S^2$, not here."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -188,7 +294,18 @@
           "answer": "=2*n",
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "explanation": {
+            "en": "$DX = 2n = {=2*n}$ (each $Z_i^2$ has variance $EZ^4 - (EZ^2)^2 = 3 - 1 = 2$)."
+          },
+          "traps": [
+            {
+              "answer": "=n",
+              "note": {
+                "en": "That's $EX$. The variance of $\\chi^2_n$ is $2n$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -200,7 +317,18 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.002
-          }
+          },
+          "explanation": {
+            "en": "${=c}$ is (rounded) the table value $\\chi^2_{0.1,{=n}} = {=qchisq(0.9, n)#3}$, so the tail is about $0.1$; exactly $1 - F_{\\chi^2_{{=n}}}({=c}) = {=1 - pchisq(c, n)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=pchisq(c, n)",
+              "note": {
+                "en": "That's $P\\{X < {=c}\\}$; \"greater than\" is $1 - F$."
+              }
+            }
+          ]
         },
         {
           "type": "numeric",
@@ -212,7 +340,30 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.002
-          }
+          },
+          "explanation": {
+            "en": "$t$ is symmetric: $P\\{|T| < d\\} = F(d) - F(-d) = 2F(d) - 1 = 2 \\cdot {=pt(d, m)#4} - 1 = {=2*pt(d, m) - 1#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=pt(d, m)",
+              "note": {
+                "en": "That's $P\\{T < {=d}\\}$. $|T| < d$ also needs $T > -d$: $2F(d) - 1$."
+              }
+            },
+            {
+              "answer": "=2*pnorm(d) - 1",
+              "note": {
+                "en": "That uses $N(0, 1)$. With ${=m}$ degrees of freedom $t$ has heavier tails, so use the $t_{{=m}}$ distribution."
+              }
+            },
+            {
+              "answer": "=2*(1 - pt(d, m))",
+              "note": {
+                "en": "That's $P\\{|T| > {=d}\\}$, the two tails."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -232,6 +383,9 @@
             2.5
           ]
         }
+      },
+      "explanation": {
+        "en": "$\\chi^2_n$ is a sum of $n$ independent $Z_i^2$ with $EZ_i^2 = 1$ and $DZ_i^2 = 2$, so $EX = n$ and $DX = 2n$. $t$ is symmetric around $0$."
       }
     },
     {
@@ -254,7 +408,24 @@
           "from": 6,
           "to": 20
         }
-      }
+      },
+      "explanation": {
+        "en": "The value with $0.05$ to its left is $f_{0.95;{=n},{=m}}$ (it has $0.95$ to its right). Tables give only the right tail, so use $f_{0.95;n,m} = \\dfrac{1}{f_{0.05;m,n}} = \\dfrac{1}{{=qf(0.95, m, n)#3}} = {=qf(0.05, n, m)#3}$, with the degrees of freedom **swapped**."
+      },
+      "traps": [
+        {
+          "answer": "=qf(0.95, n, m)",
+          "note": {
+            "en": "That's $f_{0.05;n,m}$, with $0.05$ to the **right**. The left-tail value is small, below $1$."
+          }
+        },
+        {
+          "answer": "=1/qf(0.95, n, m)",
+          "note": {
+            "en": "Swap the degrees of freedom: $1/f_{0.05;m,n}$, not $1/f_{0.05;n,m}$."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -300,6 +471,23 @@
             ]
           }
         }
+      ],
+      "explanation": {
+        "en": "${=qt(1 - a/2, n)#3}$ is $t_{\\alpha/2,{=n}}$ for $\\alpha = {=a}$: each tail has ${=a/2}$, and both together ${=a}$."
+      },
+      "traps": [
+        {
+          "answer": "=a/2",
+          "note": {
+            "en": "That's one tail. The question asks for both, outside $\\pm {=qt(1 - a/2, n)#3}$."
+          }
+        },
+        {
+          "answer": "=1 - a",
+          "note": {
+            "en": "That's the area **between** the two points, not outside."
+          }
+        }
       ]
     },
     {
@@ -313,27 +501,42 @@
           "text": {
             "en": "$F_{m,n}$"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The two $\\chi^2$ parts change places, and so do their degrees of freedom."
+          }
         },
         {
           "text": {
             "en": "$F_{n,m}$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The degrees of freedom swap; $F_{n,m}$ and $F_{m,n}$ are different unless $n = m$."
+          }
         },
         {
           "text": {
             "en": "$\\chi^2_{n+m}$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A ratio of two $\\chi^2$ variables is an $F$, not a $\\chi^2$."
+          }
         },
         {
           "text": {
             "en": "$t_{n+m}$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "$t^2$ is $F_{1,k}$; $1/F$ is not a $t$ variable."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "$F = \\frac{U/n}{V/m}$ with independent $U \\sim \\chi^2_n$, $V \\sim \\chi^2_m$. Then $\\frac{1}{F} = \\frac{V/m}{U/n}$: the same form with numerator and denominator exchanged, so $F_{m,n}$. That's where $f_{1-\\alpha;n,m} = 1/f_{\\alpha;m,n}$ comes from."
+      }
     },
     {
       "type": "true_false",
@@ -341,7 +544,10 @@
         "en": "As the degrees of freedom grow, the $t_n$ distribution approaches $N(0, 1)$."
       },
       "points": 1,
-      "answer": true
+      "answer": true,
+      "explanation": {
+        "en": "In $t_n = Z / \\sqrt{X/n}$, $X/n \\to 1$ as $n$ grows (law of large numbers, since $EX/n = 1$ and $D(X/n) = 2/n \\to 0$), so $t_n \\to Z \\sim N(0, 1)$. That's why the last row of the $t$ table equals $z_\\alpha$."
+      }
     },
     {
       "type": "single_choice",
@@ -354,27 +560,42 @@
           "text": {
             "en": "$\\chi^2_{n-1}$"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Estimating $m$ by $\\bar X$ costs one degree of freedom."
+          }
         },
         {
           "text": {
             "en": "$\\chi^2_n$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "$\\chi^2_n$ would be $\\sum (X_i - m)^2 / \\sigma^2$, with the true mean $m$."
+          }
         },
         {
           "text": {
             "en": "$t_{n-1}$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "$t_{n-1}$ is $\\frac{\\bar X - m}{S / \\sqrt n}$, which uses $S$ but is a different statistic."
+          }
         },
         {
           "text": {
             "en": "$N(0, 1)$"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A sum of squares can't be negative, so it can't be normal."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "For a normal sample, $\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$: one degree of freedom is used up because the deviations are measured from $\\bar X$, not from the true $m$ (they sum to zero)."
+      }
     },
     {
       "type": "group",
@@ -391,6 +612,9 @@
           "answer": "=0",
           "tolerance": {
             "type": "strict"
+          },
+          "explanation": {
+            "en": "The density is symmetric around $0$ (and the mean exists for $n > 1$), so $ET = 0$."
           }
         },
         {
@@ -403,7 +627,24 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.0005
-          }
+          },
+          "explanation": {
+            "en": "$DT = \\frac{{=n}}{{=n} - 2} = {=n/(n-2)#3}$."
+          },
+          "traps": [
+            {
+              "answer": "=1",
+              "note": {
+                "en": "That's the variance of $N(0, 1)$; $t_{{=n}}$ is wider: $\\frac{n}{n-2}$."
+              }
+            },
+            {
+              "answer": "=(n-2)/n",
+              "note": {
+                "en": "Upside down: $\\frac{n}{n-2} > 1$."
+              }
+            }
+          ]
         }
       ],
       "vars": {
@@ -411,6 +652,9 @@
           "from": 3,
           "to": 30
         }
+      },
+      "explanation": {
+        "en": "$t_n$ is symmetric around $0$, and for $n > 2$ its variance is $\\frac{n}{n-2}$, a bit more than $1$ (heavier tails than $N(0,1)$)."
       }
     }
   ]
