@@ -103,7 +103,7 @@
             "columns": 4
           },
           "explanation": {
-            "en": "$P\\{X = 0\\} = {=prod(1 - p)#3}$, $P\\{X = 1\\} = {=p[1]*(1 - p[2])*(1 - p[3]) + (1 - p[1])*p[2]*(1 - p[3]) + (1 - p[1])*(1 - p[2])*p[3]#3}$, $P\\{X = 2\\} = {=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3]#3}$, $P\\{X = 3\\} = {=prod(p)#3}$ (they add up to 1)."
+            "en": "**What's asked:** the distribution law of $X$.\n\n**Steps:** $P\\{X = 0\\} = (1 - p_1)(1 - p_2)(1 - p_3) = {=prod(1 - p)#3}$; $P\\{X = 1\\} = p_1q_2q_3 + q_1p_2q_3 + q_1q_2p_3 = {=p[1]*(1 - p[2])*(1 - p[3]) + (1 - p[1])*p[2]*(1 - p[3]) + (1 - p[1])*(1 - p[2])*p[3]#3}$; $P\\{X = 2\\} = p_1p_2q_3 + p_1q_2p_3 + q_1p_2p_3 = {=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3]#3}$; $P\\{X = 3\\} = p_1p_2p_3 = {=prod(p)#3}$.\n\n**Answer:** the four values above; check that they add up to 1.\n\n**Watch out:** each case of \"exactly one\" has a different probability: add the three cases, don't multiply one by 3."
           }
         },
         {
@@ -118,7 +118,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$P\\{X < 2\\} = P\\{X = 0\\} + P\\{X = 1\\} = {=prod(1 - p) + p[1]*(1 - p[2])*(1 - p[3]) + (1 - p[1])*p[2]*(1 - p[3]) + (1 - p[1])*(1 - p[2])*p[3]#3}$ (strictly less: $X = 2$ isn't included)."
+            "en": "**What's asked:** $F(2) = P\\{X < 2\\}$.\n\n**Formula:** the course's convention is $F(x) = P\\{X < x\\}$ (strictly less).\n\n**Numbers:** $X < 2$ means $X = 0$ or $X = 1$: ${=prod(1 - p)#3} + {=p[1]*(1 - p[2])*(1 - p[3]) + (1 - p[1])*p[2]*(1 - p[3]) + (1 - p[1])*(1 - p[2])*p[3]#3}$.\n\n**Answer:** ${=prod(1 - p) + p[1]*(1 - p[2])*(1 - p[3]) + (1 - p[1])*p[2]*(1 - p[3]) + (1 - p[1])*(1 - p[2])*p[3]#3}$.\n\n**Watch out:** $X = 2$ is not included: $F(2) \\ne P\\{X \\le 2\\}$."
           },
           "traps": [
             {
@@ -141,7 +141,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$X = 2$ or $X = 3$: ${=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3]#3} + {=prod(p)#3} = {=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3] + prod(p)#3}$."
+            "en": "**What's asked:** $P\\{1 < X \\le 3\\}$.\n\n**Numbers:** the values strictly above 1 and at most 3: $X = 2$ or $X = 3$: ${=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3]#3} + {=prod(p)#3}$.\n\n**Answer:** ${=p[1]*p[2]*(1 - p[3]) + p[1]*(1 - p[2])*p[3] + (1 - p[1])*p[2]*p[3] + prod(p)#3}$.\n\n**Watch out:** $1 < X$ excludes $X = 1$."
           },
           "traps": [
             {
@@ -180,7 +180,7 @@
         }
       },
       "explanation": {
-        "en": "List which runners finish: $X = 0$ needs all three to fail, $X = 1$ has three cases (one finishes), $X = 2$ three cases, $X = 3$ all finish. Multiply within a case (independence), add the cases. In the course $F(x) = P\\{X < x\\}$."
+        "en": "**Setting:** three runners finish independently with probabilities ${=p[1]}$, ${=p[2]}$, ${=p[3]}$; $X$ = the number who finish.\n\n**Plan:** list the cases: $X = 0$ all fail; $X = 1$ three cases (one finishes); $X = 2$ three cases; $X = 3$ all finish. Multiply within a case (independence), add the cases. the course's convention is $F(x) = P\\{X < x\\}$ (strictly less)."
       }
     },
     {
@@ -246,7 +246,7 @@
             "columns": 3
           },
           "explanation": {
-            "en": "$P\\{X = 0\\} = {=1 - a} \\cdot {=1 - b} = {=(1 - a)*(1 - b)#3}$, $P\\{X = 1\\} = {=a} \\cdot {=1 - b} + {=1 - a} \\cdot {=b} = {=a*(1 - b) + (1 - a)*b#3}$, $P\\{X = 2\\} = {=a*b#3}$."
+            "en": "**What's asked:** the distribution law of $X$.\n\n**Steps:** $P\\{X = 0\\} = {=1 - a} \\cdot {=1 - b} = {=(1 - a)*(1 - b)#3}$; $P\\{X = 1\\} = {=a} \\cdot {=1 - b} + {=1 - a} \\cdot {=b} = {=a*(1 - b) + (1 - a)*b#3}$; $P\\{X = 2\\} = {=a} \\cdot {=b} = {=a*b#3}$.\n\n**Answer:** the three values above (they add up to 1).\n\n**Watch out:** the coins differ, so the two cases of $X = 1$ have different probabilities."
           }
         },
         {
@@ -261,7 +261,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$X < 1.5$ means $X = 0$ or $X = 1$: $1 - P\\{X = 2\\} = {=1 - a*b#3}$."
+            "en": "**What's asked:** $F(1.5) = P\\{X < 1.5\\}$.\n\n**Numbers:** $X < 1.5$ means $X = 0$ or $X = 1$, i.e. everything except $X = 2$: $1 - {=a*b#3}$.\n\n**Answer:** ${=1 - a*b#3}$.\n\n**Watch out:** $X = 1$ is also below 1.5."
           },
           "traps": [
             {
@@ -290,7 +290,7 @@
         }
       },
       "explanation": {
-        "en": "$X = 0$: both tails; $X = 1$: exactly one head (two cases); $X = 2$: both heads."
+        "en": "**Setting:** two coins with $P(\\text{head}) = {=a}$ and ${=b}$; $X$ = the number of heads.\n\n**Plan:** $X = 0$: both tails; $X = 1$: exactly one head (two cases); $X = 2$: both heads. Multiply within a case, add the cases."
       }
     },
     {
@@ -311,7 +311,7 @@
         }
       },
       "explanation": {
-        "en": "Probabilities add up to 1: $a(1 + 2 + \\dots + {=k}) = a \\cdot \\frac{{=k} \\cdot {=k + 1}}{2} = 1$, so $a = \\frac{2}{{=k*(k + 1)}} = {=2/(k*(k + 1))#3}$."
+        "en": "**What's asked:** the constant $a$ in the distribution $a, 2a, \\dots, {=k}a$.\n\n**Formula:** the probabilities of a distribution add up to 1; $1 + 2 + \\dots + k = \\frac{k(k+1)}{2}$.\n\n**Numbers:** $a \\cdot \\frac{{=k} \\cdot {=k + 1}}{2} = a \\cdot {=k*(k + 1)/2} = 1$.\n\n**Answer:** $a = \\frac{2}{{=k*(k + 1)}} = {=2/(k*(k + 1))#3}$.\n\n**Watch out:** the probabilities grow ($a, 2a, \\dots$), so it's not $\\frac{1}{{=k}}$."
       },
       "traps": [
         {
@@ -340,7 +340,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "The jump at ${=v[2]}$: ${=c[2]} - {=c[1]} = {=c[2] - c[1]}$."
+            "en": "**What's asked:** the jump of $F$ at ${=v[2]}$, i.e. $P\\{X = {=v[2]}\\}$.\n\n**Formula:** jump = value after $-$ value before.\n\n**Numbers:** ${=c[2]} - {=c[1]}$.\n\n**Answer:** ${=c[2] - c[1]}$.\n\n**Watch out:** ${=c[2]}$ is $F$ after the jump ($P\\{X \\le {=v[2]}\\}$), not the jump."
           },
           "traps": [
             {
@@ -363,7 +363,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "The last jump: $1 - {=c[2]} = {=1 - c[2]}$."
+            "en": "**What's asked:** $P\\{X = {=v[3]}\\}$, the last jump.\n\n**Numbers:** $F$ goes from ${=c[2]}$ up to 1: $1 - {=c[2]}$.\n\n**Answer:** ${=1 - c[2]}$.\n\n**Watch out:** after the last value $F = 1$."
           }
         },
         {
@@ -378,7 +378,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$F({=v[3]}) = {=c[2]}$ (the value on $({=v[2]}, {=v[3]}]$) and $F({=v[1]}) = 0$, so ${=c[2]}$."
+            "en": "**What's asked:** $F({=v[3]}) - F({=v[1]})$.\n\n**Formula:** the course's convention is $F(x) = P\\{X < x\\}$ (strictly less). So $F({=v[3]}) = P\\{X < {=v[3]}\\}$ and $F({=v[1]}) = P\\{X < {=v[1]}\\} = 0$.\n\n**Numbers:** $F({=v[3]})$ is the value on $({=v[2]}, {=v[3]}]$: ${=c[2]}$. $F({=v[1]}) = 0$.\n\n**Answer:** ${=c[2]}$.\n\n**Watch out:** neither end includes its own jump: $F({=v[3]})$ doesn't include $X = {=v[3]}$."
           },
           "traps": [
             {
@@ -428,7 +428,7 @@
         }
       },
       "explanation": {
-        "en": "With $F(x) = P\\{X < x\\}$, $F$ jumps **just after** each value: the jump at $x_i$ is $P\\{X = x_i\\}$. Here $P\\{X = {=v[1]}\\} = {=c[1]}$, $P\\{X = {=v[2]}\\} = {=c[2] - c[1]}$, $P\\{X = {=v[3]}\\} = {=1 - c[2]}$."
+        "en": "**Setting:** a distribution function $F$ with the values ${=v[1]}$, ${=v[2]}$, ${=v[3]}$.\n\n**Plan:** the course's convention is $F(x) = P\\{X < x\\}$ (strictly less). So $F$ jumps **just after** each value, and the jump at $x_i$ is $P\\{X = x_i\\}$: $P\\{X = {=v[1]}\\} = {=c[1]}$, $P\\{X = {=v[2]}\\} = {=c[2]} - {=c[1]}$, $P\\{X = {=v[3]}\\} = 1 - {=c[2]}$."
       }
     },
     {
@@ -449,7 +449,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\binom{{=n}}{1} \\cdot {=q/100} \\cdot {=1 - q/100}^{{=n - 1}} = {=dbinom(1, n, q/100)#3}$."
+            "en": "**What's asked:** $P\\{X = 1\\}$.\n\n**Formula:** $P\\{X = 1\\} = \\binom{n}{1}pq^{n-1}$.\n\n**Numbers:** ${=n} \\cdot {=q/100} \\cdot {=1 - q/100}^{{=n - 1}}$.\n\n**Answer:** ${=dbinom(1, n, q/100)#3}$.\n\n**Watch out:** any of the ${=n}$ components can be the defective one: the factor ${=n}$."
           },
           "traps": [
             {
@@ -472,7 +472,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$1 - P\\{X = 0\\} - P\\{X = 1\\} = {=1 - pbinom(1, n, q/100)#3}$."
+            "en": "**What's asked:** $P\\{X \\ge 2\\}$.\n\n**Formula:** complement: $1 - P\\{X = 0\\} - P\\{X = 1\\}$.\n\n**Numbers:** $1 - {=dbinom(0, n, q/100)#4} - {=dbinom(1, n, q/100)#4}$.\n\n**Answer:** ${=1 - pbinom(1, n, q/100)#3}$.\n\n**Watch out:** subtract both $X = 0$ and $X = 1$."
           },
           "traps": [
             {
@@ -501,7 +501,7 @@
         }
       },
       "explanation": {
-        "en": "Independent components with the same defect probability: $X \\sim B({=n}, {=q/100})$."
+        "en": "**Setting:** ${=n}$ components, each defective with probability ${=q/100}$, independently.\n\n**Plan:** $X$ = the number of defective ones, $X \\sim B({=n}, {=q/100})$."
       }
     },
     {
@@ -522,7 +522,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\frac{{=lam}^{{=k}}}{{=k}!}e^{-{=lam}} = {=dpois(k, lam)#3}$."
+            "en": "**What's asked:** $P\\{X = {=k}\\}$ in an hour.\n\n**Formula:** $\\frac{\\lambda^k}{k!}e^{-\\lambda}$.\n\n**Numbers:** $\\frac{{=lam}^{{=k}}}{{=k}!}e^{-{=lam}} = \\frac{{=lam^k}}{{=factorial(k)}} \\cdot {=exp(-lam)#5}$.\n\n**Answer:** ${=dpois(k, lam)#3}$.\n\n**Watch out:** that's one value, not the sum up to ${=k}$."
           },
           "traps": [
             {
@@ -545,7 +545,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$1 - P\\{X = 0\\} - P\\{X = 1\\} = 1 - e^{-{=lam}}(1 + {=lam}) = {=1 - ppois(1, lam)#3}$."
+            "en": "**What's asked:** $P\\{X \\ge 2\\}$ in an hour.\n\n**Formula:** $1 - P\\{X = 0\\} - P\\{X = 1\\} = 1 - e^{-\\lambda}(1 + \\lambda)$.\n\n**Numbers:** $1 - e^{-{=lam}}(1 + {=lam}) = 1 - {=exp(-lam)*(1 + lam)#4}$.\n\n**Answer:** ${=1 - ppois(1, lam)#3}$.\n\n**Watch out:** subtract $X = 1$ too."
           },
           "traps": [
             {
@@ -568,7 +568,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "Half an hour: $\\lambda = {=lam/2}$, so $P\\{X = 0\\} = e^{-{=lam/2}} = {=exp(-lam/2)#3}$."
+            "en": "**What's asked:** $P\\{\\text{none in half an hour}\\}$.\n\n**Formula:** in half an hour $X \\sim P(\\lambda/2)$; $P\\{X = 0\\} = e^{-\\lambda/2}$.\n\n**Numbers:** $\\lambda = {=lam/2}$: $e^{-{=lam/2}}$.\n\n**Answer:** ${=exp(-lam/2)#3}$.\n\n**Watch out:** halve the rate, not the probability."
           },
           "traps": [
             {
@@ -601,7 +601,7 @@
         }
       },
       "explanation": {
-        "en": "$X \\sim P(\\lambda)$ with $P\\{X = k\\} = \\frac{\\lambda^k}{k!}e^{-\\lambda}$, $\\lambda = {=lam}$ per hour. The rate scales with time: half an hour has $\\lambda = {=lam/2}$."
+        "en": "**Setting:** on average ${=lam}$ new accounts per hour, opened independently.\n\n**Plan:** $X \\sim P(\\lambda)$, $P\\{X = k\\} = \\frac{\\lambda^k}{k!}e^{-\\lambda}$ with $\\lambda = {=lam}$ per hour. The rate scales with time: half an hour has $\\lambda = {=lam/2}$."
       }
     },
     {
@@ -622,7 +622,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "All ${=n}$ from the ${=N - M}$ clean ones: $\\frac{\\binom{{=N - M}}{{=n}}}{\\binom{{=N}}{{=n}}} = {=dhyper(0, M, N - M, n)#3}$."
+            "en": "**What's asked:** $P\\{X = 0\\}$: no infected server among the checked.\n\n**Formula:** all ${=n}$ come from the ${=N - M}$ clean ones: $\\frac{\\binom{N - M}{n}}{\\binom{N}{n}}$.\n\n**Numbers:** $\\frac{\\binom{{=N - M}}{{=n}}}{\\binom{{=N}}{{=n}}} = \\frac{{=choose(N - M, n)}}{{=choose(N, n)}}$.\n\n**Answer:** ${=dhyper(0, M, N - M, n)#3}$.\n\n**Watch out:** without replacement it's not $(1 - M/N)^n$."
           },
           "traps": [
             {
@@ -645,7 +645,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$1 - P\\{X = 0\\} - P\\{X = 1\\} = {=1 - phyper(1, M, N - M, n)#3}$."
+            "en": "**What's asked:** $P\\{X \\ge 2\\}$.\n\n**Formula:** $1 - P\\{X = 0\\} - P\\{X = 1\\}$, with $P\\{X = 1\\} = \\frac{\\binom{M}{1}\\binom{N - M}{n - 1}}{\\binom{N}{n}}$.\n\n**Numbers:** $1 - {=dhyper(0, M, N - M, n)#4} - {=dhyper(1, M, N - M, n)#4}$.\n\n**Answer:** ${=1 - phyper(1, M, N - M, n)#3}$.\n\n**Watch out:** use the hypergeometric distribution, not the binomial."
           },
           "traps": [
             {
@@ -681,7 +681,7 @@
         }
       },
       "explanation": {
-        "en": "Without replacement from a finite batch: hypergeometric, $P\\{X = k\\} = \\frac{\\binom{M}{k}\\binom{N - M}{n - k}}{\\binom{N}{n}}$ with $N = {=N}$, $M = {=M}$, $n = {=n}$."
+        "en": "**Setting:** ${=n}$ of ${=N}$ servers are checked (without replacement); ${=M}$ of the ${=N}$ are infected; $X$ = infected among the checked.\n\n**Plan:** hypergeometric: $P\\{X = k\\} = \\frac{\\binom{M}{k}\\binom{N - M}{n - k}}{\\binom{N}{n}}$."
       }
     },
     {
@@ -705,7 +705,7 @@
         }
       },
       "explanation": {
-        "en": "$X = 2$: pass the first two lights, then stop at the third: ${=p}^2(1 - {=p}) = {=p^2*(1 - p)#3}$."
+        "en": "**What's asked:** $P\\{X = 2\\}$: the car passes exactly two lights before its first stop.\n\n**Idea:** $X = 2$ means: pass light 1, pass light 2, stop at light 3. Light 4 doesn't matter any more.\n\n**Numbers:** ${=p} \\cdot {=p} \\cdot (1 - {=p})$.\n\n**Answer:** ${=p^2*(1 - p)#3}$.\n\n**Watch out:** the order is fixed (the first stop is at light 3), so there's no binomial coefficient."
       },
       "traps": [
         {
@@ -768,7 +768,7 @@
         }
       ],
       "explanation": {
-        "en": "$F(x) = P\\{X < x\\}$ is constant between the values and jumps by $p_i$ just after each value $x_i$; at $x_i$ itself it still has the old value, so it is continuous from the left."
+        "en": "**What's asked:** the shape of $F$ for a discrete random variable.\n\n**Formula:** the course's convention is $F(x) = P\\{X < x\\}$ (strictly less).\n\n**Steps:** between two values $F$ is constant; just after a value $x_i$ it jumps by $p_i$; at $x_i$ itself it still has the old value (the strict $<$ leaves $x_i$ out), so $F$ is continuous from the left.\n\n**Answer:** a step function, continuous from the left.\n\n**Watch out:** right-continuous belongs to the other convention, $F(x) = P\\{X \\le x\\}$."
       }
     }
   ],

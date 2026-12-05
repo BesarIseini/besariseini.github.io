@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol3-2006",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 3 (statistics), 2006 · Group 2"
+  },
+  "description": {
+    "en": "A third ВиС colloquium from 2006 (photo): grouped statistics, the Kolmogorov test, two-sample tests from summaries, χ² independence. Task 5 (regression) is left out: its sums are illegible in the photo."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (20) Lifetimes of 40 products: 65 37 53 64 58 57 44 45 39 52 / 40 45 46 51 46 48 55 69 54 53 / 51 51 39 25 51 53 52 44 51 40 / 33 58 50 46 45 56 38 56 60 51. Compute the mean, variance and standard deviation of the sample, grouping the data into 7 intervals."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "mean"
+          },
+          "answer": 49.275,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.6
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "variance"
+          },
+          "answer": 78.4609,
+          "tolerance": {
+            "type": "absolute",
+            "value": 4
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "standard deviation"
+          },
+          "answer": 8.8578,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.3
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Range 25–69: 7 intervals of width 7 from 25: counts 1, 3, 9, 13, 10, 3, 1 with midpoints 28.5, …, 70.5."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Grouped: $\\bar x \\approx 49.68$, $s^2 \\approx 76.6$, $s \\approx 8.75$. Ungrouped (exact): $\\bar x = 49.275$, $s^2 = 78.46$, $s = 8.86$. Both are accepted."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Intervals and counts"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Mean"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Variance and sd"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** grouped descriptive statistics.\n\n**Answer:** ≈ 49.5, ≈ 77, ≈ 8.8.\n\n**Watch out:** the result depends a little on the chosen intervals."
+      },
+      "r": {
+        "starter": "x <- c(65, 37, 53, 64, 58, 57, 44, 45, 39, 52, 40, 45, 46, 51, 46, 48, 55, 69, 54, 53, 51, 51, 39, 25, 51, 53, 52, 44, 51, 40, 33, 58, 50, 46, 45, 56, 38, 56, 60, 51)\nmean(x); var(x); sd(x)\ntable(cut(x, breaks = seq(25, 74, by = 7), right = FALSE))\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (20) Kolmogorov test, $\\alpha = 0.01$: do the data fit the exponential distribution $\\mathcal E(\\frac13)$? Intervals [0, 1): 6, [1, 2): 8, [2, 3): 10, [3, 4): 11, [4, 5): 7, [5, 6): 8."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$D_n =$"
+          },
+          "answer": 0.2066,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$\\sqrt n D_n =$"
+          },
+          "answer": 1.4608,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.03
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$F(x) = 1 - e^{-x/3}$; compare with the empirical $F_n$ at the right ends 1, …, 6 ($n = 50$)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$D_n = \\max|F_n - F| = 0.2066$ (at $x = 2$); $\\sqrt{50}D_n = 1.461 < \\lambda_{0.01} = 1.63$: not rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Theoretical $F$"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "$D_n$"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the Kolmogorov test.\n\n**Answer:** $D_n = 0.207$: not rejected.\n\n**Watch out:** $\\mathcal E(\\frac13)$ has rate $\\frac13$ (mean 3)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (20) 13 pupils of one school have mean height 112 cm (sd 8); 17 of another have mean 107 cm (sd 10). Is there a significant difference at $\\alpha = 0.05$? (Test the variances first.)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$F_0 =$"
+          },
+          "answer": 1.5625,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$t_0 =$"
+          },
+          "answer": 1.4757,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$F_0 = \\frac{100}{64} = 1.5625 < F_{0.025}(16, 12) = 3.15$: equal variances."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$t_0 = 1.476 < t_{0.025}(28) = 2.048$: no significant difference."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$F$ test"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "$t$ test"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** two-sample tests from summaries.\n\n**Answer:** $t_0 = 1.48$: not significant."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (20) 100 pupils by interest in statistics (great, interested, indifferent, uninterested) and aptitude (good: 15 12 10 5; medium: 10 10 5 5; weak: 5 10 8 5). Test independence at $\\alpha = 0.02$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 3.6253,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Expected counts $\\frac{R_iC_j}{100}$ with rows 42, 30, 28 and columns 30, 32, 23, 15; $\\chi^2_0 = 3.625 < \\chi^2_{0.02}(6) = 15.03$: independent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Expected counts"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Statistic and conclusion"
+          },
+          "points": 12
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² test of independence.\n\n**Answer:** 3.63: not rejected."
+      }
+    }
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2025-06-g1",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam (Mathematics 3), June 2025 · Group 1"
+  },
+  "description": {
+    "en": "The June 2025 Mathematics 3 exam with the official solutions: total probability, the CLT, a random vector with correlation, an interval and a two-sample test (on paper and in R), and a χ² independence test."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (8) A system makes 3 independent checks of a user's activity per day; each detects unusual behaviour with probability 0.3. With exactly 2 detections the user is blocked with probability 0.5, with 3 detections with probability 0.8; otherwise not.\n\n**(a)** (6) Find the probability that the user is blocked. **(b)** (2) The user was not blocked; find the probability of exactly 2 detections."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.1161,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.1069,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.189,
+              "note": {
+                "en": "That's the prior $P\\{X = 2\\}$; condition on \"not blocked\"."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X \\sim B(3, 0.3)$: $P\\{X = 2\\} = 0.1890$, $P\\{X = 3\\} = 0.0270$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)=0.1890\\cdot0.5+0.0270\\cdot0.8=0.1161,\\qquad P(X=2\\mid\\bar A)=\\frac{0.1890\\cdot0.5}{1-0.1161}\\approx0.1069"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses (binomial)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) Total probability"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Bayes with the complement"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a total probability and a Bayes probability given the complement.\n\n**Answer:** (a) $0.1161$; (b) $0.1069$.\n\n**Watch out:** (b) uses $P(\\bar A \\mid X = 2) = 0.5$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (6) Filling a truck tank at a petrol station is exponential with mean 3 minutes, independently. Find the probability that the average over 64 trucks exceeds 3.2 minutes."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.2969,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = 3$, $DX = 9$; $\\bar X \\approx N(3, \\frac{9}{64})$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\approx1-\\Phi\\Big(\\frac{3.2-3}{3/8}\\Big)=1-\\Phi(0.5333)\\approx0.2969"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Distribution and moments"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "CLT"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Result"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a CLT probability for a mean of exponential times.\n\n**Answer:** $0.2969$.\n\n**Watch out:** for the exponential, the standard deviation equals the mean."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (13) A candidate has three interviews in a row, each successful with probability $1/3$, independently. $X$ = number of successes in the first two, $Y$ = total number of successes in all three.\n\n**(a)** (8) Find the law of $(X, Y)$. **(b)** (2) The marginal of $X$. **(c)** (1) Are they independent? **(d)** (2) The correlation coefficient."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 1, Y = 1\\} =$"
+          },
+          "answer": 0.2963,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{X = 1\\} =$"
+          },
+          "answer": 0.4444,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $r =$"
+          },
+          "answer": 0.8165,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "8 outcomes 000, …, 111 (1 = success):"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>8/27</td><td>0</td><td>0</td></tr><tr><th>1</th><td>4/27</td><td>8/27</td><td>0</td></tr><tr><th>2</th><td>0</td><td>4/27</td><td>2/27</td></tr><tr><th>3</th><td>0</td><td>0</td><td>1/27</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = 2/3$, $EY = 1$, $DX = 4/9$, $DY = 2/3$, cov $= 4/9$, so $r = \\frac{\\mathrm{cov}}{\\sqrt{DX\\,DY}} \\approx 0.8165$; dependent (a zero cell)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a joint law from three Bernoulli trials and the correlation.\n\n**Idea:** $Y$ = X + the third trial.\n\n**Answer:** $r \\approx 0.8165$ (= $\\sqrt{2/3}$).\n\n**Watch out:** $r = \\pm\\sqrt{2/3}$ whatever $p$ is: the shared part is 2 of 3 trials."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (20) A lab tests a new protein-meal recipe. Protein (g) in 10 meals of the current recipe and 15 of the new one (data in the R panel); both normal with equal variances.\n\n**(a)** (6 + 3 in R) Find a 99% confidence interval for the new recipe's mean and explain what it means.\n\n**(b)** (7 + 4 in R) At level 5%, test whether the new recipe's mean is greater than the current one's. State the hypotheses, why the statistic is used, and the conclusion."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) lower bound"
+          },
+          "answer": 22.3861,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) upper bound"
+          },
+          "answer": 25.7473,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $t_0$ (new − old) ="
+          },
+          "answer": 3.6756,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": -3.6756,
+              "note": {
+                "en": "That's old − new (as in the official solution, which then uses the left tail); here the label asks for new − old."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $\\bar y = 24.067$, $s_y = 2.187$, $m = 15$ small, σ unknown: $\\bar y \\pm t_{0.005,14}\\frac{s_y}{\\sqrt{15}} = (22.39,\\ 25.75)$. In 99% of repeated samples such an interval would contain the true mean."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $H_0: \\mu_N = \\mu_T$, $H_a: \\mu_N > \\mu_T$; small samples, equal variances: pooled $t$ with 23 degrees of freedom. $s_p = 2.444$, $t_0 = 3.676 > t_{0.05,23} = 1.714$: rejected — the new recipe has more protein."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "t.test(new, conf.level = 0.99)$conf.int\nt.test(new, old, alternative = \"greater\", var.equal = TRUE)"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) paper"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(a) R"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) paper"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "(b) R"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a $t$-interval and a pooled two-sample $t$-test, on paper and in R.\n\n**Answer:** $(22.39, 25.75)$; $t_0 \\approx 3.68$: greater.\n\n**Watch out:** the alternative is one-sided: alternative = \"greater\" with new first."
+      },
+      "r": {
+        "starter": "old <- c(21, 20, 15, 19, 24, 25, 21, 19, 19, 21)\nnew <- c(22, 26, 28, 22, 22, 25, 21, 24, 24, 23, 27, 27, 23, 25, 22)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (6 + 4 in R) 270 people: training frequency (0–1, 2–3, 4+ per week) vs duration (< 30, 30–60, > 60 min): 0–1: 28, 22, 10; 2–3: 18, 60, 12; 4+: 14, 46, 60. At level 5%, are the two answers dependent?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 60.4725,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "degrees of freedom"
+          },
+          "answer": 4.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\chi^2_0=n\\Big(\\sum\\frac{n_{ij}^2}{n_{i\\cdot}n_{\\cdot j}}-1\\Big)\\approx60.473,\\quad \\chi^2_{0.05,4}=9.49"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ (independence) is rejected: they are dependent."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "t <- matrix(c(28, 22, 10, 18, 60, 12, 14, 46, 60), nrow = 3, byrow = TRUE)\nchisq.test(t)"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Decision"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "R"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² test of independence in a 3 × 3 table.\n\n**Answer:** $\\chi^2_0 \\approx 60.47$: dependent."
+      }
+    }
+  ]
+}

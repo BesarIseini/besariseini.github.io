@@ -1,0 +1,648 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2023-08-g2",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 21.08.2023 · Group II"
+  },
+  "description": {
+    "en": "The exam of 21.08.2023 (ВиС) with the official solutions: definitions, Bayes after a transfer, a random vector, the normal approximation, normal densities, a $z$-test, an MLE, a χ² fit and regression."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1** (4) The classical definition: $\\Omega = \\{E_1, \\dots, E_n\\}$ with equally likely elementary events and $A$ containing $k$ of them. Then $P(A) =$ …"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the classical definition.\n\n**Answer:** $P(A) = k/n$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\frac kn$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Favourable over all."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\frac nk$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Upside down."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\frac 1n$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's one elementary event."
+          }
+        },
+        {
+          "text": {
+            "en": "$k$"
+          },
+          "correct": false,
+          "why": {
+            "en": "A count, not a probability."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**2a** (1) $A$ and $B$ are independent, $P(A) = 0.7$, $P(B) = 0.3$. Find $P(B \\mid A)$."
+      },
+      "points": 1,
+      "answer": 0.3,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** $P(B \\mid A)$ for independent events.\n\n**Formula:** $P(B \\mid A) = P(B)$\n\n**Answer:** $0.3$."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**2b** (1) $A$ and $B$ are independent, $P(A) = 0.7$, $P(B) = 0.3$. Find $P(\\bar AB)$."
+      },
+      "points": 1,
+      "answer": 0.09,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** $P(\\bar AB)$ for independent events.\n\n**Formula:** products of the probabilities (complements stay independent)\n\n**Answer:** $0.09$."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**2c** (1) $A$ and $B$ are independent, $P(A) = 0.7$, $P(B) = 0.3$. Find $P(A \\cup B)$."
+      },
+      "points": 1,
+      "answer": 0.79,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** $P(A \\cup B)$ for independent events.\n\n**Formula:** $P(A) + P(B) - P(A)P(B)$\n\n**Answer:** $0.79$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (9+3) Box 1 has 3 white, 2 red and 5 green balls; box 2 has 3 white, 2 red and 4 green. One ball is moved from box 1 to box 2, then 3 balls are drawn from box 2. They have three different colours. What is the probability that the moved ball was **(a)** white, **(b)** not white?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.3019,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.6981,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_w, H_r, H_g$: the moved colour, $P = 3/10, 1/5, 1/2$. Box 2 then has 10 balls; three different colours: (whites)(reds)(greens)$/\\binom{10}{3}$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A\\mid H_w)=4/15,\\ P(A\\mid H_r)=3/10,\\ P(A\\mid H_g)=1/4,\\quad P(A)=53/200"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Bayes: $16/53 \\approx 0.3019$; (b) $1 - 16/53 \\approx 0.6981$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Conditional probabilities"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Bayes"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) complement"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Bayes after a transfer between boxes.\n\n**Idea:** the moved colour changes box 2's composition; then a hypergeometric draw.\n\n**Answer:** (a) $0.3019$; (b) $0.6981$.\n\n**Watch out:** box 2 has 10 balls after the transfer."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (9+3+4) A box has 4 white and 6 black balls; 3 are drawn without replacement. $X$ = white, $Y$ = black among them.\n\n**(a)** Find the law of $(X, Y)$. **(b)** $P\\{X \\ge Y\\} . **(c)** $E(XY)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 1, Y = 2\\} =$"
+          },
+          "answer": 0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{X \\ge Y\\} =$"
+          },
+          "answer": 0.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $E(XY) =$"
+          },
+          "answer": 1.6,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$Y = 3 - X$ and $X$ is hypergeometric: $P\\{X = x, Y = 3 - x\\} = \\frac{\\binom{4}{x}\\binom{6}{3-x}}{\\binom{10}{3}}$: $x = 0$: $1/6$, $x = 1$: $1/2$, $x = 2$: $3/10$, $x = 3$: $1/30$; all other cells are 0."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $1/3$. (c) $E(XY) = \\sum x(3 - x)P = 8/5$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The law"
+          },
+          "points": 9
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a degenerate random vector $(X, 3 - X)$.\n\n**Answer:** (b) $1/3$; (c) $E(XY) = 8/5$.\n\n**Watch out:** $X + Y = 3$ always: only the anti-diagonal is non-zero."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**5** (7) A beggar gets a coin from each passer-by with probability 0.05, independently. 3600 people pass. Find the probability that he collects at least 150 coins."
+      },
+      "points": 7,
+      "answer": 0.9891,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.002
+      },
+      "explanation": {
+        "en": "**What's asked:** a normal approximation of a binomial tail.\n\n**Formula:** $S \\approx N(np, npq)$.\n\n**Numbers:** $np = 180$, $\\sqrt{npq} = 13.08$, $z = -2.29$.\n\n**Answer:** $1 - \\Phi(-2.29) \\approx 0.9891$.\n\n**Watch out:** \"at least\" is the upper tail."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6** (4+4) A graph shows two normal densities: $X_1$ centred at 0 with peak height 0.2, $X_2$ centred at 5 with peak height 0.4. **(a)** Write the two densities. **(b)** $\\bar Y$ is the mean of 30 i.i.d. copies of $X_1$ and $\\bar Z$ of 30 copies of $X_2$. Compare $E\\bar Y$ with $E\\bar Z$ and $D\\bar Y$ with $D\\bar Z$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\sigma_1 =$"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) $\\sigma_2 =$"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $D\\bar Y =$"
+          },
+          "answer": 0.1333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The peak of $N(\\mu, \\sigma^2)$ is $\\frac{1}{\\sigma\\sqrt{2\\pi}}$: 0.4 means $\\sigma = 1$, 0.2 means $\\sigma = 2$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "p(x_1)=\\frac{1}{2\\sqrt{2\\pi}}e^{-\\frac{(x-0)^2}{2\\cdot4}},\\quad p(x_2)=\\frac{1}{1\\sqrt{2\\pi}}e^{-\\frac{(x-5)^2}{2\\cdot1}}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $E\\bar Y = 0 < E\\bar Z = 5$; $D\\bar Y = \\frac{4}{30} > D\\bar Z = \\frac{1}{30}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Parameters from the graph"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Comparisons"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** reading normal parameters from a graph, and moments of means.\n\n**Formula:** peak $= \\frac{1}{\\sigma\\sqrt{2\\pi}}$; $E\\bar X = \\mu$, $D\\bar X = \\sigma^2/n$.\n\n**Answer:** $\\sigma_1 = 2$, $\\sigma_2 = 1$; $E\\bar Y < E\\bar Z$, $D\\bar Y > D\\bar Z$.\n\n**Watch out:** a lower peak means a larger $\\sigma$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**7** (10) A machine makes metal plates with expected thickness 1.13 mm; there are signs that the plates got thicker. Sample: 1.16, 1.15, 1.14, 1.13, 1.13, 1.14, 1.17, 1.15. The thickness is normal with variance $\\sigma^2 = 0.0016$. At level 0.05, check the signs."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\bar x =$"
+          },
+          "answer": 1.1462,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 1.149,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\mu = 1.13$, $H_a: \\mu > 1.13$; known variance 0.0016, so $\\sigma = 0.04$ (the paper writes \"σ = 0.0016\", the solution uses 0.04)."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "z_0=\\frac{1.14625-1.13}{0.04}\\sqrt8\\approx1.149,\\quad z_{0.05}\\approx1.645"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is not rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Critical value and decision"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a right-sided $z$-test with known variance.\n\n**Answer:** $z_0 \\approx 1.15$: not rejected.\n\n**Watch out:** 0.0016 is the variance: $\\sigma = 0.04$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**8** (4) Fisher's $F$ with $n_1$ and $n_2$ degrees of freedom is the distribution of $F =$ …, where $X \\sim \\chi^2_{n_1}$ and $Y \\sim \\chi^2_{n_2}$ are independent."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the definition of the $F$ distribution.\n\n**Answer:** $F = \\frac{X/n_1}{Y/n_2}$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\frac{X/n_1}{Y/n_2}$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The definition."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\frac XY$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Each must be divided by its degrees of freedom."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\frac{X}{\\sqrt{Y/n_2}}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the shape of $t$."
+          }
+        },
+        {
+          "text": {
+            "en": "$X + Y$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $\\chi^2_{n_1+n_2}$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9** (3+5) **(a)** The number of calls to the FINKI dean's office in one hour averages 5. What is its distribution? **(b)** Derive the maximum likelihood estimator of its parameter."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b) for the sample 3, 5, 4, 6: $\\hat\\lambda =$"
+          },
+          "answer": 4.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Poisson $P(5)$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\ln L=-n\\lambda+\\ln\\lambda\\sum x_i-\\ln\\prod x_i!,\\quad -n+\\frac{\\sum x_i}{\\lambda}=0\\ \\Rightarrow\\ \\hat\\lambda=\\bar X"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Likelihood, derivative, estimator"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the Poisson model and its MLE.\n\n**Answer:** Poisson; $\\hat\\lambda = \\bar X$ (4.5 for the sample in the box)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**10** (12) Among vaccinated people under 50: 40% no flu, 22% mild, 38% severe. Among 60 vaccinated people over 50: 20, 10 and 30. At level 0.05, test whether the distribution is the same."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 3.7161,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Expected: 24, 13.2, 22.8."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0\\approx3.7161<\\chi^2_{0.05,2}=5.99"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is not rejected: the same distribution."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Expected counts"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Critical domain and decision"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² goodness-of-fit test with given probabilities.\n\n**Answer:** $\\chi^2_0 \\approx 3.716 < 5.99$: same distribution."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**11** (6) Measurements of $X$ and $Y$: $n = 15$, $\\bar x = 10.8$, $\\bar y = 122.7$, $SS_x = 70.6$, $SS_y = 98.5$, $SS_{xy} = 68.3$. Estimate the regression line."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "slope $\\beta =$"
+          },
+          "answer": 0.9674,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "intercept $\\alpha =$"
+          },
+          "answer": 112.2518,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\beta=\\frac{SS_{xy}}{SS_x}\\approx0.9674,\\quad \\alpha=\\bar y-\\beta\\bar x\\approx112.252,\\quad y=112.252+0.967x"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$\\beta$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "$\\alpha$ and the line"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a regression line from summary statistics.\n\n**Answer:** $y \\approx 112.252 +0.967x$.\n\n**Watch out:** $SS_y$ isn't needed for the line."
+      }
+    }
+  ]
+}

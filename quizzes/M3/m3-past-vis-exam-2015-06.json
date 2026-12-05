@@ -1,0 +1,545 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-2015-06",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 08.06.2015 (groups I and II)"
+  },
+  "description": {
+    "en": "The ВиС exam of 08.06.2015 (photos, both groups): a diagnostic test, joint laws by counting, fuel and the CLT, a negative binomial estimate and test. Task 5 repeats the 2013 second colloquium and is left out here."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (20) A blood test for diabetes gives a false negative with probability 12% and a false positive with probability 15%; 8% of the tested people have diabetes. **(a)** The probability of a negative result. **(b)** The probability that a person with a negative result has diabetes."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.7916,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.0121,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $0.08 \\cdot 0.12 + 0.92 \\cdot 0.85 = 0.7916$. (b) $\\frac{0.0096}{0.7916} \\approx 0.0121$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** total probability and Bayes."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (20) A ball is drawn from 13 balls numbered 1–13. $X = 1$ if the number is even, 0 if odd; $Y$ = the remainder modulo 3. **(a)** The joint law (and $F$). **(b)** The marginals. **(c)** Independence."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 0, Y = 1\\} =$"
+          },
+          "answer": 0.2308,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 1\\} =$"
+          },
+          "answer": 0.4615,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y = 1\\} =$"
+          },
+          "answer": 0.3846,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Odd: remainders 0 (3, 9), 1 (1, 7, 13), 2 (5, 11); even: 0 (6, 12), 1 (4, 10), 2 (2, 8)."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th></tr><tr><th>0</th><td>2/13</td><td>2/13</td></tr><tr><th>1</th><td>3/13</td><td>2/13</td></tr><tr><th>2</th><td>2/13</td><td>2/13</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $P\\{X = 0, Y = 1\\} = \\frac3{13} \\ne \\frac7{13}\\cdot\\frac5{13}$: dependent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a joint law by counting."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (20) Fuel per lap of a city bus is exponential with mean 5 l. **(a)** 50 laps a day: the least amount of fuel that suffices with probability at least 0.985. **(b)** With 50 l in the tank, the most laps that can be driven with probability at least 0.985."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 326.7243,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 5.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 4.0,
+              "note": {
+                "en": "That's the exact answer with the gamma law; the course's CLT method gives 5."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $S_{50} \\approx N(250, 50 \\cdot 25)$: $250 + z_{0.985}\\cdot5\\sqrt{50} = 250 + 2.17 \\cdot 35.36 \\approx 326.7$ l."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $\\frac{50 - 5n}{5\\sqrt n} \\ge 2.17$: $n = 5$ gives 2.24, $n = 6$ gives 1.63: 5 laps. (Exactly, with the gamma law, only 4 laps reach 0.985.)"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the CLT both ways.\n\n**Answer:** 326.7 l; 5 laps."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (20) A product is tested until it passes twice; it passes each test with probability $p$. Production is successful if the mean number of tests is below 5. For 30 products the mean number of tests was 6.5 with sd 1. **(a)** Estimate $p$. **(b)** At 0.05, can production be called successful?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\hat p =$"
+          },
+          "answer": 0.3077,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $z_0 =$"
+          },
+          "answer": 8.2158,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Tests until the 2nd success: $NB(2, p)$ with mean $\\frac2p$: $\\hat p = \\frac2{6.5} \\approx 0.3077$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $H_0: \\mu = 5$, $H_a: \\mu < 5$; $z_0 = \\frac{6.5 - 5}{1/\\sqrt{30}} \\approx 8.22$, not below $-1.645$: no — not successful."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a negative binomial estimate and a left-sided test."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**1 (group II)** (20) The same test: **(a)** the probability of a **positive** result; **(b)** the probability that a person with a positive result has diabetes."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.2084,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.3378,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$0.08 \\cdot 0.88 + 0.92 \\cdot 0.15 = 0.2084$; $\\frac{0.0704}{0.2084} \\approx 0.3378$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Bayes with a positive result."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2 (group II)** (20) Pero draws one of 7 balls numbered 3–9: a multiple of 3 gives 1 point, a multiple of 4 gives 2, otherwise 3. $X$ = points, $Y = 0$ for an even number, 1 for odd. Joint law, marginals, independence."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 1, Y = 1\\} =$"
+          },
+          "answer": 0.2857,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 3\\} =$"
+          },
+          "answer": 0.2857,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>1</th><th>2</th><th>3</th></tr><tr><th>0</th><td>1/7</td><td>2/7</td><td>0</td></tr><tr><th>1</th><td>2/7</td><td>0</td><td>2/7</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X = 3, Y = 0\\} = 0 \\ne P\\{X = 3\\}P\\{Y = 0\\}$: dependent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Law"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Marginals"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Independence"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a joint law by counting."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3 (group II)** (20) Mean 8 l per lap, 60 laps, probability 0.937: **(a)** the fuel needed; **(b)** the most laps on 60 l."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 574.8148,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 4.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $480 + 1.53 \\cdot 8\\sqrt{60} \\approx 574.8$ l. (b) $\\frac{60 - 8n}{8\\sqrt n} \\ge 1.53$: $n = 4$ (1.75) yes, $n = 5$ (1.12) no."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the CLT both ways."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4 (group II)** (20) A control test is repeated until it **twice fails** to give a positive grade; a positive grade has probability $p$. The control is successful if the mean number of tests is below 6. 35 products: mean 6, sd 1. Estimate $p$ and test at 0.05."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat p =$"
+          },
+          "answer": 0.6667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.3333,
+              "note": {
+                "en": "That's the probability of the counted event (no positive grade), $1 - p$."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Tests until the 2nd non-positive grade: $NB(2, 1 - p)$ with mean $\\frac2{1 - p} = 6$ ⇒ $1 - \\hat p = \\frac13$, $\\hat p = \\frac23$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$z_0 = \\frac{6 - 6}{1/\\sqrt{35}} = 0$: not rejected — the control isn't shown successful."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Estimate"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Test"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the same scheme counting the other event.\n\n**Watch out:** the waiting is for non-positive grades, which have probability $1 - p$."
+      }
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol2-2014-12",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 2, 29.12.2014 · Group II"
+  },
+  "description": {
+    "en": "The second ВиС colloquium of 29.12.2014, group II (photo): bags of coins and the CLT, parking machines (Poisson MLE and a two-sample test), a uniform χ² test."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (25) A bank accepts bags of coins and pays clients 100 denars per bag without counting. A bag holds 101 denars in 25% of cases, 100 in 60% and 99 in 15%. How many bags must the bank collect for its profit to be positive with probability 0.95?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$n \\ge$"
+          },
+          "answer": 106.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Profit per bag $G \\in \\{1, 0, -1\\}$ with $0.25, 0.6, 0.15$: $EG = 0.1$, $DG = 0.4 - 0.01 = 0.39$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{S_n>0\\}\\approx\\Phi\\Big(\\frac{0.1n}{\\sqrt{0.39n}}\\Big)\\ge0.95\\iff\\sqrt n\\ge\\frac{1.645\\sqrt{0.39}}{0.1}=10.27\\iff n\\ge105.5"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "So 106 bags."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Mean and variance of the profit"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "CLT inequality"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Rounding up"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a minimal $n$ by the CLT.\n\n**Answer:** 106."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (10+15+25) Parking machines in City Mall each serve on average $k$ drivers an hour (Poisson), independently. **(a)** With three machines, estimate the total number of drivers per hour. **(b)** Drivers per hour at the first machine: 24 26 23 28 19 10 25 21 23 26 33 24. Find the MLE of the mean and the probability that next hour 20 drivers use the machine. **(c)** New software on machine 1: $\\bar x = 26$, $s_x^2 = 14$, $n = 17$; old system on machine 2: $\\bar y = 21$, $s_y^2 = 11$, $m = 25$. Does the new software speed up payment? ($\\alpha = 0.05$)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b) $\\hat k =$"
+          },
+          "answer": 23.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 20\\} \\approx$"
+          },
+          "answer": 0.0675,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $t_0 =$"
+          },
+          "answer": 4.5537,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) The total is $P(3k)$: about $3k$ drivers an hour."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $\\hat k = \\bar x = 23.5$; $P\\{X = 20\\} = e^{-23.5}\\frac{23.5^{20}}{20!} \\approx 0.0675$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $H_0: \\mu_1 = \\mu_2$, $H_a: \\mu_1 > \\mu_2$; pooled $t_0 = 4.55$ > $t_{0.05}(40) = 1.684$: rejected — yes, recommend the software."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(The photo shows $m$ corrected by hand to 25; with $m = 21$ the conclusion is the same.)"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 15
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 25
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Poisson MLE and a two-sample test.\n\n**Answer:** 23.5, 0.0675; $t_0 = 4.55$: faster."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (25) 600 pupils chose their secondary school: Economics 50, Music 60, PTT and railway 70, Medical 60, Art 45, Science-maths gymnasium 75, Electro 60, Law 80, Language gymnasium 50, Chemistry 50. Test at 5% that every answer is equally likely."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 20.8333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Expected 60 each (10 schools)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = \\frac{1250}{60} = 20.83 > \\chi^2_{0.05}(9) = 16.92$: rejected — the choices aren't equally likely."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Expected counts"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 7
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a uniform goodness-of-fit test.\n\n**Answer:** 20.83: rejected."
+      }
+    }
+  ]
+}

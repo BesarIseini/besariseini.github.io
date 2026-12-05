@@ -1,0 +1,467 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2025-02-g2",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 03.02.2025 · Group 2"
+  },
+  "description": {
+    "en": "The exam of 03.02.2025 (ВиС) with the official solutions: total probability with Poisson arrivals, a random vector, the CLT, a parametric and a non-parametric test (on paper and in R) and an MLE."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**Total probability** An emergency centre receives Poisson $P(4)$ patients per hour. With at most 3 patients no alarm is declared; with 4 or 5, an alarm is declared if at least 3 of them are critical; with at least 6, an alarm is declared anyway. Each patient is in a critical state with probability 0.1, independently.\n\n**(a)** Find the probability of an alarm. **(b)** An alarm was declared; find the probability that 5 patients arrived."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.2169,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.0062,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X \\sim P(4)$; hypotheses $X \\le 3$, $X = 4$, $X = 5$, $X \\ge 6$ with probabilities $0.4335, 0.1954, 0.1563, 0.2149$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Given $X = n$, the number of critical patients is $B(n, 0.1)$: $P(A \\mid X = 4) = 0.0037$, $P(A \\mid X = 5) = 0.0086$, $P(A \\mid X \\ge 6) = 1$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)\\approx0.2169,\\qquad P(X=5\\mid A)=\\frac{0.1563\\cdot0.0086}{0.2169}\\approx0.0062"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(The official solution writes $1 - (P\\{X \\le 2\\} + \\dots)$ for the last hypothesis but uses the right value.)"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses from the Poisson law"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Binomial conditional probabilities"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) Total probability"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Bayes"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** an alarm probability with a Poisson number of arrivals, and Bayes.\n\n**Answer:** (a) $0.2169$; (b) $0.0062$.\n\n**Watch out:** the last hypothesis is $X \\ge 6$ (complement)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Random vector** An emergency centre has 5 doctors, 2 more experienced and 3 less; two examine a patient. The patient gets the right therapy with probability 0.90 if both are more experienced, 0.75 if neither, 0.85 if one is. $X$ = number of experienced ones chosen, $Y$ = indicator of the right therapy.\n\n**(a)** Find the law of $(X, Y)$. **(b)** The marginal of $Y$. **(c)** Are $X$, $Y$ independent? **(d)** $\\mathrm{cov}(X, Y)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 1, Y = 1\\} =$"
+          },
+          "answer": 0.51,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{Y = 1\\} =$"
+          },
+          "answer": 0.825,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) cov ="
+          },
+          "answer": 0.03,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X = 0, 1, 2\\} = \\frac{3}{10}, \\frac{6}{10}, \\frac{1}{10}$ (hypergeometric); $P\\{X = i, Y = j\\} = P\\{X = i\\}P\\{Y = j \\mid X = i\\}$."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>0.075</td><td>0.090</td><td>0.010</td></tr><tr><th>1</th><td>0.225</td><td>0.510</td><td>0.090</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $P\\{X = 0, Y = 0\\} \\ne P\\{X = 0\\}P\\{Y = 0\\}$: dependent. (d) $EX = 0.8$, $EY = 0.825$, $E(XY) = 0.690$, cov $= 0.030$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a joint law with a conditional indicator, and the covariance.\n\n**Answer:** $P\\{Y = 1\\} = 0.825$; cov $= 0.030$.\n\n**Watch out:** $E(XY) = \\sum_i i\\,P\\{X = i, Y = 1\\}$ since $Y$ is 0 or 1."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**CLT** A program generates 200 numbers, each −1, −2 or −3 with equal probability, independently. Find the probability that their sum is at least −380."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.0416,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX_i = -2$, $DX_i = \\frac23$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{S\\ge-380\\}\\approx1-\\Phi\\Big(\\frac{-380+400}{\\sqrt{200\\cdot2/3}}\\Big)=1-\\Phi(1.732)\\approx0.0416"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$EX_i$, $DX_i$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "CLT and result"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a CLT probability for a sum.\n\n**Answer:** $0.0416$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Parametric test** (7 + 3 in R) Drink volumes (ml) in 15 packs after a new packing machine (data in the R panel); the volume is normal. The company claims a standard deviation of 2. At level 5%, test whether the standard deviation is greater than 2."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$s^2 =$"
+          },
+          "answer": 23.8095,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 83.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\sigma = 2$, $H_a: \\sigma > 2$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0=\\frac{14s^2}{4}\\approx83.333>\\chi^2_{0.05,14}=23.68"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is rejected. (The official solution copies $s^2 = 22.20$ from another paper into the formula but gets the right value 83.33.)"
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "s2 <- var(x)\nchi0 <- 14 * s2 / 4\nc(chi0, qchisq(0.95, 14), 1 - pchisq(chi0, 14))"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Statistic and value"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Critical domain and decision"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "R"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a right-sided variance test, on paper and in R.\n\n**Answer:** $\\chi^2_0 \\approx 83.33$: rejected."
+      },
+      "r": {
+        "starter": "x <- c(743, 751, 748, 757, 752, 745, 750, 755, 749, 754, 742, 756, 744, 753, 746)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Non-parametric test** (7 + 3 in R) A team stays in a season until it loses 3 times. In 200 seasons the number of games played was 3 in 50, 4 in 65 and ≥ 5 in 85. At level 10%, is the number of games $NB(3, 0.7)$?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 8.5933,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X = 3\\} = 0.7^3 = 0.3430$, $P\\{X = 4\\} = \\binom32 0.7^3 \\cdot 0.3 = 0.3087$, $P\\{X \\ge 5\\} = 0.3483$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0\\approx8.59>\\chi^2_{0.1,2}=4.61"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is rejected. (The official solution computes with $NB(3, 0.5)$ instead of the stated 0.7 and gets 65.21; the decision is the same.)"
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "p <- c(0.7^3, 3*0.7^3*0.3)\np <- c(p, 1 - sum(p))\nchisq.test(c(50, 65, 85), p = p)"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses and probabilities"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Decision"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "R"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² fit to a negative binomial distribution.\n\n**Answer:** $\\chi^2_0 \\approx 8.59$: rejected."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Point estimator** (5 + 4 in R) $X$ takes 0, 1, 2 with probabilities $\\frac{8 - 5b}{8}$, $\\frac{2b}{8}$, $\\frac{5b}{8}$ (as printed). Sample: two 0s, five 1s, nine 2s. Find the maximum likelihood estimate of $b$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat b =$"
+          },
+          "answer": 1.4,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\ln L=2\\ln\\tfrac{8-5b}{8}+5\\ln\\tfrac{2b}{8}+9\\ln\\tfrac{5b}{8},\\quad -\\frac{10}{8-5b}+\\frac{14}{b}=0\\ \\Rightarrow\\ \\hat b=\\frac{112}{80}=1.4"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Note: as printed, the three probabilities add up to $\\frac{8 + 2b}{8} \\ne 1$ (a misprint in the paper); the estimate follows the printed likelihood, as in the official solution."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "nll <- function(b) -(2*log((8 - 5*b)/8) + 5*log(2*b/8) + 9*log(5*b/8))\noptimize(nll, c(0.01, 1.59))$minimum"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Likelihood"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Derivative and estimate"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "R"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** an MLE from a small sample.\n\n**Answer:** $\\hat b = 1.4$.\n\n**Watch out:** the derivative of $2\\ln(8 - 5b)$ is $-\\frac{10}{8 - 5b}$."
+      }
+    }
+  ]
+}

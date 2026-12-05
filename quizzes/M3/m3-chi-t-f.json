@@ -71,7 +71,7 @@
         }
       ],
       "explanation": {
-        "en": "That's the definition of $\\chi^2_n$: the sum of the squares of $n$ independent standard normal variables. The number of squares is the number of degrees of freedom."
+        "en": "What's asked: the distribution of a sum of $n$ squared independent standard normal variables.\nFormula: definition: $\\chi^2_n = Z_1^2 + \\dots + Z_n^2$, $Z_i \\sim N(0, 1)$ independent.\nAnswer: $\\chi^2_n$; the number of squares is the number of degrees of freedom.\nWatch out: a sum of squares is never negative, which already rules out $t$ and normal."
       }
     },
     {
@@ -105,7 +105,7 @@
           },
           "correct": false,
           "why": {
-            "en": "$F_{1,n}$ is the **square** of this ratio: $Z^2 / (X/n)$."
+            "en": "$F_{1,n}$ is the square of this ratio: $Z^2 / (X/n)$."
           }
         },
         {
@@ -119,7 +119,7 @@
         }
       ],
       "explanation": {
-        "en": "That's the definition of Student's $t_n$: a standard normal variable divided by the square root of an independent $\\chi^2_n$ divided by its degrees of freedom."
+        "en": "What's asked: the distribution of $\\frac{Z}{\\sqrt{X/n}}$, $Z \\sim N(0, 1)$, $X \\sim \\chi^2_n$ independent.\nFormula: definition of Student's distribution: $t_n = \\frac{Z}{\\sqrt{X/n}}$.\nAnswer: $t_n$.\nWatch out: its square $\\frac{Z^2}{X/n}$ is $F_{1,n}$."
       }
     },
     {
@@ -140,7 +140,7 @@
             "value": 0.0015
           },
           "explanation": {
-            "en": "$P\\{T > t_{\\alpha,n}\\} = {=a}$: the $t_{{=n}}$ table, row ${=n}$, column ${=a}$ gives ${=qt(1 - a, n)#3}$."
+            "en": "What's asked: $t_{\\alpha,{=n}}$ with $\\alpha = {=a}$.\nFormula: $P\\{T > t_{\\alpha,n}\\} = \\alpha$.\nNumbers: $t$ table: row ${=n}$, column ${=a}$.\nAnswer: ${=qt(1 - a, n)#3}$.\nWatch out: one-sided: all of $\\alpha$ is on the right; $t_{\\alpha/2}$ would be the two-sided value."
           },
           "traps": [
             {
@@ -152,7 +152,7 @@
             {
               "answer": "=qt(a, n)",
               "note": {
-                "en": "That's the value with $\\alpha$ to the **left** (negative). Tables give $\\alpha$ to the right."
+                "en": "That's the value with $\\alpha$ to the left (negative). Tables give $\\alpha$ to the right."
               }
             },
             {
@@ -175,7 +175,7 @@
             "value": 0.0015
           },
           "explanation": {
-            "en": "$P\\{X > \\chi^2_{\\alpha,n}\\} = {=a}$: the $\\chi^2$ table, row ${=n}$, column ${=a}$: ${=qchisq(1 - a, n)#3}$."
+            "en": "What's asked: $\\chi^2_{\\alpha,{=n}}$.\nFormula: $P\\{X > \\chi^2_{\\alpha,n}\\} = \\alpha$.\nNumbers: $\\chi^2$ table: row ${=n}$, column ${=a}$.\nAnswer: ${=qchisq(1 - a, n)#3}$.\nWatch out: the table's $\\alpha$ is the right tail."
           },
           "traps": [
             {
@@ -198,7 +198,7 @@
             "value": 0.0015
           },
           "explanation": {
-            "en": "$\\chi^2_{1-\\alpha,n}$ has $1 - \\alpha$ to its right, so $\\alpha = {=a}$ to its left: the table's column $1 - \\alpha = {=1 - a}$ gives ${=qchisq(a, n)#3}$. Unlike $t$ and $N(0,1)$, $\\chi^2$ isn't symmetric, so this is **not** $-\\chi^2_{\\alpha,n}$."
+            "en": "What's asked: $\\chi^2_{1-\\alpha,{=n}}$.\nFormula: $\\chi^2_{1-\\alpha,n}$ has $1 - \\alpha$ to its right, i.e. $\\alpha$ to its left.\nNumbers: $\\chi^2$ table: row ${=n}$, column $1 - \\alpha = {=1 - a}$.\nAnswer: ${=qchisq(a, n)#3}$.\nWatch out: $\\chi^2$ isn't symmetric, so this is not $-\\chi^2_{\\alpha,n}$ (it's a small positive number)."
           },
           "traps": [
             {
@@ -227,7 +227,7 @@
             "value": 0.0015
           },
           "explanation": {
-            "en": "$1 - \\Phi(z_\\alpha) = {=a}$, so $\\Phi(z_\\alpha) = {=1 - a}$ and $z_{{=a}} = {=qnorm(1 - a)#3}$."
+            "en": "What's asked: $z_\\alpha$.\nFormula: $1 - \\Phi(z_\\alpha) = \\alpha$, so $\\Phi(z_\\alpha) = 1 - \\alpha$.\nNumbers: $\\Phi(z) = {=1 - a}$ in the normal table.\nAnswer: $z_{{=a}} = {=qnorm(1 - a)#3}$.\nWatch out: $z_{\\alpha/2}$ is the two-sided value."
           },
           "traps": [
             {
@@ -254,7 +254,7 @@
         }
       },
       "explanation": {
-        "en": "In the tables, $x_{\\alpha}$ has probability $\\alpha$ to its **right**, so $x_\\alpha$ is the $(1-\\alpha)$-quantile: in R `qt(1 - α, n)`, `qchisq(1 - α, n)`, `qnorm(1 - α)`."
+        "en": "Setting: critical values for $\\alpha = {=a}$ and $n = {=n}$ degrees of freedom.\nPlan: in the tables, $x_\\alpha$ has probability $\\alpha$ to its right, so it is the $(1 - \\alpha)$-quantile (in R: qt(1 - α, n), qchisq(1 - α, n), qnorm(1 - α))."
       }
     },
     {
@@ -274,7 +274,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$EX = n = {=n}$ (each $Z_i^2$ has mean $1$)."
+            "en": "What's asked: $EX$.\nFormula: $EX = n$ (each $Z_i^2$ has mean 1).\nAnswer: ${=n}$.\nWatch out: $n - 1$ appears with $S^2$, not here."
           },
           "traps": [
             {
@@ -296,7 +296,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$DX = 2n = {=2*n}$ (each $Z_i^2$ has variance $EZ^4 - (EZ^2)^2 = 3 - 1 = 2$)."
+            "en": "What's asked: $DX$.\nFormula: $DX = 2n$ (each $Z_i^2$ has variance $EZ^4 - (EZ^2)^2 = 3 - 1 = 2$).\nAnswer: ${=2*n}$.\nWatch out: $n$ is the mean, not the variance."
           },
           "traps": [
             {
@@ -319,7 +319,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "${=c}$ is (rounded) the table value $\\chi^2_{0.1,{=n}} = {=qchisq(0.9, n)#3}$, so the tail is about $0.1$; exactly $1 - F_{\\chi^2_{{=n}}}({=c}) = {=1 - pchisq(c, n)#3}$."
+            "en": "What's asked: $P\\{X > {=c}\\}$.\nFormula: $P\\{X > c\\} = 1 - F_{\\chi^2_n}(c)$.\nNumbers: ${=c}$ is (rounded) the table value $\\chi^2_{0.1,{=n}} = {=qchisq(0.9, n)#3}$, so the tail is about 0.1.\nAnswer: exactly ${=1 - pchisq(c, n)#3}$.\nWatch out: \"greater than\" is $1 - F$."
           },
           "traps": [
             {
@@ -342,7 +342,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$t$ is symmetric: $P\\{|T| < d\\} = F(d) - F(-d) = 2F(d) - 1 = 2 \\cdot {=pt(d, m)#4} - 1 = {=2*pt(d, m) - 1#3}$."
+            "en": "What's asked: $P\\{|T| < {=d}\\}$ for $T \\sim t_{{=m}}$.\nFormula: symmetry: $P\\{|T| < d\\} = F(d) - F(-d) = 2F(d) - 1$.\nNumbers: $2 \\cdot {=pt(d, m)#4} - 1$.\nAnswer: ${=2*pt(d, m) - 1#3}$.\nWatch out: use the $t_{{=m}}$ distribution, not $N(0, 1)$: it has heavier tails."
           },
           "traps": [
             {
@@ -385,7 +385,7 @@
         }
       },
       "explanation": {
-        "en": "$\\chi^2_n$ is a sum of $n$ independent $Z_i^2$ with $EZ_i^2 = 1$ and $DZ_i^2 = 2$, so $EX = n$ and $DX = 2n$. $t$ is symmetric around $0$."
+        "en": "Setting: $X \\sim \\chi^2_{{=n}}$ and $T \\sim t_{{=m}}$.\nPlan: $\\chi^2_n$ is a sum of $n$ independent $Z_i^2$ with $EZ_i^2 = 1$ and $DZ_i^2 = 2$, so $EX = n$, $DX = 2n$. $t$ is symmetric around 0."
       }
     },
     {
@@ -410,13 +410,13 @@
         }
       },
       "explanation": {
-        "en": "The value with $0.05$ to its left is $f_{0.95;{=n},{=m}}$ (it has $0.95$ to its right). Tables give only the right tail, so use $f_{0.95;n,m} = \\dfrac{1}{f_{0.05;m,n}} = \\dfrac{1}{{=qf(0.95, m, n)#3}} = {=qf(0.05, n, m)#3}$, with the degrees of freedom **swapped**."
+        "en": "What's asked: the value of $F_{{=n},{=m}}$ with probability 0.05 to its left.\nFormula: that value is $f_{0.95;n,m}$ (0.95 to its right). Tables give only right tails, so use $f_{1-\\alpha;n,m} = \\frac{1}{f_{\\alpha;m,n}}$.\nNumbers: $\\frac{1}{f_{0.05;{=m},{=n}}} = \\frac{1}{{=qf(0.95, m, n)#3}}$.\nAnswer: ${=qf(0.05, n, m)#3}$.\nWatch out: the degrees of freedom are swapped in the reciprocal; the left-tail value is below 1."
       },
       "traps": [
         {
           "answer": "=qf(0.95, n, m)",
           "note": {
-            "en": "That's $f_{0.05;n,m}$, with $0.05$ to the **right**. The left-tail value is small, below $1$."
+            "en": "That's $f_{0.05;n,m}$, with $0.05$ to the right. The left-tail value is small, below $1$."
           }
         },
         {
@@ -473,7 +473,7 @@
         }
       ],
       "explanation": {
-        "en": "${=qt(1 - a/2, n)#3}$ is $t_{\\alpha/2,{=n}}$ for $\\alpha = {=a}$: each tail has ${=a/2}$, and both together ${=a}$."
+        "en": "What's asked: the total probability outside $\\pm{=qt(1 - a/2, n)#3}$ for $t_{{=n}}$.\nIdea: ${=qt(1 - a/2, n)#3}$ is $t_{\\alpha/2,{=n}}$ for $\\alpha = {=a}$: each tail holds $\\frac{\\alpha}{2} = {=a/2}$.\nAnswer: both tails together: ${=a}$.\nWatch out: the area between the two points is $1 - \\alpha$."
       },
       "traps": [
         {
@@ -485,7 +485,7 @@
         {
           "answer": "=1 - a",
           "note": {
-            "en": "That's the area **between** the two points, not outside."
+            "en": "That's the area between the two points, not outside."
           }
         }
       ]
@@ -535,7 +535,7 @@
         }
       ],
       "explanation": {
-        "en": "$F = \\frac{U/n}{V/m}$ with independent $U \\sim \\chi^2_n$, $V \\sim \\chi^2_m$. Then $\\frac{1}{F} = \\frac{V/m}{U/n}$: the same form with numerator and denominator exchanged, so $F_{m,n}$. That's where $f_{1-\\alpha;n,m} = 1/f_{\\alpha;m,n}$ comes from."
+        "en": "What's asked: the distribution of $\\frac1F$ for $F \\sim F_{n,m}$.\nSteps: $F = \\frac{U/n}{V/m}$ with independent $U \\sim \\chi^2_n$, $V \\sim \\chi^2_m$, so $\\frac1F = \\frac{V/m}{U/n}$: the same form with numerator and denominator exchanged.\nAnswer: $F_{m,n}$.\nWatch out: that's where $f_{1-\\alpha;n,m} = 1/f_{\\alpha;m,n}$ comes from."
       }
     },
     {
@@ -546,7 +546,7 @@
       "points": 1,
       "answer": true,
       "explanation": {
-        "en": "In $t_n = Z / \\sqrt{X/n}$, $X/n \\to 1$ as $n$ grows (law of large numbers, since $EX/n = 1$ and $D(X/n) = 2/n \\to 0$), so $t_n \\to Z \\sim N(0, 1)$. That's why the last row of the $t$ table equals $z_\\alpha$."
+        "en": "What's asked: what $t_n$ approaches as $n$ grows.\nSteps: in $t_n = \\frac{Z}{\\sqrt{X/n}}$, $\\frac{X}{n} \\to 1$ (its mean is 1 and its variance $\\frac{2}{n} \\to 0$), so $t_n \\to Z \\sim N(0, 1)$.\nAnswer: the standard normal distribution.\nWatch out: that's why the last row of the $t$ table equals $z_\\alpha$."
       }
     },
     {
@@ -594,7 +594,7 @@
         }
       ],
       "explanation": {
-        "en": "For a normal sample, $\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$: one degree of freedom is used up because the deviations are measured from $\\bar X$, not from the true $m$ (they sum to zero)."
+        "en": "What's asked: the distribution of $\\frac{(n-1)S^2}{\\sigma^2}$ for a normal sample.\nFormula: $\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$.\nAnswer: $\\chi^2_{n-1}$.\nWatch out: one degree of freedom is used up because the deviations are measured from $\\bar X$, not from the true $m$ (they sum to zero)."
       }
     },
     {
@@ -614,7 +614,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "The density is symmetric around $0$ (and the mean exists for $n > 1$), so $ET = 0$."
+            "en": "What's asked: $ET$.\nSteps: the density is symmetric around 0 (and the mean exists for $n > 1$).\nAnswer: $ET = 0$."
           }
         },
         {
@@ -629,7 +629,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$DT = \\frac{{=n}}{{=n} - 2} = {=n/(n-2)#3}$."
+            "en": "What's asked: $DT$.\nFormula: $DT = \\frac{n}{n-2}$.\nNumbers: $\\frac{{=n}}{{=n} - 2}$.\nAnswer: ${=n/(n-2)#3}$.\nWatch out: it's more than 1: $t$ is wider than $N(0, 1)$."
           },
           "traps": [
             {
@@ -654,7 +654,7 @@
         }
       },
       "explanation": {
-        "en": "$t_n$ is symmetric around $0$, and for $n > 2$ its variance is $\\frac{n}{n-2}$, a bit more than $1$ (heavier tails than $N(0,1)$)."
+        "en": "Setting: $T \\sim t_{{=n}}$.\nPlan: $t_n$ is symmetric around 0; for $n > 2$ its variance is $\\frac{n}{n-2}$, a bit more than 1 (heavier tails than $N(0, 1)$)."
       }
     }
   ]

@@ -1,0 +1,954 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol2-2012-12",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 2, 22.12.2012"
+  },
+  "description": {
+    "en": "The second ВиС colloquium of 22.12.2012: the theory test (group I with group II's different questions) and the tasks of both groups — a function's density, a gambler and the CLT, MLEs, two-sample $t$ tests."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**T1** (3) $X_i \\sim P(\\lambda_i)$ are independent; $M_X(t) = e^{-\\lambda(1 - e^t)}$ for $X \\sim P(\\lambda)$. The distribution of $Y = \\sum_{i=1}^n X_i$ is …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the sum of independent Poisson variables.\n\n**Answer:** $P(\\lambda_1 + \\dots + \\lambda_n)$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$P(\\sum_i\\lambda_i)$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The MGFs multiply, so the exponents add."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(\\prod_i\\lambda_i)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Exponents add, not multiply."
+          }
+        },
+        {
+          "text": {
+            "en": "$N(\\sum\\lambda_i, \\sum\\lambda_i)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's only an approximation."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**T2** (1+4) **(a)** Define the expectation of an absolutely continuous random variable. **(b)** $X \\sim N(\\mu_1, \\sigma_1^2)$ and $Y \\sim N(\\mu_2, \\sigma_2^2)$ are independent. Find $E(3X - 2XY + Y^2)$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = \\int_{-\\infty}^{\\infty}xp(x)dx$ (if absolutely convergent)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$E(3X - 2XY + Y^2) = 3\\mu_1 - 2\\mu_1\\mu_2 + \\sigma_2^2 + \\mu_2^2$ (independence: $E(XY) = EX\\,EY$; $EY^2 = DY + (EY)^2$)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** linearity and independence.\n\n**Answer:** $3\\mu_1 - 2\\mu_1\\mu_2 + \\sigma_2^2 + \\mu_2^2$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**T3** (1+3) **(a)** State Chebyshev's classical inequality. **(b)** $X \\sim B(n, \\frac14)$. Bound $P\\{|X - EX| \\ge \\sqrt{3n}\\}$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b) bound"
+          },
+          "answer": 0.0625,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{|X - EX| \\ge \\varepsilon\\} \\le \\frac{DX}{\\varepsilon^2}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$DX = \\frac{3n}{16}$: the bound is $\\frac{3n/16}{3n} = \\frac1{16}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Chebyshev's inequality.\n\n**Answer:** $\\frac1{16}$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**T4** (4) For the sample 1, 2, 2, 3, 4, 4, 5 find $\\min_{c \\in \\mathbb R}\\sum_{i=1}^7(x_i - c)^2$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "minimum"
+          },
+          "answer": 12.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 3.0,
+              "note": {
+                "en": "That's the minimising $c = \\bar x$, not the minimum value."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The sum of squares is minimal at $c = \\bar x = 3$; the minimum is $\\sum(x_i - 3)^2 = 4 + 1 + 1 + 0 + 1 + 1 + 4 = 12$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$c = \\bar x$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Value"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the least-squares property of the mean.\n\n**Answer:** 12."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**T5** (4) $\\bar X$ and $S^2$ are the mean and variance of a sample of size $n$ from $X$ with $EX = a$, $DX = \\sigma^2$. State their properties."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$E\\bar X = a$, $D\\bar X = \\frac{\\sigma^2}n$ (unbiased, consistent); $ES^2 = \\sigma^2$ (unbiased)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "For a normal feature: $\\bar X \\sim N(a, \\frac{\\sigma^2}n)$, $\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2(n - 1)$, independent; $\\frac{\\bar X - a}{S/\\sqrt n} \\sim t(n - 1)$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Mean"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Variance"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** properties of $\\bar X$ and $S^2$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**T6** (2) Which statements are true for an **unbiased** estimator of a population parameter? (a) it approaches the parameter as the population grows; (b) its expectation equals the parameter; (c) it is equally likely to be above or below the parameter."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the definition of an unbiased estimator.\n\n**Answer:** only (b)."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Only (b)"
+          },
+          "correct": true,
+          "why": {
+            "en": "That's the definition."
+          }
+        },
+        {
+          "text": {
+            "en": "Only (a)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That describes consistency (as the *sample* grows)."
+          }
+        },
+        {
+          "text": {
+            "en": "Only (c)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's median-unbiasedness."
+          }
+        },
+        {
+          "text": {
+            "en": "(a), (b) and (c)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only (b) holds in general."
+          }
+        },
+        {
+          "text": {
+            "en": "None of the above"
+          },
+          "correct": false,
+          "why": {
+            "en": "(b) is correct."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**T7** (2) What is the basic principle of maximum-likelihood estimation?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the MLE principle.\n\n**Answer:** maximise the likelihood of the observed data over the parameter."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Choose the parameter value for which the observed data have the largest probability (or density)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Maximise $L(\\theta)$ over $\\theta$."
+          }
+        },
+        {
+          "text": {
+            "en": "Choose the value for which the estimator's expectation equals the parameter"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's unbiasedness."
+          }
+        },
+        {
+          "text": {
+            "en": "Find the parameter value closest to the data"
+          },
+          "correct": false,
+          "why": {
+            "en": "Vague, and not the principle."
+          }
+        },
+        {
+          "text": {
+            "en": "Maximise the likelihood over the sample space"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over the **parameter** space; the sample is fixed."
+          }
+        },
+        {
+          "text": {
+            "en": "Find the estimator with the smallest variance"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's efficiency."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**T8** (2) Which statements are true for a 95% confidence interval for the mean? (a) on average it includes 95% of the population values; (b) on average it includes 95% of the sample observations; (c) it has a 95% chance of containing the sample mean."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** what a confidence interval says.\n\n**Answer:** none of them."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "None of (a), (b), (c)"
+          },
+          "correct": true,
+          "why": {
+            "en": "It covers the *population mean* with probability 0.95; it always contains the sample mean."
+          }
+        },
+        {
+          "text": {
+            "en": "Only (a)"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's about the mean, not the values."
+          }
+        },
+        {
+          "text": {
+            "en": "Only (b)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Same."
+          }
+        },
+        {
+          "text": {
+            "en": "Only (c)"
+          },
+          "correct": false,
+          "why": {
+            "en": "It contains $\\bar x$ every time."
+          }
+        },
+        {
+          "text": {
+            "en": "(a), (b) and (c)"
+          },
+          "correct": false,
+          "why": {
+            "en": "None holds."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**T9** (4) The distributions of a test statistic $U$ under $H_0$ and under $H_1$ are drawn (two bell curves, $H_1$'s to the right). The critical region at level $\\alpha$ is $U > c$. Define the type I and type II error probabilities and say which areas they are."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\alpha = P\\{U > c \\mid H_0\\}$: the area under the $H_0$ curve to the right of $c$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\beta = P\\{U \\le c \\mid H_1\\}$: the area under the $H_1$ curve to the left of $c$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$\\alpha$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$\\beta$"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** error probabilities as areas."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**T10** (5) $(X_1, \\dots, X_n)$ is a sample from $F$ with finite $\\mu$ and $\\sigma^2$. Derive a test of $H_0: \\mu = \\mu_0$ against $H_a: \\mu > \\mu_0$ for a large sample."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "By the CLT, under $H_0$: $Z = \\frac{\\bar X - \\mu_0}{S/\\sqrt n} \\approx N(0, 1)$ (large $n$, $S$ for $\\sigma$)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Reject $H_0$ when $Z > z_\\alpha$, i.e. $C = (z_\\alpha, \\infty)$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Statistic and its law"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Critical region"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a large-sample one-sided test."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**T11** (1+4) Data pairs $(x_i, y_i)$. **(a)** Write the population regression model. **(b)** List its assumptions."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$Y = \\beta_0 + \\beta_1x + \\varepsilon$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The $\\varepsilon_i$ are independent, $N(0, \\sigma^2)$ with the same variance for every $x$; $x$ is non-random; the relation is linear."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the simple regression model."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**T1 (group II)** (3) $X_i \\sim \\Gamma(\\alpha_i, \\beta)$ are independent, $M(t) = (1 - \\beta t)^{-\\alpha}$. Then $\\sum X_i \\sim$"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** sums of gamma variables with a common scale.\n\n**Answer:** $\\Gamma(\\sum\\alpha_i, \\beta)$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\Gamma(\\sum\\alpha_i, \\beta)$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The MGFs multiply: $(1 - \\beta t)^{-\\sum\\alpha_i}$."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\Gamma(\\sum\\alpha_i, \\sum\\beta)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The scale stays $\\beta$."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\Gamma(\\alpha, n\\beta)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**T2b (group II)** (4) $X \\sim B(m, p)$ and $Y \\sim B(n, p)$ are independent. Find $E(X^2 - 3XY + 2Y)$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX^2 = mp(1 - p) + m^2p^2$; $E(XY) = mnp^2$: the result is $mp(1 - p) + m^2p^2 - 3mnp^2 + 2np$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Each term"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** moments of binomials."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**T5 (group II)** (4) $\\bar X$ and $S^2$ of a sample of size $n$ from $N(\\mu, \\sigma^2)$: state their distributions."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar X \\sim N(\\mu, \\frac{\\sigma^2}n)$; $\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2(n - 1)$; they are independent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$\\bar X$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$S^2$"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** sampling distributions."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Task 1** $X$ has density $p(x) = \\frac{x + 1}2$ on $(-1, 1)$. Find **(a)** the density of $Y = 1 - X^2$ (group II: $Y = X^2 + 1$); **(b)** $EX$ and $DX$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b) $EX =$"
+          },
+          "answer": 0.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$DX =$"
+          },
+          "answer": 0.2222,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$F_X(x) = \\frac{(x + 1)^2}4$ on $(-1, 1)$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$Y = 1 - X^2 \\in (0, 1)$: $F_Y(y) = P\\{X^2 > 1 - y\\} = 1 - F_X(s) + F_X(-s)$ with $s = \\sqrt{1 - y}$, which simplifies to $1 - \\sqrt{1 - y}$; so $p_Y(y) = \\frac1{2\\sqrt{1 - y}}$, $0 < y < 1$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Group II: $Y = X^2 + 1 \\in (1, 2)$: $F_Y(y) = F_X(\\sqrt{y - 1}) - F_X(-\\sqrt{y - 1}) = \\sqrt{y - 1}$, $p_Y(y) = \\frac1{2\\sqrt{y - 1}}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $EX = \\int_{-1}^1x\\frac{x + 1}2dx = \\frac13$, $EX^2 = \\frac13$, $DX = \\frac13 - \\frac19 = \\frac29$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Density of $Y$"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the density of a non-monotonic function.\n\n**Idea:** $x \\mapsto x^2$ isn't monotonic on $(-1, 1)$: go through $F_Y$.\n\n**Answer:** $\\frac1{2\\sqrt{1-y}}$; $\\frac13$, $\\frac29$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Task 2** For each game a gambler stakes 1 dollar; if he wins he gets 3 dollars (gain +3), if he loses he loses the stake; both outcomes are equally likely. He plays 100 times. Find the probability that he leaves with more money. (Group II: a win pays 4 dollars, $P(\\text{win}) = \\frac13$; find the probability that he leaves with **less** money.)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "group I"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "group II"
+          },
+          "answer": 0.0023,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Group I: one game gains $+3$ or $-1$: $E = 1$, $D = 5 - 1 = 4$; $S_{100}$: mean 100, sd 20; $P\\{S > 0\\} \\approx 1 - \\Phi(-5) \\approx 1$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Group II: $E = \\frac43 - \\frac23 = \\frac23$, $D = \\frac{16}3 + \\frac23 - \\frac49 = 5.556$; $P\\{S < 0\\} \\approx \\Phi\\Big(\\frac{-66.67}{23.57}\\Big) \\approx 0.0023$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Mean and variance of one game"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "CLT"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the CLT for a gambler's gain.\n\n**Answer:** ≈ 1 and $0.0023$.\n\n**Watch out:** \"gets 3 dollars\" is taken as a gain of 3; with a gain of 2 the answer is still ≈ 1."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Task 3** The sample 6, 5, 10, 7, 7, 8, 6, 5, 2, 2 is from a Poisson distribution with unknown $\\theta$. Find the MLE of $E(X)$. (Group II: 25.4, 41.3, 37.2, 4.5, 9.7, 5.4 from an exponential distribution.)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "group I"
+          },
+          "answer": 5.8,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "group II"
+          },
+          "answer": 20.5833,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Poisson: $\\hat\\theta = \\bar x = 5.8$ and $E(X) = \\theta$, so (invariance) $\\widehat{EX} = 5.8$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Exponential: $\\widehat{EX} = \\bar x \\approx 20.583$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Likelihood"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Estimate"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** MLE of a mean.\n\n**Answer:** 5.8 and 20.583."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Task 4** Two groups prepared for a test by methods A and B. Points of 10 students (A): 9.3, 10.2, 10.9, 18.9, 17.8, 16, 19.3, 13.9, 16.2, 11.4; of 7 students (B): 19, 12, 13.5, 12, 14, 10.5, 12.8. Assuming normal samples, test at 5% whether method B is better (larger mean). Test the equality of variances too."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$F_0 =$"
+          },
+          "answer": 1.9026,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$t_0$ (B − A) ="
+          },
+          "answer": -0.5947,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x_A = 14.39$, $s_A^2 = 14.085$; $\\bar x_B = 13.40$, $s_B^2 = 7.403$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$F_0 = \\frac{14.085}{7.403} = 1.903 < F_{0.025}(9, 6) = 5.52$: equal variances not rejected."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\mu_B = \\mu_A$, $H_a: \\mu_B > \\mu_A$; pooled $t_0 = -0.595$ < $t_{0.05}(15) = 1.753$: B isn't shown better (its mean is even lower). Recommend A (or no difference)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Variance test"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "$t$ test and conclusion"
+          },
+          "points": 7
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a two-sample $t$ test with an $F$ test first.\n\n**Answer:** $F_0 = 1.90$, $t_0 = -0.59$: not rejected."
+      },
+      "r": {
+        "starter": "A <- c(9.3, 10.2, 10.9, 18.9, 17.8, 16, 19.3, 13.9, 16.2, 11.4)\nB <- c(19, 12, 13.5, 12, 14, 10.5, 12.8)\nvar.test(A, B)\nt.test(B, A, alternative = \"greater\", var.equal = TRUE)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Task 4 (group II)** A baker compares daily income from two bakeries: first: 8.6, 3.4, 22.1, 2.9, 15.3, 5.8; second: 31.7, 23.4, 6.1, 11.2, 16.7, 16.9, 23.8, 5.1, 16. Test at 5% whether the second has a larger mean; test the variances too."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$t_0$ ="
+          },
+          "answer": 1.6285,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x_1 = 9.683$, $s_1^2 = 57.49$; $\\bar x_2 = 16.767$, $s_2^2 = 74.75$; $F_0 = 1.30$: equal variances not rejected."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Pooled $t_0 = 1.628$ < $t_{0.05}(13) = 1.771$: not rejected at 5%."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Variance test"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "$t$ test"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a two-sample $t$ test.\n\n**Answer:** $t_0 = 1.63$: not significant."
+      },
+      "r": {
+        "starter": "b1 <- c(8.6, 3.4, 22.1, 2.9, 15.3, 5.8)\nb2 <- c(31.7, 23.4, 6.1, 11.2, 16.7, 16.9, 23.8, 5.1, 16)\nvar.test(b2, b1)\nt.test(b2, b1, alternative = \"greater\", var.equal = TRUE)\n"
+      }
+    }
+  ]
+}

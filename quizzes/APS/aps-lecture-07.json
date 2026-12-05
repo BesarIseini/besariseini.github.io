@@ -24,21 +24,36 @@
       "options": [
         {
           "text": "Insertion Sort, Merge Sort, Quick Sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "All three compare elements."
+          }
         },
         {
           "text": "Counting Sort, Radix Sort, Bucket Sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "None of these compare: they distribute by value."
+          }
         },
         {
           "text": "Insertion Sort, Counting Sort, Radix Sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Counting and radix sort don't compare."
+          }
         },
         {
           "text": "Merge Sort, Bucket Sort, Quick Sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Bucket sort distributes by value."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: which algorithms sort by comparing elements.\nInsertion, merge and quick sort decide everything with comparisons (a[i] < a[j]). Counting, radix and bucket sort use the values themselves (as indexes or digits) instead.\nAnswer: Insertion Sort, Merge Sort, Quick Sort.\nWatch out: comparison sorts can't beat O(n log n) in the worst case; the non-comparison ones can be linear for suitable data."
+      }
     },
     {
       "type": "single_choice",
@@ -47,21 +62,36 @@
       "options": [
         {
           "text": "Split the array in half, sort each half and merge them",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's merge sort."
+          }
         },
         {
           "text": "Repeatedly swap adjacent elements that are out of order",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's bubble sort."
+          }
         },
         {
           "text": "Insert each element into its place in the previously sorted subarray",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Insert into the sorted prefix."
+          }
         },
         {
           "text": "Find the maximum and move it to the end",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's selection (maximum entry) sort."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: how insertion sort works.\nKeep a sorted prefix a[0…i−1]; take a[i] and shift the larger elements of the prefix right until its place opens, then insert it. Repeat for i = 1 … n − 1.\nAnswer: insert each element into the already sorted part.\nWatch out: like sorting cards in your hand."
+      }
     },
     {
       "type": "single_choice",
@@ -70,21 +100,36 @@
       "options": [
         {
           "text": "Quick sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Quick sort partitions around a pivot."
+          }
         },
         {
           "text": "Bubble sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Neighbour swaps in every pass."
+          }
         },
         {
           "text": "Selection sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Selection sort does one swap per pass, not between neighbours."
+          }
         },
         {
           "text": "Insertion sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Insertion sort shifts the prefix to insert one element."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: which sort swaps neighbours that are out of order.\nBubble sort walks the array and swaps a[j], a[j+1] whenever a[j] > a[j+1]; after each pass the largest remaining element has \"bubbled\" to the end.\nAnswer: bubble sort.\nWatch out: insertion sort also moves elements step by step, but it inserts one element into a sorted prefix."
+      }
     },
     {
       "type": "single_choice",
@@ -93,21 +138,36 @@
       "options": [
         {
           "text": "Merge sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Merge sort splits in the middle, then merges."
+          }
         },
         {
           "text": "Insertion sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No pivot."
+          }
         },
         {
           "text": "Quick sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Partition around a pivot."
+          }
         },
         {
           "text": "Bubble sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No pivot."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: which sort partitions around a pivot.\nQuick sort picks a pivot, moves smaller elements to its left and larger to its right, then sorts both sides recursively.\nAnswer: quick sort.\nWatch out: merge sort splits by position (the middle), not by value."
+      }
     },
     {
       "type": "single_choice",
@@ -116,21 +176,36 @@
       "options": [
         {
           "text": "A random element is taken as the pivot",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Random pivots are a common improvement, not the class version."
+          }
         },
         {
           "text": "The last element is taken as the pivot",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Some textbooks (Lomuto) use the last; the class used the first."
+          }
         },
         {
           "text": "The median of three elements is taken as the pivot",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Median of three is an improvement, not the class version."
+          }
         },
         {
           "text": "The first element is taken as the pivot",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The first element."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the pivot rule used in class.\nThe class version takes the first element of the (sub)array as the pivot.\nAnswer: the first element.\nWatch out: that's why an already sorted array is the worst case: the pivot is always the smallest, and every partition is n − 1 and 0."
+      }
     },
     {
       "type": "single_choice",
@@ -139,21 +214,36 @@
       "options": [
         {
           "text": "Selection (maximum entry) sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The largest elements would already sit at the end."
+          }
         },
         {
           "text": "Merge sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Merge sort sorts pieces everywhere, not one prefix."
+          }
         },
         {
           "text": "Insertion sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "A sorted prefix, untouched rest."
+          }
         },
         {
           "text": "Bubble sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The largest elements would already sit at the end."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: recognise the algorithm from the state of the array.\nThe start 1 2 4 5 is sorted and the rest 3 8 7 hasn't been touched: insertion sort grows a sorted prefix and leaves the rest as it was.\nAnswer: insertion sort.\nWatch out: selection (maximum entry) and bubble sort would have the largest elements (8, 7, …) already in place at the end."
+      }
     },
     {
       "type": "single_choice",
@@ -162,21 +252,36 @@
       "options": [
         {
           "text": "Bubble sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Bubble sort can also stop early, but each misplaced small element needs a whole pass to move one step."
+          }
         },
         {
           "text": "Merge sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Merge sort does n log n work regardless."
+          }
         },
         {
           "text": "Insertion sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Almost linear on nearly sorted data."
+          }
         },
         {
           "text": "Quick sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "With the first element as pivot this is its worst case."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the best sort for a nearly sorted array.\nInsertion sort's work is n plus the number of inversions (pairs out of order). With only 1–2 elements out of place, that's about n: almost linear.\nAnswer: insertion sort.\nWatch out: quick sort with the first element as pivot is at its worst on sorted input."
+      }
     },
     {
       "type": "single_choice",
@@ -185,21 +290,36 @@
       "options": [
         {
           "text": "When the numbers are evenly distributed in some range",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Evenly distributed values suggest bucket sort."
+          }
         },
         {
           "text": "When the array is almost sorted",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Few inversions, little work."
+          }
         },
         {
           "text": "When there are many different elements",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Many different values don't help it."
+          }
         },
         {
           "text": "When there are few different elements",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Few different values suggest counting sort."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: when insertion sort is the right choice.\nIts running time grows with the number of out-of-order pairs, so on an almost sorted array it's close to O(n).\nAnswer: when the array is almost sorted.\nWatch out: it's also good for very small arrays; for large random arrays it's O(n²)."
+      }
     },
     {
       "type": "single_choice",
@@ -208,21 +328,36 @@
       "options": [
         {
           "text": "Selection sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Selection sort always scans the whole rest: O(n²)."
+          }
         },
         {
           "text": "Heap sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Heap sort doesn't notice the order: O(n log n)."
+          }
         },
         {
           "text": "Insertion sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One comparison per element: O(n)."
+          }
         },
         {
           "text": "Merge sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Merge sort always does n log n work."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the fastest sort when every element is the same.\nAn array of equal elements is already sorted: insertion sort compares each element once with its left neighbour, finds nothing to move, and finishes in O(n).\nAnswer: insertion sort.\nWatch out: selection sort still does n²/2 comparisons, heap and merge sort still n log n."
+      }
     },
     {
       "type": "single_choice",
@@ -231,21 +366,36 @@
       "options": [
         {
           "text": "When the numbers are evenly distributed in some range",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Even spread gives balanced partitions."
+          }
         },
         {
           "text": "When there are few different elements",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Not the classic worst case for this version."
+          }
         },
         {
           "text": "When there are many different elements",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Many different values don't hurt it."
+          }
         },
         {
           "text": "When the array is almost sorted",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Sorted input makes every partition lopsided."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: quick sort's worst case (pivot = first element).\nOn sorted or almost sorted input the first element is the smallest, so the partition gives sizes n − 1 and 0. The recursion goes n levels deep, n + (n − 1) + … = O(n²).\nAnswer: when the array is almost sorted.\nWatch out: a random or median-of-three pivot avoids this."
+      }
     },
     {
       "type": "single_choice",
@@ -254,21 +404,36 @@
       "options": [
         {
           "text": "When we need guaranteed performance",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Always n log n."
+          }
         },
         {
           "text": "When the array is almost sorted",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Insertion sort is better for that."
+          }
         },
         {
           "text": "When memory is very limited",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It needs O(n) extra memory."
+          }
         },
         {
           "text": "When the array has very few elements",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "For tiny arrays simple sorts are faster."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: merge sort's strength.\nMerge sort is always O(n log n), whatever the input (best, average and worst case alike), and it's stable.\nAnswer: when guaranteed performance is needed.\nWatch out: its cost is the O(n) extra memory for merging."
+      }
     },
     {
       "type": "single_choice",
@@ -277,21 +442,36 @@
       "options": [
         {
           "text": "When the values are in a small range",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A small range suggests counting sort."
+          }
         },
         {
           "text": "For quick and simple sorting of small data sets (or an almost sorted array)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Simple code, small data."
+          }
         },
         {
           "text": "For very large data sets",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "O(n²) is far too slow for large data."
+          }
         },
         {
           "text": "When we need guaranteed O(n log n) performance",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's O(n²) in the worst case."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: when bubble sort makes sense.\nIt's very simple to write and fine for small inputs; with an early-exit check (no swaps in a pass) it also handles almost sorted arrays quickly.\nAnswer: quick and simple sorting of small sets (or almost sorted arrays).\nWatch out: it's O(n²) on general input: never for large data."
+      }
     },
     {
       "type": "single_choice",
@@ -300,21 +480,36 @@
       "options": [
         {
           "text": "It's not possible to sort in linear time",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Radix sort does it."
+          }
         },
         {
           "text": "Radix Sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Six counting-sort passes in base n."
+          }
         },
         {
           "text": "Insert Sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Insertion sort is O(n²)."
+          }
         },
         {
           "text": "Quick Sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Quick sort is O(n log n) at best."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: sorting n numbers up to n⁶ in linear time.\nWrite each number in base n: a value below n⁶ has at most 6 digits. Radix sort does one counting-sort pass per digit, each O(n + n) = O(n), so 6 passes: O(n).\nAnswer: radix sort.\nWatch out: counting sort directly would need an array of size n⁶."
+      }
     },
     {
       "type": "single_choice",
@@ -323,21 +518,36 @@
       "options": [
         {
           "text": "Radix Sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Radix sort is for large ranges, built on counting sort per digit."
+          }
         },
         {
           "text": "Selection sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "O(n²)."
+          }
         },
         {
           "text": "Quick Sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "O(n log n) on average, slower than counting here."
+          }
         },
         {
           "text": "Counting sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "O(n + k), linear for small k."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the best sort when the value range k is about n.\nCounting sort counts how many times each value occurs (an array of size k) and writes them out in order: O(n + k) = O(n) when k ≈ n.\nAnswer: counting sort.\nWatch out: with a huge range k, counting sort's array becomes the problem."
+      }
     },
     {
       "type": "single_choice",
@@ -346,21 +556,36 @@
       "options": [
         {
           "text": "Heap sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "O(n log n) in every case."
+          }
         },
         {
           "text": "Insertion sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Best O(n), worst O(n²)."
+          }
         },
         {
           "text": "Bubble sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Best O(n) with an early exit, worst O(n²)."
+          }
         },
         {
           "text": "Quick sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Best O(n log n), worst O(n²)."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a sort whose time is the same in every case.\nHeap sort builds a heap (O(n)) and extracts the maximum n times (O(log n) each), whatever the input: O(n log n) in all cases.\nAnswer: heap sort.\nWatch out: insertion and bubble sort have O(n) best cases; quick sort has an O(n²) worst case."
+      }
     },
     {
       "type": "single_choice",
@@ -369,21 +594,36 @@
       "options": [
         {
           "text": "Insertion sort and bubble sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Both have O(n) best and O(n²) worst cases."
+          }
         },
         {
           "text": "Merge sort and Maximum entry (selection) sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Always n log n and always n²."
+          }
         },
         {
           "text": "Bubble sort and quick sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Both depend on the input."
+          }
         },
         {
           "text": "Quick sort and insertion sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Both depend on the input."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: sorts whose best and worst case are equal.\nMerge sort always splits and merges: O(n log n). Selection sort always scans the rest of the array for the extreme: O(n²). Neither notices sorted input.\nAnswer: merge sort and selection (maximum entry) sort.\nWatch out: insertion, bubble and quick sort all depend on the input."
+      }
     },
     {
       "type": "single_choice",
@@ -392,21 +632,36 @@
       "options": [
         {
           "text": "Merge sort > Quick sort > Selection sort > Insertion sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Selection sort is the slowest best case, not insertion sort."
+          }
         },
         {
           "text": "Merge sort > Quick sort > Insertion sort > Selection sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Insertion sort's best case is the fastest."
+          }
         },
         {
           "text": "Insertion sort < Quick sort < Merge sort < Selection sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "From fastest to slowest best case."
+          }
         },
         {
           "text": "Merge sort > Selection sort > Quick sort > Insertion sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Selection sort is O(n²) even at best, slower than quick sort."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: order the best cases from fastest to slowest.\nInsertion: O(n) (sorted input). Quick: O(n log n) (balanced partitions). Merge: O(n log n), with more overhead (copying while merging). Selection: O(n²) always.\nAnswer: Insertion < Quick < Merge < Selection.\nWatch out: quick and merge are both n log n; quick is placed first because of its smaller constants."
+      }
     },
     {
       "type": "single_choice",
@@ -415,21 +670,36 @@
       "options": [
         {
           "text": "400 ns",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That would be √n growth."
+          }
         },
         {
           "text": "800 ns",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's linear growth."
+          }
         },
         {
           "text": "1600 ns",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's n² for twice the input, but this is four times the input."
+          }
         },
         {
           "text": "3200 ns",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "(800/200)² = 16, 16 · 200 = 3200."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: scaling an O(n²) running time.\n800 = 4 · 200, and the time grows with n², so it grows 4² = 16 times: 200 ns · 16.\nAnswer: 3200 ns.\nWatch out: twice the input of a quadratic algorithm is four times the time."
+      }
     },
     {
       "type": "single_choice",
@@ -438,21 +708,36 @@
       "options": [
         {
           "text": "about 10 ns",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's linear scaling; the log factor shrinks too."
+          }
         },
         {
           "text": "about 1 ns",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Too small: that ignores that log 100 is still about 2/3 of log 1000."
+          }
         },
         {
           "text": "about 0.1 ns",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Far too small."
+          }
         },
         {
           "text": "about 6.7 ns",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "100 · log 100 / (1000 · log 1000) · 100 ns ≈ 6.7 ns."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: scaling an O(n log n) running time.\n1000 · log₂ 1000 ≈ 1000 · 9.97 ≈ 9966; 100 · log₂ 100 ≈ 100 · 6.64 ≈ 664. Ratio 664 / 9966 ≈ 0.0667, so 100 ns · 0.0667.\nAnswer: about 6.7 ns.\nWatch out: one tenth of the data takes a bit more than a tenth of a tenth of the log factor: not simply 10 ns."
+      }
     },
     {
       "type": "single_choice",
@@ -461,21 +746,36 @@
       "options": [
         {
           "text": "20, 47, 8, 15, 4, 9, 30, 40, 12, 17",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's after the first pass."
+          }
         },
         {
           "text": "8, 15, 20, 47, 4, 9, 30, 40, 12, 17",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Sorted fours after the second pass."
+          }
         },
         {
           "text": "4, 8, 9, 15, 20, 47, 12, 17, 30, 40",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's further along (eights merged)."
+          }
         },
         {
           "text": "15, 20, 47, 4, 8, 9, 12, 30, 40, 17",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The groups of four don't match a merge of the pairs."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: merge sort (bottom-up) after two passes.\nPass 1 merges pairs: (20, 47) (8, 15) (4, 9) (30, 40) (12, 17).\nPass 2 merges pairs of pairs into fours: (8, 15, 20, 47) (4, 9, 30, 40) (12, 17).\nAnswer: 8, 15, 20, 47, 4, 9, 30, 40, 12, 17.\nWatch out: the leftover (12, 17) has no partner in pass 2 and stays as it is."
+      }
     },
     {
       "type": "single_choice",
@@ -484,21 +784,36 @@
       "options": [
         {
           "text": "Only the number of elements",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The size n is the input, not a property of the algorithm."
+          }
         },
         {
           "text": "The processor speed",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Hardware isn't a property of the algorithm."
+          }
         },
         {
           "text": "The programming language",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The language isn't either."
+          }
         },
         {
           "text": "Speed and memory",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Time and memory."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: how sorting algorithms are compared.\nBy time (speed, as complexity) and by extra memory they need (in-place or not); stability is a third property.\nAnswer: speed and memory.\nWatch out: the processor and the language don't describe the algorithm."
+      }
     },
     {
       "type": "single_choice",
@@ -507,21 +822,36 @@
       "options": [
         {
           "text": "The programming language",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Not part of the algorithm."
+          }
         },
         {
           "text": "The number of executed simple operations",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Operation counts as a function of n."
+          }
         },
         {
           "text": "The processor speed",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Changes seconds, not the order of growth."
+          }
         },
         {
           "text": "The amount of RAM",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Not part of the algorithm."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what complexity measures.\nThe number of simple operations (mainly comparisons and moves) as a function of n.\nAnswer: the number of executed simple operations.\nWatch out: language, processor and RAM only change constant factors."
+      }
     },
     {
       "type": "single_choice",
@@ -530,21 +860,36 @@
       "options": [
         {
           "text": "O(1) / O(log n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Best case lucky middle, otherwise halving."
+          }
         },
         {
           "text": "O(log n) / O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The best case is one comparison; no case is linear."
+          }
         },
         {
           "text": "O(1) / O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No case is linear: the range halves."
+          }
         },
         {
           "text": "O(n) / O(n log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's far too slow for halving."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: binary search's best and worst case.\nBest: the middle element is the one sought, 1 comparison: O(1). Each step halves the range, so at most about log₂ n steps: O(log n) on average and in the worst case.\nAnswer: O(1) / O(log n).\nWatch out: O(n) is linear search."
+      }
     },
     {
       "type": "single_choice",
@@ -553,21 +898,36 @@
       "options": [
         {
           "text": "Its complexity is the same for every input",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's about complexity, not stability."
+          }
         },
         {
           "text": "It doesn't use extra memory",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's in-place."
+          }
         },
         {
           "text": "Elements with equal keys keep their relative order",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Equal keys keep their order."
+          }
         },
         {
           "text": "It never falls into the O(n²) worst case",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's about the worst case, not stability."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what a stable sort is.\nIf two elements have equal keys, a stable sort keeps them in the order they had in the input. That matters when you sort by one key after another (e.g. by name, then by grade).\nAnswer: equal keys keep their relative order.\nWatch out: stability says nothing about speed or memory."
+      }
     },
     {
       "type": "single_choice",
@@ -576,21 +936,36 @@
       "options": [
         {
           "text": "Insertion and bubble sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Both are stable."
+          }
         },
         {
           "text": "Merge and insertion sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Both are stable."
+          }
         },
         {
           "text": "Selection and quick sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Long-distance swaps can reorder equal keys."
+          }
         },
         {
           "text": "Bubble and merge sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Both are stable."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: unstable sorts.\nSelection sort swaps the found minimum (or maximum) into place, which can jump an element over an equal one. Quick sort's partition moves elements across long distances and can reorder equal keys.\nAnswer: selection and quick sort.\nWatch out: insertion, bubble and merge sort are stable (they never jump an element over an equal one)."
+      }
     },
     {
       "type": "single_choice",
@@ -599,21 +974,36 @@
       "options": [
         {
           "text": "Insertion sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "In place."
+          }
         },
         {
           "text": "Merge sort",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The merge needs a helper array."
+          }
         },
         {
           "text": "Selection sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "In place."
+          }
         },
         {
           "text": "Bubble sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "In place."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the sort that needs O(n) extra memory.\nMerging two sorted halves writes into a helper array of size n, then copies back.\nAnswer: merge sort.\nWatch out: insertion, selection and bubble sort only use a few extra variables."
+      }
     },
     {
       "type": "single_choice",
@@ -622,21 +1012,36 @@
       "options": [
         {
           "text": "Check each element of the first in the second, O(n²)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Correct but slower: n searches of n each."
+          }
         },
         {
           "text": "Sort both, then compare element by element, O(n log n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Sort, then one parallel pass."
+          }
         },
         {
           "text": "Compare element by element directly, O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Without sorting, equal arrays can be in a different order."
+          }
         },
         {
           "text": "It can't be done faster than O(n³)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Far too pessimistic."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a better way to compare two unsorted arrays.\nSort both (O(n log n) each), then walk them in parallel comparing element by element (O(n)). Total O(n log n), better than searching each element in the other array (O(n²)).\nAnswer: sort both, then compare, O(n log n).\nWatch out: comparing unsorted arrays position by position directly doesn't work: equal sets can be in different orders."
+      }
     },
     {
       "type": "single_choice",
@@ -645,21 +1050,36 @@
       "options": [
         {
           "text": "O(n log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Counting sort doesn't compare elements."
+          }
         },
         {
           "text": "O(n + k)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One pass over n, one over k."
+          }
         },
         {
           "text": "O(n · k)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The loops aren't nested."
+          }
         },
         {
           "text": "O(k²)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing is quadratic in k."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: counting sort's running time.\nCount the occurrences of each of the n elements (O(n)), go through the k possible values to compute positions (O(k)), place the elements (O(n)): O(n + k).\nAnswer: O(n + k).\nWatch out: the steps run one after the other, so the costs add, they don't multiply."
+      }
     }
   ]
 }

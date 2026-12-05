@@ -38,7 +38,20 @@
       "answer": 100,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: how many connections fit through the shared link before it limits them.\nEach connection's throughput is min(Rs, Rc, R / n) = min(10, 1, 100 / n). The client link (1 Mbps) limits each connection; R stops being harmless when R / n < 1.\nNumbers: 100 / n ≥ 1 ⇔ n ≤ 100.\nAnswer: 100 connections.\nWatch out: compare R / n with the smallest of the other links (here Rc), not with Rs.",
+        "mk": "Што се бара: колку врски можат да минат низ заедничката врска пред таа да ги ограничи.\nПропусната моќ по врска е min(Rs, Rc, R / n) = min(10, 1, 100 / n). Клиентската врска (1 Mbps) ја ограничува секоја врска; R станува тесно грло кога R / n < 1.\nПресметка: 100 / n ≥ 1 ⇔ n ≤ 100.\nОдговор: 100 врски.\nВнимавај: спореди го R / n со најмалата од другите врски (тука Rc), не со Rs."
+      },
+      "traps": [
+        {
+          "answer": 10,
+          "note": {
+            "en": "Compare R / n with Rc = 1 Mbps (the slowest link of each connection), not with Rs.",
+            "mk": "Спореди R / n со Rc = 1 Mbps (најбавната врска на секоја конекција), не со Rs."
+          }
+        }
+      ]
     },
     {
       "type": "fill_in_the_blanks",
@@ -76,7 +89,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the bottleneck and the end-to-end throughput per connection.\nThroughput = min(Rc, Rs, R / n) = min(50, 400, 2000 / 20 = 100) Mbps.\nAnswer: the bottleneck is Rc, 50 Mbps.\nWatch out: the shared link is divided among the 20 connections (100 each), which is still more than Rc.",
+        "mk": "Што се бара: тесното грло и пропусната моќ крај-до-крај по врска.\nПропусна моќ = min(Rc, Rs, R / n) = min(50, 400, 2000 / 20 = 100) Mbps.\nОдговор: тесното грло е Rc, 50 Mbps.\nВнимавај: заедничката врска се дели на 20-те врски (по 100), што е сè уште повеќе од Rc."
+      }
     },
     {
       "type": "numeric",
@@ -88,6 +105,10 @@
       "answer": 1000,
       "tolerance": {
         "type": "strict"
+      },
+      "explanation": {
+        "en": "What's asked: the smallest R that doesn't limit 10 connections of 100 Mbps.\nR is not the bottleneck while R / 10 ≥ min(Rs, Rc) = 100 Mbps.\nAnswer: R ≥ 10 · 100 = 1000 Mbps.\nWatch out: every connection takes an equal share of R.",
+        "mk": "Што се бара: најмалото R што не ги ограничува 10 врски од 100 Mbps.\nR не е тесно грло додека R / 10 ≥ min(Rs, Rc) = 100 Mbps.\nОдговор: R ≥ 10 · 100 = 1000 Mbps.\nВнимавај: секоја врска добива еднаков дел од R."
       }
     },
     {
@@ -101,7 +122,20 @@
       "tolerance": {
         "type": "absolute",
         "value": 0.0001
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the total transmission delay over three links (store and forward).\nEach link transmits the whole packet once: L / R per link, and they add up.\nNumbers: 2000 / 10⁹ = 2 µs; 2000 / (2 · 10⁹) = 1 µs; 2000 / 10⁹ = 2 µs.\nAnswer: 5 µs = 0.005 ms.\nWatch out: the answer is in milliseconds (1 ms = 1000 µs).",
+        "mk": "Што се бара: вкупното доцнење на пренос по три врски (store and forward).\nСекоја врска го пренесува целиот пакет еднаш: L / R по врска, и тие се собираат.\nПресметка: 2000 / 10⁹ = 2 µs; 2000 / (2 · 10⁹) = 1 µs; 2000 / 10⁹ = 2 µs.\nОдговор: 5 µs = 0.005 ms.\nВнимавај: одговорот е во милисекунди (1 ms = 1000 µs)."
+      },
+      "traps": [
+        {
+          "answer": 5,
+          "note": {
+            "en": "That's microseconds; the answer is in ms: 0.005.",
+            "mk": "Тоа се микросекунди; одговорот е во ms: 0.005."
+          }
+        }
+      ]
     },
     {
       "type": "matching",
@@ -174,7 +208,11 @@
           "en": "Physical"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the layer of each protocol.\nInternet stack from the bottom: 1 physical, 2 link (data link), 3 network, 4 transport, 5 application.\nEthernet moves frames over one link → link layer. HTTP is used by applications (browsers, servers) → application. IP carries datagrams across networks → network. TCP and UDP connect processes → transport.\nWatch out: \"Physical\" is left over; no protocol here works at the level of bits on the wire.",
+        "mk": "Што се бара: слојот на секој протокол.\nИнтернет стек од дното: 1 физички, 2 линк (податочен), 3 мрежен, 4 транспортен, 5 апликациски.\nEthernet пренесува рамки по една врска → линк слој. HTTP го користат апликациите (прелистувачи, сервери) → апликациски. IP пренесува датаграми низ мрежите → мрежен. TCP и UDP поврзуваат процеси → транспортен.\nВнимавај: „Физички“ останува вишок; ниеден протокол тука не работи на ниво на битови на жицата."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -234,10 +272,30 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.001
-          }
+          },
+          "traps": [
+            {
+              "answer": 2.3,
+              "note": {
+                "en": "That's one link plus processing; the packet crosses two links.",
+                "mk": "Тоа е една врска плус обработка; пакетот минува две врски."
+              }
+            },
+            {
+              "answer": 4.2,
+              "note": {
+                "en": "Add the 0.2 s processing in R.",
+                "mk": "Додај ги 0.2 s обработка во R."
+              }
+            }
+          ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the four delays and the total A → R → B.\nTransmission: L / R = 100 / 1000 = 0.1 s. Propagation: d / s = 1000 / 500 = 2 s. Queuing: 0 (no other packets).\nTotal: two links, each transmission + propagation, plus processing in R: 2 · (0.1 + 2) + 0.2 = 4.4 s.\nAnswer: 0.1, 2, 0, 4.4.\nWatch out: R must receive the whole packet before sending it on, so both links pay the transmission delay.",
+        "mk": "Што се бара: четирите доцнења и вкупното A → R → B.\nПренос: L / R = 100 / 1000 = 0.1 s. Пропагација: d / s = 1000 / 500 = 2 s. Редица: 0 (нема други пакети).\nВкупно: две врски, секоја пренос + пропагација, плус обработка во R: 2 · (0.1 + 2) + 0.2 = 4.4 s.\nОдговор: 0.1, 2, 0, 4.4.\nВнимавај: R мора да го прими целиот пакет пред да го препрати, па и двете врски го плаќаат доцнењето на пренос."
+      }
     },
     {
       "type": "single_choice",
@@ -249,21 +307,41 @@
       "options": [
         {
           "text": "DDoS",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Many senders, one target, to make it unavailable.",
+            "mk": "Многу испраќачи, една цел, за да стане недостапна."
+          }
         },
         {
           "text": "Sniffing",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Sniffing is listening to traffic (reading packets), not flooding.",
+            "mk": "Sniffing е прислушување на сообраќајот (читање пакети), не преплавување."
+          }
         },
         {
           "text": "Spoofing",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Spoofing is faking a source address.",
+            "mk": "Spoofing е лажирање на изворна адреса."
+          }
         },
         {
           "text": "Phishing",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Phishing tricks people into giving up data.",
+            "mk": "Phishing ги мами луѓето да дадат податоци."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the attack that floods a target from many machines.\nDistributed denial of service (DDoS): many hosts (often a botnet) send traffic at once so the target's link or resources are exhausted and legitimate users aren't served.\nAnswer: DDoS.\nWatch out: the goal is unavailability, not stealing data.",
+        "mk": "Што се бара: нападот што ја преплавува целта од многу машини.\nДистрибуирано одбивање услуга (DDoS): многу хостови (често botnet) праќаат сообраќај истовремено, па врската или ресурсите на целта се исцрпуваат и легитимните корисници не се опслужуваат.\nОдговор: DDoS.\nВнимавај: целта е недостапност, не крадење податоци."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -348,7 +426,11 @@
           ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: DSL's medium and whether it's shared.\nDSL runs over the existing telephone line (twisted copper pair): a guided medium. Each subscriber has a dedicated line to the central office (DSLAM), so users don't share the medium.\nAnswer: the telephone line, guided, don't share.\nWatch out: cable internet is the shared one (coax shared by a neighbourhood).",
+        "mk": "Што се бара: медиумот на DSL и дали е споделен.\nDSL работи преку постоечката телефонска линија (бакарна парица): насочен медиум. Секој претплатник има своја линија до централата (DSLAM), па корисниците не го споделуваат медиумот.\nОдговор: телефонска линија, насочен, не споделуваат.\nВнимавај: кабловскиот интернет е споделениот (коаксијален кабел за цело соседство)."
+      }
     },
     {
       "type": "multiple_choice",
@@ -363,37 +445,61 @@
             "mk": "Интернет стандардите ги дефинираат производителите на мрежна опрема.",
             "en": "Internet standards are defined by network equipment vendors."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Standards are set by the IETF in RFCs.",
+            "mk": "Стандардите ги поставува IETF во RFC документи."
+          }
         },
         {
           "text": {
             "mk": "Уплетените парици се од бакар и често се користат во Етернет мрежи.",
             "en": "Twisted pairs are copper and are often used in Ethernet networks."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Copper twisted pairs, the usual Ethernet cable.",
+            "mk": "Бакарни парици, вообичаениот кабел за Ethernet."
+          }
         },
         {
           "text": {
             "mk": "Circuit switching е подобро кога сообраќајот е константен.",
             "en": "Circuit switching is better when traffic is constant."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Reserved capacity is wasted with bursty traffic but fully used with constant traffic.",
+            "mk": "Резервираниот капацитет се губи кај сообраќај во рафали, но е целосно искористен кај постојан."
+          }
         },
         {
           "text": {
             "mk": "Пропагациското доцнење е пропорционално со должината на пакетот.",
             "en": "Propagation delay is proportional to the packet length."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Propagation is d / s; the packet length affects transmission (L / R).",
+            "mk": "Пропагацијата е d / s; должината на пакетот влијае на преносот (L / R)."
+          }
         },
         {
           "text": {
             "mk": "Мрежното јадро се состои од меѓусебно поврзани рутери.",
             "en": "The network core consists of interconnected routers."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The core: routers connected to each other.",
+            "mk": "Јадрото: рутери поврзани меѓу себе."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the true statements.\nTrue: twisted pair is copper and is Ethernet's usual cable; circuit switching suits constant traffic (the reserved capacity is always used); the network core is the mesh of interconnected routers.\nFalse: Internet standards come from the IETF (RFCs), not from vendors; propagation delay depends on distance and speed (d / s), not on the packet length (that's transmission delay, L / R).\nWatch out: keep transmission (L / R) and propagation (d / s) apart.",
+        "mk": "Што се бара: точните тврдења.\nТочни: парицата е бакарна и е вообичаениот кабел за Ethernet; комутацијата на линии одговара за постојан сообраќај (резервираниот капацитет секогаш се користи); јадрото на мрежата е мрежа од поврзани рутери.\nНеточни: Интернет стандардите ги дава IETF (RFC), не производителите; доцнењето на пропагација зависи од растојанието и брзината (d / s), не од должината на пакетот (тоа е доцнењето на пренос, L / R).\nВнимавај: разликувај пренос (L / R) и пропагација (d / s)."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -441,7 +547,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: throughput per connection in three situations.\nThroughput = the smallest share along the path.\n100 clients, different servers: min(100, 200, 1000 / 100 = 10) = 10 Mbps.\n5 clients, different servers: min(100, 200, 1000 / 5 = 200) = 100 Mbps.\n5 clients, same server: the server link is shared, 200 / 5 = 40: min(100, 40, 200) = 40 Mbps.\nWatch out: a link is divided only among the connections that actually use it.",
+        "mk": "Што се бара: пропусна моќ по врска во три ситуации.\nПропусна моќ = најмалиот дел по патеката.\n100 клиенти, различни сервери: min(100, 200, 1000 / 100 = 10) = 10 Mbps.\n5 клиенти, различни сервери: min(100, 200, 1000 / 5 = 200) = 100 Mbps.\n5 клиенти, ист сервер: серверската врска се дели, 200 / 5 = 40: min(100, 40, 200) = 40 Mbps.\nВнимавај: врската се дели само меѓу конекциите што навистина ја користат."
+      }
     },
     {
       "type": "single_choice",
@@ -456,30 +566,50 @@
             "mk": "Апликациски",
             "en": "Application"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Directly above transport.",
+            "mk": "Директно над транспортниот."
+          }
         },
         {
           "text": {
             "mk": "Мрежен",
             "en": "Network"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Below transport.",
+            "mk": "Под транспортниот."
+          }
         },
         {
           "text": {
             "mk": "Линк (податочен)",
             "en": "Link (data link)"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Below network.",
+            "mk": "Под мрежниот."
+          }
         },
         {
           "text": {
             "mk": "Сесиски",
             "en": "Session"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "An OSI layer; TCP/IP doesn't have it.",
+            "mk": "OSI слој; TCP/IP го нема."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the layer directly above transport in TCP/IP.\nInternet stack from the bottom: 1 physical, 2 link (data link), 3 network, 4 transport, 5 application. The application layer sits on top of transport.\nAnswer: application.\nWatch out: \"session\" exists only in the 7-layer OSI model.",
+        "mk": "Што се бара: слојот директно над транспортниот во TCP/IP.\nИнтернет стек од дното: 1 физички, 2 линк (податочен), 3 мрежен, 4 транспортен, 5 апликациски. Апликацискиот слој е над транспортниот.\nОдговор: апликациски.\nВнимавај: „сесиски“ постои само во OSI моделот со 7 слоеви."
+      }
     },
     {
       "type": "single_choice",
@@ -494,30 +624,50 @@
             "mk": "Апликациски",
             "en": "Application"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "A user-level service.",
+            "mk": "Услуга на ниво на корисник."
+          }
         },
         {
           "text": {
             "mk": "Транспортен",
             "en": "Transport"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Transport carries the bytes between processes, without knowing about files.",
+            "mk": "Транспортот ги носи бајтите меѓу процеси, без да знае за датотеки."
+          }
         },
         {
           "text": {
             "mk": "Мрежен",
             "en": "Network"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Network routes datagrams.",
+            "mk": "Мрежниот рутира датаграми."
+          }
         },
         {
           "text": {
             "mk": "Линк (податочен)",
             "en": "Link (data link)"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Link moves frames over one link.",
+            "mk": "Линкот пренесува рамки по една врска."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the layer of file transfer.\nTransferring files is a service for users and applications (FTP, HTTP downloads): the application layer.\nAnswer: application.\nWatch out: the lower layers carry the bytes; \"file\" only means something to applications.",
+        "mk": "Што се бара: слојот на пренос на датотеки.\nПреносот на датотеки е услуга за корисниците и апликациите (FTP, HTTP преземања): апликацискиот слој.\nОдговор: апликациски.\nВнимавај: пониските слоеви ги носат бајтите; „датотека“ значи нешто само за апликациите."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -565,7 +715,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: throughput between pairs of nodes in a star around node 1.\nEvery path goes through node 1; the throughput is the slower of the two links on it.\n3–5: min(5, 100) = 5. 2–3: min(10, 5) = 5. 2–4: min(10, 1000) = 10.\nAnswer: 5, 5, 10.\nWatch out: 1 Gbps = 1000 Mbps.",
+        "mk": "Што се бара: пропусна моќ меѓу парови јазли во ѕвезда околу јазол 1.\nСекоја патека минува низ јазол 1; пропусната моќ е побавната од двете врски на неа.\n3–5: min(5, 100) = 5. 2–3: min(10, 5) = 5. 2–4: min(10, 1000) = 10.\nОдговор: 5, 5, 10.\nВнимавај: 1 Gbps = 1000 Mbps."
+      }
     },
     {
       "type": "multiple_choice",
@@ -580,37 +734,61 @@
             "mk": "Помало ослабување",
             "en": "Lower attenuation"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Light loses very little strength over distance.",
+            "mk": "Светлината губи многу малку јачина со растојанието."
+          }
         },
         {
           "text": {
             "mk": "Помала големина и тежина",
             "en": "Smaller size and weight"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Thin glass fibres are light.",
+            "mk": "Тенките стаклени влакна се лесни."
+          }
         },
         {
           "text": {
             "mk": "Едноставна имплементација",
             "en": "Simple installation"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Splicing fibre needs special equipment.",
+            "mk": "Спојувањето оптика бара посебна опрема."
+          }
         },
         {
           "text": {
             "mk": "Помала цена",
             "en": "Lower cost"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Fibre and its equipment cost more.",
+            "mk": "Оптиката и нејзината опрема чинат повеќе."
+          }
         },
         {
           "text": {
             "mk": "Капацитет до неколку Mbps",
             "en": "Capacity of up to a few Mbps"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Far more: Gbps and beyond.",
+            "mk": "Многу повеќе: Gbps и над тоа."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: fiber's advantages over other wired media.\nFiber carries light pulses: very low attenuation (long distances without repeaters), immune to electromagnetic interference, thin and light, and very high capacity (Gbps and more).\nAnswer: lower attenuation; smaller size and weight.\nWatch out: installation (splicing, connectors) is harder and more expensive than copper.",
+        "mk": "Што се бара: предностите на оптиката пред другите жичени медиуми.\nОптиката носи светлосни импулси: многу мало слабеење (долги растојанија без повторувачи), отпорна на електромагнетни пречки, тенка и лесна, и многу голем капацитет (Gbps и повеќе).\nОдговор: помало слабеење; помала големина и тежина.\nВнимавај: инсталацијата (спојување, конектори) е потешка и поскапа од бакарот."
+      }
     },
     {
       "type": "single_choice",
@@ -625,27 +803,47 @@
             "mk": "Сервери",
             "en": "Servers"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Servers can contact other servers.",
+            "mk": "Серверите можат да контактираат други сервери."
+          }
         },
         {
           "text": {
             "mk": "Рутери",
             "en": "Routers"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Routers exchange routing information with neighbours.",
+            "mk": "Рутерите разменуваат информации за рутирање со соседите."
+          }
         },
         {
           "text": "Peers",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "P2P: peers talk directly.",
+            "mk": "P2P: peer-овите зборуваат директно."
+          }
         },
         {
           "text": {
             "mk": "Клиенти",
             "en": "Clients"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Clients only talk to servers.",
+            "mk": "Клиентите зборуваат само со сервери."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: who doesn't talk to each other directly.\nIn the client-server model a client only talks to servers; clients don't contact each other directly. Peers (P2P) do, routers exchange routing information, servers can talk to servers.\nAnswer: clients.\nWatch out: P2P is exactly the model where end hosts talk directly.",
+        "mk": "Што се бара: кои не комуницираат директно меѓу себе.\nВо моделот клиент-сервер клиентот зборува само со сервери; клиентите не се контактираат директно. Peer-овите (P2P) да, рутерите разменуваат информации за рутирање, серверите можат да зборуваат со сервери.\nОдговор: клиентите.\nВнимавај: P2P е токму моделот каде крајните хостови зборуваат директно."
+      }
     },
     {
       "type": "single_choice",
@@ -660,30 +858,50 @@
             "mk": "IP адресирање и рутирање на датаграми од извор до одредиште (Интернет слој)",
             "en": "IP addressing and routing of datagrams from source to destination (Internet layer)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The Internet layer.",
+            "mk": "Интернет слојот."
+          }
         },
         {
           "text": {
             "mk": "Пренос на рамки меѓу соседни јазли",
             "en": "Moving frames between neighbouring nodes"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the link layer, at the bottom of this model.",
+            "mk": "Тоа е линк слојот, на дното во овој модел."
+          }
         },
         {
           "text": {
             "mk": "Комуникација меѓу процеси",
             "en": "Communication between processes"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's transport.",
+            "mk": "Тоа е транспортниот."
+          }
         },
         {
           "text": {
             "mk": "Услуги за корисникот",
             "en": "Services for the user"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's application.",
+            "mk": "Тоа е апликацискиот."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: layer 2 of the 4-layer TCP/IP model.\n4-layer TCP/IP: 1 link (network access), 2 Internet, 3 transport, 4 application. The Internet layer (IP) addresses hosts and routes datagrams from source to destination.\nAnswer: IP addressing and routing.\nWatch out: in the 5-layer Internet stack the second layer is the link layer; here the model has 4 layers.",
+        "mk": "Што се бара: вториот слој во TCP/IP моделот со 4 слоја.\nTCP/IP со 4 слоја: 1 линк (мрежен пристап), 2 Интернет, 3 транспортен, 4 апликациски. Интернет слојот (IP) ги адресира хостовите и ги рутира датаграмите од извор до одредиште.\nОдговор: IP адресирање и рутирање.\nВнимавај: во Интернет стекот со 5 слоја вториот е линк слојот; тука моделот има 4."
+      }
     },
     {
       "type": "single_choice",
@@ -698,30 +916,50 @@
             "mk": "Кога интензитетот La/R е блиску до 1",
             "en": "When the traffic intensity La/R is close to 1"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The link can barely keep up.",
+            "mk": "Врската едвај стига."
+          }
         },
         {
           "text": {
             "mk": "Кога La/R е блиску до 0",
             "en": "When La/R is close to 0"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Almost no queuing then.",
+            "mk": "Тогаш речиси нема чекање."
+          }
         },
         {
           "text": {
             "mk": "Кога линкот е долг",
             "en": "When the link is long"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Length affects propagation, not queuing.",
+            "mk": "Должината влијае на пропагацијата, не на чекањето."
+          }
         },
         {
           "text": {
             "mk": "Кога пакетите се мали",
             "en": "When packets are small"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Small packets don't make queues long by themselves.",
+            "mk": "Малите пакети сами по себе не прават долги редици."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: when queues grow.\nTraffic intensity La / R compares the arriving bits per second (a packets/s of L bits) with the link rate R. Close to 0: almost no queuing. Close to 1: the delay grows very fast. Above 1: the queue grows without bound.\nAnswer: when La / R is close to 1.\nWatch out: never design for intensity above 1.",
+        "mk": "Што се бара: кога редиците растат.\nИнтензитетот на сообраќајот La / R ги споредува битовите што пристигнуваат во секунда (a пакети/s по L бита) со брзината на врската R. Близу 0: речиси нема чекање. Близу 1: доцнењето расте многу брзо. Над 1: редицата расте без граница.\nОдговор: кога La / R е близу 1.\nВнимавај: никогаш не дизајнирај со интензитет над 1."
+      }
     },
     {
       "type": "single_choice",
@@ -736,30 +974,50 @@
             "mk": "Рамка (frame)",
             "en": "Frame"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Link layer: frame.",
+            "mk": "Линк слој: рамка."
+          }
         },
         {
           "text": {
             "mk": "Пакет",
             "en": "Packet"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Packet / datagram: network layer.",
+            "mk": "Пакет / датаграм: мрежен слој."
+          }
         },
         {
           "text": {
             "mk": "Сегмент",
             "en": "Segment"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Transport layer.",
+            "mk": "Транспортен слој."
+          }
         },
         {
           "text": {
             "mk": "Порака",
             "en": "Message"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Application layer.",
+            "mk": "Апликациски слој."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the name of the data unit at the link layer.\nApplication: message; transport: segment; network: datagram (packet); link: frame.\nAnswer: frame.\nWatch out: each layer wraps the one above with its header: message → segment → datagram → frame.",
+        "mk": "Што се бара: името на податочната единица на линк слојот.\nАпликациски: порака; транспортен: сегмент; мрежен: датаграм (пакет); линк: рамка.\nОдговор: рамка (frame).\nВнимавај: секој слој го обвиткува горниот со свое заглавје: порака → сегмент → датаграм → рамка."
+      }
     },
     {
       "type": "single_choice",
@@ -774,30 +1032,50 @@
             "mk": "Апликациски",
             "en": "Application"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "User-level service.",
+            "mk": "Услуга на ниво на корисник."
+          }
         },
         {
           "text": {
             "mk": "Транспортен",
             "en": "Transport"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "TCP carries SMTP, but isn't e-mail.",
+            "mk": "TCP го носи SMTP, но не е е-пошта."
+          }
         },
         {
           "text": {
             "mk": "Мрежен",
             "en": "Network"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "IP routes datagrams.",
+            "mk": "IP рутира датаграми."
+          }
         },
         {
           "text": {
             "mk": "Линк (податочен)",
             "en": "Link (data link)"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Frames over one link.",
+            "mk": "Рамки по една врска."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: e-mail's layer.\nE-mail (SMTP, IMAP, POP3) is a service for users, built by applications: application layer.\nAnswer: application.\nWatch out: SMTP runs over TCP (transport), but the e-mail service itself is application.",
+        "mk": "Што се бара: слојот на е-поштата.\nЕ-поштата (SMTP, IMAP, POP3) е услуга за корисниците, изградена од апликации: апликациски слој.\nОдговор: апликациски.\nВнимавај: SMTP работи врз TCP (транспортен), но самата услуга е апликациска."
+      }
     },
     {
       "type": "single_choice",
@@ -812,30 +1090,50 @@
             "mk": "За компјутерите што комуницираат да ги делат ресурсите на мрежата",
             "en": "So communicating computers can share the network's resources"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Communication and sharing.",
+            "mk": "Комуникација и споделување."
+          }
         },
         {
           "text": {
             "mk": "За да се забрза процесорот",
             "en": "To speed up the processor"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Protocols don't affect the processor.",
+            "mk": "Протоколите не влијаат на процесорот."
+          }
         },
         {
           "text": {
             "mk": "За да се замени Етернет",
             "en": "To replace Ethernet"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "IP runs over Ethernet; it doesn't replace it.",
+            "mk": "IP работи врз Ethernet; не го заменува."
+          }
         },
         {
           "text": {
             "mk": "Само за е-пошта",
             "en": "Only for e-mail"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "E-mail is one application among many.",
+            "mk": "Е-поштата е една од многуте апликации."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the purpose of TCP/IP.\nTCP/IP lets computers on different networks communicate and share resources through a common set of rules, independent of the hardware.\nAnswer: so computers can communicate and share the network's resources.\nWatch out: e-mail is just one of many applications on top of it.",
+        "mk": "Што се бара: целта на TCP/IP.\nTCP/IP овозможува компјутери на различни мрежи да комуницираат и да делат ресурси преку заеднички правила, независно од хардверот.\nОдговор: компјутерите да комуницираат и да ги делат ресурсите на мрежата.\nВнимавај: е-поштата е само една од многуте апликации врз него."
+      }
     },
     {
       "type": "single_choice",
@@ -850,30 +1148,50 @@
             "mk": "Рутери и прекинувачи (switches)",
             "en": "Routers and switches"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The packet-forwarding mesh.",
+            "mk": "Мрежата што ги препраќа пакетите."
+          }
         },
         {
           "text": {
             "mk": "Крајни хостови",
             "en": "End hosts"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Hosts are the edge.",
+            "mk": "Хостовите се работ."
+          }
         },
         {
           "text": {
             "mk": "Сервери и клиенти",
             "en": "Servers and clients"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Also end hosts.",
+            "mk": "Исто крајни хостови."
+          }
         },
         {
           "text": {
             "mk": "Само оптички кабли",
             "en": "Only optical cables"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Links can be any medium; the core is the routers.",
+            "mk": "Врските можат да бидат кој било медиум; јадрото се рутерите."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the network core.\nThe core is the mesh of interconnected routers (and switches) that forward packets; hosts are at the edge.\nAnswer: routers and switches.\nWatch out: clients and servers are end hosts, at the edge.",
+        "mk": "Што се бара: јадрото на мрежата.\nЈадрото е мрежата од поврзани рутери (и свичеви) што ги препраќаат пакетите; хостовите се на работ.\nОдговор: рутери и свичеви.\nВнимавај: клиентите и серверите се крајни хостови, на работ."
+      }
     },
     {
       "type": "matching",
@@ -961,7 +1279,11 @@
           "en": "Physical"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the layer of each task.\nTransport splits the application's message into segments and the receiver's transport reassembles them. The network layer puts segments into datagrams (packets) and hides the link details from the layers above (they just see \"send to IP address X\"). The link layer packs bits into frames.\nWatch out: \"hides the link layer's details\" is the network layer: IP works over any link technology.",
+        "mk": "Што се бара: слојот на секоја задача.\nТранспортниот ја дели пораката на апликацијата на сегменти, а транспортниот кај примачот ги составува назад. Мрежниот ги става сегментите во датаграми (пакети) и ги крие деталите на линкот од горните слоеви (тие гледаат само „прати на IP адреса X“). Линк слојот ги пакува битовите во рамки.\nВнимавај: „ги крие деталите на линкот“ е мрежниот: IP работи врз која било линк технологија."
+      }
     },
     {
       "type": "single_choice",
@@ -976,30 +1298,50 @@
             "mk": "Секој пакет низ мрежата се разгледува независно од останатите",
             "en": "Every packet is handled independently of the others"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Independent handling, no setup.",
+            "mk": "Независна обработка, без воспоставување."
+          }
         },
         {
           "text": {
             "mk": "Датаграмите секогаш пристигнуваат по редоследот на праќање",
             "en": "Datagrams always arrive in the order they were sent"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "They can arrive out of order.",
+            "mk": "Можат да стигнат по друг редослед."
+          }
         },
         {
           "text": {
             "mk": "Постои точно одреден максимален број јазли што датаграмот може да ги помине",
             "en": "There is a fixed maximum number of nodes a datagram may cross"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Hop limits (TTL) exist, but they're not what connectionless means.",
+            "mk": "Ограничувања на скокови (TTL) постојат, но не тоа значи connectionless."
+          }
         },
         {
           "text": {
             "mk": "Одлуката за насочување е преддефинирана за секој датаграм",
             "en": "The routing decision is predefined for each datagram"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Each datagram is routed when it arrives, not along a predefined path.",
+            "mk": "Секој датаграм се рутира кога ќе стигне, не по однапред одредена патека."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what \"connectionless\" means.\nNo connection is set up first: each datagram carries its full destination address and is routed on its own, so datagrams can take different paths, arrive out of order or get lost.\nAnswer: every packet is handled independently.\nWatch out: ordering and delivery guarantees are what connection-oriented service adds.",
+        "mk": "Што се бара: што значи „без врска“ (connectionless).\nНема претходно воспоставување: секој датаграм ја носи целата адреса на одредиштето и се рутира сам, па датаграмите можат да одат по различни патеки, да стигнат по друг редослед или да се изгубат.\nОдговор: секој пакет се обработува независно.\nВнимавај: редоследот и гаранцијата за испорака ги додава услугата со врска."
+      }
     },
     {
       "type": "multiple_choice",
@@ -1014,30 +1356,50 @@
             "mk": "Податоците се пренесуваат во мали блокови наречени пакети",
             "en": "Data is transferred in small blocks called packets"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Packets are small blocks.",
+            "mk": "Пакетите се мали блокови."
+          }
         },
         {
           "text": {
             "mk": "Пакетите се состојат од кориснички податоци плус контролни информации",
             "en": "Packets consist of user data plus control information"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Header + payload.",
+            "mk": "Заглавје + податоци."
+          }
         },
         {
           "text": {
             "mk": "Линиите се искористуваат поефикасно отколку кај кола",
             "en": "Lines are used more efficiently than with circuits"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Statistical sharing beats reservation for bursty traffic.",
+            "mk": "Статистичкото делење е подобро од резервацијата за сообраќај во рафали."
+          }
         },
         {
           "text": {
             "mk": "Пакетите се состојат само од кориснички податоци",
             "en": "Packets contain only user data"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Without control information (addresses) a packet couldn't be routed.",
+            "mk": "Без контролни информации (адреси) пакетот не би можел да се рутира."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the properties of packet switching.\nData is cut into small blocks (packets); each packet has user data plus control information (a header with addresses, sequence numbers…). Links are shared by everyone's packets, so they're used more efficiently than reserved circuits.\nAnswer: small blocks; data + control information; more efficient use of lines.\nWatch out: a packet without a header couldn't be delivered.",
+        "mk": "Што се бара: својствата на комутацијата на пакети.\nПодатоците се сечат на мали блокови (пакети); секој пакет има кориснички податоци плус контролни информации (заглавје со адреси, редни броеви…). Врските ги делат пакетите на сите, па се користат поефикасно од резервирани линии.\nОдговор: мали блокови; податоци + контролни информации; поефикасно користење на линиите.\nВнимавај: пакет без заглавје не би можел да се испорача."
+      }
     },
     {
       "type": "single_choice",
@@ -1052,30 +1414,50 @@
             "mk": "Пакетите се губат (се отфрлаат)",
             "en": "The packets are lost (dropped)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Dropped.",
+            "mk": "Отфрлени."
+          }
         },
         {
           "text": {
             "mk": "Рутерот ја зголемува редицата",
             "en": "The router enlarges the queue"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Buffer memory is fixed.",
+            "mk": "Меморијата на баферот е фиксна."
+          }
         },
         {
           "text": {
             "mk": "Пакетите се враќаат на испраќачот",
             "en": "The packets are returned to the sender"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Routers don't return packets.",
+            "mk": "Рутерите не враќаат пакети."
+          }
         },
         {
           "text": {
             "mk": "Рутерот го забавува линкот",
             "en": "The router slows the link"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A router can't slow a link down.",
+            "mk": "Рутерот не може да ја забави врската."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what happens to arrivals at a full buffer.\nThe buffer has a fixed size; packets that find it full are dropped (packet loss). The sender (or TCP) may retransmit them later.\nAnswer: they are lost.\nWatch out: routers don't send packets back to the sender.",
+        "mk": "Што се бара: што се случува со пакетите кога баферот е полн.\nБаферот има фиксна големина; пакетите што го наоѓаат полн се отфрлаат (загуба на пакети). Испраќачот (или TCP) може подоцна да ги прати повторно.\nОдговор: се губат.\nВнимавај: рутерите не враќаат пакети назад до испраќачот."
+      }
     },
     {
       "type": "multiple_choice",
@@ -1090,37 +1472,61 @@
             "mk": "Воздух",
             "en": "Air"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Radio through air.",
+            "mk": "Радио низ воздух."
+          }
         },
         {
           "text": {
             "mk": "Морска вода",
             "en": "Sea water"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Signals spread through water (e.g. underwater acoustic links).",
+            "mk": "Сигналите се шират низ водата (на пр. подводни акустични врски)."
+          }
         },
         {
           "text": {
             "mk": "Вакуум",
             "en": "Vacuum"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Satellite links cross the vacuum of space.",
+            "mk": "Сателитските врски минуваат низ вакуумот на вселената."
+          }
         },
         {
           "text": {
             "mk": "Оптичко влакно",
             "en": "Optical fiber"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Guided: light inside a fibre.",
+            "mk": "Насочен: светлина во влакно."
+          }
         },
         {
           "text": {
             "mk": "Уплетена парица",
             "en": "Twisted pair"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Guided: copper wires.",
+            "mk": "Насочен: бакарни жици."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: unguided (wireless) media.\nUnguided media let signals spread freely (radio, light): air, sea water, vacuum (space). Guided media carry the signal along a physical path: fibre, twisted pair, coax.\nAnswer: air, sea water, vacuum.\nWatch out: \"medium\" here is what the signal travels through.",
+        "mk": "Што се бара: ненасочени (безжични) медиуми.\nКај ненасочените медиуми сигналите се шират слободно (радио, светлина): воздух, морска вода, вакуум (вселена). Насочените го водат сигналот по физичка патека: оптика, парица, коаксијален кабел.\nОдговор: воздух, морска вода, вакуум.\nВнимавај: „медиум“ тука е она низ што патува сигналот."
+      }
     },
     {
       "type": "multiple_choice",
@@ -1135,30 +1541,50 @@
             "mk": "Обезбедува адресирање на домаќините",
             "en": "Provides host addressing"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Host addressing is the network layer (and MAC addresses the link layer).",
+            "mk": "Адресирањето на хостови е мрежниот слој (а MAC адресите линк слојот)."
+          }
         },
         {
           "text": {
             "mk": "Пренесува неструктуриран поток битови преку медиумот",
             "en": "Transfers an unstructured bit stream over the medium"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Raw bits.",
+            "mk": "Сурови битови."
+          }
         },
         {
           "text": {
             "mk": "Се грижи за механичките, електричните, функционалните и процедуралните карактеристики",
             "en": "Handles the mechanical, electrical, functional and procedural characteristics"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The four kinds of characteristics.",
+            "mk": "Четирите видови карактеристики."
+          }
         },
         {
           "text": {
             "mk": "Врши рутирање",
             "en": "Does routing"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Routing is the network layer.",
+            "mk": "Рутирањето е мрежниот слој."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what the physical layer does.\nIt sends raw bits over the medium, with no structure (no frames, no addresses), and defines the mechanical, electrical, functional and procedural characteristics (connectors, voltages, timing).\nAnswer: unstructured bit stream; mechanical/electrical/functional/procedural characteristics.\nWatch out: addressing and routing are network-layer jobs.",
+        "mk": "Што се бара: што прави физичкиот слој.\nПраќа сурови битови преку медиумот, без структура (без рамки, без адреси), и ги дефинира механичките, електричните, функционалните и процедуралните карактеристики (конектори, напони, тајминг).\nОдговор: неструктуриран тек на битови; механички/електрични/функционални/процедурални карактеристики.\nВнимавај: адресирањето и рутирањето се задачи на мрежниот слој."
+      }
     },
     {
       "type": "single_choice",
@@ -1173,30 +1599,50 @@
             "mk": "Кога има загушување, пакетите се праќаат кон јазолот побрзо отколку што тој може да ги прими",
             "en": "Under congestion, packets are sent to a node faster than it can accept them"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "That's the definition.",
+            "mk": "Тоа е дефиницијата."
+          }
         },
         {
           "text": {
             "mk": "Загушувањето се решава со отфрлање на пакетите за кои нема место",
             "en": "Congestion is solved by dropping packets that don't fit"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Dropping is a symptom, not a solution: the senders must slow down.",
+            "mk": "Отфрлањето е симптом, не решение: испраќачите мора да успорат."
+          }
         },
         {
           "text": {
             "mk": "Загушувањето е локален настан во еден јазол",
             "en": "Congestion is a local event in a single node"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It spreads to neighbouring nodes.",
+            "mk": "Се шири до соседните јазли."
+          }
         },
         {
           "text": {
             "mk": "Загушувањето се решава со контрола на проток",
             "en": "Congestion is solved with flow control"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Flow control is about the receiver, not the network.",
+            "mk": "Контролата на проток е за примачот, не за мрежата."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the right description of congestion.\nCongestion: packets arrive at a node faster than it can forward them, so queues fill and packets are delayed and dropped. It spreads through the network.\nAnswer: packets are sent to a node faster than it can accept them.\nWatch out: flow control protects the receiver; congestion control protects the network.",
+        "mk": "Што се бара: точниот опис на загушувањето.\nЗагушување: пакетите пристигнуваат во јазол побрзо отколку што може да ги препрати, па редиците се полнат, пакетите доцнат и се отфрлаат. Се шири низ мрежата.\nОдговор: пакетите се праќаат до јазол побрзо отколку што може да ги прими.\nВнимавај: контролата на проток го штити примачот; контролата на загушување ја штити мрежата."
+      }
     },
     {
       "type": "single_choice",
@@ -1211,30 +1657,50 @@
             "mk": "Слојот N+1",
             "en": "Layer N+1"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The layer above.",
+            "mk": "Слојот над него."
+          }
         },
         {
           "text": {
             "mk": "Слојот N−1",
             "en": "Layer N−1"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Layer N uses N − 1, it doesn't serve it.",
+            "mk": "Слојот N го користи N − 1, не му служи."
+          }
         },
         {
           "text": {
             "mk": "Сите слоеви",
             "en": "All layers"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only the one directly above.",
+            "mk": "Само на оној директно над него."
+          }
         },
         {
           "text": {
             "mk": "Само физичкиот слој",
             "en": "Only the physical layer"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The physical layer is at the bottom; it serves the link layer.",
+            "mk": "Физичкиот е на дното; тој му служи на линк слојот."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: who a layer serves.\nEach layer uses the services of the layer below (N − 1) and provides services to the layer above (N + 1).\nAnswer: layer N + 1.\nWatch out: that's what makes layers replaceable: N + 1 only depends on N's interface.",
+        "mk": "Што се бара: на кого му служи слојот.\nСекој слој ги користи услугите на слојот под него (N − 1) и обезбедува услуги на слојот над него (N + 1).\nОдговор: на слојот N + 1.\nВнимавај: затоа слоевите се заменливи: N + 1 зависи само од интерфејсот на N."
+      }
     },
     {
       "type": "numeric",
@@ -1246,7 +1712,27 @@
       "answer": 18,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: transmission + propagation over three links.\nTransmission: 8000 / 10⁹ = 0.008 ms; 8000 / 10⁸ = 0.08 ms; 8000 / 10⁷ = 0.8 ms; total 0.888 ms.\nPropagation: (2 + 5000 + 2) km = 5 004 000 m / 3·10⁸ m/s = 16.68 ms.\nAnswer: 0.888 + 16.68 = 17.57 ≈ 18 ms.\nWatch out: the long link dominates through propagation, the slow link through transmission.",
+        "mk": "Што се бара: пренос + пропагација по три врски.\nПренос: 8000 / 10⁹ = 0.008 ms; 8000 / 10⁸ = 0.08 ms; 8000 / 10⁷ = 0.8 ms; вкупно 0.888 ms.\nПропагација: (2 + 5000 + 2) km = 5 004 000 m / 3·10⁸ m/s = 16.68 ms.\nОдговор: 0.888 + 16.68 = 17.57 ≈ 18 ms.\nВнимавај: долгата врска доминира преку пропагацијата, бавната преку преносот."
+      },
+      "traps": [
+        {
+          "answer": 17,
+          "note": {
+            "en": "Round 17.57 to the nearest whole number: 18.",
+            "mk": "Заокружи 17.57 на најблискиот цел број: 18."
+          }
+        },
+        {
+          "answer": 1,
+          "note": {
+            "en": "The propagation over 5000 km (16.7 ms) is missing.",
+            "mk": "Недостасува пропагацијата по 5000 km (16.7 ms)."
+          }
+        }
+      ]
     },
     {
       "type": "multiple_choice",
@@ -1261,30 +1747,50 @@
             "mk": "Користи FDM за многу канали истовремено",
             "en": "Uses FDM for many channels at once"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Frequency division: many channels at once.",
+            "mk": "Фреквенциска поделба: многу канали одеднаш."
+          }
         },
         {
           "text": {
             "mk": "Основа е на кабловската телевизија",
             "en": "It is the basis of cable TV"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Cable TV runs over coax.",
+            "mk": "Кабловската ТВ работи преку коаксијален кабел."
+          }
         },
         {
           "text": {
             "mk": "Е ненасочен медиум",
             "en": "It is an unguided medium"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's a cable: guided.",
+            "mk": "Кабел е: насочен."
+          }
         },
         {
           "text": {
             "mk": "Има најмало ослабување од сите медиуми",
             "en": "It has the lowest attenuation of all media"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Fibre has lower attenuation.",
+            "mk": "Оптиката има помало слабеење."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: properties of coaxial cable.\nCoax carries many channels at once on different frequencies (FDM) and is the basis of cable TV and cable internet. It's a guided medium.\nAnswer: FDM for many channels; basis of cable TV.\nWatch out: fibre, not coax, has the lowest attenuation.",
+        "mk": "Што се бара: својствата на коаксијалниот кабел.\nКоаксијалниот кабел носи многу канали истовремено на различни фреквенции (FDM) и е основата на кабловската телевизија и кабловскиот интернет. Насочен медиум е.\nОдговор: FDM за многу канали; основа на кабловската ТВ.\nВнимавај: најмало слабеење има оптиката, не коаксијалниот."
+      }
     },
     {
       "type": "true_false",
@@ -1293,7 +1799,11 @@
         "en": "Changing the implementation of one layer is transparent to the other layers."
       },
       "points": 1,
-      "answer": true
+      "answer": true,
+      "explanation": {
+        "en": "What's asked: whether layers are independent.\nA layer is used only through its service interface. As long as the interface stays the same, its implementation can change (e.g. Wi-Fi instead of Ethernet) without the other layers noticing.\nAnswer: true.\nWatch out: that independence is the main reason for layering.",
+        "mk": "Што се бара: дали слоевите се независни.\nСлојот се користи само преку неговиот интерфејс за услуги. Додека интерфејсот е ист, имплементацијата може да се смени (на пр. Wi-Fi наместо Ethernet) без другите слоеви да забележат.\nОдговор: точно.\nВнимавај: таа независност е главната причина за слоевитост."
+      }
     },
     {
       "type": "matching",
@@ -1381,7 +1891,11 @@
           "en": "Transport"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the layer for each service.\nRouting and forwarding: network. Frames between directly connected devices: link. File exchange: application. Media characteristics (cables, signals): physical. Flow and congestion control: transport (TCP).\nWatch out: \"directly connected\" is the clue for the link layer; anything end-to-end across networks is network or above.",
+        "mk": "Што се бара: слојот за секоја услуга.\nРутирање и препраќање: мрежен. Рамки меѓу директно поврзани уреди: линк. Размена на датотеки: апликациски. Карактеристики на медиумите (кабли, сигнали): физички. Контрола на проток и загушување: транспортен (TCP).\nВнимавај: „директно поврзани“ е знакот за линк слојот; сè што е крај-до-крај низ мрежи е мрежен или повисоко."
+      }
     },
     {
       "type": "single_choice",
@@ -1396,30 +1910,50 @@
             "mk": "Секој интерфејс",
             "en": "Every interface"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One per interface.",
+            "mk": "По една на интерфејс."
+          }
         },
         {
           "text": {
             "mk": "Секој компјутер (една по уред)",
             "en": "Every computer (one per device)"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A device can have several interfaces, each with its own address.",
+            "mk": "Уредот може да има повеќе интерфејси, секој со своја адреса."
+          }
         },
         {
           "text": {
             "mk": "Секој процес",
             "en": "Every process"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Processes have ports.",
+            "mk": "Процесите имаат порти."
+          }
         },
         {
           "text": {
             "mk": "Секоја апликација",
             "en": "Every application"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Applications are reached through ports.",
+            "mk": "Апликациите се достапни преку порти."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what an IP address identifies.\nAn IP address is assigned to a network interface. A router has an interface (and an address) on each network it connects; a laptop with Wi-Fi and Ethernet can have two.\nAnswer: every interface.\nWatch out: processes are identified by port numbers, not IP addresses.",
+        "mk": "Што се бара: што идентификува IP адресата.\nIP адресата се доделува на мрежен интерфејс. Рутерот има интерфејс (и адреса) на секоја мрежа што ја поврзува; лаптоп со Wi-Fi и Ethernet може да има две.\nОдговор: секој интерфејс.\nВнимавај: процесите се идентификуваат со порти, не со IP адреси."
+      }
     },
     {
       "type": "single_choice",
@@ -1434,30 +1968,50 @@
             "mk": "Одредување по која патека (излезен интерфејс) да оди пакетот",
             "en": "Deciding which path (output interface) the packet takes"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Choosing the path.",
+            "mk": "Избор на патеката."
+          }
         },
         {
           "text": {
             "mk": "Преместување на пакетот од влезен на излезен порт",
             "en": "Moving the packet from an input to an output port"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's forwarding.",
+            "mk": "Тоа е препраќање."
+          }
         },
         {
           "text": {
             "mk": "Проверка на грешки",
             "en": "Checking errors"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Error checking is a separate function.",
+            "mk": "Проверката на грешки е посебна функција."
+          }
         },
         {
           "text": {
             "mk": "Шифрирање на пакетот",
             "en": "Encrypting the packet"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Encryption is security, not routing.",
+            "mk": "Шифрирањето е безбедност, не рутирање."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what routing is.\nRouting determines the path packets take from source to destination (building the forwarding tables, choosing the output interface). Forwarding is the local step of moving a packet from an input port to the right output port.\nAnswer: deciding which path (output interface) the packet takes.\nWatch out: routing = planning the route (control plane), forwarding = following it (data plane).",
+        "mk": "Што се бара: што е рутирање.\nРутирањето ја одредува патеката на пакетите од извор до одредиште (ги гради табелите за препраќање, го избира излезниот интерфејс). Препраќањето е локалниот чекор на поместување на пакетот од влезна во соодветна излезна порта.\nОдговор: одлучување по која патека (излезен интерфејс) оди пакетот.\nВнимавај: рутирање = планирање на патот (контролна рамнина), препраќање = следење на патот (податочна рамнина)."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1495,7 +2049,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the bottleneck and throughput per connection.\nThroughput = min(Rc, Rs, R / n) = min(500, 400, 1000 / 5 = 200) Mbps.\nAnswer: R is the bottleneck, 200 Mbps.\nWatch out: R alone (1000) is the fastest link, but divided among 5 connections it's the smallest share.",
+        "mk": "Што се бара: тесното грло и пропусната моќ по врска.\nПропусна моќ = min(Rc, Rs, R / n) = min(500, 400, 1000 / 5 = 200) Mbps.\nОдговор: R е тесното грло, 200 Mbps.\nВнимавај: R сам (1000) е најбрзата врска, но поделена на 5 конекции е најмалиот дел."
+      }
     },
     {
       "type": "multiple_choice",
@@ -1510,30 +2068,50 @@
             "mk": "Физичкиот медиум",
             "en": "The physical medium"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The medium sets propagation, not queuing.",
+            "mk": "Медиумот ја одредува пропагацијата, не чекањето."
+          }
         },
         {
           "text": {
             "mk": "Ратата на пренос",
             "en": "The transmission rate"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "R in La / R.",
+            "mk": "R во La / R."
+          }
         },
         {
           "text": {
             "mk": "Ратата на пристигнување",
             "en": "The arrival rate"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "a in La / R.",
+            "mk": "a во La / R."
+          }
         },
         {
           "text": {
             "mk": "Протоколот на транспортно ниво",
             "en": "The transport protocol"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Queuing happens in routers, below transport.",
+            "mk": "Чекањето се случува во рутерите, под транспортниот слој."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what queuing delay depends on.\nQueuing depends on traffic intensity La / R: how fast packets arrive (a) compared with how fast the link sends them (R).\nAnswer: the transmission rate and the arrival rate.\nWatch out: the medium and the protocol don't enter the formula directly.",
+        "mk": "Што се бара: од што зависи доцнењето во редицата.\nЧекањето зависи од интензитетот La / R: колку брзо пристигнуваат пакетите (a) споредено со тоа колку брзо врската ги праќа (R).\nОдговор: брзината на пренос и брзината на пристигнување.\nВнимавај: медиумот и протоколот не влегуваат директно во формулата."
+      }
     },
     {
       "type": "matching",
@@ -1596,7 +2174,11 @@
         "Packet switching",
         "Circuit switching"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: circuit vs packet switching.\nCircuit switching reserves resources for the whole call: guaranteed bandwidth, ideal when users are always active, but wasted when they're idle. Packet switching shares links on demand: routers forward packets, more users fit when traffic comes in bursts, but under overload packets are queued and dropped.\nWatch out: \"guarantee\" and \"reserve\" point to circuits; \"drop\", \"routers\" and \"bursty\" to packets.",
+        "mk": "Што се бара: комутација на линии наспроти комутација на пакети.\nКомутацијата на линии резервира ресурси за цел повик: гарантиран опсег, идеално кога корисниците се секогаш активни, но се губи кога мируваат. Комутацијата на пакети ги дели врските по потреба: рутерите препраќаат пакети, повеќе корисници се собираат кога сообраќајот е во рафали, но при преоптоварување пакетите чекаат и се отфрлаат.\nВнимавај: „гарантира“ и „резервира“ укажуваат на линии; „отфрлање“, „рутери“ и „рафали“ на пакети."
+      }
     },
     {
       "type": "single_choice",
@@ -1611,23 +2193,39 @@
             "mk": "Најпрвин се врши рутирање, па препраќање",
             "en": "Routing comes first, then forwarding"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The table must exist before it can be used.",
+            "mk": "Табелата мора да постои пред да се користи."
+          }
         },
         {
           "text": {
             "mk": "Најпрвин препраќање, па рутирање",
             "en": "Forwarding comes first, then routing"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Forwarding needs the table routing builds.",
+            "mk": "Препраќањето бара табела што ја гради рутирањето."
+          }
         },
         {
           "text": {
             "mk": "Истовремено се вршат и двете",
             "en": "Both happen at the same time"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "They run on different time scales, but routing provides the table first.",
+            "mk": "Работат во различни временски размери, но рутирањето прво ја дава табелата."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the order of routing and forwarding.\nRouting (the control plane, routing algorithms) builds the forwarding table first; forwarding (the data plane) then uses that table for every packet that arrives.\nAnswer: routing first, then forwarding.\nWatch out: forwarding happens per packet in nanoseconds; routing runs in the background and changes the table now and then.",
+        "mk": "Што се бара: редоследот на рутирање и препраќање.\nРутирањето (контролна рамнина, алгоритми за рутирање) прво ја гради табелата за препраќање; препраќањето (податочна рамнина) потоа ја користи таа табела за секој пакет што ќе стигне.\nОдговор: прво рутирање, потоа препраќање.\nВнимавај: препраќањето се случува по пакет за наносекунди; рутирањето работи во позадина и ја менува табелата од време на време."
+      }
     },
     {
       "type": "matching",
@@ -1691,7 +2289,11 @@
           "en": "Radio"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: each access network's medium.\nCable internet runs over the cable-TV coax; ADSL over the telephone line; Ethernet over twisted pair; WiFi over radio.\nWatch out: ADSL and Ethernet are both copper, but ADSL reuses the phone line while Ethernet uses its own twisted-pair cabling.",
+        "mk": "Што се бара: медиумот на секоја пристапна мрежа.\nКабловскиот интернет работи преку коаксијалниот кабел за ТВ; ADSL преку телефонската линија; Ethernet преку парица; WiFi преку радио.\nВнимавај: ADSL и Ethernet се бакарни, но ADSL ја користи телефонската линија, а Ethernet свој кабел со парици."
+      }
     },
     {
       "type": "multiple_choice",
@@ -1706,24 +2308,44 @@
             "mk": "Кабловска",
             "en": "Cable"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Shared coax.",
+            "mk": "Споделен коаксијален кабел."
+          }
         },
         {
           "text": "WiFi",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Shared radio channel.",
+            "mk": "Споделен радио канал."
+          }
         },
         {
           "text": "ADSL",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A dedicated line per user.",
+            "mk": "Посебна линија по корисник."
+          }
         },
         {
           "text": {
             "mk": "Ethernet со свич",
             "en": "Switched Ethernet"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Each host has its own link to the switch.",
+            "mk": "Секој хост има своја врска до свичот."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: access networks where users share the medium.\nCable: the coax segment is shared by a neighbourhood. WiFi: everyone near the access point shares the radio channel. ADSL gives each subscriber their own line; switched Ethernet gives each host its own link to the switch.\nAnswer: cable and WiFi.\nWatch out: \"dedicated line\" (ADSL) vs \"shared medium\" (cable) is the classic comparison.",
+        "mk": "Што се бара: пристапни мрежи каде корисниците го делат медиумот.\nКабловска: сегментот коаксијален кабел го дели цело соседство. WiFi: сите во близина на пристапната точка го делат радио каналот. ADSL му дава на секој претплатник своја линија; свичуваниот Ethernet му дава на секој хост своја врска до свичот.\nОдговор: кабловска и WiFi.\nВнимавај: „посебна линија“ (ADSL) наспроти „споделен медиум“ (кабловска) е класичната споредба."
+      }
     },
     {
       "type": "single_choice",
@@ -1735,21 +2357,41 @@
       "options": [
         {
           "text": "ISO",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "ISO's reference model.",
+            "mk": "Референтниот модел на ISO."
+          }
         },
         {
           "text": "IANA",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "IANA assigns addresses and port numbers.",
+            "mk": "IANA доделува адреси и броеви на порти."
+          }
         },
         {
           "text": "Microsoft",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A company, not a standards body.",
+            "mk": "Компанија, не тело за стандарди."
+          }
         },
         {
           "text": "PC World",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A magazine.",
+            "mk": "Списание."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: who made the OSI model.\nOSI (Open Systems Interconnection) is the 7-layer reference model of the International Organization for Standardization, ISO.\nAnswer: ISO.\nWatch out: IANA manages Internet numbers (addresses, ports), not models.",
+        "mk": "Што се бара: кој го направи OSI моделот.\nOSI (Open Systems Interconnection) е референтниот модел со 7 слоеви на Меѓународната организација за стандардизација, ISO.\nОдговор: ISO.\nВнимавај: IANA управува со Интернет броевите (адреси, порти), не со модели."
+      }
     },
     {
       "type": "single_choice",
@@ -1761,21 +2403,41 @@
       "options": [
         {
           "text": "TCP/IP",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The Internet's architecture.",
+            "mk": "Архитектурата на Интернетот."
+          }
         },
         {
           "text": "OSI",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Mostly a reference model.",
+            "mk": "Главно референтен модел."
+          }
         },
         {
           "text": "DARPA",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The agency that funded TCP/IP's development.",
+            "mk": "Агенцијата што го финансираше развојот на TCP/IP."
+          }
         },
         {
           "text": "ARPANET",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The historic network where TCP/IP was born.",
+            "mk": "Историската мрежа каде настана TCP/IP."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the most widely implemented architecture.\nTCP/IP is what the Internet runs on: practically every networked device implements it. OSI is mainly a reference model for teaching and comparing.\nAnswer: TCP/IP.\nWatch out: ARPANET and DARPA are TCP/IP's origins, not separate architectures in use today.",
+        "mk": "Што се бара: најраспространетата архитектура.\nTCP/IP е она на што работи Интернетот: практично секој мрежен уред го имплементира. OSI е главно референтен модел за учење и споредба.\nОдговор: TCP/IP.\nВнимавај: ARPANET и DARPA се потеклото на TCP/IP, не посебни архитектури што се користат денес."
+      }
     },
     {
       "type": "single_choice",
@@ -1790,30 +2452,50 @@
             "mk": "Искористувањето на линиите е поголемо отколку кај кола",
             "en": "Line utilization is higher than with circuits"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "No capacity sits reserved and idle.",
+            "mk": "Нема резервиран капацитет што мирува."
+          }
         },
         {
           "text": {
             "mk": "Искористувањето е помало отколку кај кола",
             "en": "Line utilization is lower than with circuits"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's the other way round.",
+            "mk": "Обратно е."
+          }
         },
         {
           "text": {
             "mk": "Се користи TDM",
             "en": "TDM is used"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "TDM is a circuit-switching technique.",
+            "mk": "TDM е техника на комутација на линии."
+          }
         },
         {
           "text": {
             "mk": "Линијата можат да ја користат само два јазли истовремено",
             "en": "Only two nodes can use the line at once"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Many nodes share links.",
+            "mk": "Многу јазли ги делат врските."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a property of packet switching.\nWith packet switching any idle capacity can be used by anyone's packets (statistical multiplexing), so lines are used better than with reserved circuits.\nAnswer: higher line utilisation.\nWatch out: TDM (time slots) belongs to circuit switching.",
+        "mk": "Што се бара: својство на комутацијата на пакети.\nКај комутацијата на пакети секој слободен капацитет може да го искористат пакетите на кој било (статистичко мултиплексирање), па линиите се искористени подобро од резервираните.\nОдговор: поголема искористеност на линиите.\nВнимавај: TDM (временски слотови) припаѓа на комутацијата на линии."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1848,7 +2530,16 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.01
-          }
+          },
+          "traps": [
+            {
+              "answer": 85.71,
+              "note": {
+                "en": "The connection only gets 50 Mbps (R / 4), not 60: 50 / 70.",
+                "mk": "Конекцијата добива само 50 Mbps (R / 4), не 60: 50 / 70."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -1864,7 +2555,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the utilisation of each kind of link.\nPer connection: min(Rs, R / 4, Rc) = min(70, 50, 60) = 50 Mbps: the middle link is the bottleneck.\nR carries 4 · 50 = 200 of 200: 100 %. Each server link: 50 / 70 = 71.43 %. Each client link: 50 / 60 = 83.33 %.\nAnswer: 100, 71.43, 83.33.\nWatch out: every link carries the bottleneck's rate, not its own capacity.",
+        "mk": "Што се бара: искористеноста на секој вид врска.\nПо конекција: min(Rs, R / 4, Rc) = min(70, 50, 60) = 50 Mbps: средната врска е тесното грло.\nR носи 4 · 50 = 200 од 200: 100 %. Секоја серверска врска: 50 / 70 = 71.43 %. Секоја клиентска врска: 50 / 60 = 83.33 %.\nОдговор: 100, 71.43, 83.33.\nВнимавај: секоја врска ја носи брзината на тесното грло, не својот капацитет."
+      }
     },
     {
       "type": "single_choice",
@@ -1876,21 +2571,41 @@
       "options": [
         {
           "text": "3",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "3 is the network layer.",
+            "mk": "3 е мрежниот слој."
+          }
         },
         {
           "text": "4",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Physical, link, network, transport.",
+            "mk": "Физички, линк, мрежен, транспортен."
+          }
         },
         {
           "text": "5",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "5 is the application layer.",
+            "mk": "5 е апликацискиот слој."
+          }
         },
         {
           "text": "6",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The Internet stack has only 5 layers.",
+            "mk": "Интернет стекот има само 5 слоја."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the transport layer's position in the 5-layer Internet stack.\nInternet stack from the bottom: 1 physical, 2 link (data link), 3 network, 4 transport, 5 application.\nAnswer: 4.\nWatch out: in OSI it's also the 4th layer (of 7).",
+        "mk": "Што се бара: позицијата на транспортниот слој во Интернет стекот со 5 слоја.\nИнтернет стек од дното: 1 физички, 2 линк (податочен), 3 мрежен, 4 транспортен, 5 апликациски.\nОдговор: 4.\nВнимавај: и во OSI е 4-тиот слој (од 7)."
+      }
     },
     {
       "type": "single_choice",
@@ -1905,30 +2620,50 @@
             "mk": "Податочниот (линк) слој",
             "en": "The data link layer"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Directly above it.",
+            "mk": "Директно над него."
+          }
         },
         {
           "text": {
             "mk": "Мрежниот слој",
             "en": "The network layer"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Two layers up; the link layer is in between.",
+            "mk": "Два слоја погоре; линк слојот е меѓу нив."
+          }
         },
         {
           "text": {
             "mk": "Транспортниот слој",
             "en": "The transport layer"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Even further up.",
+            "mk": "Уште повисоко."
+          }
         },
         {
           "text": {
             "mk": "Ниту еден слој",
             "en": "No layer"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Every layer except the top one serves another.",
+            "mk": "Секој слој освен најгорниот му служи на друг."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the layer above the physical layer.\nEach layer serves the one directly above it: the physical layer sends bits for the data link layer.\nAnswer: the data link layer.\nWatch out: it doesn't serve the network layer directly.",
+        "mk": "Што се бара: слојот над физичкиот.\nСекој слој му служи на оној директно над него: физичкиот праќа битови за линк слојот.\nОдговор: линк (податочниот) слој.\nВнимавај: не му служи директно на мрежниот слој."
+      }
     },
     {
       "type": "single_choice",
@@ -1943,30 +2678,50 @@
             "mk": "Интерфејсот меѓу два уреди и битовите што се праќаат",
             "en": "The interface between two devices and the bits sent between them"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Bits and the device-medium interface.",
+            "mk": "Битови и интерфејсот уред-медиум."
+          }
         },
         {
           "text": {
             "mk": "Размена на податоци меѓу крајните системи",
             "en": "Data exchange between end systems"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's end to end: transport.",
+            "mk": "Тоа е крај-до-крај: транспортен."
+          }
         },
         {
           "text": {
             "mk": "Дијалогот меѓу апликациите",
             "en": "The dialogue between applications"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the session layer (OSI).",
+            "mk": "Тоа е сесискиот слој (OSI)."
+          }
         },
         {
           "text": {
             "mk": "Активирање и деактивирање на линкот",
             "en": "Activating and deactivating the link"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Managing the link (activating, deactivating) is the data link layer's job.",
+            "mk": "Управувањето со врската (активирање, деактивирање) е задача на линк слојот."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the physical layer's job.\nThe physical layer defines the interface between a device and the transmission medium and how bits are sent as signals between the two devices.\nAnswer: the interface between two devices and the bits sent between them.\nWatch out: end-to-end exchange is transport; the dialogue between applications is OSI's session layer.",
+        "mk": "Што се бара: задачата на физичкиот слој.\nФизичкиот слој го дефинира интерфејсот меѓу уредот и медиумот за пренос и како битовите се праќаат како сигнали меѓу двата уреда.\nОдговор: интерфејсот меѓу два уреда и битовите меѓу нив.\nВнимавај: размената крај-до-крај е транспортниот; дијалогот меѓу апликациите е сесискиот слој во OSI."
+      }
     },
     {
       "type": "ordering",
@@ -2035,7 +2790,11 @@
           "en": "Application"
         }
       ],
-      "layout": "verticalNumbered"
+      "layout": "verticalNumbered",
+      "explanation": {
+        "en": "What's asked: the 7 OSI layers from the bottom.\n1 physical, 2 data link, 3 network, 4 transport, 5 session, 6 presentation, 7 application.\nMnemonic (bottom up): \"Please Do Not Throw Sausage Pizza Away\".\nWatch out: session and presentation exist only in OSI; TCP/IP folds them into the application layer.",
+        "mk": "Што се бара: 7-те OSI слоеви од дното.\n1 физички, 2 податочен (линк), 3 мрежен, 4 транспортен, 5 сесиски, 6 презентациски, 7 апликациски.\nПомагало (одоздола): „Please Do Not Throw Sausage Pizza Away“.\nВнимавај: сесискиот и презентацискиот постојат само во OSI; TCP/IP ги вклучува во апликацискиот."
+      }
     }
   ]
 }

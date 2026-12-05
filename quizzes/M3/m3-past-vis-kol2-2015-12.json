@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol2-2015-12",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 2, 23.12.2015 · Group III"
+  },
+  "description": {
+    "en": "The second ВиС colloquium of 23.12.2015, group III (photo): covariance of indicators, the CLT, a negative binomial MLE with a test and an interval, χ² independence."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (15) A box has 6 cards: 5 are numbered 1, …, 5 and the sixth carries all numbers 1, …, 5. Two cards are drawn with replacement. $X$ indicates that at least one 2 was drawn, $Y$ that at least one 5 was drawn. Find $\\mathrm{cov}(X, Y)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "cov"
+          },
+          "answer": 0.0525,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "A draw shows a 2 with probability $\\frac26$: $P\\{X = 1\\} = 1 - (\\frac23)^2 = \\frac59$, same for $Y$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$XY = 1$: the full card at least once ($1 - (\\frac56)^2 = \\frac{11}{36}$) or the cards 2 and 5 in either order ($\\frac2{36}$): $\\frac{13}{36}$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\mathrm{cov}=\\frac{13}{36}-\\frac{25}{81}=\\frac{17}{324}\\approx0.0525"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$EX$, $EY$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "$E(XY)$"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "cov"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** covariance of two indicators.\n\n**Answer:** $\\frac{17}{324}$.\n\n**Watch out:** $E(XY) = P\\{X = 1, Y = 1\\}$ for indicators."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (10+15) Upgrading installs 75 new files one after another; each takes on average 6 s with variance 2 s². **(a)** Find the probability that 7 minutes are enough. **(b)** A new version installs $N$ files; with probability at least 0.95 it must take at most 3 minutes. Find $N$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.0072,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $N =$"
+          },
+          "answer": 27.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 28.0,
+              "note": {
+                "en": "At $N = 28$: $\\frac{12}{\\sqrt{56}} = 1.60 < 1.645$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Mean 450 s, variance 150: $\\Phi\\big(\\frac{-30}{12.25}\\big) \\approx 0.0072$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $\\frac{180 - 6N}{\\sqrt{2N}} \\ge 1.645$: $N = 27$ gives 2.45, $N = 28$ gives 1.60. So $N = 27$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 15
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the CLT for installation times.\n\n**Answer:** 0.0072; 27."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (15+20+10) Each morning an administrator runs an antivirus check, repeating it until it gives three negative reports. In 40 tests the number $X$ of checks was 3: 11, 4: 8, 5: 8, 6: 6, 7: 4, 8: 3. **(a)** A report is negative with probability $p$; find the MLE of $p$. **(b)** Test at $\\alpha = 0.05$ whether the mean number of checks is 5 (against less than 5). **(c)** A 95% confidence interval for the mean."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\hat p =$"
+          },
+          "answer": 0.6218,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $z_0 =$"
+          },
+          "answer": -0.692,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) lower"
+          },
+          "answer": 4.3293,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "upper"
+          },
+          "answer": 5.3207,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $X \\sim NB(3, p)$, $L = \\prod\\binom{x_i-1}2p^3(1-p)^{x_i-3}$ ⇒ $\\hat p = \\frac{3}{\\bar x} = \\frac{3}{4.825} \\approx 0.6218$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $\\bar x = 4.825$, $s = 1.5995$; $z_0 = \\frac{4.825 - 5}{1.5995/\\sqrt{40}} = -0.692 > -1.645$: not rejected — no change of procedure."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $4.825 \\pm 1.96\\frac{1.5995}{\\sqrt{40}} = (4.329, 5.321)$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 15
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 20
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a negative binomial MLE, a left-sided test and an interval.\n\n**Answer:** 0.6218; not rejected; (4.33, 5.32)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (15) Grades in Probability (rows A, B, other) against Coding theory (columns A, B, other): A: 25, 12, 30; B: 17, 16, 21; other: 28, 12, 39. Are the grades independent at $\\alpha = 0.01$?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 4.6455,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Expected $e_{ij} = \\frac{R_iC_j}{n}$ with $n = 200$, rows 67, 54, 79, columns 70, 40, 90."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = 4.645 < \\chi^2_{0.01}(4) = 13.28$: independence isn't rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Expected counts"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² test of independence.\n\n**Answer:** 4.65: not rejected."
+      }
+    }
+  ]
+}

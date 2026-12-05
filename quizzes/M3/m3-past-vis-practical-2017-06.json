@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-practical-2017-06",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Practical",
+  "title": {
+    "en": "Practical exam (R), 19.06.2017 · Group 1"
+  },
+  "description": {
+    "en": "The practical ВиС exam of 19.06.2017: simulating a geometric experiment, fitting an exponential distribution, χ² independence — each task with an R panel."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (2+3) A box has one white and 10 black balls; balls are drawn with replacement until the white one appears; $X$ = number of draws. **(a)** Simulate the experiment 50 times and describe the sample. **(b)** From the sample, find a confidence interval for the mean number of draws; does it contain the theoretical $EX$? Test the hypothesis that the mean is 5."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "theoretical $EX$"
+          },
+          "answer": 11.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X \\sim Geo(\\frac1{11})$ on $\\{1, 2, \\dots\\}$, $EX = 11$. In R: `x <- rgeom(50, 1/11) + 1` (R's `rgeom` counts failures, hence the $+1$)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "`summary(x); hist(x)`; `t.test(x)$conf.int` gives the interval (it should usually contain 11); `t.test(x, mu = 5)` almost always rejects 5."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Correct simulation (+1!)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) Interval and comparison with 11"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) Test of mean 5 with a clear conclusion"
+          },
+          "points": 1
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** simulating a geometric experiment.\n\n**Watch out:** `rgeom` returns the number of failures before the first success."
+      },
+      "r": {
+        "starter": "set.seed(1)\nx <- rgeom(50, 1/11) + 1\nsummary(x)\nt.test(x)$conf.int\nt.test(x, mu = 5)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (1 / 2.5) Messages arrive at a server at random, never two at once. The waiting times between consecutive messages are given (40 values in the R panel). Guess the distribution and estimate its parameter by moments (0.5) and by maximum likelihood (2)."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat\\lambda$ (both methods)"
+          },
+          "answer": 1.932,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Waiting times between random arrivals ⇒ exponential (histogram decreasing, mean ≈ sd)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Both methods: $\\hat\\lambda = \\frac1{\\bar x} = \\frac1{0.5176} \\approx 1.932$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Exponential model with a reason"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "MoM"
+          },
+          "points": 0.5
+        },
+        {
+          "text": {
+            "en": "MLE (likelihood, derivative)"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** fitting an exponential."
+      },
+      "r": {
+        "starter": "x <- c(0.053, 0.246, 0.528, 0.233, 0.161, 1.749, 0.69, 0.097, 0.839, 0.122, 0.093, 0.525, 0.952, 1.601, 1.059, 0.395, 1.286, 0.0143, 0.009, 0.268, 0.0334, 0.807, 0.102, 0.043, 0.795, 0.28, 0.067, 0.747, 0.449, 0.06, 0.395, 0.079, 0.365, 1.379, 0.042, 0.56, 0.205, 1.099, 1.444, 0.832)\nhist(x)\n1 / mean(x)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (2.5) Is young people's income independent of education? 300 people aged 30: above-average pay — with higher education 82, without 74; below-average — 48 and 96. What did the statistics office conclude ($\\alpha = 0.05$)?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0$ (without correction)"
+          },
+          "answer": 11.2774,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "with Yates (R default)"
+          },
+          "answer": 10.5079,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = 11.277$ (R's `chisq.test` with Yates: 10.508), both > 3.841: income depends on education."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 0.5
+        },
+        {
+          "text": {
+            "en": "Test"
+          },
+          "points": 1.5
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 0.5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** χ² independence in a 2×2 table."
+      },
+      "r": {
+        "starter": "m <- matrix(c(82, 48, 74, 96), nrow = 2)\nchisq.test(m)\n"
+      }
+    }
+  ]
+}

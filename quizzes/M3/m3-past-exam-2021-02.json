@@ -1,0 +1,512 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2021-02",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, February 2021"
+  },
+  "description": {
+    "en": "The exam of the January/February 2020/21 session (ВиС) with the official solutions: total probability with uniform times, a random vector with conditional expectation, the CLT, tests for a proportion, a variance interval and a χ² independence test."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** A professor mixed 7 unmarked and 2 marked tests and picks 4 of the 9 at random. If exactly 2 of the chosen are marked, he finishes grading the 4 in a time uniform on 8–25 minutes; otherwise in a time uniform on 15–35 minutes.\n\n**(a)** (8) Given exactly 2 marked tests among the chosen, what is the probability that he finishes between 18 and 21 minutes?\n\n**(b)** (12) Find the probability that he finished between 18 and 21 minutes."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.1765,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.1544,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.1632,
+              "note": {
+                "en": "The hypotheses aren't equally likely: $P(H_1) = \\frac16$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_1$: exactly 2 marked among the 4, $P(H_1) = \\frac{\\binom22\\binom72}{\\binom94} = \\frac{21}{126} = \\frac16$; $H_2$: otherwise, $\\frac56$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Given $H_1$ the time is $U(8, 25)$: $P(A \\mid H_1) = \\frac{21 - 18}{25 - 8} = \\frac{3}{17}$. Similarly $P(A \\mid H_2) = \\frac{3}{20}$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)=\\tfrac16\\cdot\\tfrac{3}{17}+\\tfrac56\\cdot\\tfrac{3}{20}\\approx0.1544"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses and their probabilities"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(a) Uniform conditional probability, explained"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b) Total probability"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a conditional and a total probability with uniform times.\n\n**Idea:** hypotheses by the number of marked tests (hypergeometric); within each, a uniform time.\n\n**Answer:** (a) $\\frac{3}{17} \\approx 0.176$; (b) $\\approx 0.1544$.\n\n**Watch out:** the uniform probability is the length ratio $\\frac{3}{17}$, not $\\frac{3}{25}$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (25) A shooter draws two balls at once from a box with two balls marked 0 and three marked 1, then shoots as many times as the sum of the drawn numbers, hitting each time with probability $\\frac14$. $X$ = number of shots, $Y$ = number of hits.\n\n**(a)** (12) Find the law of $(X, Y)$; explain $P\\{X = 2, Y = 1\\}$. **(b)** (4) The marginal of $X$. **(c)** (4) $P\\{X \\ge 1 \\mid Y < 2\\}$. **(d)** (5) $E(Y \\mid X = 2)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 2, Y = 1\\} =$"
+          },
+          "answer": 0.1125,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{X = 1\\} =$"
+          },
+          "answer": 0.6,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.8981,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $E(Y \\mid X = 2) =$"
+          },
+          "answer": 0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X = 0\\} = \\frac{\\binom22}{\\binom52} = \\frac{1}{10}$, $P\\{X = 1\\} = \\frac{2 \\cdot 3}{10}$, $P\\{X = 2\\} = \\frac{\\binom32}{10}$; $Y \\mid X = i \\sim B(i, \\frac14)$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X=2,Y=1\\}=\\binom21\\tfrac14\\cdot\\tfrac34\\cdot\\tfrac{3}{10}=\\frac{18}{160}"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>16/160</td><td>72/160</td><td>27/160</td></tr><tr><th>1</th><td>0</td><td>24/160</td><td>18/160</td></tr><tr><th>2</th><td>0</td><td>0</td><td>3/160</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $\\frac{141/160}{157/160} = \\frac{141}{157}$. (d) $Y \\mid X = 2 \\sim B(2, \\frac14)$, so $E(Y \\mid X = 2) = \\frac12$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Law of $X$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) Binomial $Y \\mid X$ and the explained cell"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) Table"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of shots and hits, and quantities from it.\n\n**Idea:** $X$ from the hypergeometric draw, then $Y \\mid X \\sim B(X, \\frac14)$.\n\n**Answer:** $P\\{X = 2, Y = 1\\} = \\frac{18}{160}$; (c) $\\frac{141}{157}$; (d) $\\frac12$.\n\n**Watch out:** $E(Y \\mid X = 2) = 2 \\cdot \\frac14$ directly from the binomial."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** An intercity bus uses on average 4 litres of fuel per round trip, with standard deviation 0.2. The tank holds 196 litres. What is the probability that the fuel is not enough for the next 50 round trips?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.9977,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.0023,
+              "note": {
+                "en": "That's the probability that it **is** enough."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$S = \\sum_{i=1}^{50} X_i$, $ES = 200$, $\\sigma_S = 0.2\\sqrt{50}$. Not enough means $S > 196$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{S>196\\}=1-\\Phi\\Big(\\frac{196-200}{0.2\\sqrt{50}}\\Big)=1-\\Phi(-2.83)\\approx0.9977"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Defining $X_i$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "CLT for the sum"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Standardising with $\\sigma\\sqrt n$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "The correct tail"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a CLT probability for a sum of fuel amounts.\n\n**Formula:** $S \\approx N(n\\mu, n\\sigma^2)$.\n\n**Answer:** $\\approx 0.9977$.\n\n**Watch out:** $\\sigma\\sqrt n$ (forgetting the root lost 3 points); \"not enough\" is $S > 196$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** A course's pass rate was 30%. After a reform, 350 of 1000 enrolled students passed. At level 0.05, test that the pass rate stayed the same against it having increased."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 3.4503,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 3.315,
+              "note": {
+                "en": "Under $H_0$ use $p_0 = 0.3$ in the standard error."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: p = 0.3$, $H_A: p > 0.3$; $\\hat p = 0.35$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "Z_0=\\frac{\\hat p-p_0}{\\sqrt{p_0(1-p_0)/n}}=\\frac{0.05}{\\sqrt{0.21/1000}}\\approx3.45"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Critical domain $(1.64, \\infty)$: $H_0$ is rejected, the pass rate increased."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "The statistic"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Critical domain and decision"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a one-sided test for a proportion.\n\n**Answer:** $z_0 \\approx 3.45 > 1.64$: rejected.\n\n**Watch out:** the standard error uses $p_0$ under $H_0$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** For a sample of 25 customers the sample standard deviation of daily phone time is 12.5 minutes. Assuming normality, find a 95% confidence interval for the population variance."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "lower bound"
+          },
+          "answer": 95.2645,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "upper bound"
+          },
+          "answer": 302.3913,
+          "tolerance": {
+            "type": "absolute",
+            "value": 1
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 24.1913,
+              "note": {
+                "en": "$s = 12.5$ is a standard deviation: square it."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\Big(\\frac{24\\cdot12.5^2}{\\chi^2_{0.025,24}},\\ \\frac{24\\cdot12.5^2}{\\chi^2_{0.975,24}}\\Big)=\\Big(\\frac{3750}{39.36},\\ \\frac{3750}{12.40}\\Big)\\approx(95.26,\\ 302.39)"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The interval formula"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Table values"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Result (with $s^2$)"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a confidence interval for a variance.\n\n**Answer:** $(95.3, 302.4)$.\n\n**Watch out:** square the given standard deviation."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6** (15) 450 students of Computer Science and Software Engineering took Introduction to CS: CS 65 passed, 25 failed; SE 240 passed, 120 failed. At level 0.05, test whether the study programme affects passing."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 1.0175,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "degrees of freedom"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\chi^2=450\\Big(\\frac{65^2}{305\\cdot90}+\\frac{25^2}{145\\cdot90}+\\frac{240^2}{305\\cdot360}+\\frac{120^2}{145\\cdot360}\\Big)-450\\approx1.018"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "1 degree of freedom, $\\chi^2_{0.05,1} = 3.84$: $H_0$ is not rejected, the programme doesn't affect passing."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Table value"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Critical domain"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Decision"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Interpretation"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² independence test in a 2 × 2 table.\n\n**Answer:** $\\chi^2_0 \\approx 1.018 < 3.84$: independent.\n\n**Watch out:** $(2-1)(2-1) = 1$ degree of freedom."
+      }
+    }
+  ]
+}

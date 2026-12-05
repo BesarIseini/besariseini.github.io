@@ -1,0 +1,408 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-2015-01",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 31.01.2015 (groups I and IV)"
+  },
+  "description": {
+    "en": "The ВиС exam of 31.01.2015: group I (text) and the different tasks of group IV (photo): Poisson thinning, functions of random variables, de Moivre–Laplace, estimating and testing a proportion."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (30) Clients come to a sandwich bar independently, on average $\\lambda$ a day (Poisson). Each orders a drink with probability $p$, independently. $Y$ = clients in a day, $X$ = clients who ordered a drink. **(a)** The law of $X$ given $Y = 5$. **(b)** $P\\{Y = n, X = k\\}$. **(c)** The law of $X$ and $EX$ in general."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $X \\mid Y = 5 \\sim B(5, p)$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{Y=n,X=k\\}=e^{-\\lambda}\\frac{\\lambda^n}{n!}\\binom nkp^k(1-p)^{n-k},\\ 0\\le k\\le n"
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X=k\\}=\\sum_{n\\ge k}e^{-\\lambda}\\frac{\\lambda^n}{n!}\\binom nkp^kq^{n-k}=e^{-\\lambda p}\\frac{(\\lambda p)^k}{k!}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "So $X \\sim P(\\lambda p)$ and $EX = \\lambda p$ (Poisson thinning)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 14
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Poisson thinning.\n\n**Idea:** sum over $n$ and recognise the Poisson series."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (15) $X$ is exponential with mean 2; $f(x) = [x]$ (integer part) for $x \\in [0, 3)$, 6 otherwise. Find the law of $Y = f(X)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{Y = 0\\} =$"
+          },
+          "answer": 0.3935,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y = 1\\} =$"
+          },
+          "answer": 0.2387,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y = 2\\} =$"
+          },
+          "answer": 0.1447,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y = 6\\} =$"
+          },
+          "answer": 0.2231,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$F(x) = 1 - e^{-x/2}$: $Y = 0$ on $[0, 1)$, 1 on $[1, 2)$, 2 on $[2, 3)$, 6 on $[3, \\infty)$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "0.3935, 0.2387, 0.1447, 0.2231"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Values of $Y$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Probabilities"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a discrete function of a continuous variable.\n\n**Answer:** 0.3935, 0.2387, 0.1447, 0.2231"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (25) A code word has 1000 bits; each bit is wrong with probability 0.1, independently. A word with at most 125 errors is decoded correctly. Find the probability that decoding fails."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.0042,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "P\\{X>125\\}\\approx1-\\Phi\\Big(\\frac{125-100}{\\sqrt{90}}\\Big)=1-\\Phi(2.635)\\approx0.0042"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Model"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Normal approximation"
+          },
+          "points": 15
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** de Moivre–Laplace.\n\n**Answer:** 0.0042.\n\n**Watch out:** a student's solution on the photos used Φ(2.63) = 0.9957 → 0.0043."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (30) Chips are made in series of 100; each is faulty with probability $p$. **(b)** 40 series were tested, with 7 faulty chips per series on average; the company is fined if $p > 0.04$. At 0.05 the engineer concluded there'd be no fine. Was he right? **(a)** Using the moment and ML estimate of $p$, estimate the probability of fewer than 4 faulty chips in a series."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat p =$"
+          },
+          "answer": 0.07,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.0744,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.008
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $z_0 =$"
+          },
+          "answer": 9.6825,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\hat p = \\frac{7}{100} = 0.07$ (both methods: the relative frequency)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $P\\{B(100, 0.07) \\le 3\\} \\approx 0.0744$ (Poisson approx. 0.0818)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $H_0: p = 0.04$, $H_a: p > 0.04$, $n = 4000$ chips: $z_0 = \\frac{0.07 - 0.04}{\\sqrt{0.04 \\cdot 0.96/4000}} \\approx 9.68 > 1.645$: rejected — the company will be fined; he was **wrong**."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Estimate"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 12
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** estimate then test a proportion.\n\n**Answer:** 0.07; 0.074; wrong."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2 (group IV)** (15) $X \\sim P(4)$ and $f(x) = [\\frac x2]$ for $x \\in [0, 5)$, 7 otherwise. Find the law of $Y = f(X)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{Y = 0\\} =$"
+          },
+          "answer": 0.0916,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y = 1\\} =$"
+          },
+          "answer": 0.3419,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y = 2\\} =$"
+          },
+          "answer": 0.1954,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y = 7\\} =$"
+          },
+          "answer": 0.3712,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X = 0, 1 \\to 0$; $2, 3 \\to 1$; $4 \\to 2$; $\\ge 5 \\to 7$: 0.0916, 0.3419, 0.1954, 0.3712"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Grouping values"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "Probabilities"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a function of a Poisson variable."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3 (group IV)** (25) 1000 bits, error probability 0.2, decodable with at most 215 errors. Probability that decoding fails?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.1178,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$1 - \\Phi(\\frac{15}{\\sqrt{160}}) = 1 - \\Phi(1.186) \\approx 0.1178$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Result"
+          },
+          "points": 25
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** de Moivre–Laplace."
+      }
+    }
+  ]
+}

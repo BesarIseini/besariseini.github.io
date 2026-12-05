@@ -31,21 +31,36 @@
       "options": [
         {
           "text": "f(n)=2n*n+4, O(n*n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "There's no loop inside the loop, so nothing grows like n·n."
+          }
         },
         {
           "text": "f(n)=5n+8, O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Linear count, linear bound."
+          }
         },
         {
           "text": "f(n)=3n+6, O(3n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "O(3n) is the same set as O(n): Big O drops constant factors, so it isn't written this way."
+          }
         },
         {
           "text": "f(n)=2n+8, O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The bound O(n) is right, but 2 operations per iteration is too few: the body alone multiplies twice, reads x[i], adds and assigns."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the operation count f(n) and the Big O of a single loop.\nCounting (RAM model, as in the lectures): every simple operation (assignment, arithmetic, comparison, array access, return) costs 1.\nA for loop costs 1 for the initialisation, n + 1 comparisons, n increments, and n times its body.\nHere: sum = 0 and the return are constant; the loop runs n times and its body sum += 2*i*x[i] does a handful of operations (two multiplications, the array access, the addition and the assignment), plus the loop's own test and increment. That gives a constant amount of work per iteration, so f(n) = 5n + 8 in the lectures' count.\nAnswer: f(n) = 5n + 8, O(n): drop the constants and the lower-order terms.\nWatch out: the exact constants depend on what you count; what decides O is that the work per iteration doesn't depend on n."
+      }
     },
     {
       "type": "single_choice",
@@ -61,21 +76,36 @@
       "options": [
         {
           "text": "O(N * M)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the cost of nested loops; these run one after the other."
+          }
         },
         {
           "text": "O((N + M)/2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Big O drops the constant factor 1/2: this would just be O(N + M) written oddly."
+          }
         },
         {
           "text": "O((N * M)/(N + M))",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Not a growth rate that comes from these loops at all."
+          }
         },
         {
           "text": "O(N + M)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "N steps, then M steps: N + M."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the order of growth of two loops one after the other.\nThe first loop runs N times, the second M times, and they are not nested: the work adds up, N + M.\nAnswer: O(N + M).\nWatch out: multiply only when one loop is inside the other."
+      }
     },
     {
       "type": "single_choice",
@@ -84,21 +114,36 @@
       "options": [
         {
           "text": "O(log m + log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Logarithms appear when the input is halved each step; merging looks at every element."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That ignores the m elements of the other list."
+          }
         },
         {
           "text": "O(m)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That ignores the n elements of the other list."
+          }
         },
         {
           "text": "O(m+n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Each of the m + n elements is moved once."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the cost of merging two sorted lists.\nMerging compares the two front elements and moves the smaller one to the output, one element per step. Every element of both lists is moved exactly once: m + n steps.\nAnswer: O(m + n).\nWatch out: it depends on both sizes; neither one alone bounds it."
+      }
     },
     {
       "type": "single_choice",
@@ -114,21 +159,36 @@
       "options": [
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Constant time would mean not looking at all elements; the maximum needs every one."
+          }
         },
         {
           "text": "O(a*n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "a is the array, not a size: complexity is expressed in the input size n."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One pass over the array."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "There's only one loop, nothing is nested."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the complexity of finding the maximum.\nThe loop runs from i = 1 to n − 1 (n − 1 iterations) with a constant amount of work each (a comparison and maybe an assignment).\nAnswer: O(n).\nWatch out: the array values don't change the order of growth, only how many times max is updated."
+      }
     },
     {
       "type": "single_choice",
@@ -144,21 +204,36 @@
       "options": [
         {
           "text": "O(n^3)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That would need three nested loops."
+          }
         },
         {
           "text": "O(i)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "i is a loop variable, not the input size."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's only the first loop; the nested pair does n² work."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "n + n² is dominated by n²."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the complexity of a loop followed by two nested loops.\nFirst loop: n steps. Nested loops: n · n = n² steps. Total n + n², and the larger term wins.\nAnswer: O(n²).\nWatch out: add the parts that run one after the other, then keep only the fastest-growing term."
+      }
     },
     {
       "type": "single_choice",
@@ -174,21 +249,36 @@
       "options": [
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's fast exponentiation, which halves n; this version subtracts 1."
+          }
         },
         {
           "text": "O(2^n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Exponential growth needs two (or more) recursive calls per call; there's only one."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Each call does constant work; there's no loop inside."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "n calls, constant work in each."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the complexity of a recursion that decreases n by one.\nRecurrence: T(n) = T(n − 1) + c, T(1) = c. Unrolling gives T(n) = c·n: one call (and one multiplication) for each value from n down to 1.\nAnswer: O(n).\nWatch out: it would be O(log n) only if each call halved n (fast exponentiation: x^n = (x^(n/2))²)."
+      }
     },
     {
       "type": "single_choice",
@@ -197,21 +287,36 @@
       "options": [
         {
           "text": "X will always be a better choice for large inputs",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Exactly what asymptotic means: beyond some n0."
+          }
         },
         {
           "text": "Y will always be a better choice for small inputs",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Possibly, but nothing about Y is promised: the statement says nothing about small inputs."
+          }
         },
         {
           "text": "X will always be a better choice for all inputs",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Constant factors can make X slower for small n."
+          }
         },
         {
           "text": "X will always be a better choice for small inputs",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Asymptotic statements are about large n, not small."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what \"asymptotically more efficient\" promises.\nAsymptotic means as n grows without bound: X's running time grows more slowly, so from some input size n0 on, X is faster.\nAnswer: X is the better choice for large inputs.\nWatch out: for small inputs the constants matter and Y may well be faster (e.g. insertion sort beats merge sort on tiny arrays)."
+      }
     },
     {
       "type": "single_choice",
@@ -227,21 +332,36 @@
       "options": [
         {
           "text": "Algorithm A",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A only wins at the smallest input."
+          }
         },
         {
           "text": "Algorithm B",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "B is faster from n = 20 on and grows more slowly."
+          }
         },
         {
           "text": "They are equally fast",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The bars differ, and the difference grows with n."
+          }
         },
         {
           "text": "They can't be compared",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "They can: the same inputs are measured for both."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: which algorithm wins as the input grows.\nA is slightly faster only at n = 10; from n = 20 on B is faster, and its time grows more slowly, so the gap keeps widening.\nAnswer: B.\nWatch out: compare growth, not a single small input."
+      }
     },
     {
       "type": "single_choice",
@@ -250,21 +370,36 @@
       "options": [
         {
           "text": "g(n)=n*n",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "n² grows faster than 8n + 1, so it bounds it."
+          }
         },
         {
           "text": "g(n)=n*n*n",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "n³ grows faster still: also an upper bound."
+          }
         },
         {
           "text": "g(n)=8n+2",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "8n + 1 < 8n + 2 for every n (c = 1)."
+          }
         },
         {
           "text": "None of the offered",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "All three offered functions are upper bounds."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a function that does not bound 8n + 1 from above.\ng is an upper bound if 8n + 1 ≤ c·g(n) for some c and all large n. n², n³ and 8n + 2 all grow at least as fast as 8n + 1, so all three are upper bounds.\nAnswer: none of the offered.\nWatch out: an upper bound doesn't have to be tight; n³ is a (loose) upper bound of a linear function."
+      }
     },
     {
       "type": "single_choice",
@@ -273,21 +408,36 @@
       "options": [
         {
           "text": "g(n)=n",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "8n + 1 ≤ 9·n for n ≥ 1."
+          }
         },
         {
           "text": "g(n)=√n",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "√n grows more slowly than n: 8n + 1 eventually exceeds any c·√n."
+          }
         },
         {
           "text": "g(n)=log n",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "log n grows even more slowly."
+          }
         },
         {
           "text": "g(n)=1",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A constant can't bound a function that grows without limit."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the (tight) upper bound of 8n + 1.\nDrop the constant 1 and the factor 8: 8n + 1 ≤ 9n for n ≥ 1, so f(n) = O(n).\nAnswer: g(n) = n.\nWatch out: √n, log n and 1 grow more slowly than n, so no constant c makes them bound 8n + 1."
+      }
     },
     {
       "type": "single_choice",
@@ -303,21 +453,36 @@
       "options": [
         {
           "text": "f(n)=n^2+4, O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing is nested, so nothing grows like n²."
+          }
         },
         {
           "text": "f(n)=3n+2, O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Too few operations per iteration: the body alone has three."
+          }
         },
         {
           "text": "f(n)=5n+4, O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Linear count, written as O(n)."
+          }
         },
         {
           "text": "f(n)=5n+4, O(5n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The count is right, but Big O drops the factor 5: O(n)."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the operation count and the complexity of one loop.\nCounting (RAM model, as in the lectures): every simple operation (assignment, arithmetic, comparison, array access, return) costs 1.\nA for loop costs 1 for the initialisation, n + 1 comparisons, n increments, and n times its body.\nThe body suma = suma*i + i is a multiplication, an addition and an assignment; with the loop's comparison and increment that's 5 operations per iteration, plus a constant for suma = 0, i = 1, the last comparison and the return: f(n) = 5n + 4.\nAnswer: f(n) = 5n + 4, O(n).\nWatch out: O(5n) is not how a bound is written; constant factors are dropped."
+      }
     },
     {
       "type": "single_choice",
@@ -326,21 +491,36 @@
       "options": [
         {
           "text": "n*n*n",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "n³ grows faster than 8n + 1."
+          }
         },
         {
           "text": "log n",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "log n grows more slowly than n, so it can't bound 8n + 1."
+          }
         },
         {
           "text": "(a function with lower complexity than O(n))",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Anything below O(n) grows too slowly to bound a linear function."
+          }
         },
         {
           "text": "none of the offered",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "n³ is one."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a function that grows at least as fast as 8n + 1.\nn³ ≥ 8n + 1 for every n ≥ 3, so n³ is an upper bound (a loose one).\nAnswer: n·n·n.\nWatch out: an upper bound need not be tight; anything growing at least as fast works."
+      }
     },
     {
       "type": "single_choice",
@@ -349,21 +529,36 @@
       "options": [
         {
           "text": "x",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "x grows more slowly than x²: no c makes c·x ≥ x² for all large x."
+          }
         },
         {
           "text": "x*log(x)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "x·log x still grows more slowly than x²."
+          }
         },
         {
           "text": "2x^3",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "2x³ grows faster than x² + 3x + 4."
+          }
         },
         {
           "text": "none of the offered",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "2x³ is one."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: an (upper) bound of x² + 3x + 4.\nx² + 3x + 4 ≤ 8x² ≤ 2x³ for x ≥ 4, so 2x³ bounds it from above (constant factors don't matter: it's the same as O(x³)).\nAnswer: 2x³.\nWatch out: the tight bound would be x², which isn't offered; x and x·log x grow too slowly."
+      }
     },
     {
       "type": "single_choice",
@@ -372,21 +567,36 @@
       "options": [
         {
           "text": "Asymptotic upper bound: execution time in the worst case",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's Big O."
+          }
         },
         {
           "text": "The average execution time",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Ω isn't an average; average-case analysis is a separate thing."
+          }
         },
         {
           "text": "Asymptotic lower bound: execution time in the best case",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Ω = lower bound."
+          }
         },
         {
           "text": "Both a lower and an upper bound on the execution time",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's Θ."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what Ω means.\nT(n) = Ω(g(n)) if T(n) ≥ c·g(n) for all large n: g is a lower bound. The lectures read it as the time in the best case.\nAnswer: asymptotic lower bound.\nWatch out: O is the upper bound, Θ both at once."
+      }
     },
     {
       "type": "single_choice",
@@ -395,21 +605,36 @@
       "options": [
         {
           "text": "Only an upper bound (worst case)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's O."
+          }
         },
         {
           "text": "The memory used by the algorithm",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Asymptotic notation can describe memory too, but Θ itself is about the bound, not what is measured."
+          }
         },
         {
           "text": "Both a lower and an upper bound on the execution time",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Θ = upper and lower bound together."
+          }
         },
         {
           "text": "Only a lower bound (best case)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's Ω."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what Θ means.\nT(n) = Θ(g(n)) when it is both O(g(n)) and Ω(g(n)): c1·g(n) ≤ T(n) ≤ c2·g(n) for large n. It's the exact order of growth.\nAnswer: both a lower and an upper bound.\nWatch out: Θ is about time here, not memory."
+      }
     },
     {
       "type": "single_choice",
@@ -418,21 +643,36 @@
       "options": [
         {
           "text": "O(2^n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Exponential: the slowest of all."
+          }
         },
         {
           "text": "O(n*n*n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Polynomial; 2ⁿ overtakes it from n = 10."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Grows more slowly than n³."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Linear: the fastest of these."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the fastest-growing function.\nOrder: n < n² < n³ < 2ⁿ. Any exponential eventually beats any polynomial: 2ⁿ > n³ for n ≥ 10.\nAnswer: O(2ⁿ).\nWatch out: for small n (say n = 5) n³ = 125 > 2⁵ = 32; asymptotic comparisons are about large n."
+      }
     },
     {
       "type": "single_choice",
@@ -441,21 +681,36 @@
       "options": [
         {
           "text": "Execution time in seconds",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Seconds depend on the machine; complexity doesn't."
+          }
         },
         {
           "text": "None of the offered answers",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "It's the number of operations as a function of n."
+          }
         },
         {
           "text": "Memory capacity",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Memory capacity is a property of the computer."
+          }
         },
         {
           "text": "Processor speed",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Processor speed changes the seconds, not the order of growth."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what complexity counts.\nComplexity is the number of basic operations as a function of the input size n, independent of the machine.\nAnswer: none of the offered.\nWatch out: seconds, memory size and processor speed describe a computer, not the algorithm."
+      }
     },
     {
       "type": "single_choice",
@@ -464,21 +719,36 @@
       "options": [
         {
           "text": "The input size n",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Complexity is a function of n."
+          }
         },
         {
           "text": "The hardware: processor speed, amount of memory",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Hardware changes constants, not the order of growth."
+          }
         },
         {
           "text": "The loops and recursive calls in the algorithm",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "These are exactly what determines the count."
+          }
         },
         {
           "text": "The number of executed operations",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The count of operations is what complexity measures."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what complexity is independent of.\nComplexity counts operations as a function of n; loops and recursion decide how that count grows. The hardware only scales the time by a constant.\nAnswer: the hardware.\nWatch out: a faster processor makes every algorithm faster by the same factor; it doesn't change O."
+      }
     },
     {
       "type": "single_choice",
@@ -487,21 +757,36 @@
       "options": [
         {
           "text": "The first, because recursion is always more efficient than a loop",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Recursion isn't automatically faster; here it's exponential."
+          }
         },
         {
           "text": "The second, because it solves the problem in linear time instead of exponential",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Linear beats exponential."
+          }
         },
         {
           "text": "The first, because it has exponential complexity unlike the second which has double linear complexity",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Exponential is the worse one."
+          }
         },
         {
           "text": "The first, because it has logarithmic complexity unlike the second which has linear complexity",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Two calls on n − 1 elements give exponential, not logarithmic, time."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: compare a double recursion with two half-loops.\nFirst: T(n) = 2·T(n − 1) + c; every level doubles the number of calls, so T(n) = Θ(2ⁿ).\nSecond: n/2 + n/2 = n steps, Θ(n).\nAnswer: the second, linear instead of exponential.\nWatch out: \"double linear\" is still linear (2n = O(n))."
+      }
     },
     {
       "type": "single_choice",
@@ -510,21 +795,36 @@
       "options": [
         {
           "text": "The second, because it has quadratic complexity unlike the first which has exponential",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "One call on n − 1 is linear, not exponential."
+          }
         },
         {
           "text": "The first, because it has logarithmic complexity unlike the second which has quadratic",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Reducing by one gives n calls: linear, not logarithmic."
+          }
         },
         {
           "text": "The first, because it has linear complexity unlike the second which has quadratic",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Linear vs quadratic."
+          }
         },
         {
           "text": "The second, because loops are always more efficient than recursion",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Neither loops nor recursion are always faster; count the steps."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: compare a recursion on n − 1 with two nested loops.\nFirst: T(n) = T(n − 1) + c = Θ(n). Second: n · n = Θ(n²).\nAnswer: the first, linear instead of quadratic.\nWatch out: one recursive call on n − 1 is linear; two such calls would be exponential."
+      }
     },
     {
       "type": "single_choice",
@@ -533,21 +833,36 @@
       "options": [
         {
           "text": "The second, because it solves the problem with only half the elements, while the first needlessly handles the elements twice",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Visiting n/2 elements is still Θ(n); constant factors don't change the class."
+          }
         },
         {
           "text": "The first, because it has logarithmic complexity unlike the second which has linear",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The intended answer: halving gives log n levels."
+          }
         },
         {
           "text": "The first, because it has logarithmic complexity unlike the second which has half-linear",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "There's no \"half-linear\" class: n/2 = Θ(n)."
+          }
         },
         {
           "text": "The first, because recursion is always more efficient than a loop",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Recursion isn't faster in itself; halving is what makes it logarithmic."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: compare halving recursion with a loop over half of the elements.\nThe intended answer: halving the input in each step (as in binary search) takes log₂ n levels, so the first is logarithmic; the loop over n/2 elements is still linear, Θ(n).\nAnswer: the first, logarithmic instead of linear.\nWatch out: this holds when only one half is followed in each call (like binary search). If both halves really get processed, T(n) = 2T(n/2) + c = Θ(n), and the recursion would be linear too. Also, n/2 is still linear: \"half-linear\" isn't a separate class."
+      }
     },
     {
       "type": "single_choice",
@@ -556,21 +871,36 @@
       "options": [
         {
           "text": "T(n) < c·g(n) for every n ≥ 0, for every constant c",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's enough that some constant c works, and only for large n."
+          }
         },
         {
           "text": "there are positive constants c and n0 such that T(n) < c·g(n) for every n > n0",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The definition of O."
+          }
         },
         {
           "text": "there are positive constants c and n0 such that T(n) > c·g(n) for every n > n0",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "T(n) > c·g(n) is the lower bound: that's Ω."
+          }
         },
         {
           "text": "T(n) = g(n) for large n",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Equality isn't required; O only bounds from above."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of Big O.\nT(n) = O(g(n)) if there are constants c > 0 and n0 such that T(n) ≤ c·g(n) for every n > n0: from some point on, a constant multiple of g stays above T.\nAnswer: there are positive constants c and n0 with T(n) < c·g(n) for n > n0.\nWatch out: \"there exist\" constants, not \"for every\" c; and the inequality only has to hold for large n."
+      }
     },
     {
       "type": "single_choice",
@@ -579,21 +909,36 @@
       "options": [
         {
           "text": "Every simple operation (+, *, -, =, if, call) takes one time unit",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That is the model's main assumption."
+          }
         },
         {
           "text": "Loops take as many time units as they have iterations",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That is assumed too."
+          }
         },
         {
           "text": "There is unlimited memory",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Unlimited memory is assumed."
+          }
         },
         {
           "text": "The execution time depends on the processor speed",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The model is abstract: processor speed doesn't appear in it."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what the RAM model does not assume.\nThe RAM model: each simple operation costs one unit, loops cost as many units as their iterations, memory is unlimited and any cell is accessed in one step. It's an abstract machine, so it says nothing about a real processor's speed.\nAnswer: that the time depends on the processor speed.\nWatch out: that independence from hardware is the whole point of the model."
+      }
     }
   ]
 }

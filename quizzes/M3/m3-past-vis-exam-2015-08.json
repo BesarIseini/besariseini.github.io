@@ -1,0 +1,330 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-2015-08",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 17.08.2015 · Group 3"
+  },
+  "description": {
+    "en": "The ВиС exam of 17.08.2015, group 3 (document): exam tickets, a weight vector, overbooking, channels with Bayes and an MLE, an exponential fit."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (15) Each of 25 exam tickets has two questions, none repeated; a student knows 44 of the 50 questions. He passes if he answers both questions of the first ticket he draws, or one question of the first ticket and the first question of the next ticket. Find the probability that he passes."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.9653,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Both known: $\\frac{44}{50}\\cdot\\frac{43}{49}$. Exactly one known: $2\\cdot\\frac{44 \\cdot 6}{50 \\cdot 49}$; then the next ticket's first question is one of the 48 others, 43 known."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P=\\frac{1892}{2450}+\\frac{528}{2450}\\cdot\\frac{43}{48}=\\frac{473}{490}\\approx0.9653"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Cases"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "Probabilities"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** total probability over the first ticket."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (20) A box has 4 white balls of 3 g and 6 black balls of 5 g; 2 are drawn without replacement. $X$ = white balls drawn, $Y$ = total weight. **(a)** The law of $(X, Y)$. **(b)** The marginals. **(c)** Independence. **(d)** $F(1.5, 7.25) = P\\{X < 1.5, Y < 7.25\\}$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 1, Y = 8\\} =$"
+          },
+          "answer": 0.5333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 0\\} =$"
+          },
+          "answer": 0.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d)"
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$(2, 6)$: $\\frac{\\binom42}{\\binom{10}2} = \\frac2{15}$; $(1, 8)$: $\\frac{4 \\cdot 6}{45} = \\frac8{15}$; $(0, 10)$: $\\frac{15}{45} = \\frac13$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $Y = 10 - 2X$ is a function of $X$: dependent. (d) $X < 1.5$ means $X \\in \\{0, 1\\}$, with $Y \\in \\{10, 8\\}$, never below 7.25: 0."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a vector where $Y$ depends on $X$.\n\n**Watch out:** (the photo's (d) is garbled; $F(1.5, 7.25)$ is the likely reading.)"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (15) An airline sells 320 tickets for 300 seats; each passenger cancels with probability 9%, independently. Find the probability that no more passengers come than there are seats."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.9572,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.015
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Shows $\\sim B(320, 0.91)$: mean 291.2, sd 5.12: $\\Phi(\\frac{8.8}{5.12}) \\approx 0.9572$ (exactly 0.9707; with continuity correction 0.965)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Model"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "Approximation"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** de Moivre–Laplace."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (35) A system has 4 channels; a signal is transmitted successfully on channel $i$ with probability $\\frac1{5i}$. Before sending, the system's reliability (probability $p$) is checked 4 times; if the check succeeds $i$ times ($i = 1, \\dots, 4$) the signal goes on channel $i$, for $i = 0$ it isn't sent. **(b)** In a day 12 signals went on channel 1, 10 on 2, 7 on 3, 3 on 4 and 5 weren't sent. Estimate $p$. **(a)** At that $\\hat p$, given a successful transmission, the probability of 2 successful checks. **(c)** The system is safe if $p > 0.9$. Can we conclude it is safe at 0.05?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b) $\\hat p =$"
+          },
+          "answer": 0.4392,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.3224,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) The number of successful checks is $B(4, p)$; MLE $\\hat p = \\frac{\\sum i\\,n_i}{4 \\cdot 37} = \\frac{65}{148} \\approx 0.4392$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $P(S) = \\sum_{i=1}^4\\binom4ip^i(1-p)^{4-i}\\frac1{5i} \\approx 0.1129$; $P(2 \\mid S) = \\frac{\\binom42p^2(1-p)^2/10}{P(S)} \\approx 0.3224$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $\\hat p = 0.44$ is far below 0.9: $H_0: p = 0.9$ can't be rejected in favour of $p > 0.9$ — no, it can't be called safe."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 12
+        },
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 13
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Bayes with a binomial number of checks, an MLE and a test.\n\n**Watch out:** the fraction on the photo reads $\\frac1{5i}$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (15) Test at 0.05 whether the data fit the exponential distribution $\\mathcal E(\\frac12)$: (0, 1): 20, [1, 2): 10, [2, 3): 8, [3, 4): 7, [4, ∞): 5 (the paper prints the last class as [2, ∞))."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 2.4122,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$F(x) = 1 - e^{-x/2}$; expected 19.67, 11.93, 7.24, 4.39, 6.77."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = 2.412 < \\chi^2_{0.05}(4) = 9.49$: fits."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Expected"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "Statistic and conclusion"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a fully specified χ² fit."
+      }
+    }
+  ]
+}

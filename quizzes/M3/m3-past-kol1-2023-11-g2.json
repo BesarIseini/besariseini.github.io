@@ -1,0 +1,629 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-kol1-2023-11-g2",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1, 20.11.2023 · Group 2"
+  },
+  "description": {
+    "en": "The first colloquium test of 20.11.2023 (ВиС) with the official solutions: definitions and a proof, Bayes, a distribution function, negative binomial and binomial, a function of an exponential variable and a random vector. 90 points."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1** (3) Two events $A$ and $B$ are **disjoint** if …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the definition of disjoint events.\n\n**Answer:** $AB = \\emptyset$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "they can't occur at the same time: $AB = \\emptyset$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Their product is the impossible event."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(AB) = P(A)P(B)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's independence."
+          }
+        },
+        {
+          "text": {
+            "en": "$A + B = \\Omega$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's exhaustive."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(A) = P(B)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Equal probabilities say nothing about overlap."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**2** (5) A map $P: \\mathcal F \\to \\mathbb R$ on a σ-algebra $\\mathcal F$ is a **probability** if …"
+      },
+      "points": 5,
+      "explanation": {
+        "en": "**What's asked:** the definition of probability.\n\n**Answer:** non-negative, $P(\\Omega) = 1$, countably additive."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$P(A) \\ge 0$; $P(\\Omega) = 1$; $P(\\sum A_i) = \\sum P(A_i)$ for pairwise disjoint $A_1, A_2, \\dots$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Kolmogorov's axioms."
+          }
+        },
+        {
+          "text": {
+            "en": "$0 \\le P(A) \\le 1$ and $P(\\emptyset) = 0$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Additivity is missing (and these follow from the axioms)."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(A \\cup B) = P(A) + P(B)$ for all $A$, $B$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only for disjoint events, and countably many."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(AB) = P(A)P(B)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's independence."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (6) Prove that if $A$ and $D$ are independent, then $A$ and $\\bar D$ are independent."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$A = A\\Omega = A(D + \\bar D) = AD + A\\bar D$, so $P(A) = P(AD) + P(A\\bar D)$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$P(A\\bar D) = P(A) - P(A)P(D) = P(A)(1 - P(D)) = P(A)P(\\bar D)$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The disjoint decomposition of $A$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Using independence"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a proof that $A$ and $\\bar D$ are independent.\n\n**Idea:** split $A$ by $D$ and $\\bar D$."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**4** (5) Two disjoint events can be dependent (not independent)."
+      },
+      "points": 5,
+      "answer": true,
+      "explanation": {
+        "en": "**What's asked:** whether disjoint events can be dependent.\n\n**Answer:** true: even and odd on a die are disjoint, but $P(A)P(B) = \\frac14 \\ne 0$.\n\n**Watch out:** disjoint with positive probabilities ⇒ dependent."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (14) 45% of FINKI students attend Advanced Algorithms regularly, 10% irregularly, and the rest don't attend it. The probability that a student is a well-paid programmer given regular attendance is twice that given irregular attendance and 3 times that given no attendance. A student chosen at random is a well-paid programmer. What is the probability that they attended regularly?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P(H_1 \\mid A) =$"
+          },
+          "answer": 0.6923,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_1$ regular ($P = 0.45$), $H_2$ irregular ($0.1$), $H_3$ not attending ($0.45$). With $c = P(A \\mid H_1)$: $P(A \\mid H_2) = \\frac c2$, $P(A \\mid H_3) = \\frac c3$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(H_1\\mid A)=\\frac{c\\cdot0.45}{c\\cdot0.45+\\frac c2\\cdot0.1+\\frac c3\\cdot0.45}=\\frac{0.45}{0.6500}\\approx0.6923"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses and their probabilities"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Conditional probabilities in terms of one unknown"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Bayes; the unknown cancels"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a Bayes probability where only ratios of the conditional probabilities are known.\n\n**Idea:** write all three conditionals through $c = P(A \\mid H_1)$; $c$ cancels.\n\n**Answer:** $0.6923$. (The official solution rounds $\\frac13$ to 0.33 and gets 0.6939.)\n\n**Watch out:** the third group is the rest: $1 - 0.45 - 0.1$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**6** (4) The distribution function of $X$ is $F(x) =$ …"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the definition of the distribution function.\n\n**Answer:** $F(x) = P\\{X < x\\}$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$P\\{E \\mid X(E) < x\\} = P\\{X < x\\}$, $x \\in \\mathbb R$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The course's definition."
+          }
+        },
+        {
+          "text": {
+            "en": "$P\\{X = x\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the mass at $x$."
+          }
+        },
+        {
+          "text": {
+            "en": "$P\\{X > x\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the tail."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\frac{d}{dx}P\\{X < x\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the density."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**7** $F(x) = 0$ for $x \\le m$, $\\frac{1}{9}(x - 4)^2$ for $m < x \\le n$, 1 for $x > n$ is the distribution function of an absolutely continuous $X$.\n\n**(a)** (4) Find $m$ and $n$. **(b)** (3) $P\\{2.5 < X < 5\\}$. **(c)** (2) $p(2)$. **(d)** (2) $P\\{X = 2\\}$. **(e)** (2) Complete: $F$ is …"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $m =$"
+          },
+          "answer": 4.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) $n =$"
+          },
+          "answer": 7.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{2.5 < X < 5\\} =$"
+          },
+          "answer": 0.1111,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $p(2) =$"
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $P\\{X = 2\\} =$"
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$F$ is continuous (absolutely continuous type): $\\frac{(m - 4)^2}{9} = 0$ gives $m = 4$; $\\frac{(n - 4)^2}{9} = 1$ with $n > m$ gives $n = 7$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $F(5) - F(2.5) = 1/9$. (c) $F = 0$ for $x \\le 4$, so $p(2) = F'(2) = 0$. (d) continuous: 0."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(e) monotonically non-decreasing."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Continuity at $m$ and $n$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(e)"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the parameters of a distribution function and values from it.\n\n**Idea:** for a continuous variable $F$ is continuous, so the pieces must match.\n\n**Answer:** $m = 4$, $n = 7$; $P\\{2.5 < X < 5\\} =$ $1/9$; $p(2) = 0$; $P\\{X = 2\\} = 0$.\n\n**Watch out:** $n$ solves $(n - 4)^2 = 9$ with the root above $m$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**8** A basketball player scores each free throw (1 point) with probability $p$, independently.\n\n**(a)** (5) Find the distribution of the number of throws until he scores $n$ points.\n\n**(b)** (8) With $p = 0.7$, what is the probability that he scores 2 points in 7 throws?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.025,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.0071,
+              "note": {
+                "en": "That's \"the 2nd point exactly at throw 7\" (negative binomial); the question asks for 2 points in 7 throws."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $X \\sim NB(n, p)$: $P\\{X = i\\} = \\binom{i-1}{n-1}p^n(1-p)^{i-n}$, $i = n, n+1, \\dots$"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) Points in 7 throws: $B(7, 0.7)$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X=2\\}=\\binom72 0.7^2\\,0.3^5\\approx0.0250"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Negative binomial"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) Binomial setup"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Value"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the number of throws to $n$ points, and a binomial probability.\n\n**Answer:** (a) $NB(n, p)$; (b) $\\approx 0.025$.\n\n**Watch out:** (a) counts throws to a fixed number of successes; (b) counts successes in fixed throws."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9** (12) $X \\sim E(2)$. Find the density of $Y = X^2 + 1$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$p_Y(2) =$"
+          },
+          "answer": 0.1353,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.2707,
+              "note": {
+                "en": "The factor $\\frac{1}{2\\sqrt{y - 1}}$ from the inverse function is missing."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$f(x) = x^2 + 1$ is increasing for $x \\ge 0$, inverse $\\sqrt{y - 1}$, derivative $\\frac{1}{2\\sqrt{y - 1}}$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "p_Y(y)=\\frac{2e^{-2\\sqrt{y-1}}}{2\\sqrt{y-1}},\\quad y>1;\\qquad p_Y(y)=0,\\ y\\le1"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Monotonicity on $x \\ge 0$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Inverse function and its derivative"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "The density with its range"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the density of $Y = X^2 + 1$.\n\n**Idea:** on $x \\ge 0$ the square is increasing: one root.\n\n**Answer:** $p_Y(y) = \\frac{2e^{-2\\sqrt{y - 1}}}{2\\sqrt{y - 1}}$ for $y > 1$; $p_Y(2) \\approx 0.1353$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**10** A box has balls marked 0, 3, 4, 5. Balls are drawn one by one without replacement until the sum is **odd** (if the first ball is odd, the drawing stops). $X$ = the sum when it stops, $Y$ = number of draws.\n\n**(a)** (9) Find the law of $(X, Y)$. **(b)** (2) The marginal law of $X$. **(c)** (2) $P\\{X \\le 5 \\mid Y < 3\\}$. **(d)** (2) $F(4.2, 2.5)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 9, Y = 3\\} =$"
+          },
+          "answer": 0.0833,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{X = 3\\} =$"
+          },
+          "answer": 0.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.8,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $F(4.2, 2.5) =$"
+          },
+          "answer": 0.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "List the possible sequences of drawn balls; each sequence of length $k$ has probability $\\frac14 \\cdot \\frac13 \\cdots$ (one factor per draw). Add the sequences of each cell:"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>3</th><th>5</th><th>7</th><th>9</th></tr><tr><th>1</th><td>1/4</td><td>1/4</td><td>0</td><td>0</td></tr><tr><th>2</th><td>1/12</td><td>1/12</td><td>1/12</td><td>1/12</td></tr><tr><th>3</th><td>0</td><td>0</td><td>1/12</td><td>1/12</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) and (d) follow by adding cells; $F(x, y) = P\\{X < x, Y < y\\}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Elementary events (the sequences)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "The table"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b) Marginal"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of the number of draws and the final sum.\n\n**Idea:** enumerate the sequences: the drawing stops as soon as the parity condition holds.\n\n**Answer:** see the table; $P\\{X = 9, Y = 3\\} =$ $1/12$, (b) $P\\{X = 3\\} =$ $1/3$, (c) $4/5$, (d) $F(4.2, 2.5) =$ $1/3$.\n\n**Watch out:** without replacement: the denominators are 4, 3, 2, 1."
+      }
+    }
+  ]
+}

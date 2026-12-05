@@ -1,0 +1,758 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2023-02-g2",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 10.02.2023 · Group 2"
+  },
+  "description": {
+    "en": "The exam of 10.02.2023 (ВиС) with the official solutions: definitions, total probability, a random vector from a draw, densities and expectations, a $z$-test, an MLE with a χ² fit and regression."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1a** (3) For which events $H_1, \\dots, H_n$ is $P(A) = \\sum_i P(A \\mid H_i)P(H_i)$ valid for every event $A$?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the conditions on the hypotheses.\n\n**Answer:** a partition: $H_iH_j = \\emptyset$ for $i \\ne j$ and $\\sum H_j = \\Omega$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "they are pairwise disjoint and their sum is $\\Omega$ (a complete system)"
+          },
+          "correct": true,
+          "why": {
+            "en": "A partition of $\\Omega$."
+          }
+        },
+        {
+          "text": {
+            "en": "they are independent"
+          },
+          "correct": false,
+          "why": {
+            "en": "Independence isn't needed; disjointness and exhaustiveness are."
+          }
+        },
+        {
+          "text": {
+            "en": "they have equal probabilities"
+          },
+          "correct": false,
+          "why": {
+            "en": "Any probabilities work."
+          }
+        },
+        {
+          "text": {
+            "en": "they are pairwise disjoint"
+          },
+          "correct": false,
+          "why": {
+            "en": "They must also cover $\\Omega$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**1b** (10) A computer system has 2 parts, each under a cyber attack with probability 0.3, independently. With no part attacked the system works with probability 0.9, with exactly one attacked 0.6, with both attacked 0.3. Find the probability that the system works."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P(A) =$"
+          },
+          "answer": 0.72,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_i$: $i$ parts attacked, $P(H_0) = 0.49$, $P(H_1) = 0.42$, $P(H_2) = 0.09$ (binomial)."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)=0.49\\cdot0.9+0.42\\cdot0.6+0.09\\cdot0.3=0.72"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses with binomial probabilities"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Total probability"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a total probability with the number of attacked parts as hypotheses.\n\n**Answer:** $0.72$.\n\n**Watch out:** \"exactly one attacked\" has probability $2q(1 - q)$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**2a** (2) The **union** (sum) of events $A$ and $B$ occurs if and only if …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the definition of the union.\n\n**Answer:** at least one occurs."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "at least one of $A$, $B$ occurs"
+          },
+          "correct": true,
+          "why": {
+            "en": "$A \\cup B$."
+          }
+        },
+        {
+          "text": {
+            "en": "both occur"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the intersection."
+          }
+        },
+        {
+          "text": {
+            "en": "exactly one occurs"
+          },
+          "correct": false,
+          "why": {
+            "en": "Symmetric difference."
+          }
+        },
+        {
+          "text": {
+            "en": "neither occurs"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the complement of the union."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**2b** (3) If $A$ and $B$ are **independent**, then $P(A \\cup B) =$ …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the addition rule for independent events.\n\n**Answer:** $P(A) + P(B) - P(A)P(B)$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$P(A) + P(B) - P(A)P(B)$"
+          },
+          "correct": true,
+          "why": {
+            "en": "$P(AB) = P(A)P(B)$."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(A) + P(B)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only for disjoint events."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(A)P(B)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $P(AB)$."
+          }
+        },
+        {
+          "text": {
+            "en": "$1 - P(A)P(B)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $1 - P(AB)$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** A box has 5 red, 3 blue and 2 green balls; 4 are drawn at once. $X$ = number of blue, $Y$ = number of green balls.\n\n**(a)** (14) Find the law of $(X, Y)$. **(b)** (5) Express $Z$, the number of red balls, through $X$ and $Y$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 1, Y = 1\\} =$"
+          },
+          "answer": 0.2857,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 2, Y = 2\\} =$"
+          },
+          "answer": 0.0143,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) for $X = 1$, $Y = 2$: $Z =$"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X = x, Y = y\\} = \\frac{\\binom3x\\binom2y\\binom{5}{4-x-y}}{\\binom{10}{4}}$, $\\binom{10}{4} = 210$:"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>0</th><td>1/42</td><td>1/7</td><td>1/7</td><td>1/42</td></tr><tr><th>1</th><td>2/21</td><td>2/7</td><td>1/7</td><td>1/105</td></tr><tr><th>2</th><td>1/21</td><td>1/14</td><td>1/70</td><td>0</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $Z = 4 - X - Y$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The counting formula"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(a) The table"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of the numbers of blue and green balls in a draw without replacement.\n\n**Formula:** multivariate hypergeometric.\n\n**Answer:** see the table; $Z = 4 - X - Y$.\n\n**Watch out:** cells with more than 5 red needed, or negative red, are 0."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**4a** (3) The distribution function of $X$ is …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the definition of $F$.\n\n**Answer:** $F(x) = P\\{X < x\\}$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$F(x) = P\\{X < x\\}$, $x \\in \\mathbb R$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The course's definition."
+          }
+        },
+        {
+          "text": {
+            "en": "$P\\{X = x\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The mass at $x$."
+          }
+        },
+        {
+          "text": {
+            "en": "$P\\{X > x\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The tail."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\frac{d}{dx}P\\{X < x\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The density."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**4b** (2) The expectation of a discrete $X$ is …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the definition of $EX$ for a discrete variable.\n\n**Answer:** $\\sum x_iP\\{X = x_i\\}$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\sum_{x_i \\in R_X} x_iP\\{X = x_i\\}$, if the series converges absolutely"
+          },
+          "correct": true,
+          "why": {
+            "en": "The definition."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\sum P\\{X = x_i\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's 1."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\int x\\,p(x)\\,dx$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the continuous case."
+          }
+        },
+        {
+          "text": {
+            "en": "the most likely value"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the mode."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4c, 4d** (4+4) $F(x) = 0$ for $x \\le 0$, 0.2 for $0 < x \\le a$, 0.7 for $a < x \\le 2a$, 1 otherwise. Find the law of $X$, and $a$ such that $EX = 1$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = a\\} =$"
+          },
+          "answer": 0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$a =$"
+          },
+          "answer": 0.9091,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The jumps of $F$: $X$ takes $0, a, 2a$ with probabilities $0.2, 0.5, 0.3$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = 0.5a + 0.6a = 1.1a = 1$, so $a = \\frac{1}{1.1} \\approx 0.909$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The law from the jumps"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "$a$"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a discrete law from its distribution function, and a constant.\n\n**Answer:** $0, a, 2a$ with $0.2, 0.5, 0.3$; $a \\approx 0.909$.\n\n**Watch out:** with $F(x) = P\\{X < x\\}$ the jump at $x_i$ is $P\\{X = x_i\\}$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (5+10) (a) $X$ is normal with unknown mean and variance 25, and $P\\{X < 90\\} = 0.882$. Find $\\mu = EX$.\n\n(b) 49 independent observations from a normal distribution with variance 25 have mean 89. At level 0.05, test whether the mean equals the $\\mu$ from (a)."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\mu =$"
+          },
+          "answer": 84.0748,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.03
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $z_0 =$"
+          },
+          "answer": 6.93,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $\\Phi\\big(\\frac{90 - \\mu}{5}\\big) = 0.882$, so $\\frac{90 - \\mu}{5} = 1.19$ and $\\mu \\approx 84.05$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "z_0=\\frac{89-84.05}{5}\\sqrt{49}\\approx6.93"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Two-sided, $z_{0.025} = 1.96$: $H_0$ is rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Statistic"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Critical domain and decision"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a mean from a normal probability, then a two-sided $z$-test.\n\n**Answer:** $\\mu \\approx 84.05$; $z_0 \\approx 6.93$: rejected.\n\n**Watch out:** $\\Phi^{-1}(0.882)$ is positive, so the mean lies below 90."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**5c** (3) With the decision in (b) you can make an error of …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** which error is possible after rejecting $H_0$.\n\n**Answer:** type I."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "type I"
+          },
+          "correct": true,
+          "why": {
+            "en": "$H_0$ was rejected; a rejection can only be wrong if $H_0$ is true."
+          }
+        },
+        {
+          "text": {
+            "en": "type II"
+          },
+          "correct": false,
+          "why": {
+            "en": "Type II is not rejecting a false $H_0$; we rejected."
+          }
+        },
+        {
+          "text": {
+            "en": "neither"
+          },
+          "correct": false,
+          "why": {
+            "en": "Any decision can be wrong."
+          }
+        },
+        {
+          "text": {
+            "en": "both"
+          },
+          "correct": false,
+          "why": {
+            "en": "A rejection can only be a type I error."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**6a** (3) The likelihood function of a sample $x_1, \\dots, x_n$ from a discrete distribution is $L(\\theta \\mid x) =$ …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the definition of the likelihood.\n\n**Answer:** $\\prod P_\\theta\\{X = x_i\\}$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\prod_{i=1}^n P_\\theta\\{X = x_i\\}$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The joint probability of the sample."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\sum_{i=1}^n P_\\theta\\{X = x_i\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Product, not sum (independence)."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\max_i P_\\theta\\{X = x_i\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        },
+        {
+          "text": {
+            "en": "$P_\\theta\\{X = \\bar x\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6b** (7+8) Observations from $X$ with values 0, 1, 5 and probabilities $\\frac{2a}{8}$, $\\frac{6a}{8}$, $1 - a$: frequencies 22, 25, 12.\n\n**(i)** Derive the maximum likelihood estimator of $a$ and estimate it. **(ii)** At level 5%, test whether the data come from this distribution."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(i) $\\hat a =$"
+          },
+          "answer": 0.7966,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(ii) $\\chi^2_0 =$"
+          },
+          "answer": 11.922,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\ln L = 22\\ln\\frac{2a}{8} + 25\\ln\\frac{6a}{8} + 12\\ln(1 - a)$; $\\frac{47}{a} - \\frac{12}{1 - a} = 0$, so $\\hat a = \\frac{47}{59} = 47/59$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Probabilities $47/236, 141/236, 12/59$; expected counts $11.75, 35.25, 12.00$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0\\approx11.922,\\quad 3-1-1=1,\\ \\chi^2_{0.05,1}=3.84"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(i) Likelihood and log"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(i) Derivative and estimate"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(ii) Probabilities and statistic"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(ii) Critical domain and decision"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** an MLE from grouped data and a χ² fit.\n\n**Answer:** $\\hat a = 47/59 \\approx 0.7966$; $\\chi^2_0 \\approx 11.92$: doesn't fit.\n\n**Watch out:** the constants $\\frac{2}{8}$, $\\frac{6}{8}$ drop out of the derivative."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**7** (4) Regression lines $Y = aX + 4$ and $Z = bX - 2$ with $r_{xy} = 0.5$ and $r_{xz} = 0.8$. What can be concluded about $a$ and $b$?"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** whether correlations determine slopes.\n\n**Answer:** no."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "not enough information"
+          },
+          "correct": true,
+          "why": {
+            "en": "$a = r_{xy}\\frac{s_y}{s_x}$, $b = r_{xz}\\frac{s_z}{s_x}$: the standard deviations matter."
+          }
+        },
+        {
+          "text": {
+            "en": "$a > b$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not determined by $r$ alone."
+          }
+        },
+        {
+          "text": {
+            "en": "$a < b$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not determined by $r$ alone either."
+          }
+        }
+      ]
+    }
+  ]
+}

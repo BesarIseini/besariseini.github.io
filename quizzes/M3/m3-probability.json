@@ -81,7 +81,7 @@
         }
       ],
       "explanation": {
-        "en": "A σ-algebra contains $\\Omega$ and is closed under complements and (countable) unions; so it also contains $\\emptyset$ and intersections. Check each family: with every set, its complement must be there, and with two sets, their union."
+        "en": "**What's asked:** which families of subsets of $\\Omega$ are σ-algebras.\n\n**Formula:** a σ-algebra contains $\\Omega$, and with every set its complement, and with any sets their (countable) union. So it also contains $\\emptyset = \\bar\\Omega$ and intersections.\n\n**Steps:** for each family, check: is $\\Omega$ there? is $\\emptyset$ there? for every set, is its complement there? for every two sets, is their union there?\n\n**Answer:** $\\{\\emptyset, \\Omega\\}$, $\\{\\emptyset, \\Omega, \\{E_1\\}, \\{E_2, E_3, E_4\\}\\}$ and $\\{\\emptyset, \\Omega, \\{E_1, E_2\\}, \\{E_3, E_4\\}\\}$.\n\n**Watch out:** one missing complement is enough to fail; wrong choices cost points, so check every set."
       }
     },
     {
@@ -130,7 +130,7 @@
         }
       ],
       "explanation": {
-        "en": "\"None happens\" means $A$ doesn't **and** $B$ doesn't **and** $C$ doesn't: $\\bar A \\bar B \\bar C = \\overline{A \\cup B \\cup C}$ (De Morgan)."
+        "en": "**What's asked:** the event \"none of $A$, $B$, $C$ happens\" in symbols.\n\n**Idea:** \"none happens\" = $A$ doesn't happen **and** $B$ doesn't **and** $C$ doesn't. \"And\" is the intersection (product), \"doesn't\" is the complement.\n\n**Formula:** De Morgan: $\\overline{A \\cup B \\cup C} = \\bar A \\bar B \\bar C$.\n\n**Answer:** $\\bar A \\bar B \\bar C$.\n\n**Watch out:** $\\overline{ABC}$ is \"not all three\": that already happens when just one of them fails."
       }
     },
     {
@@ -179,7 +179,7 @@
         }
       ],
       "explanation": {
-        "en": "$A \\cup B = \\overline{\\bar A \\bar B}$: at least one happens exactly when it isn't true that neither happens."
+        "en": "**What's asked:** \"at least one of $A$, $B$\" as a complement.\n\n**Idea:** \"at least one happens\" fails only when neither happens, i.e. on $\\bar A \\bar B$.\n\n**Formula:** De Morgan: $A \\cup B = \\overline{\\bar A \\bar B}$.\n\n**Answer:** the complement of $\\bar A \\bar B$.\n\n**Watch out:** complementing swaps $\\cup$ and $\\cap$ and complements every event."
       }
     },
     {
@@ -200,7 +200,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$P(A \\cup B) = P(A) + P(B) - P(AB) = {=a} + {=b} - {=c} = {=a + b - c}$."
+            "en": "**What's asked:** $P(A \\cup B)$.\n\n**Formula:** $P(A \\cup B) = P(A) + P(B) - P(AB)$.\n\n**Numbers:** ${=a} + {=b} - {=c}$.\n\n**Answer:** ${=a + b - c}$.\n\n**Watch out:** $AB$ is inside both $A$ and $B$, so adding $P(A) + P(B)$ counts it twice."
           },
           "traps": [
             {
@@ -229,7 +229,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$A = A\\bar B \\cup AB$ (disjoint), so $P(A\\bar B) = {=a} - {=c} = {=a - c}$."
+            "en": "**What's asked:** $P(A\\bar B)$: $A$ happens, $B$ doesn't.\n\n**Formula:** $A = A\\bar B \\cup AB$ with the two parts disjoint, so $P(A\\bar B) = P(A) - P(AB)$.\n\n**Numbers:** ${=a} - {=c}$.\n\n**Answer:** ${=a - c}$.\n\n**Watch out:** $P(A)P(\\bar B)$ would need independence, which isn't given."
           },
           "traps": [
             {
@@ -252,7 +252,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\bar A \\bar B = \\overline{A \\cup B}$: $1 - {=a + b - c} = {=1 - (a + b - c)}$."
+            "en": "**What's asked:** $P(\\bar A \\bar B)$: neither happens.\n\n**Formula:** De Morgan: $\\bar A \\bar B = \\overline{A \\cup B}$, so $P = 1 - P(A \\cup B)$.\n\n**Numbers:** $1 - ({=a} + {=b} - {=c}) = 1 - {=a + b - c}$.\n\n**Answer:** ${=1 - (a + b - c)}$.\n\n**Watch out:** $(1 - P(A))(1 - P(B))$ again assumes independence."
           },
           "traps": [
             {
@@ -281,7 +281,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$P(A\\bar B) + P(\\bar A B) = ({=a} - {=c}) + ({=b} - {=c}) = {=a + b - 2*c}$."
+            "en": "**What's asked:** the probability that exactly one of $A$, $B$ happens.\n\n**Formula:** exactly one $= A\\bar B \\cup \\bar A B$ (disjoint), so $P = P(A\\bar B) + P(\\bar A B) = P(A) + P(B) - 2P(AB)$.\n\n**Numbers:** $({=a} - {=c}) + ({=b} - {=c})$.\n\n**Answer:** ${=a + b - 2*c}$.\n\n**Watch out:** the union also contains \"both\"; here $AB$ is removed from each of $A$ and $B$."
           },
           "traps": [
             {
@@ -316,7 +316,7 @@
         }
       },
       "explanation": {
-        "en": "Split everything into the disjoint pieces $AB$, $A\\bar B$, $\\bar A B$, $\\bar A \\bar B$: $P(A\\bar B) = {=a} - {=c}$, $P(\\bar A B) = {=b} - {=c}$, and the rest is $\\bar A \\bar B$."
+        "en": "**Setting:** $P(A) = {=a}$, $P(B) = {=b}$, $P(AB) = {=c}$; nothing says $A$ and $B$ are independent.\n\n**Plan:** split $\\Omega$ into four disjoint pieces: $AB = {=c}$, $A\\bar B = {=a} - {=c} = {=a - c}$, $\\bar A B = {=b} - {=c} = {=b - c}$, and the rest $\\bar A \\bar B$. Every answer is a sum of pieces."
       }
     },
     {
@@ -336,7 +336,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "Drawn at once, so unordered: $\\binom{{=w + r}}{{=k}} = {=choose(w + r, k)}$."
+            "en": "**What's asked:** the number of possible draws.\n\n**Formula:** unordered choice of ${=k}$ of the ${=w + r}$ balls: $\\binom{n}{k}$.\n\n**Numbers:** $\\binom{{=w + r}}{{=k}}$.\n\n**Answer:** ${=choose(w + r, k)}$.\n\n**Watch out:** drawn at once means no order: ordered draws would count each set ${=k}!$ times."
           },
           "traps": [
             {
@@ -358,7 +358,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "${=k - 2}$ of the ${=w}$ white and 2 of the ${=r}$ red: $\\binom{{=w}}{{=k - 2}}\\binom{{=r}}{2} = {=choose(w, k - 2)*choose(r, 2)}$."
+            "en": "**What's asked:** draws with exactly ${=k - 2}$ white and 2 red balls.\n\n**Formula:** choose from each colour separately and multiply (product rule).\n\n**Numbers:** white: $\\binom{{=w}}{{=k - 2}} = {=choose(w, k - 2)}$; red: $\\binom{{=r}}{2} = {=choose(r, 2)}$.\n\n**Answer:** ${=choose(w, k - 2)} \\cdot {=choose(r, 2)} = {=choose(w, k - 2)*choose(r, 2)}$.\n\n**Watch out:** each white choice combines with each red choice, so multiply, don't add."
           },
           "traps": [
             {
@@ -381,7 +381,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\frac{{=choose(w, k - 2)*choose(r, 2)}}{{=choose(w + r, k)}} = {=choose(w, k - 2)*choose(r, 2)/choose(w + r, k)#3}$."
+            "en": "**What's asked:** $P(A)$.\n\n**Formula:** $P(A) = \\frac{\\text{favourable}}{\\text{all}}$.\n\n**Numbers:** $\\frac{{=choose(w, k - 2)*choose(r, 2)}}{{=choose(w + r, k)}}$.\n\n**Answer:** ${=choose(w, k - 2)*choose(r, 2)/choose(w + r, k)#3}$.\n\n**Watch out:** use the two counts from the previous parts; both are unordered."
           }
         },
         {
@@ -396,7 +396,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "Complement: no red ball means all ${=k}$ white. $P(B) = 1 - \\frac{\\binom{{=w}}{{=k}}}{\\binom{{=w + r}}{{=k}}} = {=1 - choose(w, k)/choose(w + r, k)#3}$."
+            "en": "**What's asked:** $P(B)$: at least one red ball.\n\n**Idea:** \"at least one\" → complement: no red ball means all ${=k}$ balls are white.\n\n**Formula:** $P(B) = 1 - \\frac{\\binom{{=w}}{{=k}}}{\\binom{{=w + r}}{{=k}}}$.\n\n**Numbers:** $1 - \\frac{{=choose(w, k)}}{{=choose(w + r, k)}}$.\n\n**Answer:** ${=1 - choose(w, k)/choose(w + r, k)#3}$.\n\n**Watch out:** \"fix one red ball, choose the rest\" counts draws with two or more red balls several times."
           },
           "traps": [
             {
@@ -429,7 +429,7 @@
         }
       },
       "explanation": {
-        "en": "Classical probability: all $\\binom{{=w + r}}{{=k}}$ ways to draw ${=k}$ of the ${=w + r}$ balls are equally likely."
+        "en": "**Setting:** ${=w}$ white and ${=r}$ red balls, ${=k}$ drawn at once, so the order doesn't matter.\n\n**Plan:** classical probability: every set of ${=k}$ balls is equally likely; $P = \\frac{\\text{favourable}}{\\text{all}}$, counting with combinations."
       }
     },
     {
@@ -450,7 +450,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "The sum ${=s}$ comes from ${=6 - abs(s - 7)}$ pairs (7 is the most frequent with 6), so $\\frac{{=6 - abs(s - 7)}}{36} = {=(6 - abs(s - 7))/36#3}$."
+            "en": "**What's asked:** $P\\{\\text{sum} = {=s}\\}$.\n\n**Numbers:** the pairs with sum ${=s}$: there are ${=6 - abs(s - 7)}$ of them (sum 7 has the most, 6; each step away from 7 loses one).\n\n**Answer:** $\\frac{{=6 - abs(s - 7)}}{36} = {=(6 - abs(s - 7))/36#3}$.\n\n**Watch out:** the 11 possible sums are not equally likely, so it's not $\\frac{1}{11}$."
           },
           "traps": [
             {
@@ -473,7 +473,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "${=m}$ choices for each die: $\\frac{{=m}^2}{36} = {=m^2/36#3}$."
+            "en": "**What's asked:** $P\\{\\text{both dice} \\le {=m}\\}$.\n\n**Numbers:** each die has ${=m}$ allowed values: ${=m} \\cdot {=m} = {=m^2}$ pairs.\n\n**Answer:** $\\frac{{=m^2}}{36} = {=m^2/36#3}$.\n\n**Watch out:** that's $\\left(\\frac{{=m}}{6}\\right)^2$, both dice, not just one."
           },
           "traps": [
             {
@@ -496,7 +496,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "Complement: no six is $5 \\cdot 5 = 25$ pairs, so $1 - \\frac{25}{36} = \\frac{11}{36} \\approx 0.306$."
+            "en": "**What's asked:** $P\\{\\text{at least one six}\\}$.\n\n**Idea:** complement: no six at all.\n\n**Numbers:** no six: $5 \\cdot 5 = 25$ pairs, so $1 - \\frac{25}{36}$.\n\n**Answer:** $\\frac{11}{36} \\approx 0.306$.\n\n**Watch out:** $\\frac16 + \\frac16$ counts $(6, 6)$ twice; subtract $\\frac{1}{36}$ once."
           },
           "traps": [
             {
@@ -525,7 +525,7 @@
         }
       },
       "explanation": {
-        "en": "36 equally likely ordered pairs $(i, j)$; count the pairs in each event."
+        "en": "**Setting:** two fair dice: 36 equally likely ordered pairs $(i, j)$.\n\n**Plan:** count the pairs in each event and divide by 36. Ordered pairs matter: $(1, 2)$ and $(2, 1)$ are different outcomes."
       }
     },
     {
@@ -550,7 +550,7 @@
         }
       },
       "explanation": {
-        "en": "$\\frac{\\binom{{=k}}{2}}{\\binom{{=k + m}}{2}} = \\frac{{=choose(k, 2)}}{{=choose(k + m, 2)}} = {=choose(k, 2)/choose(k + m, 2)#3}$. (Or step by step: $\\frac{{=k}}{{=k + m}} \\cdot \\frac{{=k - 1}}{{=k + m - 1}}$.)"
+        "en": "**What's asked:** the probability that both of 2 bulbs taken at random work.\n\n**Formula:** classical: $\\frac{\\binom{{=k}}{2}}{\\binom{{=k + m}}{2}}$ (choose 2 of the working ones over 2 of all).\n\n**Numbers:** $\\frac{{=choose(k, 2)}}{{=choose(k + m, 2)}}$. Step by step gives the same: $\\frac{{=k}}{{=k + m}} \\cdot \\frac{{=k - 1}}{{=k + m - 1}}$.\n\n**Answer:** ${=choose(k, 2)/choose(k + m, 2)#3}$.\n\n**Watch out:** the bulbs aren't put back, so the second probability changes."
       },
       "traps": [
         {
@@ -579,7 +579,7 @@
         }
       },
       "explanation": {
-        "en": "All seatings: $({=n} - 1)!$. Glue the three into one block: ${=n - 2}$ units around the table, $({=n - 3})!$ ways, times $3! = 6$ orders inside the block. $P = \\frac{3!\\,({=n - 3})!}{({=n - 1})!} = {=factorial(3)*factorial(n - 3)/factorial(n - 1)#3}$."
+        "en": "**What's asked:** the probability that three given people sit together at a round table of ${=n}$.\n\n**Formula:** round table: $m$ units can be seated in $(m - 1)!$ ways.\n\n**Numbers:** all seatings: $({=n} - 1)! = {=factorial(n - 1)}$. Glue the three into a block: ${=n - 2}$ units, $({=n - 3})!$ ways, times $3! = 6$ orders inside the block.\n\n**Answer:** $\\frac{3!\\,({=n - 3})!}{({=n - 1})!} = {=factorial(3)*factorial(n - 3)/factorial(n - 1)#3}$.\n\n**Watch out:** don't forget the $3!$ orders inside the block, and use $(m - 1)!$ for a round table, not $m!$."
       },
       "traps": [
         {
@@ -628,7 +628,7 @@
         }
       },
       "explanation": {
-        "en": "$\\frac{|E \\cup R|}{N} = \\frac{{=E} + {=R} - {=B}}{{=N}} = {=(E + R - B)/N#3}$."
+        "en": "**What's asked:** the probability that a random employee speaks at least one of the languages.\n\n**Formula:** inclusion–exclusion: $|E \\cup R| = |E| + |R| - |E \\cap R|$, then divide by $N$.\n\n**Numbers:** ${=E} + {=R} - {=B} = {=E + R - B}$ of ${=N}$.\n\n**Answer:** $\\frac{{=E + R - B}}{{=N}} = {=(E + R - B)/N#3}$.\n\n**Watch out:** the ${=B}$ who speak both are counted in both $E$ and $R$."
       },
       "traps": [
         {
@@ -653,7 +653,7 @@
       "points": 1,
       "answer": false,
       "explanation": {
-        "en": "False. An event can be possible and still have probability $0$: for a continuous $X$, $P\\{X = 0.5\\} = 0$, yet $X$ can be $0.5$. Only the converse holds: the impossible event has probability $0$."
+        "en": "**What's asked:** whether probability $0$ means impossible.\n\n**Idea:** for a continuous random variable every single value has probability $0$: $P\\{X = 0.5\\} = 0$, yet $X$ can be $0.5$.\n\n**Answer:** false.\n\n**Watch out:** only the other direction holds: the impossible event $\\emptyset$ has probability $0$."
       }
     },
     {
@@ -664,7 +664,7 @@
       "points": 1,
       "answer": true,
       "explanation": {
-        "en": "True for countably many outcomes: equal probabilities $p$ would sum to $0$ (if $p = 0$) or $\\infty$ (if $p > 0$), never $1$. That's why classical probability needs finitely many outcomes (geometric probability measures regions instead)."
+        "en": "**What's asked:** whether infinitely many outcomes can all have the same probability.\n\n**Idea:** take countably many outcomes, each with probability $p$. Their probabilities must add up to 1: $p + p + p + \\dots$ is $0$ if $p = 0$ and $\\infty$ if $p > 0$, never 1.\n\n**Answer:** true.\n\n**Watch out:** that's why classical probability needs finitely many outcomes; for regions, geometric probability measures lengths or areas instead."
       }
     },
     {
@@ -715,7 +715,7 @@
         }
       ],
       "explanation": {
-        "en": "$A_1\\bar A_2$ and $A_2\\bar A_1$ are disjoint, so $P(A_1\\bar A_2 \\cup A_2\\bar A_1) = P(A_1\\bar A_2) + P(A_2\\bar A_1)$. From $A_1 = A_1\\bar A_2 \\cup A_1A_2$ (disjoint): $P(A_1\\bar A_2) = P(A_1) - P(A_1A_2)$, and the same for $A_2$. Adding: $P(A_1) + P(A_2) - 2P(A_1A_2)$."
+        "en": "**What's asked:** prove $P(A_1\\bar A_2 \\cup A_2\\bar A_1) = P(A_1) + P(A_2) - 2P(A_1A_2)$.\n\n**Idea:** the left side is \"exactly one of them\": split it into disjoint pieces and express each piece through $P(A_i)$ and $P(A_1A_2)$.\n\n**Steps:** 1) $A_1\\bar A_2$ and $A_2\\bar A_1$ are disjoint, so $P(A_1\\bar A_2 \\cup A_2\\bar A_1) = P(A_1\\bar A_2) + P(A_2\\bar A_1)$. 2) $A_1 = A_1\\bar A_2 \\cup A_1A_2$, disjoint, so $P(A_1\\bar A_2) = P(A_1) - P(A_1A_2)$; in the same way $P(A_2\\bar A_1) = P(A_2) - P(A_1A_2)$. 3) Add the two.\n\n**Answer:** $P(A_1) + P(A_2) - 2P(A_1A_2)$.\n\n**Watch out:** every step uses additivity for disjoint events; say why the events are disjoint."
       }
     }
   ],

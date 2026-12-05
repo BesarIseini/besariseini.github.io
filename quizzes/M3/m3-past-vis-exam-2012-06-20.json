@@ -1,0 +1,603 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-2012-06-20",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 20.06.2012"
+  },
+  "description": {
+    "en": "The ВиС exam of 20.06.2012 (photos): a system, Bayes (children, the taxi problem), a product of variables, Chebyshev, Erlang times, the CLT, statistics, proportions. Task 6 is left out: its percentage is cut off in the photo."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 10800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** **(a)** Define a probability space. **(b)** Prove that if $A$ and $B$ are independent, so are $A'$ and $B'$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$(\\Omega, \\mathcal F, P)$: a non-empty set, a σ-algebra on it and a probability on the σ-algebra."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$P(A'B') = 1 - P(A) - P(B) + P(A)P(B) = P(A')P(B')$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** definitions and a proof."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** System: $A$, then $B \\| D$, then $E$, then $F \\| G$, then $C$, all in series; $P$ = 0.8 (A), 0.9 (B), 0.9 (C), 0.7 (D), 0.6 (E), 0.8 (F), 0.5 (G), independent. Find the probability that it works."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.3771,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$0.8 \\cdot (1 - 0.1 \\cdot 0.3) \\cdot 0.6 \\cdot (1 - 0.2 \\cdot 0.5) \\cdot 0.9 = 0.377136$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Blocks"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Product"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a series–parallel system.\n\n**Answer:** 0.3771."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**3** A family with three children is chosen at random, then one of its children at random; it's a girl. Find the probability that the family has two girls and one boy (boys and girls equally likely, independently)."
+      },
+      "points": 10,
+      "answer": 0.5,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** Bayes with children.\n\n**Numbers:** $\\frac{\\frac38\\cdot\\frac23}{\\frac12}$.\n\n**Answer:** $\\frac12$."
+      },
+      "traps": [
+        {
+          "answer": 0.375,
+          "note": {
+            "en": "That's the prior $P(2G1B) = \\frac38$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**4** 85% of the taxis are black and 15% blue. A witness who distinguishes the colours correctly 80% of the time says the taxi was blue. Find the probability that it really was blue."
+      },
+      "points": 10,
+      "answer": 0.4138,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** the taxicab problem.\n\n**Numbers:** $\\frac{0.15 \\cdot 0.8}{0.15 \\cdot 0.8 + 0.85 \\cdot 0.2} = \\frac{0.12}{0.29}$.\n\n**Answer:** 0.4138."
+      },
+      "traps": [
+        {
+          "answer": 0.8,
+          "note": {
+            "en": "The base rate of blue taxis matters."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** **(a)** Define a random variable. **(b)** Define its distribution function and properties. **(c)** Prove $D(X - Y) = DX + DY$ for independent discrete $X$, $Y$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $D(X - Y) = E(X - Y)^2 - (EX - EY)^2 = DX + DY - 2(E(XY) - EXEY) = DX + DY$ since $E(XY) = EXEY$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a), (b)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** definitions and a proof."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**7** An ISP bills whole hours. Hours $X$ and price per hour $Y$ have the joint law in the table; a client pays $Z = XY$. Find the law of $Z$, $EZ$, $DZ$ and $\\rho(X, Y)$."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>1</th><td>0.00</td><td>0.06</td><td>0.06</td><td>0.10</td></tr><tr><th>2</th><td>0.10</td><td>0.10</td><td>0.04</td><td>0.04</td></tr><tr><th>3</th><td>0.40</td><td>0.10</td><td>0.00</td><td>0.00</td></tr></table>"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{Z = 3\\} =$"
+          },
+          "answer": 0.46,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$EZ =$"
+          },
+          "answer": 3.66,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$DZ =$"
+          },
+          "answer": 2.1844,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$\\rho =$"
+          },
+          "answer": -0.7306,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$Z$: 2 → 0.16, 3 → 0.46, 4 → 0.2, 6 → 0.14, 8 → 0.04; $EZ = 3.66$, $DZ = 2.1844$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\rho(X, Y) = \\frac{E(XY) - EXEY}{\\sigma_X\\sigma_Y} \\approx -0.7306$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Law of $Z$"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "$EZ$, $DZ$"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "$\\rho$"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a product of two variables.\n\n**Answer:** EZ = 3.66, DZ = 2.1844, ρ ≈ -0.731."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**8** **(a)** State Chebyshev's inequality. **(b)** The number of e-mails is $P(\\lambda)$; show that the probability of more than $4\\lambda$ e-mails doesn't exceed $\\frac19$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X > 4\\lambda\\} \\le P\\{|X - \\lambda| \\ge 3\\lambda\\} \\le \\frac{\\lambda}{9\\lambda^2} = \\frac1{9\\lambda}$, which is $\\le \\frac19$ for $\\lambda \\ge 1$ (the paper's intended bound)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Chebyshev for a Poisson variable.\n\n**Watch out:** the bound $\\frac1{9\\lambda}$ equals $\\frac19$ only for $\\lambda = 1$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9** Downloading a file takes an exponential time with mean 25 s. Find the probability that 3 files need more than 70 s."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.4695,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The sum of 3 exponentials is Erlang: $P\\{S > 70\\} = P\\{N(70) \\le 2\\}$ for a Poisson process with rate $\\frac1{25}$: $e^{-2.8}(1 + 2.8 + \\frac{2.8^2}2) \\approx 0.4695$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(The CLT with only 3 terms gives 0.546 — too rough here.)"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Erlang law"
+          },
+          "points": 12
+        },
+        {
+          "text": {
+            "en": "Value"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** an Erlang probability.\n\n**Answer:** 0.4695."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**10** **(a)** State the CLT. **(b)** A virus damages each file with probability 35%, independently; the folder has 2400 files. Find the probability that between 800 and 850 files are damaged."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.6222,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Mean 840, variance 546: $\\Phi(\\frac{10}{23.37}) - \\Phi(\\frac{-40}{23.37}) \\approx 0.6222$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** de Moivre–Laplace."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**11** Data (28 values): 0 0 0 1 1 1 1 1 1 1 1 2 2 2 2 3 4 4 6 7 7 10 11 13 14 15 16 16 ($\\sum x_i = 142$, $\\sum x_i^2 = 1522$). Find the median, mean, variance and sd; the IQR and whether there are outliers; assuming a geometric distribution (values from 0), estimate $p$ by moments and maximum likelihood."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "median"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "mean"
+          },
+          "answer": 5.0714,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "variance"
+          },
+          "answer": 29.6984,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$\\hat p$"
+          },
+          "answer": 0.1647,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Median 2, $\\bar x = 5.071$, $s^2 = 29.698$, $s = 5.450$. $Q_1 = 1$, $Q_3 \\approx 7.75$, IQR ≈ 6.75: the fence is ≈ 17.9, so no outliers."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\hat p = \\frac1{1 + \\bar x} = \\frac{28}{170} \\approx 0.1647$ (moments and MLE agree)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Descriptive"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Geometric $\\hat p$"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** statistics and a geometric estimate."
+      },
+      "r": {
+        "starter": "x <- c(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 6, 7, 7, 10, 11, 13, 14, 15, 16, 16)\nsummary(x); var(x); IQR(x)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**12** 200 processors of a large shipment were checked; 24 were defective. **(a)** A 96% confidence interval for the defective share. **(b)** The sample size for an interval of width at most 2%. **(c)** The maker claims at most 10% defective (the paper says \"10 processors\"); can we reject it at 4%? at 3%?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) lower"
+          },
+          "answer": 0.0728,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "upper"
+          },
+          "answer": 0.1672,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $n \\ge$"
+          },
+          "answer": 4454.0861,
+          "tolerance": {
+            "type": "absolute",
+            "value": 3
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 10544.7115,
+              "note": {
+                "en": "That's the worst case $p = \\frac12$; with $\\hat p = 0.12$ it's about 4455 (both are defensible)."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "(c) $z_0 =$"
+          },
+          "answer": 0.9428,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $0.12 \\pm 2.054\\sqrt{\\frac{0.12 \\cdot 0.88}{200}} = (0.0728, 0.1672)$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) Margin 0.01: $n \\ge \\frac{2.054^2 \\cdot 0.12 \\cdot 0.88}{0.01^2} \\approx 4454$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $z_0 = \\frac{0.12 - 0.1}{\\sqrt{0.09/200}} = 0.943$ < $z_{0.04} = 1.751$ and < $z_{0.03} = 1.881$: not rejected at either level."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 7
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** intervals and tests for a proportion."
+      }
+    }
+  ]
+}

@@ -41,30 +41,50 @@
             "mk": "Ако каналот може да ги преуреди пораките, троен дупликат ACK може да се случи иако пораката не е изгубена – можеби само доцни.",
             "en": "If the channel can reorder messages, a triple duplicate ACK can happen even though the message was not lost – it may just be late."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Reordering can cause duplicates without a loss.",
+            "mk": "Промената на редослед може да предизвика дупликати без загуба."
+          }
         },
         {
           "text": {
             "mk": "Ако каналот не може да ги преуреди пораките, дури и еден дупликат ACK значи дека сигурно имало загуба.",
             "en": "If the channel cannot reorder messages, even a single duplicate ACK means a segment was certainly lost."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Without reordering, a gap means a loss.",
+            "mk": "Без промена на редослед, празнина значи загуба."
+          }
         },
         {
           "text": {
             "mk": "Троен дупликат ACK секогаш е доказ за загуба, без разлика на каналот.",
             "en": "A triple duplicate ACK always proves a loss, whatever the channel does."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Not on a channel that reorders.",
+            "mk": "Не на канал што менува редослед."
+          }
         },
         {
           "text": {
             "mk": "Дупликат ACK значи дека примачот го примил сегментот 100 два пати.",
             "en": "A duplicate ACK means the receiver got segment 100 twice."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It means a later segment arrived while 100 is still missing.",
+            "mk": "Значи стигнал подоцнежен сегмент додека 100 сè уште недостасува."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: whether triple duplicate ACKs prove a loss.\nIf the channel can reorder, segment 100 may just be late: later segments arrive first and each triggers ACK 100, so three duplicates can appear without any loss. If the channel never reorders, a segment arriving after a gap means the missing one is gone: even one duplicate ACK proves a loss.\nWatch out: a duplicate ACK says something arrived out of order, not that a segment arrived twice.",
+        "mk": "Што се бара: дали тројните дупликат ACK докажуваат загуба.\nАко каналот може да менува редослед, сегментот 100 можеби само доцни: подоцнежните стигнуваат први и секој предизвикува ACK 100, па три дупликати можат да се појават без загуба. Ако каналот никогаш не менува редослед, сегмент што стигнува по празнина значи дека недостасувачкиот е изгубен: и еден дупликат ACK докажува загуба.\nВнимавај: дупликат ACK кажува дека нешто стигнало вон редослед, не дека сегмент стигнал двапати."
+      }
     },
     {
       "type": "matching",
@@ -141,7 +161,11 @@
           "en": "Neither"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: TCP, UDP, both or neither.\nTCP: connections, reliable in-order delivery, flow and congestion control. UDP: no setup, no guarantees, an 8-byte header with ports and a checksum. Both have a checksum. Neither guarantees delay or bandwidth: IP below is best effort.\nWatch out: the checksum is the one thing they share.",
+        "mk": "Што се бара: TCP, UDP, двата или ниеден.\nTCP: врски, сигурна испорака по ред, контрола на проток и загушување. UDP: без воспоставување, без гаранции, 8-бајтно заглавје со порти и checksum. Двата имаат checksum. Ниеден не гарантира доцнење или опсег: IP под нив е best effort.\nВнимавај: checksum е единственото што го делат."
+      }
     },
     {
       "type": "multiple_choice",
@@ -153,34 +177,58 @@
       "options": [
         {
           "text": "Web (HTTP)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Pages must arrive complete.",
+            "mk": "Страниците мора да стигнат цели."
+          }
         },
         {
           "text": {
             "mk": "Е-пошта (SMTP/IMAP)",
             "en": "E-mail (SMTP/IMAP)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Mail must arrive complete.",
+            "mk": "Поштата мора да стигне цела."
+          }
         },
         {
           "text": "SSH",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "A remote shell can't lose keystrokes.",
+            "mk": "Далечинска школка не смее да губи притиснати копчиња."
+          }
         },
         {
           "text": {
             "mk": "Интернет телефонија (VoIP)",
             "en": "Internet telephony (VoIP)"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Usually UDP: late audio is useless.",
+            "mk": "Обично UDP: доцнет звук е бескорисен."
+          }
         },
         {
           "text": {
             "mk": "Онлајн игри во реално време",
             "en": "Real-time online games"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Usually UDP: an old position update is useless.",
+            "mk": "Обично UDP: старо ажурирање на позиција е бескорисно."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: applications that need TCP.\nThe web, e-mail and SSH need every byte, in order: TCP. VoIP and real-time games prefer UDP: a late packet is useless, so retransmitting it only adds delay.\nWatch out: loss-tolerant, time-sensitive → UDP; loss-intolerant → TCP.",
+        "mk": "Што се бара: апликации што бараат TCP.\nВебот, е-поштата и SSH бараат секој бајт, по ред: TCP. VoIP и игрите во реално време преферираат UDP: доцнет пакет е бескорисен, па повторното праќање само додава доцнење.\nВнимавај: толерантно на загуби, чувствително на време → UDP; нетолерантно на загуби → TCP."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -240,7 +288,16 @@
           "answer": 77,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 86,
+              "note": {
+                "en": "Count transmissions 0–12 only (13 of them).",
+                "mk": "Брои ги само преносите 0–12 (13 на број)."
+              }
+            }
+          ]
         },
         {
           "type": "select",
@@ -273,7 +330,11 @@
             "en": "cwnd graph: 1,2,4,8,9,10,11,12, then 1,2,4,6,7,8,9"
           }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: read the cwnd graph.\nDoubling 1, 2, 4, 8, then +1: the initial threshold is 8. At transmission 7 cwnd is 12 and then drops to 1: a timeout, so the new threshold is 12 / 2 = 6 (transmission 10 is still slow start towards it).\nSegments: t0: 1, t1: 2–3, t2: 4–7, t3: 8–15, t4: 16–24 → segment 18 is in transmission 4.\nTransmissions 0–12: 1 + 2 + 4 + 8 + 9 + 10 + 11 + 12 + 1 + 2 + 4 + 6 + 7 = 77.\nWatch out: after the timeout slow start stops at 6 (4 → 6, not 8).",
+        "mk": "Што се бара: читање на cwnd графот.\nДуплирање 1, 2, 4, 8, па +1: почетниот праг е 8. Во пренос 7 cwnd е 12 и потоа паѓа на 1: timeout, па новиот праг е 12 / 2 = 6 (во пренос 10 сè уште е slow start кон него).\nСегменти: t0: 1, t1: 2–3, t2: 4–7, t3: 8–15, t4: 16–24 → сегментот 18 е во пренос 4.\nПреноси 0–12: 1 + 2 + 4 + 8 + 9 + 10 + 11 + 12 + 1 + 2 + 4 + 6 + 7 = 77.\nВнимавај: по timeout slow start застанува на 6 (4 → 6, не 8)."
+      }
     },
     {
       "type": "multiple_choice",
@@ -288,37 +349,61 @@
             "mk": "HTTP ја користи оваа структура.",
             "en": "HTTP uses this structure."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "HTTP is client-server.",
+            "mk": "HTTP е клиент-сервер."
+          }
         },
         {
           "text": {
             "mk": "Има сервер кој е секогаш вклучен.",
             "en": "There is an always-on server."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's client-server.",
+            "mk": "Тоа е клиент-сервер."
+          }
         },
         {
           "text": {
             "mk": "Постои сервер со добро позната IP адреса.",
             "en": "There is a server with a well-known IP address."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's client-server.",
+            "mk": "Тоа е клиент-сервер."
+          }
         },
         {
           "text": {
             "mk": "Процесот бара услуга од оние со кои контактира и дава услуга на процесите што го контактираат.",
             "en": "A process requests service from those it contacts and provides service to processes that contact it."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Both roles.",
+            "mk": "Двете улоги."
+          }
         },
         {
           "text": {
             "mk": "Нема сервер кој е секогаш вклучен.",
             "en": "There is no always-on server."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "No permanent server.",
+            "mk": "Нема постојан сервер."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: P2P's characteristics.\nIn P2P each peer both requests service and provides it, and there's no always-on server. An always-on server with a well-known address, and HTTP, are client-server.\nWatch out: P2P peers come and go and change addresses.",
+        "mk": "Што се бара: карактеристиките на P2P.\nКај P2P секој peer бара услуга и дава услуга, и нема секогаш вклучен сервер. Секогаш вклучен сервер со позната адреса, и HTTP, се клиент-сервер.\nВнимавај: P2P peer-овите доаѓаат и си одат и ги менуваат адресите."
+      }
     },
     {
       "type": "matching",
@@ -406,7 +491,11 @@
           "en": "Bit"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the PDU of each layer.\nApplication: message. Transport: segment. Network: datagram. Link: frame. Physical: bits.\nWatch out: \"packet\" is used loosely for several layers; the precise names are these.",
+        "mk": "Што се бара: PDU на секој слој.\nАпликациски: порака. Транспортен: сегмент. Мрежен: датаграм. Линк: рамка. Физички: битови.\nВнимавај: „пакет“ се користи слободно за повеќе слоеви; точните имиња се овие."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -469,10 +558,23 @@
           "answer": 8,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 2,
+              "note": {
+                "en": "The cached entry expired (stored around t = 7, kept 20 units).",
+                "mk": "Кешираниот запис истекол (зачуван околу t = 7, се чува 20 единици)."
+              }
+            }
+          ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the time of each lookup with caching.\nEach exchange (request + response) takes 2 units. Host ↔ local server: 2. Then, iteratively, the local server asks root, TLD and authoritative servers: 2 each, skipping what's cached.\nt=0 gaia.cs.umass.edu: 2 + root 2 + .edu TLD 2 + umass 2 = 8. t=1 icann.org: nothing about .org cached: 8. t=5 cs.umd.edu: .edu TLD cached: 2 + TLD 2 + umd 2 = 6. t=10 gaia again: cached, 2. t=12 cs.mit.edu: .edu cached: 6. t=30 gaia: the entry (cached around t=7) expired at about t=27: 8 again.\nWatch out: cache entries expire 20 units after they're stored.",
+        "mk": "Што се бара: времето на секое пребарување со кеширање.\nСекоја размена (барање + одговор) трае 2 единици. Хост ↔ локален сервер: 2. Потоа, итеративно, локалниот прашува root, TLD и авторитативен: по 2, прескокнувајќи го кешираното.\nt=0 gaia.cs.umass.edu: 2 + root 2 + .edu TLD 2 + umass 2 = 8. t=1 icann.org: ништо за .org не е кеширано: 8. t=5 cs.umd.edu: .edu TLD е кеширан: 2 + TLD 2 + umd 2 = 6. t=10 gaia повторно: кеширан, 2. t=12 cs.mit.edu: .edu кеширан: 6. t=30 gaia: записот (кеширан околу t=7) истекол околу t=27: пак 8.\nВнимавај: кешираните записи истекуваат 20 единици по зачувувањето."
+      }
     },
     {
       "type": "single_choice",
@@ -487,16 +589,28 @@
             "mk": "Сегментот носи само еден бајт, а ACK го означува следниот очекуван бајт.",
             "en": "The segment carries just one byte, and the ACK names the next expected byte."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Bytes, one per segment here.",
+            "mk": "Бајти, тука по еден во сегмент."
+          }
         },
         {
           "text": {
             "mk": "TCP секвентните броеви секогаш растат за 1 по сегмент, а ACK е бројот на следниот сегмент.",
             "en": "TCP sequence numbers always grow by 1 per segment, and the ACK is the number of the next segment."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "TCP numbers bytes, not segments.",
+            "mk": "TCP брои бајти, не сегменти."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: why the ACK is Seq + 1 in the telnet example.\nEach segment carries one character, one byte. TCP's ACK names the next byte expected: after byte 42 comes 43.\nAnswer: one byte per segment, and the ACK names the next expected byte.\nWatch out: TCP numbers bytes, not segments; with 100-byte segments the ACK would be Seq + 100.",
+        "mk": "Што се бара: зошто ACK е Seq + 1 во примерот со telnet.\nСекој сегмент носи еден знак, еден бајт. TCP ACK го именува следниот очекуван бајт: по бајт 42 доаѓа 43.\nОдговор: еден бајт по сегмент, а ACK е следниот очекуван бајт.\nВнимавај: TCP брои бајти, не сегменти; со сегменти од 100 бајти ACK би бил Seq + 100."
+      }
     },
     {
       "type": "matching",
@@ -574,7 +688,11 @@
           "en": "Neither"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: circuit, packet, or neither.\nPacket switching: the Internet's approach; resources are used on demand; data waits in queues; congestion losses and variable delay are possible. Circuit switching: reserves resources end to end for a call; FDM and TDM implement it. Neither guarantees that a connection can always be set up: a circuit network can be full and reject a call.\nWatch out: a reservation guarantees the call once it's set up, not that it can be set up.",
+        "mk": "Што се бара: линии, пакети или ниедно.\nКомутација на пакети: пристапот на Интернетот; ресурсите се користат по потреба; податоците чекаат во редици; можни се загуби од загушување и променливо доцнење. Комутација на линии: резервира ресурси крај-до-крај за повик; FDM и TDM ја имплементираат. Ниедно не гарантира дека врска секогаш може да се воспостави: мрежата со линии може да е полна и да одбие повик.\nВнимавај: резервацијата го гарантира повикот откако е воспоставен, не дека може да се воспостави."
+      }
     },
     {
       "type": "matching",
@@ -641,7 +759,11 @@
           "en": "Propagation"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the four delays.\nProcessing: checking bit errors and choosing the output link. Queuing: waiting, depends on congestion (La / R). Transmission: pushing the bits onto the link, L / R. Propagation: the bits travelling along the link, d / s.\nWatch out: L / R vs d / s: packet size and bandwidth vs distance and speed.",
+        "mk": "Што се бара: четирите доцнења.\nОбработка: проверка на грешки и избор на излезна врска. Чекање: зависи од загушувањето (La / R). Пренос: туркање на битовите на врската, L / R. Пропагација: патувањето на битовите по врската, d / s.\nВнимавај: L / R наспроти d / s: големина на пакет и опсег наспроти растојание и брзина."
+      }
     },
     {
       "type": "single_choice",
@@ -656,30 +778,50 @@
             "mk": "Чекање во редица",
             "en": "Queuing"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Depends on the traffic of the moment.",
+            "mk": "Зависи од моменталниот сообраќај."
+          }
         },
         {
           "text": {
             "mk": "Обработка",
             "en": "Processing"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Microseconds, roughly constant.",
+            "mk": "Микросекунди, речиси константно."
+          }
         },
         {
           "text": {
             "mk": "Трансмисија",
             "en": "Transmission"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Fixed by L and R.",
+            "mk": "Одредено со L и R."
+          }
         },
         {
           "text": {
             "mk": "Пропагација",
             "en": "Propagation"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Fixed by d and s.",
+            "mk": "Одредено со d и s."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the delay that varies most.\nQueuing delay depends on how much other traffic is there at that moment: from zero to very long, packet to packet. The others are nearly fixed for a given packet and link.\nAnswer: queuing.\nWatch out: that's why delay is measured statistically.",
+        "mk": "Што се бара: доцнењето што најмногу варира.\nДоцнењето во редицата зависи од тоа колку друг сообраќај има во тој момент: од нула до многу долго, од пакет до пакет. Другите се речиси фиксни за даден пакет и врска.\nОдговор: чекање во редица.\nВнимавај: затоа доцнењето се мери статистички."
+      }
     },
     {
       "type": "single_choice",
@@ -694,37 +836,61 @@
             "mk": "Стартување тајмер за сегментот и повторно праќање ако нема ACK",
             "en": "Starting a timer for a segment and resending it if no ACK comes"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's retransmission (reliable transfer).",
+            "mk": "Тоа е повторно праќање (сигурен пренос)."
+          }
         },
         {
           "text": {
             "mk": "Преземање податоци од слојот погоре, додавање заглавје за тој слој и ставање на податоците во „payload“ полето",
             "en": "Taking data from the layer above, adding that layer's header fields and placing the data in the “payload” field"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Wrap the upper layer's data.",
+            "mk": "Обвиткај ги податоците од горниот слој."
+          }
         },
         {
           "text": {
             "mk": "Примање пакет од слојот подолу, вадење на payload и предавање нагоре",
             "en": "Receiving a packet from the layer below, extracting the payload and passing it up"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's decapsulation.",
+            "mk": "Тоа е деенкапсулација."
+          }
         },
         {
           "text": {
             "mk": "Пресметување збир на бајтите и ставање во заглавјето",
             "en": "Summing the packet's bytes and putting the result in the header"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's computing a checksum.",
+            "mk": "Тоа е пресметка на checksum."
+          }
         },
         {
           "text": {
             "mk": "Превод на име во IP адреса и ставање во заглавјето",
             "en": "Translating a name into an IP address and putting it in the header"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's DNS.",
+            "mk": "Тоа е DNS."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of encapsulation.\nGoing down the stack, each layer takes what it got from the layer above, puts it in its payload field and adds its own header (and maybe trailer).\nAnswer: take the upper layer's data, add this layer's header, place the data in the payload.\nWatch out: the reverse, at the receiver, is decapsulation.",
+        "mk": "Што се бара: дефиницијата на енкапсулација.\nОдејќи надолу низ стекот, секој слој го зема она што го добил од горниот, го става во своето поле за податоци и додава свое заглавје (и можеби завршница).\nОдговор: земи ги податоците од горниот слој, додај заглавје на овој слој, стави ги податоците во payload.\nВнимавај: обратното, кај примачот, е деенкапсулација."
+      }
     },
     {
       "type": "multiple_choice",
@@ -739,37 +905,61 @@
             "mk": "Апликацијата кај примачот може да чита побавно отколку што пристигнуваат податоците, па баферот може да се преполни.",
             "en": "The receiving application may read more slowly than data arrives, so its buffer could overflow."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The reason for flow control.",
+            "mk": "Причината за контрола на проток."
+          }
         },
         {
           "text": {
             "mk": "Примачот го огласува rwnd = RcvBuffer − (LastByteRcvd − LastByteRead) во секој сегмент.",
             "en": "The receiver advertises rwnd = RcvBuffer − (LastByteRcvd − LastByteRead) in every segment."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The receiver's advertised window.",
+            "mk": "Објавениот прозорец на примачот."
+          }
         },
         {
           "text": {
             "mk": "Испраќачот држи LastByteSent − LastByteAcked ≤ rwnd.",
             "en": "The sender keeps LastByteSent − LastByteAcked ≤ rwnd."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The sender's rule.",
+            "mk": "Правилото на испраќачот."
+          }
         },
         {
           "text": {
             "mk": "Контролата на проток ги штити рутерите во мрежата.",
             "en": "Flow control protects the routers in the network."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Routers are protected by congestion control.",
+            "mk": "Рутерите ги штити контролата на загушување."
+          }
         },
         {
           "text": {
             "mk": "Кога rwnd = 0, испраќачот целосно престанува и не праќа ништо додека не истече тајмер.",
             "en": "When rwnd = 0 the sender stops completely and sends nothing until a timer expires."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It sends 1-byte probes to learn when rwnd grows.",
+            "mk": "Праќа пробни сегменти од 1 бајт за да дознае кога rwnd ќе порасне."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: why and how TCP does flow control.\nThe receiving application may read more slowly than data arrives, so the buffer could overflow. The receiver advertises the free space rwnd = RcvBuffer − (LastByteRcvd − LastByteRead), and the sender keeps LastByteSent − LastByteAcked ≤ rwnd.\nFalse: flow control protects the receiver, not the routers (that's congestion control); with rwnd = 0 the sender keeps sending 1-byte probe segments so it learns when space frees up.\nWatch out: rwnd = 0 doesn't mean silence.",
+        "mk": "Што се бара: зошто и како TCP прави контрола на проток.\nАпликацијата што прима може да чита побавно отколку што пристигнуваат податоците, па баферот може да се прелее. Примачот го објавува слободниот простор rwnd = RcvBuffer − (LastByteRcvd − LastByteRead), а испраќачот одржува LastByteSent − LastByteAcked ≤ rwnd.\nНеточни: контролата на проток го штити примачот, не рутерите (тоа е контрола на загушување); со rwnd = 0 испраќачот продолжува да праќа пробни сегменти од 1 бајт за да дознае кога ќе се ослободи место.\nВнимавај: rwnd = 0 не значи тишина."
+      }
     },
     {
       "type": "multiple_choice",
@@ -784,37 +974,61 @@
             "mk": "Клиентот бара објекти од веб серверот (pull).",
             "en": "The client requests objects from the web server (pull)."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Pull.",
+            "mk": "Pull."
+          }
         },
         {
           "text": {
             "mk": "HTTP е stateless.",
             "en": "HTTP is stateless."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Stateless.",
+            "mk": "Без состојба."
+          }
         },
         {
           "text": {
             "mk": "Пораките се request и response.",
             "en": "Its messages are requests and responses."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Two kinds of message.",
+            "mk": "Два вида пораки."
+          }
         },
         {
           "text": {
             "mk": "HTTP 1.1 користи TCP, порта 80.",
             "en": "HTTP 1.1 uses TCP, port 80."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "TCP, port 80.",
+            "mk": "TCP, порта 80."
+          }
         },
         {
           "text": {
             "mk": "HTTP 1.1 користи UDP, порта 53.",
             "en": "HTTP 1.1 uses UDP, port 53."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's DNS.",
+            "mk": "Тоа е DNS."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the true statements about HTTP.\nThe client pulls objects from the server; HTTP is stateless; its messages are requests and responses; HTTP/1.1 runs over TCP, port 80.\nFalse: UDP port 53 is DNS.\nWatch out: HTTP/3 does run over UDP (QUIC), but on port 443, and HTTP/1.1 is TCP.",
+        "mk": "Што се бара: точните тврдења за HTTP.\nКлиентот влече објекти од серверот; HTTP е без состојба; пораките се барања и одговори; HTTP/1.1 работи врз TCP, порта 80.\nНеточни: UDP порта 53 е DNS.\nВнимавај: HTTP/3 работи врз UDP (QUIC), но на порта 443, а HTTP/1.1 е TCP."
+      }
     },
     {
       "type": "matching",
@@ -861,7 +1075,11 @@
         "Packet switching",
         "Circuit switching"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: which switching suits each case.\nPacket switching: bursty traffic (web, e-mail) and many mostly-silent users, because capacity is shared on demand. Circuit switching: steady real-time traffic (a phone call) that needs constant delay and guaranteed bandwidth.\nWatch out: reserving capacity pays off only if it's used all the time.",
+        "mk": "Што се бара: која комутација одговара за секој случај.\nКомутација на пакети: сообраќај во рафали (веб, е-пошта) и многу корисници што најчесто молчат, бидејќи капацитетот се дели по потреба. Комутација на линии: постојан сообраќај во реално време (телефонски повик) што бара константно доцнење и гарантиран опсег.\nВнимавај: резервирањето капацитет се исплаќа само ако постојано се користи."
+      }
     },
     {
       "type": "matching",
@@ -907,7 +1125,11 @@
         "IMAP",
         "SMTP"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: SMTP vs IMAP.\nSMTP pushes: from the client to its server and from server to server. IMAP pulls: from the server to the client. Nothing pulls mail from one server to another: servers push with SMTP.\nWatch out: \"pulls between servers\" is the trick: that never happens.",
+        "mk": "Што се бара: SMTP наспроти IMAP.\nSMTP турка: од клиентот до неговиот сервер и од сервер до сервер. IMAP влече: од серверот до клиентот. Ништо не влече пошта од еден сервер на друг: серверите туркаат со SMTP.\nВнимавај: „влече меѓу сервери“ е замката: тоа никогаш не се случува."
+      }
     },
     {
       "type": "matching",
@@ -987,7 +1209,11 @@
           "en": "Both"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: TCP, UDP, both or neither.\nUDP: unreliable process-to-process transfer. TCP: congestion control and connection setup. Both: bit-error checking (checksum). Neither: choosing the path (that's the network layer) and guaranteed throughput.\nWatch out: routing is never a transport-layer job.",
+        "mk": "Што се бара: TCP, UDP, двата или ниеден.\nUDP: несигурен пренос од процес до процес. TCP: контрола на загушување и воспоставување врска. Двата: проверка на грешки (checksum). Ниеден: избор на патека (тоа е мрежниот слој) и гарантирана пропусна моќ.\nВнимавај: рутирањето никогаш не е задача на транспортниот слој."
+      }
     },
     {
       "type": "multiple_choice",
@@ -1002,37 +1228,61 @@
             "mk": "HTTP е stateless.",
             "en": "HTTP is stateless."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Stateless.",
+            "mk": "Без состојба."
+          }
         },
         {
           "text": {
             "mk": "Серверот праќа Set-cookie заглавје во одговорот.",
             "en": "The server sends a Set-cookie header in the response."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Set-cookie in the response.",
+            "mk": "Set-cookie во одговорот."
+          }
         },
         {
           "text": {
             "mk": "Прелистувачот го враќа Cookie заглавје во секое следно барање.",
             "en": "The browser sends a Cookie header in every later request."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Cookie in later requests.",
+            "mk": "Cookie во следните барања."
+          }
         },
         {
           "text": {
             "mk": "Колачето се чува кај корисникот, а веб сајтот има своја база.",
             "en": "The cookie is stored at the user, and the website keeps its own database."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "A file at the user, a database at the site.",
+            "mk": "Датотека кај корисникот, база кај сајтот."
+          }
         },
         {
           "text": {
             "mk": "HTTP е stateful, затоа колачиња не се потребни.",
             "en": "HTTP is stateful, so cookies are not needed."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "HTTP is stateless.",
+            "mk": "HTTP е без состојба."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: how cookies work.\nHTTP is stateless. The server sends Set-cookie in a response; the browser stores it and sends a Cookie header in every later request to that site; the site keeps its own database entry for that ID.\nFalse: HTTP is not stateful; that's exactly why cookies are needed.\nWatch out: four parts: the Set-cookie header, the Cookie header, the file at the user, the site's database.",
+        "mk": "Што се бара: како работат колачињата.\nHTTP е без состојба. Серверот праќа Set-cookie во одговор; прелистувачот го чува и праќа Cookie заглавје во секое следно барање до тој сајт; сајтот чува свој запис во база за тој идентификатор.\nНеточно: HTTP не е со состојба; токму затоа се потребни колачињата.\nВнимавај: четири дела: заглавјето Set-cookie, заглавјето Cookie, датотеката кај корисникот, базата на сајтот."
+      }
     },
     {
       "type": "matching",
@@ -1120,7 +1370,11 @@
           "en": "Transport"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the layer for each service.\nNetwork: routing packets from source to destination. Link: one link, between neighbours. Application: user services (files, e-mail). Physical: signals over the medium. Transport: end-to-end communication between processes.\nWatch out: host-to-host is network, process-to-process is transport.",
+        "mk": "Што се бара: слојот за секоја услуга.\nМрежен: рутирање пакети од извор до одредиште. Линк: една врска, меѓу соседи. Апликациски: услуги за корисниците (датотеки, е-пошта). Физички: сигнали преку медиумот. Транспортен: комуникација крај-до-крај меѓу процеси.\nВнимавај: хост до хост е мрежен, процес до процес е транспортен."
+      }
     },
     {
       "type": "matching",
@@ -1215,7 +1469,11 @@
           "en": "Propagation"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: which delay each property belongs to.\nProcessing: choosing the output link, checking bit errors. Transmission (L / R): depends on the packet size and the link bandwidth. Queuing: depends on congestion. Propagation (d / s): depends on the length of the link.\nWatch out: bandwidth affects transmission, not propagation.",
+        "mk": "Што се бара: на кое доцнење припаѓа секое својство.\nОбработка: избор на излезна врска, проверка на грешки. Пренос (L / R): зависи од големината на пакетот и опсегот на врската. Чекање: зависи од загушувањето. Пропагација (d / s): зависи од должината на врската.\nВнимавај: опсегот влијае на преносот, не на пропагацијата."
+      }
     },
     {
       "type": "matching",
@@ -1285,7 +1543,11 @@
           "en": "Congestion control"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: flow vs congestion control.\nFlow control: don't overwhelm the receiver, using rwnd. Congestion control: don't overwhelm the network, using cwnd, slow start and AIMD.\nWatch out: the sender respects both: it sends at most min(rwnd, cwnd).",
+        "mk": "Што се бара: контрола на проток наспроти контрола на загушување.\nКонтрола на проток: не го преоптоварувај примачот, со rwnd. Контрола на загушување: не ја преоптоварувај мрежата, со cwnd, slow start и AIMD.\nВнимавај: испраќачот ги почитува двата: праќа најмногу min(rwnd, cwnd)."
+      }
     },
     {
       "type": "single_choice",
@@ -1297,21 +1559,41 @@
       "options": [
         {
           "text": "min(rwnd, cwnd)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Both limits at once.",
+            "mk": "Двете ограничувања одеднаш."
+          }
         },
         {
           "text": "max(rwnd, cwnd)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It would ignore the tighter limit.",
+            "mk": "Би го игнорирал построгото ограничување."
+          }
         },
         {
           "text": "rwnd + cwnd",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Adding them would overrun both.",
+            "mk": "Збирот би ги преоптоварил двата."
+          }
         },
         {
           "text": "cwnd",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That ignores the receiver's buffer.",
+            "mk": "Тоа го игнорира баферот на примачот."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the sender's limit.\nThe sender must not overrun the receiver (rwnd) nor the network (cwnd), so it takes the smaller.\nAnswer: min(rwnd, cwnd).\nWatch out: whichever is smaller is the one that limits.",
+        "mk": "Што се бара: ограничувањето на испраќачот.\nИспраќачот не смее да го преоптовари ни примачот (rwnd) ни мрежата (cwnd), па го зема помалото.\nОдговор: min(rwnd, cwnd).\nВнимавај: кое и да е помало, тоа ограничува."
+      }
     },
     {
       "type": "single_choice",
@@ -1326,30 +1608,50 @@
             "mk": "Оптички кабел",
             "en": "Optical fiber"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Light in glass.",
+            "mk": "Светлина во стакло."
+          }
         },
         {
           "text": {
             "mk": "Коаксијален кабел",
             "en": "Coaxial cable"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Copper: more attenuation.",
+            "mk": "Бакар: поголемо слабеење."
+          }
         },
         {
           "text": {
             "mk": "Уплетена парица",
             "en": "Twisted pair"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Copper, more interference.",
+            "mk": "Бакар, повеќе пречки."
+          }
         },
         {
           "text": {
             "mk": "Радио (Wi-Fi)",
             "en": "Radio (Wi-Fi)"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The noisiest medium.",
+            "mk": "Најбучниот медиум."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the best medium for speed and errors.\nOptical fibre: very high rates, very low attenuation, immune to electromagnetic interference, so very few bit errors.\nAnswer: optical fibre.\nWatch out: radio has the most interference and errors.",
+        "mk": "Што се бара: најдобриот медиум по брзина и грешки.\nОптика: многу големи брзини, многу мало слабеење, отпорна на електромагнетни пречки, па многу малку грешки.\nОдговор: оптичко влакно.\nВнимавај: радиото има најмногу пречки и грешки."
+      }
     },
     {
       "type": "single_choice",
@@ -1364,30 +1666,50 @@
             "mk": "…побрзо од AIMD – експоненцијално, двојно на секој RTT.",
             "en": "…faster than AIMD – exponentially, doubling every RTT."
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Doubling.",
+            "mk": "Дуплирање."
+          }
         },
         {
           "text": {
             "mk": "…побавно од AIMD.",
             "en": "…more slowly than AIMD."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's faster.",
+            "mk": "Побрз е."
+          }
         },
         {
           "text": {
             "mk": "…исто како AIMD, за 1 MSS по RTT.",
             "en": "…like AIMD, by 1 MSS per RTT."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's congestion avoidance.",
+            "mk": "Тоа е congestion avoidance."
+          }
         },
         {
           "text": {
             "mk": "…само ако rwnd е 0.",
             "en": "…only when rwnd is 0."
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "rwnd = 0 stops sending.",
+            "mk": "rwnd = 0 го запира праќањето."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: how slow start grows.\nEach ACK adds one MSS to cwnd, so every RTT the window doubles: exponential growth, much faster than AIMD's +1 MSS per RTT.\nAnswer: faster than AIMD, doubling every RTT.\nWatch out: \"slow\" refers to starting from 1 MSS, not to the growth.",
+        "mk": "Што се бара: како расте slow start.\nСекој ACK додава еден MSS на cwnd, па секое RTT прозорецот се дуплира: експоненцијален раст, многу побрз од +1 MSS по RTT на AIMD.\nОдговор: побрзо од AIMD, дуплирање секое RTT.\nВнимавај: „slow“ се однесува на почетокот од 1 MSS, не на растот."
+      }
     },
     {
       "type": "matching",
@@ -1463,7 +1785,11 @@
           "en": "Client"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: client or server.\nServer: always on, permanent IP address, waits to be contacted. Client: connects now and then, often with a dynamic IP, starts the communication, and doesn't talk directly to other clients.\nWatch out: \"starts the communication\" defines the client.",
+        "mk": "Што се бара: клиент или сервер.\nСервер: секогаш вклучен, постојана IP адреса, чека да биде контактиран. Клиент: се поврзува повремено, често со динамична IP, ја почнува комуникацијата и не зборува директно со други клиенти.\nВнимавај: „ја почнува комуникацијата“ го дефинира клиентот."
+      }
     },
     {
       "type": "matching",
@@ -1527,7 +1853,11 @@
         "Wi-Fi",
         "4G/5G"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the features of each access network.\nDSL: phone line to a DSLAM, dedicated, slower with distance. Cable (HFC): fibre + coax to a CMTS, shared. Ethernet: twisted pair to a switch, 10 Mbps–10 Gbps, in companies. Wi-Fi: radio to an access point, tens of metres. 4G/5G: base stations covering kilometres.\nWatch out: DSLAM ↔ DSL, CMTS ↔ cable.",
+        "mk": "Што се бара: особините на секоја пристапна мрежа.\nDSL: телефонска линија до DSLAM, посебна, побавна со растојанието. Кабловска (HFC): оптика + коаксијален до CMTS, споделена. Ethernet: парица до свич, 10 Mbps–10 Gbps, во компании. Wi-Fi: радио до пристапна точка, десетици метри. 4G/5G: базни станици што покриваат километри.\nВнимавај: DSLAM ↔ DSL, CMTS ↔ кабловска."
+      }
     }
   ]
 }

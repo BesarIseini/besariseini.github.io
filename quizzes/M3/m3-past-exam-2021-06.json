@@ -1,0 +1,552 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2021-06",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, June 2021"
+  },
+  "description": {
+    "en": "The June 2021 exam (ВиС) with the official solutions: Bayes for a Covid test, a random vector with cards, the CLT, a $z$-test, a geometric fit and regression."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** A Covid-19 test is 99% accurate (it shows the true state with probability 0.99) and 30% of all people have Covid-19.\n\n**(a)** (10) A random patient's test is positive. What is the probability that they really have Covid-19?\n\n**(b)** (10) Find the probability that 3 of 10 independent tests are positive."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.977,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.99,
+              "note": {
+                "en": "That's $P(\\text{positive} \\mid \\text{ill})$; the question is the reverse, $P(\\text{ill} \\mid \\text{positive})$."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.2667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.2668,
+              "note": {
+                "en": "Use $p = P(\\text{positive}) = 0.304$, not the share of ill people."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$: ill ($0.3$), $H_1$: healthy ($0.7$); $A$: positive. $P(A \\mid H_0) = 0.99$, $P(A \\mid H_1) = 0.01$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)=0.3\\cdot0.99+0.7\\cdot0.01=0.304,\\qquad P(H_0\\mid A)=\\frac{0.297}{0.304}\\approx0.977"
+        },
+        {
+          "type": "math",
+          "tex": "X\\sim B(10,0.304):\\ P\\{X=3\\}=\\binom{10}{3}0.304^3\\,0.696^7\\approx0.267"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses and event"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Conditional probabilities"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(a) Total probability and Bayes"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Bernoulli scheme with $p = P(A)$"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** (a) Bayes for a positive test; (b) the number of positives among 10 tests.\n\n**Idea:** \"accuracy 99%\" means $P(+ \\mid \\text{ill}) = 0.99$ and $P(- \\mid \\text{healthy}) = 0.99$.\n\n**Answer:** (a) $\\approx 0.977$; (b) $\\approx 0.267$.\n\n**Watch out:** \"positive\" is not \"ill\": in (b) the success probability is $P(A) = 0.304$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** A gambler has 4 packs of cards, each with equally many red, blue and green cards. He pays 2 dollars, then draws one card from each pack. He gets 3 dollars for 2 red cards, 5 for 3 red and 10 for 4 red. $X$ = his net gain, $Y$ = number of blue cards.\n\n**(a)** (12) Find the law of $(X, Y)$; explain $P\\{X = -2, Y = 0\\}$ and $P\\{X = 1, Y = 1\\}$. **(b)** (3) Are $X$, $Y$ independent? **(c)** (5) Probability of a positive gain given more than one blue card. **(d)** (5) The expected gain."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = -2, Y = 0\\} =$"
+          },
+          "answer": 0.0617,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) $P\\{X = 1, Y = 1\\} =$"
+          },
+          "answer": 0.1481,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.1818,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $EX =$"
+          },
+          "answer": -0.4938,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Each card's colour is uniform on 3 colours, independently: every sequence has probability $\\frac{1}{81}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$X = -2, Y = 0$: at most one red and no blue: all green, or one red and three green: $1 + 4 = 5$ sequences, $\\frac{5}{81}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$X = 1, Y = 1$: two red, one blue, one green: $\\binom42\\binom21 = 12$ sequences, $\\frac{12}{81}$."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>−2</th><th>1</th><th>3</th><th>8</th></tr><tr><th>0</th><td>5/81</td><td>6/81</td><td>4/81</td><td>1/81</td></tr><tr><th>1</th><td>16/81</td><td>12/81</td><td>4/81</td><td>0</td></tr><tr><th>2</th><td>18/81</td><td>6/81</td><td>0</td><td>0</td></tr><tr><th>3</th><td>8/81</td><td>0</td><td>0</td><td>0</td></tr><tr><th>4</th><td>1/81</td><td>0</td><td>0</td><td>0</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $P\\{X = 1, Y = 3\\} = 0 \\ne P\\{X = 1\\}P\\{Y = 3\\}$: dependent. (c) $\\frac{6/81}{33/81} = \\frac{2}{11}$. (d) $EX = \\frac{-96 + 24 + 24 + 8}{81} = -\\frac{40}{81}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The two explained cells"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(a) The rest of the table"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of the gain and the number of blue cards.\n\n**Idea:** 81 equally likely colour sequences; count by (number of red, number of blue).\n\n**Answer:** (c) $\\frac{2}{11}$; (d) $EX = -\\frac{40}{81} \\approx -0.494$ dollars.\n\n**Watch out:** the 2-dollar fee makes the gains $-2, 1, 3, 8$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (15) Jana picks up her child late; the kindergarten charges 2 dollars per minute of delay. Each day the delay (minutes) is exponential with mean 4, independently. Find the probability that over 100 days she pays more than 860 dollars."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.2266,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.0,
+              "note": {
+                "en": "The sum of minutes must be compared with 430, not 860: the fee is 2 per minute."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$Y_i = 2X_i$ dollars: $EY_i = 8$, $DY_i = 4 \\cdot 16 = 64$. Over 100 days: mean 800, standard deviation $\\sqrt{6400} = 80$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\Big\\{\\sum Y_i>860\\Big\\}\\approx1-\\Phi\\Big(\\frac{860-800}{80}\\Big)=1-\\Phi(0.75)\\approx0.2266"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Mean and variance of the daily fee"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "CLT for the sum"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Standardising and the tail"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a CLT probability for the total fee.\n\n**Answer:** $\\approx 0.2266$.\n\n**Watch out:** $D(2X) = 4DX$; and compare the fee (not the minutes) with 860."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** In 2015 the mean age of women in IT in Macedonia was 30. In 2020, 97 women had mean age 35.4; the standard deviation is known to be 7.3. At level 0.01, test whether the mean age increased."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 7.2855,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "critical value $z_{0.01}$"
+          },
+          "answer": 2.33,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\mu = 30$, $H_a: \\mu > 30$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "z_0=\\frac{35.4-30}{7.3/\\sqrt{97}}\\approx7.285"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Critical domain $(2.33, \\infty)$: $H_0$ is rejected, the mean age increased."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The statistic and its value"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Critical domain"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Decision and conclusion"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a right-sided $z$-test with known $\\sigma$.\n\n**Answer:** $z_0 \\approx 7.29 > 2.33$: increased."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** A professor asks each of 50 students questions until the first correct answer. Number of questions asked: 1 for 19 students, 2 for 11, 3 for 8, 4 for 6 and 5 or more for 6 (119 questions in total).\n\n**(a)** (3+7) What is the distribution of $X$, the number of questions? Estimate its parameter by maximum likelihood.\n\n**(b)** (10) At level 0.05, test whether the data fit (round the parameter to one decimal)."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\hat p =$"
+          },
+          "answer": 0.4202,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $\\chi^2_0 =$"
+          },
+          "answer": 0.3556,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) degrees of freedom"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $X \\sim Geo(p)$ on $\\{1, 2, \\dots\\}$. $L = p^n(1 - p)^{\\sum x_i - n}$, $\\frac{n}{p} - \\frac{\\sum x_i - n}{1 - p} = 0$, so $\\hat p = \\frac{n}{\\sum x_i} = \\frac{50}{119} \\approx 0.42$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) With $p = 0.4$: $p_1 = 0.4$, $p_2 = 0.24$, $p_3 = 0.144$, $p_4 = 0.0864$, $p_{\\ge5} = 0.1296$. $np_4 = 4.32 < 5$: merge $\\{4\\}$ with $\\{\\ge5\\}$ (observed 12, expected 10.8)."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0\\approx0.36,\\quad 4-1-1=2\\text{ degrees of freedom},\\ \\chi^2_{0.05,2}=5.99"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is not rejected: the data fit a geometric distribution with $p = 0.4$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Geometric distribution"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(a) MLE"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "(b) Probabilities and merging"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Statistic"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Critical domain and decision"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the MLE of a geometric parameter and a goodness-of-fit test.\n\n**Answer:** $\\hat p = \\frac{50}{119} \\approx 0.42$; $\\chi^2_0 \\approx 0.36 < 5.99$: fits.\n\n**Watch out:** the estimated parameter costs one degree of freedom; merge classes with $np < 5$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6** 50 students took two colloquia: mean 65 and standard deviation 7 on the first, mean 55 and standard deviation 10 on the second; the correlation is 0.7. By least squares, estimate the first-colloquium score of a student who scored 67 on the second."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "slope $\\beta_1$ (of $x$ on $y$)"
+          },
+          "answer": 0.49,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "predicted score"
+          },
+          "answer": 70.88,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 57.0,
+              "note": {
+                "en": "That's the regression of $y$ on $x$; here $x$ is predicted from $y$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Regress $x$ (first) on $y$ (second): $\\beta_1 = r\\frac{s_x}{s_y} = 0.7 \\cdot \\frac{7}{10} = 0.49$, $\\beta_0 = \\bar x - \\beta_1\\bar y = 65 - 0.49 \\cdot 55 = 38.05$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\hat x(67)=38.05+0.49\\cdot67=70.88"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Variables and what is asked"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$\\beta_1$ and $\\beta_0$"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "The prediction"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a least-squares prediction of $x$ from $y$.\n\n**Formula:** $\\beta_1 = r\\frac{s_x}{s_y}$, $\\beta_0 = \\bar x - \\beta_1\\bar y$.\n\n**Answer:** 70.88.\n\n**Watch out:** predicting $x$ from $y$ uses $s_x/s_y$, not $s_y/s_x$."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1014 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2023-06-g1",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 13.06.2023 · Group 1"
+  },
+  "description": {
+    "en": "The exam of 13.06.2023 (ВиС) with the official solutions: short theory items (true/false lose points when wrong, as on the paper), a binary channel, discrete laws, a random vector, the CLT, tests and regression."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1** (1+1) Every random event in an experiment is …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** what an event is.\n\n**Answer:** a subset of $\\Omega$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a subset of the set of elementary events $\\Omega$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Events are sets of outcomes."
+          }
+        },
+        {
+          "text": {
+            "en": "an element of $\\Omega$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Elements are elementary events; events are subsets."
+          }
+        },
+        {
+          "text": {
+            "en": "a number between 0 and 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a probability."
+          }
+        },
+        {
+          "text": {
+            "en": "a σ-algebra"
+          },
+          "correct": false,
+          "why": {
+            "en": "A σ-algebra is a family of events."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (1+3+2.5) **(a)** State the addition rule for $P(A \\cup B)$. **(b)** $P(A) = 0.9$, $P(B) = 0.8$: show that $P(AB) \\ge 0.7$. **(c)** Show that $P(A \\cup B) \\le P(A) + P(B)$. When does equality hold?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b) the lower bound for $P(AB)$"
+          },
+          "answer": 0.7,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $P(A \\cup B) = P(A) + P(B) - P(AB)$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $P(AB) = P(A) + P(B) - P(A \\cup B) \\ge P(A) + P(B) - 1 = 0.7$ since $P(A \\cup B) \\le 1$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $P(A \\cup B) = P(A) + P(B) - P(AB) \\le P(A) + P(B)$; equality iff $P(AB) = 0$ (e.g. disjoint events)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 2.5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the addition rule and two consequences.\n\n**Idea:** $P(A \\cup B) \\le 1$ and $P(AB) \\ge 0$.\n\n**Answer:** $P(AB) \\ge 0.7$; equality in (c) iff $P(AB) = 0$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (15) A binary channel: input 0 or 1, output 0 or 1; $p_{ij} = P\\{\\text{output } j \\mid \\text{input } i\\}$. Input 0 has probability 0.5; $p_{00} = 0.9$, $p_{10} = 0.15$.\n\n**(a)** (2) Find $p_{01}$ and $p_{11}$. **(b)** (8) Find the probability that the output is 0. **(c)** (5) The output is 0; what is the probability that 1 was sent?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $p_{01} =$"
+          },
+          "answer": 0.1,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) $p_{11} =$"
+          },
+          "answer": 0.85,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.525,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.1429,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.5,
+              "note": {
+                "en": "That's the prior $P(\\text{input } 1)$; use Bayes."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $p_{01} = 1 - p_{00} = 0.1$, $p_{11} = 1 - p_{10} = 0.85$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)=0.5\\cdot0.9+0.5\\cdot0.15=0.525,\\qquad P(H_1\\mid A)\\approx0.143"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) Hypotheses and total probability"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(c) Bayes"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** probabilities in a noisy binary channel.\n\n**Answer:** (b) $0.525$; (c) $0.143$.\n\n**Watch out:** $p_{10}$ is \"input 1 → output 0\": the first index is the input."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**4a** (3) A source emits 0 and 1 with probabilities 0.3 and 0.7. $X$ = number of ones in 5 bits. Then $P\\{X = 3\\} =$ …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** a binomial probability.\n\n**Answer:** $\\binom53 0.7^3 0.3^2$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\binom53 0.7^3\\,0.3^2$"
+          },
+          "correct": true,
+          "why": {
+            "en": "$X \\sim B(5, 0.7)$."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\binom53 0.3^3\\,0.7^2$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Swapped: a one has probability 0.7."
+          }
+        },
+        {
+          "text": {
+            "en": "$0.7^3\\,0.3^2$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The arrangements $\\binom53$ are missing."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\binom42 0.7^3\\,0.3^2$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's negative binomial (the 3rd one at bit 5)."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**4b** (3) Bits are generated until 4 zeros have appeared; $Y$ = length of the sequence. Then $P\\{Y = 6\\} =$ …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** a negative binomial probability.\n\n**Formula:** $P\\{Y = k\\} = \\binom{k-1}{r-1}p^r(1-p)^{k-r}$.\n\n**Answer:** $\\binom53 0.3^4 0.7^2$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\binom53 0.3^4\\,0.7^2$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Negative binomial $NB(4, 0.3)$: the 4th zero at position 6."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\binom64 0.3^4\\,0.7^2$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The last bit must be the 4th zero: $\\binom{5}{3}$."
+          }
+        },
+        {
+          "text": {
+            "en": "$0.3^4\\,0.7^2$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Missing the arrangements."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\binom53 0.7^4\\,0.3^2$"
+          },
+          "correct": false,
+          "why": {
+            "en": "A zero has probability 0.3."
+          }
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**5a** (1/5) $P\\{X = -1\\} = 0.3$, $P\\{X = 0\\} = 0.2$, $P\\{X = 2\\} = 0.1$, $P\\{X = 5\\} = 0.1$, $P\\{X = 9\\} = 0.3$; $F(x) = P\\{X < x\\}$. True or false: $F(2) < F(5)$"
+      },
+      "points": 0.5,
+      "answer": true,
+      "explanation": {
+        "en": "**What's asked:** a statement about the distribution function.\n\n**Idea:** with $F(x) = P\\{X < x\\}$, $F$ is left-continuous; at each value of $X$ it jumps, i.e. it is discontinuous from the right.\n\n**Answer:** true.\n\n**Watch out:** $F(x)$ counts only values strictly below $x$."
+      },
+      "negativePoints": 0.5
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**5a** (2/5) $P\\{X = -1\\} = 0.3$, $P\\{X = 0\\} = 0.2$, $P\\{X = 2\\} = 0.1$, $P\\{X = 5\\} = 0.1$, $P\\{X = 9\\} = 0.3$; $F(x) = P\\{X < x\\}$. True or false: $F(6) < F(9)$"
+      },
+      "points": 0.5,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** a statement about the distribution function.\n\n**Idea:** with $F(x) = P\\{X < x\\}$, $F$ is left-continuous; at each value of $X$ it jumps, i.e. it is discontinuous from the right.\n\n**Answer:** false.\n\n**Watch out:** $F(x)$ counts only values strictly below $x$."
+      },
+      "negativePoints": 0.5
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**5a** (3/5) $P\\{X = -1\\} = 0.3$, $P\\{X = 0\\} = 0.2$, $P\\{X = 2\\} = 0.1$, $P\\{X = 5\\} = 0.1$, $P\\{X = 9\\} = 0.3$; $F(x) = P\\{X < x\\}$. True or false: $F(9) = 1$"
+      },
+      "points": 0.5,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** a statement about the distribution function.\n\n**Idea:** with $F(x) = P\\{X < x\\}$, $F$ is left-continuous; at each value of $X$ it jumps, i.e. it is discontinuous from the right.\n\n**Answer:** false.\n\n**Watch out:** $F(x)$ counts only values strictly below $x$."
+      },
+      "negativePoints": 0.5
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**5a** (4/5) $P\\{X = -1\\} = 0.3$, $P\\{X = 0\\} = 0.2$, $P\\{X = 2\\} = 0.1$, $P\\{X = 5\\} = 0.1$, $P\\{X = 9\\} = 0.3$; $F(x) = P\\{X < x\\}$. True or false: $F$ is discontinuous from the left at $x = 2$"
+      },
+      "points": 0.5,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** a statement about the distribution function.\n\n**Idea:** with $F(x) = P\\{X < x\\}$, $F$ is left-continuous; at each value of $X$ it jumps, i.e. it is discontinuous from the right.\n\n**Answer:** false.\n\n**Watch out:** $F(x)$ counts only values strictly below $x$."
+      },
+      "negativePoints": 0.5
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**5a** (5/5) $P\\{X = -1\\} = 0.3$, $P\\{X = 0\\} = 0.2$, $P\\{X = 2\\} = 0.1$, $P\\{X = 5\\} = 0.1$, $P\\{X = 9\\} = 0.3$; $F(x) = P\\{X < x\\}$. True or false: $F$ is discontinuous from the right at $x = 5$"
+      },
+      "points": 0.5,
+      "answer": true,
+      "explanation": {
+        "en": "**What's asked:** a statement about the distribution function.\n\n**Idea:** with $F(x) = P\\{X < x\\}$, $F$ is left-continuous; at each value of $X$ it jumps, i.e. it is discontinuous from the right.\n\n**Answer:** true.\n\n**Watch out:** $F(x)$ counts only values strictly below $x$."
+      },
+      "negativePoints": 0.5
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5b** (1+1+1+1) For the same $X$ find $EX$, $DX$, $E(3X + 2)$ and $D(3X + 2)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$EX =$"
+          },
+          "answer": 3.1,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$DX =$"
+          },
+          "answer": 17.89,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$E(\\cdot) =$"
+          },
+          "answer": 11.3,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$D(\\cdot) =$"
+          },
+          "answer": 161.01,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = 3.1$, $EX^2 = 27.5$, $DX = 17.89$; $E = 3EX + 2 = 11.3$; $D = 9DX = 161.01$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$EX$"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "$DX$"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "$E$ of the linear function"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "$D$ of the linear function"
+          },
+          "points": 1
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** moments of a discrete variable and of a linear function of it.\n\n**Answer:** $3.1$, $17.89$, $11.3$, $161.01$.\n\n**Watch out:** $D(aX + b) = a^2DX$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6** (15) A customer orders from a web shop until he complains and returns an order, or until he has made 3 orders. He returns $1/5$ of his purchases. After each order he writes a comment with probability $1/4$, independently. $X$ = number of orders, $Y$ = number of comments.\n\n**(a)** (10) Find the law of $(X, Y)$; explain $P\\{X = 2, Y = 1\\}$. **(b)** (2) The marginal of $Y$. **(c)** (3) $P\\{X \\ge 2 \\mid Y < 2\\}$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 2, Y = 1\\} =$"
+          },
+          "answer": 0.06,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $P\\{X \\ge 2 \\mid Y < 2\\} =$"
+          },
+          "answer": 0.7753,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X = 1\\} = 1/5$, $P\\{X = 2\\} = 4/25$ (first kept, second returned), $P\\{X = 3\\} = 16/25$. Given $X = i$, $Y \\sim B(i, 1/4)$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X=2,Y=1\\}=4/25\\cdot\\binom21\\cdot1/4\\cdot3/4=3/50"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>1</th><th>2</th><th>3</th></tr><tr><th>0</th><td>3/20</td><td>9/100</td><td>27/100</td></tr><tr><th>1</th><td>1/20</td><td>3/50</td><td>27/100</td></tr><tr><th>2</th><td>0</td><td>1/100</td><td>9/100</td></tr><tr><th>3</th><td>0</td><td>0</td><td>1/100</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $69/89 \\approx 0.7753$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The law of $X$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Binomial comments given $X$ and the explained cell"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "The table"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of orders and comments.\n\n**Idea:** $X$ stops at the first return or at 3; comments given $X$ are binomial.\n\n**Answer:** $P\\{X = 2, Y = 1\\} = 3/50$; (c) $0.7753$.\n\n**Watch out:** $X = 3$ doesn't require a return on the 3rd order: the customer stops anyway."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**7** (1/4) Means of samples of **any** size from a **normal** population are normal."
+      },
+      "points": 1,
+      "answer": true,
+      "explanation": {
+        "en": "**What's asked:** a statement about the distribution of sample means.\n\n**Answer:** true.\n\n**Watch out:** normal population → $\\bar X$ exactly normal for every $n$; otherwise only approximately, for large $n$."
+      },
+      "negativePoints": 1
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**7** (2/4) Means of samples larger than 30 from a **normal** population are normal."
+      },
+      "points": 1,
+      "answer": true,
+      "explanation": {
+        "en": "**What's asked:** a statement about the distribution of sample means.\n\n**Answer:** true.\n\n**Watch out:** normal population → $\\bar X$ exactly normal for every $n$; otherwise only approximately, for large $n$."
+      },
+      "negativePoints": 1
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**7** (3/4) Means of samples of **any** size from a **non-normal** population are approximately normal."
+      },
+      "points": 1,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** a statement about the distribution of sample means.\n\n**Answer:** false: the CLT needs a large sample.\n\n**Watch out:** normal population → $\\bar X$ exactly normal for every $n$; otherwise only approximately, for large $n$."
+      },
+      "negativePoints": 1
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**7** (4/4) Means of samples larger than 30 from a **non-normal** population are approximately normal."
+      },
+      "points": 1,
+      "answer": true,
+      "explanation": {
+        "en": "**What's asked:** a statement about the distribution of sample means.\n\n**Answer:** true.\n\n**Watch out:** normal population → $\\bar X$ exactly normal for every $n$; otherwise only approximately, for large $n$."
+      },
+      "negativePoints": 1
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**8** (6) CO emission of a car model has mean 2.9 g/km and variance 0.16. A company has 80 such cars. Find the probability that their mean emission exceeds 2.95."
+      },
+      "points": 6,
+      "answer": 0.1318,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.002
+      },
+      "explanation": {
+        "en": "**What's asked:** a CLT probability for the mean emission.\n\n**Formula:** $\\bar X \\approx N(\\mu, \\sigma^2/n)$.\n\n**Numbers:** $z = \\frac{2.95 - 2.9}{\\sqrt{0.16/80}} = 1.12$.\n\n**Answer:** $1 - \\Phi(1.12) \\approx 0.1318$.\n\n**Watch out:** divide the variance by $n$ before the square root."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**9** (2) A sequence of estimators $U_n$ of $\\theta$ is consistent if (sufficient conditions) …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** sufficient conditions for consistency.\n\n**Answer:** $EU_n \\to \\theta$, $DU_n \\to 0$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\lim EU_n = \\theta$ and $\\lim DU_n = 0$"
+          },
+          "correct": true,
+          "why": {
+            "en": "By Chebyshev, then $U_n \\to \\theta$ in probability."
+          }
+        },
+        {
+          "text": {
+            "en": "$EU_n = \\theta$ for one $n$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's unbiasedness for one $n$."
+          }
+        },
+        {
+          "text": {
+            "en": "$DU_n = \\theta$"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\lim DU_n = \\theta$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The variance must go to 0."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**10** (1+2) $(X_1, \\dots, X_{20})$ is a sample with $EX = \\mu$, $DX = \\sigma^2$. Then $E\\bar X$ and $D\\bar X$ are …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the mean and variance of $\\bar X$.\n\n**Answer:** $\\mu$, $\\sigma^2/20$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\mu$ and $\\frac{\\sigma^2}{20}$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Averaging keeps the mean and divides the variance by $n$."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\mu$ and $\\sigma^2$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The variance shrinks."
+          }
+        },
+        {
+          "text": {
+            "en": "$20\\mu$ and $20\\sigma^2$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the sum."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\mu$ and $\\frac{\\sigma}{\\sqrt{20}}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the standard deviation."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**11** (3) Normal emissions with known $\\sigma$: a sample of 100 gave the interval $(a, b)$ and a sample of 200 gave $(c, d)$, same level, same sample mean. Then …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** how the sample size affects a $z$-interval.\n\n**Formula:** half-width $z_{\\alpha/2}\\sigma/\\sqrt n$.\n\n**Answer:** the larger sample's interval lies inside the other."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$(c, d) \\subset (a, b)$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Same centre; the larger sample gives the narrower interval."
+          }
+        },
+        {
+          "text": {
+            "en": "$(a, b) \\subset (c, d)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Backwards: half-width $z\\sigma/\\sqrt n$ shrinks with $n$."
+          }
+        },
+        {
+          "text": {
+            "en": "they are disjoint"
+          },
+          "correct": false,
+          "why": {
+            "en": "Same centre, so they overlap."
+          }
+        },
+        {
+          "text": {
+            "en": "nothing can be said"
+          },
+          "correct": false,
+          "why": {
+            "en": "Same centre and known widths decide it."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**12** (7) Time on a web site before buying is normal. A variance above 1.5 is a concern. 10 customers: 0.5, 1.2, 4, 5, 2.5, 3, 6, 4.2, 3.5, 2. At level 5%, test whether there is a reason for concern."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$s^2 =$"
+          },
+          "answer": 2.8966,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 17.3793,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\sigma^2 = 1.5$, $H_a: \\sigma^2 > 1.5$. $s^2 = 2.897$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0=\\frac{9s^2}{1.5}\\approx17.38,\\quad \\chi^2_{0.05,9}=16.92"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is rejected: there is a reason for concern."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$s^2$ and the statistic"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Critical domain and conclusion"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a right-sided variance test.\n\n**Answer:** $\\chi^2_0 \\approx 17.38$: concern."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**13** (10) Minutes a buyer needs to find a product: $[0, 1)$: 30, $[1, 2)$: 22, $[2, 4)$: 23, $[4, 6)$: 10, $[6, 10)$: 15. At level 5%, test whether the time is uniform $U(0, 10)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 75.475,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "degrees of freedom"
+          },
+          "answer": 4.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$p_k = \\frac{\\text{length}}{10}$: 0.1000, 0.1000, 0.2000, 0.2000, 0.4000."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0\\approx75.475>\\chi^2_{0.05,4}=9.49"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses and $F_0$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Class probabilities"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Statistic and decision"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² fit to a uniform distribution.\n\n**Answer:** $\\chi^2_0 \\approx 75.47$: not uniform.\n\n**Watch out:** class probabilities are lengths divided by 10."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**14** (2) The correlation coefficient of $X$ and $Y$ is $0.9$. Then …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** what $r$ says about the scatter plot.\n\n**Answer:** a strong linear trend, not perfect."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the points follow an increasing line, but not all lie on it"
+          },
+          "correct": true,
+          "why": {
+            "en": "$|r| < 1$: a strong but not perfect linear relation."
+          }
+        },
+        {
+          "text": {
+            "en": "all points lie on an increasing line"
+          },
+          "correct": false,
+          "why": {
+            "en": "That needs $|r| = 1$."
+          }
+        },
+        {
+          "text": {
+            "en": "the points follow a decreasing line"
+          },
+          "correct": false,
+          "why": {
+            "en": "The sign of $r$ gives the direction."
+          }
+        },
+        {
+          "text": {
+            "en": "all points lie on a horizontal line"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then $r$ isn't even defined (no spread in $y$)."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**15** (2) The least-squares regression line of $y$ on $x$ minimises the sum of squares of …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** what least squares minimises.\n\n**Answer:** the squared vertical residuals.\n\n**Watch out:** on the paper this was a choice between two pictures."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the vertical distances $y_i - \\hat y_i$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Residuals along the $y$-axis."
+          }
+        },
+        {
+          "text": {
+            "en": "the perpendicular distances to the line"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's orthogonal regression."
+          }
+        },
+        {
+          "text": {
+            "en": "the horizontal distances"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the regression of $x$ on $y$."
+          }
+        },
+        {
+          "text": {
+            "en": "the distances to the mean point"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        }
+      ]
+    }
+  ]
+}

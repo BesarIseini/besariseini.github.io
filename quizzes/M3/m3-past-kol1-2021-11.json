@@ -1,0 +1,511 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-kol1-2021-11",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1, 22.11.2021"
+  },
+  "description": {
+    "en": "The first colloquium of 22.11.2021 (ВиС) with the official solutions: geometric probability, total probability and Bayes, a random vector, a function of an exponential variable. 4 tasks, 100 points."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "Let $f(x) = x + 1$. A value $x$ is chosen at random from the interval $[-3, 4]$.\n\n**(a)** (10 points) What is the probability that $f(x) \\ge 0$ for the chosen $x$?\n\n**(b)** (10 points) The choice is repeated independently until a value with $f(x) \\ge 0$ is chosen. Let $X$ be the number of chosen values. Find the distribution of $X$ and the probability that 4 values are chosen."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P(A) =$"
+          },
+          "answer": 0.7143,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.5714,
+              "note": {
+                "en": "That uses $[0, 4]$; $x + 1 \\ge 0$ already holds from $x = -1$."
+              }
+            },
+            {
+              "answer": 0.75,
+              "note": {
+                "en": "The choice is from an interval (geometric probability), not from the 8 whole numbers."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{X = 4\\} =$"
+          },
+          "answer": 0.0167,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.1041,
+              "note": {
+                "en": "Swapped: three failures (probability $\\frac27$ each), then the success $\\frac57$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "**(a)** $X \\sim U(-3, 4)$ and $A = \\{f(x) \\ge 0\\} = \\{x \\ge -1\\}$. Geometric probability (lengths):"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)=\\frac{m(A)}{m(\\Omega)}=\\frac{4-(-1)}{4-(-3)}=\\frac57"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "**(b)** Each choice succeeds with probability $p = \\frac57$, independently; $X$ counts the choices up to and including the first success, so $X \\sim Geo(\\frac57)$, $P\\{X = k\\} = (\\frac27)^{k-1}\\frac57$, $k = 1, 2, \\dots$"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X=4\\}=\\left(\\tfrac27\\right)^3\\tfrac57=\\frac{40}{2401}\\approx0.0167"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The event and the interval $[-1, 4]$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) Geometric probability $\\frac57$"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b) $X$ is geometric with $p = \\frac57$ (counting the successful choice)"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b) $P\\{X = 4\\}$"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** (a) $P\\{f(x) \\ge 0\\}$ for $x$ uniform on $[-3, 4]$; (b) the distribution of the number of tries until success.\n\n**Formula:** geometric probability $P(A) = \\frac{m(A)}{m(\\Omega)}$; geometric distribution $P\\{X = k\\} = q^{k-1}p$.\n\n**Answer:** (a) $\\frac57 \\approx 0.714$; (b) $X \\sim Geo(\\frac57)$, $P\\{X = 4\\} = (\\frac27)^3 \\cdot \\frac57 \\approx 0.0167$.\n\n**Watch out:** $x \\ge -1$, not $x \\ge 0$; and the interval is continuous, so count lengths, not whole numbers."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "Ana is in front of the concert hall; she bought a ticket. If she has neither her Covid certificate nor her ticket, she won't attend. The probability that she doesn't have the ticket is 0.2, and that she doesn't have the certificate 0.35, independently. Without the certificate but with the ticket she won't attend with probability 0.45; with the certificate but without the ticket, with probability 0.7. With both documents she won't attend with probability 0.85.\n\n**(a)** (15 points) What is the probability that Ana won't attend the concert?\n\n**(b)** (10 points) Ana didn't attend. What is the probability that she was missing at least one of the two documents?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P(C) =$"
+          },
+          "answer": 0.729,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.659,
+              "note": {
+                "en": "The fourth hypothesis (no ticket and no certificate, $P = 0.07$, then she surely doesn't attend) is missing."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.3937,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.2977,
+              "note": {
+                "en": "That's **exactly one** document missing; \"at least one\" also includes both missing ($H_4$)."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Events: $A$ — no ticket, $B$ — no certificate, $P(A) = 0.2$, $P(B) = 0.35$, independent. Hypotheses:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "H_1=\\bar A\\bar B,\\ H_2=\\bar A B,\\ H_3=A\\bar B,\\ H_4=AB;\\quad P(H_1)=0.52,\\ P(H_2)=0.28,\\ P(H_3)=0.13,\\ P(H_4)=0.07"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$C$: she doesn't attend. $P(C \\mid H_1) = 0.85$, $P(C \\mid H_2) = 0.45$, $P(C \\mid H_3) = 0.7$, $P(C \\mid H_4) = 1$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "**(a)** Total probability:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(C)=0.52\\cdot0.85+0.28\\cdot0.45+0.13\\cdot0.7+0.07\\cdot1=0.729"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "**(b)** At least one missing is $H_2 + H_3 + H_4$, the complement of $H_1$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(H_2+H_3+H_4\\mid C)=1-\\frac{P(H_1)P(C\\mid H_1)}{P(C)}=1-\\frac{0.442}{0.729}\\approx0.3937"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Four hypotheses with their probabilities (independence)"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "The conditional probabilities $P(C \\mid H_i)$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) Total probability, 0.729"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) The event $H_2 + H_3 + H_4$ (at least one missing)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Bayes via the complement, 0.3937"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** (a) the probability that Ana doesn't attend; (b) the probability of at least one missing document given that she didn't attend.\n\n**Idea:** the hypotheses are the four combinations of ticket/certificate; their probabilities multiply by independence.\n\n**Answer:** (a) $0.729$; (b) $1 - \\frac{0.52 \\cdot 0.85}{0.729} \\approx 0.394$.\n\n**Watch out:** the case with both documents missing ($P(C \\mid H_4) = 1$) is easy to forget; and \"at least one\" is not \"exactly one\"."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "A player draws two cards at once from a box with 4 red and 6 green cards. If the colours differ, he throws a die once; if both cards have the same colour, he throws it twice. $X$ is the number of throws and $Y$ how many of the thrown numbers are divisible by 3.\n\n**(a)** (15) Find the distribution of $(X, Y)$; explain in detail how $P\\{X = 2, Y = 1\\}$ is obtained.\n\n**(b)** (5) Find the marginal distribution of $Y$.\n\n**(c)** (5) Find $F(2.1, 0.5)$, where $F$ is the distribution function of $(X, Y)$.\n\n**(d)** (7) Find $P\\{X \\ge 1 \\mid Y < 2\\}$.\n\n**(e)** (3) Are $X$ and $Y$ independent?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 2, Y = 1\\} =$"
+          },
+          "answer": 0.2074,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.4444,
+              "note": {
+                "en": "That's $P\\{Y = 1 \\mid X = 2\\}$; multiply by $P\\{X = 2\\} = \\frac{7}{15}$."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{Y = 0\\} =$"
+          },
+          "answer": 0.563,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $F(2.1, 0.5) =$"
+          },
+          "answer": 0.563,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.3556,
+              "note": {
+                "en": "$X < 2.1$ includes $X = 2$ too."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "(d)"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$R_X = \\{1, 2\\}$, $R_Y = \\{0, 1, 2\\}$. Different colours: $P\\{X = 1\\} = \\frac{\\binom41\\binom61}{\\binom{10}2} = \\frac{24}{45} = \\frac{8}{15}$; same colour: $P\\{X = 2\\} = \\frac{\\binom42 + \\binom62}{\\binom{10}2} = \\frac{21}{45} = \\frac{7}{15}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "A throw gives a number divisible by 3 (3 or 6) with $p = \\frac13$, independently, so $Y \\mid X = i \\sim B(i, \\frac13)$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X=2,Y=1\\}=P\\{Y=1\\mid X=2\\}P\\{X=2\\}=\\binom21\\tfrac13\\cdot\\tfrac23\\cdot\\tfrac{7}{15}=\\frac{28}{135}"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>1</th><th>2</th></tr><tr><th>0</th><td>48/135</td><td>28/135</td></tr><tr><th>1</th><td>24/135</td><td>28/135</td></tr><tr><th>2</th><td>0</td><td>7/135</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "**(b)** $Y$: $P\\{Y = 0\\} = \\frac{76}{135}$, $P\\{Y = 1\\} = \\frac{52}{135}$, $P\\{Y = 2\\} = \\frac{7}{135}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "**(c)** $F(2.1, 0.5) = P\\{X < 2.1, Y < 0.5\\} = P\\{X = 1, Y = 0\\} + P\\{X = 2, Y = 0\\} = \\frac{76}{135} \\approx 0.563$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "**(d)** $X \\ge 1$ always holds, so $P\\{X \\ge 1 \\mid Y < 2\\} = \\frac{128/135}{128/135} = 1$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "**(e)** $P\\{X = 1, Y = 2\\} = 0 \\ne P\\{X = 1\\}P\\{Y = 2\\} = \\frac{8}{15} \\cdot \\frac{7}{135}$: not independent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) $P\\{X = 1\\}$ and $P\\{X = 2\\}$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) $Y \\mid X$ is binomial with $p = \\frac13$, the explained $P\\{X = 2, Y = 1\\}$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(a) The full table (sums to 1)"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b) Marginal of $Y$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(c) $F(2.1, 0.5)$ with strict inequalities"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(d) Conditional probability"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "(e) A counterexample to independence"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint distribution of the number of throws $X$ and of results divisible by 3, $Y$, and quantities from it.\n\n**Idea:** first $X$ (hypergeometric draw: same or different colours), then $Y$ given $X$ is binomial $B(X, \\frac13)$; multiply.\n\n**Answer:** $P\\{X = 2, Y = 1\\} = \\frac{28}{135} \\approx 0.207$; $P\\{Y = 0\\} = F(2.1, 0.5) = \\frac{76}{135} \\approx 0.563$; (d) 1; not independent.\n\n**Watch out:** the course's $F(x, y) = P\\{X < x, Y < y\\}$ uses strict inequalities; one zero cell is enough to show dependence."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "Let $X \\sim E(3)$. Find the density of $Y = |X + 1|$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$p_Y(1.5) =$"
+          },
+          "answer": 0.6694,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.0333,
+              "note": {
+                "en": "Shift by 1: $p_Y(y) = 3e^{-3(y-1)}$, so at $y = 1.5$ the exponent is $-1.5$."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "$P\\{Y < 2\\} =$"
+          },
+          "answer": 0.9502,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$p_X(x) = 3e^{-3x}$, $F_X(x) = 1 - e^{-3x}$ for $x > 0$. Since $X \\ge 0$, $Y = |X + 1| = X + 1 \\ge 1$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "For $y \\le 1$: $F_Y(y) = 0$. For $y > 1$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "F_Y(y)=P\\{-y<X+1<y\\}=F_X(y-1)-F_X(-y-1)=1-e^{-3(y-1)}"
+        },
+        {
+          "type": "math",
+          "tex": "p_Y(y)=\\begin{cases}3e^{-3(y-1)}, & y>1\\\\ 0, & y\\le1\\end{cases}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Alternatively, $y = x + 1$ is strictly monotone on $x \\ge 0$: $p_Y(y) = p_X(y - 1) \\cdot 1$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Density and distribution function of $X$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The range $Y \\ge 1$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "$F_Y$ for $y > 1$"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "The density $p_Y$"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the density of $Y = |X + 1|$ for $X \\sim E(3)$.\n\n**Idea:** $X \\ge 0$, so the absolute value does nothing: $Y = X + 1$, a shift.\n\n**Answer:** $p_Y(y) = 3e^{-3(y-1)}$ for $y > 1$, else 0. Check values: $p_Y(1.5) = 3e^{-1.5} \\approx 0.669$, $P\\{Y < 2\\} = 1 - e^{-3} \\approx 0.950$.\n\n**Watch out:** the range of $Y$ starts at 1, not 0."
+      }
+    }
+  ]
+}

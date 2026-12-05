@@ -1,0 +1,449 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2022-08-g1",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 25.08.2022 · Group 1"
+  },
+  "description": {
+    "en": "The exam of 25.08.2022 (ВиС) with the official solutions: total probability and Bayes, a random vector from successive draws, Poisson and the CLT, a test with a variance interval, and a χ² fit."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (15) A number is drawn at random from $\\{1, \\dots, 5\\}$, then another without replacement.\n\n**(a)** (7) Find the probability that the second number is at least 2 greater than the first.\n\n**(b)** (8) Given that, find the probability that the first number is 3 or 4."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.3,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.1667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_i$: the first number is $i$, $P(H_i) = \\frac15$; $A$: the second is at least 2 greater than the first. $P(A \\mid H_1) = 3/4$, $P(A \\mid H_2) = 1/2$, $P(A \\mid H_3) = 1/4$, $P(A \\mid H_4) = 0$, $P(A \\mid H_5) = 0$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)=\\tfrac15\\sum_iP(A\\mid H_i)=3/10,\\qquad P(H_{3}+H_{4}\\mid A)=\\frac{\\frac15(P(A\\mid H_{3})+P(A\\mid H_{4}))}{P(A)}=1/6"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Conditional probabilities"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) Total probability"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Bayes"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a total probability and a Bayes probability for two draws without replacement.\n\n**Idea:** condition on the first number; the second is uniform on the other $4$.\n\n**Answer:** (a) $3/10$; (b) $1/6$.\n\n**Watch out:** without replacement: divide by $4$, not $5$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (25) Each of four boxes holds 3 white and 2 black balls. A ball is drawn from box 1; if it is white, the experiment ends, otherwise a ball is drawn from box 2, and so on; after box 4 it ends anyway. $X$ = number of boxes drawn from, $Y$ = number of white balls drawn.\n\n**(a)** (12) Find the law of $(X, Y)$. **(b)** (2+2) The marginals. **(c)** (2+2) $EY$ and $DY$. **(d)** (3) $P\\{2 \\le X < 4, 1 \\le Y \\le 2\\}$. **(e)** (2) Are $X$ and $Y$ independent?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 4, Y = 0\\} =$"
+          },
+          "answer": 0.0256,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $EY =$"
+          },
+          "answer": 0.9744,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $DY =$"
+          },
+          "answer": 0.0249,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d)"
+          },
+          "answer": 0.336,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$A_i$: white in draw $i$, $P(A_i) = 3/5$, independent boxes. $P\\{X = i, Y = 1\\} = (2/5)^{i-1}\\cdot3/5$ for $i = 1, \\dots, 4$; $P\\{X = 4, Y = 0\\} = (2/5)^4$; other cells 0."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>0</th><td>0</td><td>0</td><td>0</td><td>16/625</td></tr><tr><th>1</th><td>3/5</td><td>6/25</td><td>12/125</td><td>24/625</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $Y$ is an indicator: $EY = P\\{Y = 1\\} = 609/625 \\approx 0.9744$, $DY = EY(1 - EY) \\approx 0.0249$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(d) $P\\{X = 2, Y = 1\\} + P\\{X = 3, Y = 1\\} = 42/125$. (e) $P\\{X = 1, Y = 0\\} = 0 \\ne P\\{X = 1\\}P\\{Y = 0\\}$: dependent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The table"
+          },
+          "points": 12
+        },
+        {
+          "text": {
+            "en": "(b) Marginals"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(c) $EY$, $DY$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(e)"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of the number of boxes and the number of stopping balls.\n\n**Idea:** the experiment stops at the first white ball; $Y = 0$ only if none appeared in 4 draws.\n\n**Answer:** $P\\{X = 4, Y = 0\\} = 16/625$; $EY \\approx 0.9744$, $DY \\approx 0.0249$; (d) $42/125$; dependent.\n\n**Watch out:** $Y$ is 0 or 1 (an indicator)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (20) $X$ is the number of clients entering a bank in half an hour; they arrive independently, never two at once, 20 on average.\n\n**(a)** (2) What is the distribution of $X$? **(b)** (3) $P\\{X = 1\\}$. **(c)** (3) $P\\{X \\ge 2\\}$. **(d)** (12) For 70 such intervals, find the probability that the mean count does not exceed 25."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(d)"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Poisson $P(20)$. (b) $\\frac{20^1}{1!}e^{-20}$. (c) $1 - e^{-20} - 20e^{-20} = 1 - 21e^{-20}$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\bar X\\approx N\\Big(20,\\frac{20}{70}\\Big),\\quad z=\\frac{25-20}{\\sqrt{20/70}}\\approx9.35,\\quad P\\approx1.0000"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(The official solution computes with 22 instead of 25; the result is ≈ 1 either way.)"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(d) CLT for the mean of Poisson counts"
+          },
+          "points": 12
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Poisson probabilities and a CLT probability for the mean count.\n\n**Formula:** Poisson: $EX = DX = \\lambda$.\n\n**Answer:** (d) $\\approx 1.0000$.\n\n**Watch out:** for Poisson the variance equals the mean."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (25) The mean flight length of US regional airlines is assumed to be 464 miles. A sample of 30 flights has mean 479.6 and standard deviation 42.8 miles.\n\n**(a)** (13) At level 0.05, test whether the mean is 464. **(b)** (12) Find a 95% confidence interval for the variance."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $t_0 =$"
+          },
+          "answer": 1.9964,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) lower bound"
+          },
+          "answer": 1161.8702,
+          "tolerance": {
+            "type": "absolute",
+            "value": 2
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) upper bound"
+          },
+          "answer": 3310.4707,
+          "tolerance": {
+            "type": "absolute",
+            "value": 5
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\mu = 464$, $H_a: \\mu \\ne 464$; unknown $\\sigma$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "t_0=\\frac{479.6-464}{42.8}\\sqrt{30}\\approx1.996,\\quad t_{0.025,29}=2.045"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$|t_0| < 2.045$: $H_0$ is not rejected."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\Big(\\frac{29\\cdot42.8^2}{\\chi^2_{0.025,29}},\\ \\frac{29\\cdot42.8^2}{\\chi^2_{0.975,29}}\\Big)\\approx(1161.9,\\ 3310.5)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The official solution uses $n = 25$ instead of the stated 30 ($t_0 = 1.82$, interval (1116.98, 3545.5)); the decision is the same."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(a) Statistic"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(a) Critical domain and decision"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) Interval"
+          },
+          "points": 12
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a two-sided $t$-test and a variance interval.\n\n**Answer:** $t_0 \\approx 2.00$, not rejected; $(1162, 3310)$.\n\n**Watch out:** $n - 1 = 29$ degrees of freedom."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (15) 8.7% of households in a country have no car, 33.1% one, 38.1% two and 20.1% three or more. In a sample of 100 households in one city: 20, 35, 23 and 22. At level 0.05, does the city's distribution differ from the country's?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 20.9502,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "degrees of freedom"
+          },
+          "answer": 3.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Expected counts $8.7, 33.1, 38.1, 20.1$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0\\approx20.95,\\quad \\chi^2_{0.05,3}=7.81"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is rejected: the distributions differ."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Expected counts and statistic"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "Critical domain and decision"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² goodness-of-fit test with given probabilities.\n\n**Answer:** $\\chi^2_0 \\approx 20.95 > 7.81$: they differ.\n\n**Watch out:** nothing is estimated: $k - 1$ degrees of freedom."
+      }
+    }
+  ]
+}

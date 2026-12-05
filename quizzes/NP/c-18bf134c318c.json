@@ -1,0 +1,587 @@
+{
+  "key": "c-18bf134c318c",
+  "date": "2026-12-02",
+  "math": false,
+  "timed": false,
+  "title": {
+    "en": "OOP concepts: theory"
+  },
+  "topicId": "oop-concepts-np",
+  "category": "Lecture",
+  "courseId": "NP",
+  "duration": 1500,
+  "markdown": true,
+  "revision": 1,
+  "languages": [
+    "en"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "class A { A() { System.out.print(\"A\"); } }\nclass B extends A { B() { System.out.print(\"B\"); } }\nclass C extends B { C() { super(); System.out.print(\"C\"); } }",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "ABC"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "CBA"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "C"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "AC"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does `new C();` print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "class Animal {\n    String sound() { return \"...\"; }\n    String describe() { return \"I say \" + sound(); }\n}\nclass Dog extends Animal {\n    String sound() { return \"Woof\"; }\n}\n\nAnimal a = new Dog();\nSystem.out.println(a.describe());",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "I say Woof"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "I say ..."
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It does not compile"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Woof"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "class Printer {\n    void print(Object o) { System.out.println(\"Object\"); }\n    void print(String s) { System.out.println(\"String\"); }\n}\n\nObject x = \"hi\";\nnew Printer().print(x);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "Object"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "String"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It does not compile"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It throws ClassCastException"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "short_text",
+      "points": 1,
+      "answers": {
+        "en": [
+          "TCF1"
+        ]
+      },
+      "content": [
+        {
+          "code": "static int f() {\n    try { System.out.print(\"T\"); throw new RuntimeException(); }\n    catch (RuntimeException e) { System.out.print(\"C\"); return 1; }\n    finally { System.out.print(\"F\"); }\n}\n\nSystem.out.println(f());",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "mistakes": 0,
+      "question": {
+        "en": "What does this code print?"
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "String a = new String(\"java\");\nString b = \"java\";\nSystem.out.println((a == b) + \" \" + a.equals(b));",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "false true"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "true true"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "false false"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "true false"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "numeric",
+      "answer": 31,
+      "points": 1,
+      "content": [
+        {
+          "code": "class Counter {\n    static int total = 0;\n    int mine = 0;\n    Counter() { total++; mine++; }\n}\n\nCounter a = new Counter(), b = new Counter(), c = new Counter();\nSystem.out.println(Counter.total * 10 + c.mine);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "tolerance": {
+        "type": "strict"
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "`IOException`"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "`FileNotFoundException`"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "`class MyException extends Exception`"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "`NullPointerException`"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "`NumberFormatException`"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "`class MyError extends RuntimeException`"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "Which of these are **checked** exceptions (the compiler forces you to catch or declare them)?"
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "An abstract class can have fields, constructors and implemented methods"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "A class can implement several interfaces but extend only one class"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "An interface can have `default` methods with a body"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "You can create an object of an abstract class with `new` if it has a constructor"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "A subclass of an abstract class must always be abstract too"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "Which statements about abstract classes and interfaces are true?"
+      }
+    },
+    {
+      "bank": [
+        {
+          "en": "only inside the same class"
+        },
+        {
+          "en": "in classes of the same package"
+        },
+        {
+          "en": "in the same package and in subclasses"
+        },
+        {
+          "en": "everywhere"
+        },
+        {
+          "en": "only in subclasses, not in the same package"
+        }
+      ],
+      "type": "matching",
+      "slots": [
+        {
+          "answer": {
+            "en": "only inside the same class"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`private`"
+          }
+        },
+        {
+          "answer": {
+            "en": "in classes of the same package"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "no modifier (package-private)"
+          }
+        },
+        {
+          "answer": {
+            "en": "in the same package and in subclasses"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`protected`"
+          }
+        },
+        {
+          "answer": {
+            "en": "everywhere"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`public`"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 4,
+      "question": {
+        "en": "Match each access modifier with where the member can be used."
+      }
+    },
+    {
+      "type": "code_completion",
+      "blanks": [
+        {
+          "type": "select",
+          "answer": "abstract",
+          "choices": [
+            "abstract",
+            "static",
+            "final",
+            "virtual"
+          ],
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "extends",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "implements",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "Override",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        }
+      ],
+      "points": 4,
+      "language": "java",
+      "question": {
+        "en": "Complete the code."
+      },
+      "template": "abstract class Shape {\n    public [[0]] double area();\n}\n\nclass Square [[1]] Shape [[2]] Comparable<Square> {\n    private final double a;\n    Square(double a) { this.a = a; }\n\n    @[[3]]\n    public double area() { return a * a; }\n\n    public int compareTo(Square o) { return Double.compare(area(), o.area()); }\n}"
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "A `final` method cannot be overridden in a subclass."
+      }
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "`list.get(0) instanceof Shape` is `true` when the element is a `Circle` and `Circle extends Shape`."
+      }
+    },
+    {
+      "type": "ordering",
+      "items": [
+        {
+          "en": "Create one subclass per type value that overrides those methods"
+        },
+        {
+          "en": "Remove the type field and the switch statements"
+        },
+        {
+          "en": "Make the class abstract and declare an abstract method for each behaviour that depends on the type"
+        },
+        {
+          "en": "Create objects of the right subclass instead of passing the type code"
+        }
+      ],
+      "layout": "verticalNumbered",
+      "points": 2,
+      "question": {
+        "en": "Put the steps in order: replace a type-code field (`type`) and its `switch` with subclasses."
+      },
+      "correctOrder": [
+        {
+          "en": "Make the class abstract and declare an abstract method for each behaviour that depends on the type"
+        },
+        {
+          "en": "Create one subclass per type value that overrides those methods"
+        },
+        {
+          "en": "Create objects of the right subclass instead of passing the type code"
+        },
+        {
+          "en": "Remove the type field and the switch statements"
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "blanks": [
+        {
+          "type": "string",
+          "answer": {
+            "en": "super"
+          },
+          "mistakes": 0,
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "Calling the parent's constructor or method from a subclass uses the keyword"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "run time"
+          },
+          "choices": [
+            {
+              "en": "run time"
+            },
+            {
+              "en": "compile time"
+            }
+          ],
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "Choosing which overridden method runs, based on the real object type, happens at"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "compile time"
+          },
+          "choices": [
+            {
+              "en": "run time"
+            },
+            {
+              "en": "compile time"
+            }
+          ],
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "Choosing between overloaded methods, based on the declared argument types, happens at"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 3,
+      "question": {
+        "en": "Complete the sentences."
+      }
+    },
+    {
+      "type": "group",
+      "content": [
+        {
+          "code": "abstract class Account {\n    double balance = 100;\n    abstract double fee();\n    void month() { balance -= fee(); }\n}\nclass Basic extends Account { double fee() { return 5; } }\nclass Gold extends Account { double fee() { return balance > 50 ? 0 : 10; } }\n\nList<Account> list = List.of(new Basic(), new Gold(), new Basic());\nfor (Account a : list) { a.month(); a.month(); }",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "Answer the questions about this code."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "answer": 280,
+          "points": 1,
+          "question": {
+            "en": "What is the sum of all balances after the loop?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "answer": 100,
+          "points": 1,
+          "question": {
+            "en": "What is the balance of the `Gold` account?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "true_false",
+          "answer": false,
+          "points": 1,
+          "question": {
+            "en": "`list.get(1) instanceof Basic` is `true`."
+          }
+        }
+      ]
+    }
+  ],
+  "description": {
+    "en": "Inheritance, constructors, polymorphism, overloading vs overriding, abstract classes and interfaces, access modifiers and exceptions."
+  },
+  "formatVersion": 1,
+  "defaultLanguage": "en",
+  "shuffleQuestions": true
+}

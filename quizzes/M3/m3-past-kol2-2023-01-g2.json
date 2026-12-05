@@ -1,0 +1,718 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-kol2-2023-01-g2",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 2, 18.01.2023 · Group II"
+  },
+  "description": {
+    "en": "The second colloquium of 18.01.2023 (ВиС) with the official solutions: expectations and variances, the CLT, estimators, a confidence interval and tests, a χ² independence test and regression basics."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**1a** $X \\sim B(10, 0.6)$ and $Y \\sim U(2, 8)$ are independent ($EX = 6$, $DX = 2.4$, $EY = 5$, $DY = 3$). Find $E(3X + Y)$."
+      },
+      "points": 2,
+      "answer": 23.0,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** $E(3X + Y)$.\n\n**Formula:** $E(aX + bY) = aEX + bEY$; for independent $X, Y$: $D(aX + bY) = a^2DX + b^2DY$.\n\n**Answer:** $3EX + EY = 18 + 5$ $= 23$.\n\n**Watch out:** coefficients are squared in the variance, and a minus sign becomes a plus."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**1b** $X \\sim B(10, 0.6)$ and $Y \\sim U(2, 8)$ are independent ($EX = 6$, $DX = 2.4$, $EY = 5$, $DY = 3$). Find $D(X - 4Y)$."
+      },
+      "points": 2,
+      "answer": 50.4,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** $D(X - 4Y)$.\n\n**Formula:** $E(aX + bY) = aEX + bEY$; for independent $X, Y$: $D(aX + bY) = a^2DX + b^2DY$.\n\n**Answer:** $DX + 16DY = 2.4 + 48$ $= 50.4$.\n\n**Watch out:** coefficients are squared in the variance, and a minus sign becomes a plus."
+      },
+      "traps": [
+        {
+          "answer": -45.6,
+          "note": {
+            "en": "Variances add: $D(X - 4Y) = DX + 16DY$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**1c** $X \\sim B(10, 0.6)$ and $Y \\sim U(2, 8)$ are independent ($EX = 6$, $DX = 2.4$, $EY = 5$, $DY = 3$). Find $D(X + 5)$."
+      },
+      "points": 3,
+      "answer": 2.4,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** $D(X + 5)$.\n\n**Formula:** $E(aX + bY) = aEX + bEY$; for independent $X, Y$: $D(aX + bY) = a^2DX + b^2DY$.\n\n**Answer:** a constant shift doesn't change the variance $= 2.4$.\n\n**Watch out:** coefficients are squared in the variance, and a minus sign becomes a plus."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**2a** (3) $X_1, \\dots, X_{64}$ are independent Poisson $P(4)$. Find $E\\bar X$."
+      },
+      "points": 3,
+      "answer": 4.0,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** $E\\bar X$.\n\n**Formula:** $E\\bar X = EX_i = \\lambda$.\n\n**Answer:** $4$."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**2b** (3) With the same variables, find $D\\bar X$."
+      },
+      "points": 3,
+      "answer": 0.0625,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0005
+      },
+      "explanation": {
+        "en": "**What's asked:** $D\\bar X$.\n\n**Formula:** $D\\bar X = \\frac{DX_i}{n} = \\frac{\\lambda}{n}$.\n\n**Numbers:** $\\frac{4}{64}$.\n\n**Answer:** $0.0625$.\n\n**Watch out:** divide by $n$, not $n^2$."
+      },
+      "traps": [
+        {
+          "answer": 4.0,
+          "note": {
+            "en": "That's $DX_i$; the mean's variance is $n$ times smaller."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**3** (2) The central limit theorem for the mean of $n$ i.i.d. variables with mean $\\mu$ and variance $\\sigma^2$ says that for large $n$ …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the statement of the CLT.\n\n**Answer:** mean $\\approx N(\\mu, \\sigma^2/n)$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\bar X \\approx N(\\mu, \\frac{\\sigma^2}{n})$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The CLT."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\bar X \\approx N(\\mu, \\sigma^2)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The variance changes with $n$."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\bar X \\approx N(n\\mu, n\\sigma^2)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Mixed up the sum and the mean."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\bar X \\to \\mu$ only, with no distribution"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the law of large numbers."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (12) The excess minutes used by mobile customers who exceed their plan are exponential with mean 20 minutes. A random sample of 80 such customers is taken. Find the probability that their average excess time is shorter than 22 minutes."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.8145,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.1855,
+              "note": {
+                "en": "Wrong tail: \"shorter than\" is $\\Phi(z)$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X_i \\sim E(\\frac{1}{20})$: $EX_i = 20$, $DX_i = 20^2 = 400$. CLT: $\\bar X \\approx N(20, \\frac{400}{80})$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "z=\\frac{22-20}{\\sqrt{400/80}}\\approx0.89,\\qquad P=\\Phi(0.89)\\approx0.8145"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$EX_i$ and $DX_i$ of the exponential"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "CLT for the mean"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Standardising and the tail"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a CLT probability for the mean of 80 exponential times.\n\n**Formula:** exponential with mean $\\mu$: $DX = \\mu^2$.\n\n**Answer:** $0.8145$.\n\n**Watch out:** the variance of an exponential is the mean squared."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**5** (3+2+3) A sample of size 10 has mean 31, median 30 and range 50. The largest value is increased by 10. Give the new **mean**."
+      },
+      "points": 3,
+      "answer": 32,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**What's asked:** the new mean.\n\n**Steps:** the sum grows by 10, the mean by 1.\n\n**Answer:** 32. (The median stays 30, the range becomes 60.)"
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**5** (continued) The new **range** is …"
+      },
+      "points": 3,
+      "answer": 60,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**What's asked:** the new range.\n\n**Answer:** $50 + 10 = 60$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**6** (2) If $L(\\hat\\theta_1, \\dots, \\hat\\theta_m \\mid x) \\ge L(\\theta_1, \\dots, \\theta_m \\mid x)$ for every $(\\theta_1, \\dots, \\theta_m)$, then $\\hat\\theta_1, \\dots, \\hat\\theta_m$ are called …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the name of estimators that maximise the likelihood.\n\n**Answer:** maximum likelihood (ML) estimators."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "maximum likelihood estimators"
+          },
+          "correct": true,
+          "why": {
+            "en": "They maximise the likelihood."
+          }
+        },
+        {
+          "text": {
+            "en": "method-of-moments estimators"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those match moments."
+          }
+        },
+        {
+          "text": {
+            "en": "unbiased estimators"
+          },
+          "correct": false,
+          "why": {
+            "en": "Unbiasedness is $E\\hat\\theta = \\theta$."
+          }
+        },
+        {
+          "text": {
+            "en": "consistent estimators"
+          },
+          "correct": false,
+          "why": {
+            "en": "Consistency is convergence as $n \\to \\infty$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**7** $X_1, \\dots, X_n$ is a sample from $\\Gamma(\\alpha, 4)$ ($EX = 4\\alpha$, $DX = 16\\alpha$).\n\n**(a)** (5) Find the method-of-moments estimator of $\\alpha$. **(b)** (5) Is the sequence consistent?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) for $\\bar x = 10$: $\\hat\\alpha =$"
+          },
+          "answer": 2.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 40.0,
+              "note": {
+                "en": "$EX = 4\\alpha$, so $\\hat\\alpha = \\bar X / 4$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $4\\alpha = \\bar X$ ⇒ $\\hat\\alpha = \\frac{\\bar X}{4}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $E\\hat\\alpha = \\alpha$, $D\\hat\\alpha = \\frac{16\\alpha}{16n} = \\frac{\\alpha}{n} \\to 0$: consistent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Moment equation"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) Expectation and variance → 0"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a method-of-moments estimator and its consistency.\n\n**Answer:** $\\hat\\alpha = \\bar X / 4$; consistent."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**8** (2) The **power** of a test is the probability …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the definition of power.\n\n**Answer:** $1 - \\beta = P\\{\\text{reject } H_0 \\mid H_a\\}$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "of rejecting $H_0$ when $H_0$ is false"
+          },
+          "correct": true,
+          "why": {
+            "en": "$1 - \\beta$."
+          }
+        },
+        {
+          "text": {
+            "en": "of rejecting $H_0$ when it is true"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $\\alpha$."
+          }
+        },
+        {
+          "text": {
+            "en": "of not rejecting a false $H_0$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $\\beta$."
+          }
+        },
+        {
+          "text": {
+            "en": "that $H_a$ is true"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not a classical probability."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9** A sample of 50 has mean 187; the height of basketball players (cm) is normal with known $\\sigma = 5$.\n\n**(a)** (8) Find a 90% confidence interval for the mean. **(b)** (10) At level 0.01, test that the mean is less than 190."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) lower bound"
+          },
+          "answer": 185.8369,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) upper bound"
+          },
+          "answer": 188.1631,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $z_0 =$"
+          },
+          "answer": -4.2426,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $\\bar x \\pm z_{0.05}\\frac{\\sigma}{\\sqrt n} = 187 \\pm 1.645\\cdot\\frac{5}{\\sqrt{50}} = (185.84,\\ 188.16)$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $H_0: \\mu = 190$, $H_a: \\mu < 190$; $z_0 = \\frac{187 - 190}{5/\\sqrt{50}} = -4.24$; critical domain $(-\\infty, -2.33)$: $z_0$ is in it, $H_0$ is rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The interval"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b) Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) $z_0$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Critical domain and decision"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a $z$-interval and a one-sided $z$-test (known $\\sigma$).\n\n**Answer:** $(185.84, 188.16)$; $z_0 = -4.24$, reject $H_0$.\n\n**Watch out:** the interval uses $z_{\\alpha/2}$, the one-sided test $z_\\alpha$ (2.33 at level 0.01)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**10** (12) Flights of three airlines (American, Southwest, United): delayed 11, 13, 8; on time 68, 78, 72. At level 0.05, test whether punctuality depends on the airline."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 0.8313,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "degrees of freedom"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$: independent. Shortcut:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2=n\\Big(\\sum_{i,j}\\frac{n_{ij}^2}{n_{i\\cdot}n_{\\cdot j}}-1\\Big)\\approx0.831"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$(2 - 1)(3 - 1) = 2$ degrees of freedom, $\\chi^2_{0.05,2} = 5.99$: $H_0$ is not rejected (independent)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The statistic"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Degrees of freedom and critical value"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Decision"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² test of independence in a 2 × 3 table.\n\n**Answer:** $\\chi^2_0 \\approx 0.83$; independent.\n\n**Watch out:** the official solution writes 0.83 but then copies 22.4681 from the other group in the decision; the decision (not rejected) is right."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**11** (3) The correlation coefficient is $-0.95$. Between the variables there is …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** what $r$ says.\n\n**Answer:** strong linear relation.\n\n**Watch out:** $r$ near 0 doesn't exclude a non-linear relation."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a strong linear relation"
+          },
+          "correct": true,
+          "why": {
+            "en": "$|r| = 0.95$ is close to 1; the sign only gives the direction."
+          }
+        },
+        {
+          "text": {
+            "en": "a weak linear relation"
+          },
+          "correct": false,
+          "why": {
+            "en": "Look at $|r|$."
+          }
+        },
+        {
+          "text": {
+            "en": "a quadratic relation"
+          },
+          "correct": false,
+          "why": {
+            "en": "$r$ only measures linear relations."
+          }
+        },
+        {
+          "text": {
+            "en": "nothing can be said"
+          },
+          "correct": false,
+          "why": {
+            "en": "$r$ measures the strength of the linear relation."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**11** (3) By least squares, the regression line makes the total squared deviation between observed and fitted values …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** what least squares does.\n\n**Answer:** minimises the sum of squared residuals."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "minimal"
+          },
+          "correct": true,
+          "why": {
+            "en": "Least squares minimises $\\sum(y_i - \\hat y_i)^2$."
+          }
+        },
+        {
+          "text": {
+            "en": "maximal"
+          },
+          "correct": false,
+          "why": {
+            "en": "The opposite."
+          }
+        },
+        {
+          "text": {
+            "en": "tend to 0"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only for perfect fits."
+          }
+        },
+        {
+          "text": {
+            "en": "approach $\\infty$"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**11b** (2) The correlation coefficient $r$ always satisfies …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the range of $r$.\n\n**Answer:** $[-1, 1]$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$-1 \\le r \\le 1$ (so $0 \\le |r| \\le 1$)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Cauchy–Schwarz."
+          }
+        },
+        {
+          "text": {
+            "en": "$0 \\le r \\le 1$"
+          },
+          "correct": false,
+          "why": {
+            "en": "$r$ can be negative."
+          }
+        },
+        {
+          "text": {
+            "en": "$r \\ge 0$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Negative relations give $r < 0$."
+          }
+        },
+        {
+          "text": {
+            "en": "no bound"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's bounded by 1 in absolute value."
+          }
+        }
+      ]
+    }
+  ]
+}

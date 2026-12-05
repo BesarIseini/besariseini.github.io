@@ -1,0 +1,755 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2023-02-g1",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 10.02.2023 · Group 1"
+  },
+  "description": {
+    "en": "The exam of 10.02.2023 (ВиС) with the official solutions: definitions, total probability, a random vector from a draw, densities and expectations, a $z$-test, an MLE with a χ² fit and regression."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1a** (3) For which events $H_1, \\dots, H_n$ is Bayes' formula $P(H_j \\mid A) = \\frac{P(H_j)P(A \\mid H_j)}{P(A)}$ (with total probability in the denominator) valid for every event $A$?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the conditions on the hypotheses.\n\n**Answer:** a partition: $H_iH_j = \\emptyset$ for $i \\ne j$ and $\\sum H_j = \\Omega$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "they are pairwise disjoint and their sum is $\\Omega$ (a complete system)"
+          },
+          "correct": true,
+          "why": {
+            "en": "A partition of $\\Omega$."
+          }
+        },
+        {
+          "text": {
+            "en": "they are independent"
+          },
+          "correct": false,
+          "why": {
+            "en": "Independence isn't needed; disjointness and exhaustiveness are."
+          }
+        },
+        {
+          "text": {
+            "en": "they have equal probabilities"
+          },
+          "correct": false,
+          "why": {
+            "en": "Any probabilities work."
+          }
+        },
+        {
+          "text": {
+            "en": "they are pairwise disjoint"
+          },
+          "correct": false,
+          "why": {
+            "en": "They must also cover $\\Omega$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**1b** (10) A computer system has 2 parts, each under a cyber attack with probability 0.2, independently. With no part attacked the system doesn't work with probability 0.1, with exactly one attacked 0.4, with both attacked 0.7. Find the probability that the system doesn't work."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P(A) =$"
+          },
+          "answer": 0.22,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_i$: $i$ parts attacked, $P(H_0) = 0.64$, $P(H_1) = 0.32$, $P(H_2) = 0.04$ (binomial)."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)=0.64\\cdot0.1+0.32\\cdot0.4+0.04\\cdot0.7=0.22"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses with binomial probabilities"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Total probability"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a total probability with the number of attacked parts as hypotheses.\n\n**Answer:** $0.22$.\n\n**Watch out:** \"exactly one attacked\" has probability $2q(1 - q)$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**2a** (2) The **intersection** (product) of events $A$ and $B$ occurs if and only if …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the definition of the intersection.\n\n**Answer:** both occur."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$A$ and $B$ occur at the same time"
+          },
+          "correct": true,
+          "why": {
+            "en": "$AB = A \\cap B$."
+          }
+        },
+        {
+          "text": {
+            "en": "at least one occurs"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the union."
+          }
+        },
+        {
+          "text": {
+            "en": "exactly one occurs"
+          },
+          "correct": false,
+          "why": {
+            "en": "Symmetric difference."
+          }
+        },
+        {
+          "text": {
+            "en": "neither occurs"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $\\bar A\\bar B$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**2b** (3) If $A$ and $B$ are **disjoint**, then $P(A \\cup B) =$ …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the addition rule for disjoint events.\n\n**Answer:** $P(A) + P(B)$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$P(A) + P(B)$"
+          },
+          "correct": true,
+          "why": {
+            "en": "$P(AB) = P(\\emptyset) = 0$."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(A) + P(B) - P(A)P(B)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's for independent events."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(A)P(B)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $P(AB)$ for independent events."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\max(P(A), P(B))$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only if one contains the other."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** A box has 5 red, 3 blue and 2 green balls; 5 are drawn at once. $X$ = number of blue, $Y$ = number of green balls.\n\n**(a)** (14) Find the law of $(X, Y)$. **(b)** (5) Express $Z$, the number of red balls, through $X$ and $Y$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 1, Y = 1\\} =$"
+          },
+          "answer": 0.2381,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 2, Y = 2\\} =$"
+          },
+          "answer": 0.0595,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) for $X = 1$, $Y = 2$: $Z =$"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X = x, Y = y\\} = \\frac{\\binom3x\\binom2y\\binom{5}{5-x-y}}{\\binom{10}{5}}$, $\\binom{10}{5} = 252$:"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>0</th><td>1/252</td><td>5/84</td><td>5/42</td><td>5/126</td></tr><tr><th>1</th><td>5/126</td><td>5/21</td><td>5/21</td><td>5/126</td></tr><tr><th>2</th><td>5/126</td><td>5/42</td><td>5/84</td><td>1/252</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $Z = 5 - X - Y$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The counting formula"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(a) The table"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of the numbers of blue and green balls in a draw without replacement.\n\n**Formula:** multivariate hypergeometric.\n\n**Answer:** see the table; $Z = 5 - X - Y$.\n\n**Watch out:** cells with more than 5 red needed, or negative red, are 0."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**4a** (3) For an absolutely continuous variable, the density and the distribution function are related by …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the link between $p$ and $F$.\n\n**Answer:** $p = F'$, $F(x) = \\int_{-\\infty}^x p$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$p(x) = F'(x)$ and $F(x) = \\int_{-\\infty}^{x} p(t)\\,dt$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Both directions."
+          }
+        },
+        {
+          "text": {
+            "en": "$F(x) = p'(x)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Upside down."
+          }
+        },
+        {
+          "text": {
+            "en": "$F(x) = \\int_x^{\\infty} p(t)\\,dt$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $P\\{X > x\\}$."
+          }
+        },
+        {
+          "text": {
+            "en": "$p(x) = P\\{X = x\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's 0 for a continuous variable."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4b** (5) $p(x) = \\frac{3x^2}{16}$ for $0 \\le x < k$, $\\frac{3(2k - x)^2}{16}$ for $k \\le x \\le 2k$, 0 otherwise. Find $k$. **4d** (3) Find $EX$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$k =$"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$EX =$"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "1=\\int_0^k\\frac{3x^2}{16}dx+\\int_k^{2k}\\frac{3(2k-x)^2}{16}dx=\\frac{k^3}{16}+\\frac{k^3}{16}=\\frac{k^3}{8}\\ \\Rightarrow\\ k=2"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "With $k = 2$ the density is symmetric about 2 on $[0, 4]$, so $EX = 2$ (direct integration gives the same)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Normalisation"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "$EX$"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the constant of a density and its mean.\n\n**Answer:** $k = 2$, $EX = 2$.\n\n**Watch out:** symmetry about $x = k$ gives the mean at once."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**4c** (2) The expectation of an absolutely continuous $X$ with density $p$ is …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the definition of $EX$ for a continuous variable.\n\n**Answer:** $\\int x\\,p(x)\\,dx$ (absolutely convergent)."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\int_{-\\infty}^{\\infty} x\\,p(x)\\,dx$, if it converges absolutely"
+          },
+          "correct": true,
+          "why": {
+            "en": "The definition."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\int p(x)\\,dx$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's 1."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\sum x_iP\\{X = x_i\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the discrete case."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\int x^2p(x)\\,dx$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $EX^2$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (5+10) (a) $X$ is normal with unknown mean and variance 9, and $P\\{X < 80\\} = 0.3$. Find $\\mu = EX$.\n\n(b) 36 independent observations from a normal distribution with variance 9 have mean 83. At level 0.05, test whether the mean equals the $\\mu$ from (a)."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\mu =$"
+          },
+          "answer": 81.5732,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.03
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $z_0 =$"
+          },
+          "answer": 2.88,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $\\Phi\\big(\\frac{80 - \\mu}{3}\\big) = 0.3$, so $\\frac{80 - \\mu}{3} = -0.52$ and $\\mu \\approx 81.56$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "z_0=\\frac{83-81.56}{3}\\sqrt{36}\\approx2.88"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Two-sided, $z_{0.025} = 1.96$: $H_0$ is rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Statistic"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Critical domain and decision"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a mean from a normal probability, then a two-sided $z$-test.\n\n**Answer:** $\\mu \\approx 81.56$; $z_0 \\approx 2.88$: rejected.\n\n**Watch out:** $\\Phi^{-1}(0.3)$ is negative, so the mean lies above 80."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**5c** (3) With the decision in (b) you can make an error of …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** which error is possible after rejecting $H_0$.\n\n**Answer:** type I."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "type I"
+          },
+          "correct": true,
+          "why": {
+            "en": "$H_0$ was rejected; a rejection can only be wrong if $H_0$ is true."
+          }
+        },
+        {
+          "text": {
+            "en": "type II"
+          },
+          "correct": false,
+          "why": {
+            "en": "Type II is not rejecting a false $H_0$; we rejected."
+          }
+        },
+        {
+          "text": {
+            "en": "neither"
+          },
+          "correct": false,
+          "why": {
+            "en": "Any decision can be wrong."
+          }
+        },
+        {
+          "text": {
+            "en": "both"
+          },
+          "correct": false,
+          "why": {
+            "en": "A rejection can only be a type I error."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**6a** (3) The likelihood function of a sample $x_1, \\dots, x_n$ from a discrete distribution is $L(\\theta \\mid x) =$ …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the definition of the likelihood.\n\n**Answer:** $\\prod P_\\theta\\{X = x_i\\}$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\prod_{i=1}^n P_\\theta\\{X = x_i\\}$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The joint probability of the sample."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\sum_{i=1}^n P_\\theta\\{X = x_i\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Product, not sum (independence)."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\max_i P_\\theta\\{X = x_i\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        },
+        {
+          "text": {
+            "en": "$P_\\theta\\{X = \\bar x\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6b** (7+8) Observations from $X$ with values 0, 1, 2 and probabilities $\\frac{4a}{9}$, $\\frac{5a}{9}$, $1 - a$: frequencies 23, 27, 10.\n\n**(i)** Derive the maximum likelihood estimator of $a$ and estimate it. **(ii)** At level 5%, test whether the data come from this distribution."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(i) $\\hat a =$"
+          },
+          "answer": 0.8333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(ii) $\\chi^2_0 =$"
+          },
+          "answer": 0.049,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\ln L = 23\\ln\\frac{4a}{9} + 27\\ln\\frac{5a}{9} + 10\\ln(1 - a)$; $\\frac{50}{a} - \\frac{10}{1 - a} = 0$, so $\\hat a = \\frac{50}{60} = 5/6$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Probabilities $10/27, 25/54, 1/6$; expected counts $22.22, 27.78, 10.00$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0\\approx0.049,\\quad 3-1-1=1,\\ \\chi^2_{0.05,1}=3.84"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is not rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(i) Likelihood and log"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(i) Derivative and estimate"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(ii) Probabilities and statistic"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(ii) Critical domain and decision"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** an MLE from grouped data and a χ² fit.\n\n**Answer:** $\\hat a = 5/6 \\approx 0.8333$; $\\chi^2_0 \\approx 0.05$: fits.\n\n**Watch out:** the constants $\\frac{4}{9}$, $\\frac{5}{9}$ drop out of the derivative."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**7** (4) On one sample, the regression lines $Y = 3X + 4$ and $Z = 15X - 2$ were estimated. What can be concluded about $r_{xy}$ and $r_{xz}$?"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** whether slopes determine correlations.\n\n**Formula:** $\\beta_1 = r\\frac{s_y}{s_x}$.\n\n**Answer:** no: without $s_y$ and $s_z$ nothing follows."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "not enough information to compare them"
+          },
+          "correct": true,
+          "why": {
+            "en": "A slope is $r\\frac{s_y}{s_x}$: it depends on the standard deviations too."
+          }
+        },
+        {
+          "text": {
+            "en": "$r_{xy} > r_{xz}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "A smaller slope doesn't mean a stronger correlation."
+          }
+        },
+        {
+          "text": {
+            "en": "$r_{xy} < r_{xz}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "A larger slope doesn't mean a stronger correlation."
+          }
+        }
+      ]
+    }
+  ]
+}

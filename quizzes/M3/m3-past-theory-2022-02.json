@@ -1,0 +1,760 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-theory-2022-02",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam theory test (Moodle), 09.02.2022"
+  },
+  "description": {
+    "en": "The theory part of the ВиС exam of 9 February 2022, from screenshots: partitions and total probability, a faulty proof, independence tables, Chebyshev, error types, confidence intervals. Keys re-derived where the screenshot shows a wrong student answer."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 2700,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1a** (3) The events $A_1, \\dots, A_n$ form the set of elementary events ______ $A_i \\cap A_j = \\emptyset$ ($i \\ne j$) and $\\sum_{i=1}^n A_i = \\Omega$."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the logical link between elementary events and partitions.\n\n**Answer:** only if."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "only if"
+          },
+          "correct": true,
+          "why": {
+            "en": "Elementary events are disjoint and cover $\\Omega$; but any partition (say $\\{A, \\bar A\\}$) does too without being the elementary events."
+          }
+        },
+        {
+          "text": {
+            "en": "if and only if"
+          },
+          "correct": false,
+          "why": {
+            "en": "The converse fails: a partition needn't consist of elementary events."
+          }
+        },
+        {
+          "text": {
+            "en": "if"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the wrong direction."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1b** (2) If the hypotheses $H_i$ form the set of elementary events and $P(H_i)$, $P(A \\mid H_i)$ are known, the total probability formula …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** whether total probability applies.\n\n**Answer:** always."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "can always be used to compute $P(A)$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Elementary events form a complete system of disjoint events."
+          }
+        },
+        {
+          "text": {
+            "en": "can never be used"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's exactly the situation of the theorem."
+          }
+        },
+        {
+          "text": {
+            "en": "can sometimes be used"
+          },
+          "correct": false,
+          "why": {
+            "en": "Always."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1c** (3) If $\\{H_i\\}$ are at least two **independent** (non-trivial) events whose union is $\\Omega$, and $P(H_i)$, $P(A \\mid H_i)$ are known, the total probability formula …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** whether independent events can serve as hypotheses.\n\n**Answer:** never: the hypotheses must be pairwise disjoint."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "can never be used"
+          },
+          "correct": true,
+          "why": {
+            "en": "Independent events with positive probabilities overlap, so they aren't a partition."
+          }
+        },
+        {
+          "text": {
+            "en": "can always be used"
+          },
+          "correct": false,
+          "why": {
+            "en": "The hypotheses must be disjoint."
+          }
+        },
+        {
+          "text": {
+            "en": "can sometimes be used"
+          },
+          "correct": false,
+          "why": {
+            "en": "Non-trivial independent events are never disjoint."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (8) For events $A$ and $B$: $P(A) = 0.5$, $P(A \\cup B) = 0.8$, $P(AB) = 0.3$. Find (2 decimals):"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P(B) =$"
+          },
+          "answer": 0.6,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P(A\\bar B) =$"
+          },
+          "answer": 0.2,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P(\\bar B \\mid A) =$"
+          },
+          "answer": 0.4,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.5,
+              "note": {
+                "en": "Divide $P(A\\bar B) = 0.2$ by $P(A) = 0.5$."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "$P(A \\mid B) =$"
+          },
+          "answer": 0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P(B) = P(A \\cup B) - P(A) + P(AB) = 0.8 - 0.5 + 0.3 = 0.6$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$P(A\\bar B) = P(A) - P(AB) = 0.2$; $P(\\bar B \\mid A) = \\frac{0.2}{0.5} = 0.4$; $P(A \\mid B) = \\frac{0.3}{0.6} = 0.5$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$P(B)$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$P(A\\bar B)$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$P(\\bar B \\mid A)$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$P(A \\mid B)$"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** four probabilities from $P(A)$, $P(A \\cup B)$, $P(AB)$.\n\n**Formula:** addition formula; $P(A\\bar B) = P(A) - P(AB)$; conditional probability.\n\n**Answer:** 0.6, 0.2, 0.4, 0.5."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "**3** (5) Mark the **incorrect** steps: $P(A) \\overset{1}{\\,=\\,} P(A) \\cdot 1 \\overset{2}{\\,=\\,} P(A)P(\\Omega) \\overset{3}{\\,=\\,} P(A)P(\\bar B + B) \\overset{4}{\\,=\\,} P(A)(P(\\bar B) + P(B)) \\overset{5}{\\,=\\,} P(A)P(\\bar B) + P(A)P(B) \\overset{6}{\\,=\\,} P(A\\bar B) + P(AB) \\overset{7}{\\,=\\,} P(A \\mid \\bar B)P(\\bar B) + P(A \\mid B)P(B)$"
+      },
+      "points": 5,
+      "explanation": {
+        "en": "**What's asked:** which step of the chain is invalid in general.\n\n**Answer:** step 6 only.\n\n**Watch out:** the end result $P(A) = P(A \\mid \\bar B)P(\\bar B) + P(A \\mid B)P(B)$ is true (total probability), but this derivation of it isn't."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "6"
+          },
+          "correct": true,
+          "why": {
+            "en": "$P(A)P(\\bar B) = P(A\\bar B)$ needs independence of $A$ and $B$."
+          }
+        },
+        {
+          "text": {
+            "en": "4"
+          },
+          "correct": false,
+          "why": {
+            "en": "$\\bar B$ and $B$ are disjoint: additivity."
+          }
+        },
+        {
+          "text": {
+            "en": "5"
+          },
+          "correct": false,
+          "why": {
+            "en": "Plain algebra."
+          }
+        },
+        {
+          "text": {
+            "en": "7"
+          },
+          "correct": false,
+          "why": {
+            "en": "Multiplication rule, always true (for $0 < P(B) < 1$)."
+          }
+        },
+        {
+          "text": {
+            "en": "1"
+          },
+          "correct": false,
+          "why": {
+            "en": "Arithmetic."
+          }
+        },
+        {
+          "text": {
+            "en": "all steps are correct"
+          },
+          "correct": false,
+          "why": {
+            "en": "Step 6 isn't."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**4** (6) Which proof shows that a density $p(x)$ of an absolutely continuous random variable satisfies $p(x) \\ge 0$?"
+      },
+      "points": 6,
+      "negativePoints": 1.2,
+      "explanation": {
+        "en": "**What's asked:** the correct argument for $p \\ge 0$.\n\n**Answer:** $p = F'$ and $F$ non-decreasing."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$p(x) = F'(x)$; since $F$ is non-decreasing, $F'(x) \\ge 0$, so $p(x) \\ge 0$."
+          },
+          "correct": true,
+          "why": {
+            "en": "The derivative of a non-decreasing function is non-negative."
+          }
+        },
+        {
+          "text": {
+            "en": "$p(x) = \\lim \\frac{F(x + \\Delta x) - F(x)}{\\Delta x} = F'(x)$; since $F$ is non-decreasing, i.e. $F(x) \\ge 0$, also $F'(x) \\ge 0$."
+          },
+          "correct": false,
+          "why": {
+            "en": "\"Non-decreasing\" is not \"$F \\ge 0$\", and $F \\ge 0$ doesn't make $F' \\ge 0$."
+          }
+        },
+        {
+          "text": {
+            "en": "$p(x) = F'(x)$; since $F$ is non-decreasing, its derivative is non-decreasing too."
+          },
+          "correct": false,
+          "why": {
+            "en": "The derivative of a non-decreasing function needn't be non-decreasing."
+          }
+        },
+        {
+          "text": {
+            "en": "$F(x) = \\int_{-\\infty}^x p(t)dt$, so $p$ is integrable, hence positive."
+          },
+          "correct": false,
+          "why": {
+            "en": "Integrable functions can be negative."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (10) $X$ and $Y$ are **independent**. Complete the table of their joint law and find $E(XY)$:"
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th><th>P(Y)</th></tr><tr><th>1</th><td>?</td><td>?</td><td>0.08</td><td>?</td></tr><tr><th>2</th><td>?</td><td>0.18</td><td>?</td><td>?</td></tr><tr><th>P(X)</th><td>?</td><td>?</td><td>0.2</td><td></td></tr></table>"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 0, Y = 1\\} =$"
+          },
+          "answer": 0.2,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 1, Y = 1\\} =$"
+          },
+          "answer": 0.12,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 0, Y = 2\\} =$"
+          },
+          "answer": 0.3,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 2, Y = 2\\} =$"
+          },
+          "answer": 0.12,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$E(XY) =$"
+          },
+          "answer": 1.12,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$0.08 = P\\{X = 2\\}P\\{Y = 1\\} = 0.2\\,P\\{Y = 1\\}$ ⇒ $P\\{Y = 1\\} = 0.4$, $P\\{Y = 2\\} = 0.6$; $0.18 = P\\{X = 1\\} \\cdot 0.6$ ⇒ $P\\{X = 1\\} = 0.3$, $P\\{X = 0\\} = 0.5$."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th><th>P(Y)</th></tr><tr><th>1</th><td>0.2</td><td>0.12</td><td>0.08</td><td>0.4</td></tr><tr><th>2</th><td>0.3</td><td>0.18</td><td>0.12</td><td>0.6</td></tr><tr><th>P(X)</th><td>0.5</td><td>0.3</td><td>0.2</td><td>1</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Independence: $E(XY) = EX \\cdot EY = 0.7 \\cdot 1.6 = 1.12$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Marginals from the given cells"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "The missing cells"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "$E(XY)$"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a joint table of independent variables from a few entries.\n\n**Idea:** for independent variables every cell is the product of the marginals.\n\n**Answer:** cells 0.2, 0.12, 0.3, 0.12; $E(XY) = 1.12$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6** (6) State the theorem for the density of $Y = f(X)$ (for absolutely continuous $X$) in terms of the density of $X$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "If $X$ has density $p_X$ on $(a, b)$ and $f$ is strictly monotonic with a continuous derivative there, then $Y = f(X)$ has density"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "p_Y(y)=p_X\\big(f^{-1}(y)\\big)\\,\\big|(f^{-1})'(y)\\big|"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "for $y$ in $f((a, b))$, and 0 elsewhere."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Conditions (strictly monotonic, differentiable)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The formula with the absolute value"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the change-of-variable theorem for densities.\n\n**Watch out:** the absolute value is what makes it work for decreasing $f$ too."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**7** (8) $X$ is a random variable and $c$ a constant. What is $D(cX)$? Prove it."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$D(cX) = c^2 DX$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$D(cX) = E(cX - E(cX))^2 = E(c(X - EX))^2 = c^2E(X - EX)^2 = c^2DX$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The result"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "The proof"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the scaling rule for variance.\n\n**Answer:** $D(cX) = c^2DX$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**8** (5) $X$ has mean 3 and finite variance $DX$. Then $P\\{0 < X < 6\\}$ can be bounded by a formula of the form (a) $\\ge 1 - \\frac{DX}{a}$, (b) $\\le 1 - \\frac{DX}{a}$, (c) $\\ge \\frac{DX}{a}$, (d) $\\le \\frac{DX}{a}$. Which form, and what is $a$?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$a =$"
+          },
+          "answer": 9.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 3.0,
+              "note": {
+                "en": "$a = \\varepsilon^2$ with $\\varepsilon = 3$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\{0 < X < 6\\} = \\{|X - 3| < 3\\}$; Chebyshev: $P\\{|X - EX| < \\varepsilon\\} \\ge 1 - \\frac{DX}{\\varepsilon^2}$, so form (a) with $a = 9$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Form (a)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$a = 9$"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Chebyshev's inequality in the \"inside\" form.\n\n**Answer:** (a), $a = 9$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9** (10) A pack of 6 ping-pong balls should contain 3 white and 3 yellow ones, but mistakes happen. The factory's quick test looks at exactly two random balls of a pack: if their colours differ, the pack is declared good. $H_0$: the pack is good (3 + 3).\n\n**(a)** Find the probability of a type I error. **(b)** A pack shows one white and one yellow ball and is declared good — which errors are possible? **(c)** A pack shows two white balls and is opened: it has 3 white and 3 yellow balls. Which error was made?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\alpha =$"
+          },
+          "answer": 0.4,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.6,
+              "note": {
+                "en": "That's the probability of *different* colours (accepting $H_0$)."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$: white = yellow; $H_a$: white ≠ yellow."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\alpha=P(\\text{same colour}\\mid H_0)=\\frac{\\binom32+\\binom32}{\\binom62}=\\frac{6}{15}=0.4"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $H_0$ is accepted, so only a **type II** error is possible (not type I)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $H_0$ was rejected though true: a **type I** error, not type II."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) $\\alpha = 0.4$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Type II possible only"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(c) Type I made"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** error probabilities of a simple acceptance test.\n\n**Answer:** $\\alpha = 0.4$; (b) type II only; (c) type I.\n\n**Watch out:** type I = rejecting a true $H_0$; type II = keeping a false one."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**10** (5) From a sample of size 100 of a normal feature, the mean is 8.9 and the 95% confidence interval for the mean is $(2.2, b)$. What is the sample standard deviation $S$?"
+      },
+      "points": 5,
+      "answer": 34.18,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.45
+      },
+      "explanation": {
+        "en": "**What's asked:** $S$ from the half-width of a large-sample interval.\n\n**Formula:** half-width $= z_{0.025}\\frac{S}{\\sqrt n}$.\n\n**Numbers:** $8.9 - 2.2 = 6.7 = 1.96\\frac{S}{10}$.\n\n**Answer:** $S = 34.18$.\n\n**Watch out:** with $t_{99} = 1.984$ you'd get 33.77; the Moodle key used $z = 1.96$."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**11** (3) From a sample of size 100 of a normal feature, the mean is 5.9 and the 95% confidence interval is $(3.7, b)$. Find $b$."
+      },
+      "points": 3,
+      "answer": 8.1,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** the upper end of a symmetric interval.\n\n**Answer:** $b = 5.9 + (5.9 - 3.7) = 8.1$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**12** (6) Four scatter plots: (a) a round shapeless cloud; (b) a wide cloud rising slightly to the right; (c) an elongated cloud falling to the right; (d) a narrow band of points rising almost on a line. For which plot is the correlation coefficient $r$ closest to 0, the smallest, the largest? (The Moodle question showed the pictures; here they're described.)"
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Closest to 0: (a) (no linear trend). Smallest: (c) (negative). Largest: (d) (close to +1)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Closest to 0"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Smallest"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Largest"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** reading $r$ from the shape of a scatter plot.\n\n**Answer:** (a), (c), (d)."
+      }
+    }
+  ]
+}

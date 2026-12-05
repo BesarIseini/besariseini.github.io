@@ -1,0 +1,280 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-2007-06",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam (statistics), 25.06.2007"
+  },
+  "description": {
+    "en": "A written statistics exam of 25.06.2007 (photo): letter frequencies in two kinds of text — descriptive statistics, a binomial estimator, a confidence interval and a two-sample test, with the data in R panels."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 5400,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** The tables give the percentage of the letter A in 20 politics texts and 20 internet texts (see the R panel for the data). Find the mean and the standard deviation of the percentage over **all** 40 texts (and draw a histogram)."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><th>politics 1–10</th><td>10.83</td><td>12.77</td><td>11.88</td><td>14.12</td><td>12.3</td><td>10.87</td><td>12.07</td><td>11.32</td><td>13.14</td><td>14.5</td></tr><tr><th>politics 11–20</th><td>14.8</td><td>12.05</td><td>11.19</td><td>12.59</td><td>11.61</td><td>11.16</td><td>11.91</td><td>12.31</td><td>10.09</td><td>10.33</td></tr><tr><th>internet 1–10</th><td>13.1</td><td>10.51</td><td>11.36</td><td>11.33</td><td>11.93</td><td>12.95</td><td>11.55</td><td>12.81</td><td>13.37</td><td>10.8</td></tr><tr><th>internet 11–20</th><td>13.83</td><td>12.86</td><td>11.27</td><td>9.37</td><td>11.82</td><td>14.35</td><td>13.98</td><td>12.33</td><td>9.99</td><td>11.33</td></tr></table>"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "mean (%)"
+          },
+          "answer": 12.067,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "standard deviation"
+          },
+          "answer": 1.3098,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x = 12.067$%, $s = 1.3098$ (with $n - 1$)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Mean"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Standard deviation"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Histogram"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** descriptive statistics of 40 values.\n\n**Answer:** 12.067 and 1.310."
+      },
+      "r": {
+        "starter": "politics <- c(10.83, 12.77, 11.88, 14.12, 12.3, 10.87, 12.07, 11.32, 13.14, 14.5, 14.8, 12.05, 11.19, 12.59, 11.61, 11.16, 11.91, 12.31, 10.09, 10.33)\ninternet <- c(13.1, 10.51, 11.36, 11.33, 11.93, 12.95, 11.55, 12.81, 13.37, 10.8, 13.83, 12.86, 11.27, 9.37, 11.82, 14.35, 13.98, 12.33, 9.99, 11.33)\nx <- c(politics, internet)\nmean(x); sd(x); hist(x)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** Assume a binomial model for the occurrence of A (each letter is A with probability $p$). Give an estimator of $p$, prove it is unbiased, and estimate $p$ for each group."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "politics $\\hat p$"
+          },
+          "answer": 0.1209,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "internet $\\hat p$"
+          },
+          "answer": 0.1204,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The relative frequency $\\hat p = \\frac{X}{n}$ ($X \\sim B(n, p)$ letters A among $n$): $E\\hat p = \\frac{np}n = p$, unbiased."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Averaging the percentages: politics $\\hat p = 0.1209$, internet $\\hat p = 0.1204$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Estimator"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Unbiasedness"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Estimates"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the binomial proportion estimator.\n\n**Answer:** 0.1209 and 0.1204."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** Find a 95% confidence interval for the percentage, both groups together."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "lower"
+          },
+          "answer": 11.6481,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "upper"
+          },
+          "answer": 12.4859,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\bar x\\pm t_{0.025}(39)\\frac s{\\sqrt{40}}=12.067\\pm2.023\\cdot\\frac{1.310}{\\sqrt{40}}=(11.648,\\ 12.486)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(With $z = 1.96$ the ends move by about 0.01.)"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Formula"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Interval"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a $t$ interval.\n\n**Answer:** (11.65, 12.49)."
+      },
+      "r": {
+        "starter": "politics <- c(10.83, 12.77, 11.88, 14.12, 12.3, 10.87, 12.07, 11.32, 13.14, 14.5, 14.8, 12.05, 11.19, 12.59, 11.61, 11.16, 11.91, 12.31, 10.09, 10.33)\ninternet <- c(13.1, 10.51, 11.36, 11.33, 11.93, 12.95, 11.55, 12.81, 13.37, 10.8, 13.83, 12.86, 11.27, 9.37, 11.82, 14.35, 13.98, 12.33, 9.99, 11.33)\nt.test(c(politics, internet))$conf.int\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** Construct a test for the equality of the means and test at 0.05 that A occurs equally in both kinds of text."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$t_0 =$"
+          },
+          "answer": 0.1192,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Variances 1.681 and 1.839 ($F_0 = 1.094$, equal). Pooled $t_0 = 0.119$, $|t_0| < t_{0.025}(38) = 2.024$: no difference."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Test construction"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Statistic and conclusion"
+          },
+          "points": 7
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a two-sample $t$ test.\n\n**Answer:** $t_0 = 0.119$: equal."
+      },
+      "r": {
+        "starter": "politics <- c(10.83, 12.77, 11.88, 14.12, 12.3, 10.87, 12.07, 11.32, 13.14, 14.5, 14.8, 12.05, 11.19, 12.59, 11.61, 11.16, 11.91, 12.31, 10.09, 10.33)\ninternet <- c(13.1, 10.51, 11.36, 11.33, 11.93, 12.95, 11.55, 12.81, 13.37, 10.8, 13.83, 12.86, 11.27, 9.37, 11.82, 14.35, 13.98, 12.33, 9.99, 11.33)\nvar.test(politics, internet)\nt.test(politics, internet, var.equal = TRUE)\n"
+      }
+    }
+  ]
+}

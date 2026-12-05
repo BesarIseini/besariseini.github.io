@@ -1,0 +1,604 @@
+{
+  "key": "c-6a19e496f5ec",
+  "date": "2026-12-02",
+  "math": false,
+  "timed": false,
+  "title": {
+    "en": "Lambdas: theory"
+  },
+  "topicId": "lambdas-np",
+  "category": "Lecture",
+  "courseId": "NP",
+  "duration": 1500,
+  "markdown": true,
+  "revision": 1,
+  "languages": [
+    "en"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It has exactly one abstract method (default and static methods are allowed)"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "It has the `@FunctionalInterface` annotation"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It has only default methods"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It has exactly one method of any kind"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What makes an interface a functional interface?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "true_false",
+      "answer": false,
+      "points": 1,
+      "question": {
+        "en": "`@FunctionalInterface` is required for a lambda to be used with an interface."
+      }
+    },
+    {
+      "bank": [
+        {
+          "en": "`R apply(T t)`"
+        },
+        {
+          "en": "`R apply(T t, U u)`"
+        },
+        {
+          "en": "`boolean test(T t)`"
+        },
+        {
+          "en": "`void accept(T t)`"
+        },
+        {
+          "en": "`T get()`"
+        },
+        {
+          "en": "`void run()`"
+        },
+        {
+          "en": "`int compare(T a, T b)`"
+        }
+      ],
+      "type": "matching",
+      "slots": [
+        {
+          "answer": {
+            "en": "`R apply(T t)`"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`Function`"
+          }
+        },
+        {
+          "answer": {
+            "en": "`R apply(T t, U u)`"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`BiFunction`"
+          }
+        },
+        {
+          "answer": {
+            "en": "`boolean test(T t)`"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`Predicate`"
+          }
+        },
+        {
+          "answer": {
+            "en": "`void accept(T t)`"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`Consumer`"
+          }
+        },
+        {
+          "answer": {
+            "en": "`T get()`"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`Supplier`"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 5,
+      "question": {
+        "en": "Match each interface from `java.util.function` with its method."
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "int count = 0;\nlist.forEach(x -> count++);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "It does not compile: `count` must be final or effectively final"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "It counts the elements of the list"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It throws an exception at run time"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It compiles, but `count` stays 0"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What happens with this code?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "short_text",
+      "points": 1,
+      "answers": {
+        "en": [
+          "18 14"
+        ]
+      },
+      "content": [
+        {
+          "code": "Function<Integer, Integer> plus2 = x -> x + 2;\nFunction<Integer, Integer> times3 = x -> x * 3;\nSystem.out.println(plus2.andThen(times3).apply(4) + \" \" + plus2.compose(times3).apply(4));",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "mistakes": 0,
+      "question": {
+        "en": "What does this code print? (two numbers separated by a space)"
+      }
+    },
+    {
+      "type": "numeric",
+      "answer": 4,
+      "points": 1,
+      "content": [
+        {
+          "code": "Predicate<String> longWord = s -> s.length() > 4;\nPredicate<String> startsA = s -> s.startsWith(\"a\");\nlong n = List.of(\"apple\", \"ant\", \"banana\", \"avocado\", \"kiwi\").stream()\n        .filter(longWord.or(startsA))\n        .count();\nSystem.out.println(n);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "tolerance": {
+        "type": "strict"
+      }
+    },
+    {
+      "bank": [
+        {
+          "en": "a static method"
+        },
+        {
+          "en": "an instance method of a particular object"
+        },
+        {
+          "en": "an instance method of an arbitrary object of the type"
+        },
+        {
+          "en": "a constructor"
+        },
+        {
+          "en": "a default method"
+        }
+      ],
+      "type": "matching",
+      "slots": [
+        {
+          "answer": {
+            "en": "a static method"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`Integer::parseInt`"
+          }
+        },
+        {
+          "answer": {
+            "en": "an instance method of a particular object"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`System.out::println`"
+          }
+        },
+        {
+          "answer": {
+            "en": "an instance method of an arbitrary object of the type"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`String::toUpperCase`"
+          }
+        },
+        {
+          "answer": {
+            "en": "a constructor"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "`ArrayList::new`"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 4,
+      "question": {
+        "en": "Match each method reference with its kind."
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "Comparator<String> c = new Comparator<String>() {\n    @Override\n    public int compare(String a, String b) {\n        return a.length() - b.length();\n    }\n};",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "`(a, b) -> a.length() - b.length()`"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "`a, b -> a.length() - b.length()`"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "`(a, b) -> { a.length() - b.length() }`"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "`Comparator.comparing(String::length).reversed()`"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "Which lambda can replace this anonymous class?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "Inside a lambda, `this` refers to the enclosing object; inside an anonymous class it refers to the anonymous object."
+      }
+    },
+    {
+      "type": "short_text",
+      "points": 1,
+      "answers": {
+        "en": [
+          "xx10"
+        ]
+      },
+      "content": [
+        {
+          "code": "Supplier<Integer> s = () -> { System.out.print(\"x\"); return 5; };\nSystem.out.println(s.get() + s.get());",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "mistakes": 0,
+      "question": {
+        "en": "What does this code print?"
+      }
+    },
+    {
+      "type": "code_completion",
+      "blanks": [
+        {
+          "type": "string",
+          "answer": "length",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "length",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "select",
+          "answer": "negate",
+          "choices": [
+            "negate",
+            "not",
+            "and",
+            "or"
+          ],
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "println",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        }
+      ],
+      "points": 4,
+      "language": "java",
+      "question": {
+        "en": "Complete the code so that it prints the lengths of the names longer than 3 letters (5 and 5)."
+      },
+      "template": "List<String> names = List.of(\"Ana\", \"Bojan\", \"Cvete\");\nPredicate<String> shortName = s -> s.[[0]]() <= 3;\nFunction<String, Integer> len = String::[[1]];\nnames.stream()\n     .filter(shortName.[[2]]())\n     .map(len)\n     .forEach(System.out::[[3]]);"
+    },
+    {
+      "type": "ordering",
+      "items": [
+        {
+          "en": "f"
+        },
+        {
+          "en": "h"
+        },
+        {
+          "en": "g"
+        }
+      ],
+      "layout": "verticalNumbered",
+      "points": 2,
+      "question": {
+        "en": "In which order are the three functions applied in `f.compose(g).andThen(h).apply(5)`?"
+      },
+      "correctOrder": [
+        {
+          "en": "g"
+        },
+        {
+          "en": "f"
+        },
+        {
+          "en": "h"
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "answer": 9,
+      "points": 1,
+      "question": {
+        "en": "With `g = x -> x + 1`, `f = x -> x * 2` and `h = x -> x - 3`, what is `f.compose(g).andThen(h).apply(5)`?"
+      },
+      "tolerance": {
+        "type": "strict"
+      }
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "`UnaryOperator<T>` is a `Function<T, T>`, and `BinaryOperator<T>` is a `BiFunction<T, T, T>`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "blanks": [
+        {
+          "type": "select",
+          "answer": {
+            "en": "Consumer"
+          },
+          "choices": [
+            {
+              "en": "Consumer"
+            },
+            {
+              "en": "Supplier"
+            },
+            {
+              "en": "Function"
+            },
+            {
+              "en": "Predicate"
+            }
+          ],
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "`list.forEach(...)` takes a"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "Predicate"
+          },
+          "choices": [
+            {
+              "en": "Consumer"
+            },
+            {
+              "en": "Supplier"
+            },
+            {
+              "en": "Function"
+            },
+            {
+              "en": "Predicate"
+            }
+          ],
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "`list.removeIf(...)` takes a"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "UnaryOperator"
+          },
+          "choices": [
+            {
+              "en": "UnaryOperator"
+            },
+            {
+              "en": "Supplier"
+            },
+            {
+              "en": "Consumer"
+            },
+            {
+              "en": "Predicate"
+            }
+          ],
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "`list.replaceAll(...)` takes a"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 3,
+      "question": {
+        "en": "Complete the sentences."
+      }
+    },
+    {
+      "type": "group",
+      "content": [
+        {
+          "code": "List<Integer> points = new ArrayList<>(List.of(45, 80, 62, 91, 30));\npoints.removeIf(p -> p < 50);\npoints.replaceAll(p -> Math.min(100, p + 10));\nint sum = points.stream().mapToInt(Integer::intValue).sum();",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "Answer the questions about this code."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "answer": 3,
+          "points": 1,
+          "question": {
+            "en": "What is `points.size()`?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "answer": 262,
+          "points": 1,
+          "question": {
+            "en": "What is `sum`?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "answer": 100,
+          "points": 1,
+          "question": {
+            "en": "What is `points.get(2)`?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    }
+  ],
+  "description": {
+    "en": "Functional interfaces, lambdas vs anonymous classes, `java.util.function`, method references and composing functions and predicates."
+  },
+  "formatVersion": 1,
+  "defaultLanguage": "en",
+  "shuffleQuestions": true
+}

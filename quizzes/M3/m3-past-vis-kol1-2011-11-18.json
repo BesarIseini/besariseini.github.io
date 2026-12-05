@@ -1,0 +1,441 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol1-2011-11-18",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1, 18.11.2011 · Group 2"
+  },
+  "description": {
+    "en": "The first ВиС colloquium of 18.11.2011, group 2 (photos): a binomial tail, Bayes, a joint table and a sum, passwords without repetition, a system, covariance."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** A lab network of 30 computers was attacked by a virus that infects each computer with probability 0.3, independently. Find the probability that at least 7 computers are infected."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.8405,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X \\sim B(30, 0.3)$: $P\\{X \\ge 7\\} = 1 - \\sum_{k=0}^{6}\\binom{30}k0.3^k0.7^{30-k} \\approx 0.8405$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Binomial model"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Complement and sum"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a binomial tail.\n\n**Answer:** 0.8405.\n\n**Watch out:** \"at least 7\" = 1 − P{X ≤ 6}."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** An alcohol test is positive for 98% of drivers who really drank, and for 1.5% of those who didn't; 40% of the drivers in Skopje drink. A driver tests negative; what is the probability that he was drunk?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.0134,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P(-) = 0.4 \\cdot 0.02 + 0.6 \\cdot 0.985 = 0.599$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(D\\mid-)=\\frac{0.008}{0.599}\\approx0.0134"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Total probability"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Bayes"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a false-negative probability.\n\n**Answer:** 0.0134."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** $X$ and $Y$ count the breakdowns of a machine in two factories in a month; the joint law is in the table. Find **(a)** $F(2.5, 1.5)$; **(b)** the marginals; **(c)** the probability that in the first factory the machine breaks down fewer than three times while in the second it doesn't break down at all; **(d)** whether $X$, $Y$ are independent; **(e)** the law of $Z = X + Y$."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>0</th><td>0</td><td>0.06</td><td>0.06</td><td>0.10</td></tr><tr><th>1</th><td>0.10</td><td>0.10</td><td>0.04</td><td>0.04</td></tr><tr><th>2</th><td>0.40</td><td>0.10</td><td>0</td><td>0</td></tr></table>"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $F(2.5, 1.5) =$"
+          },
+          "answer": 0.36,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.12,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(e) $P\\{Z = 2\\} =$"
+          },
+          "answer": 0.56,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Z = 3\\} =$"
+          },
+          "answer": 0.24,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $P\\{X < 2.5, Y < 1.5\\} = (0 + 0.06 + 0.06) + (0.10 + 0.10 + 0.04) = 0.36$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $X$: $0.5, 0.26, 0.1, 0.14$; $Y$: $0.22, 0.28, 0.5$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $P\\{X < 3, Y = 0\\} = 0 + 0.06 + 0.06 = 0.12$. (d) $P\\{0, 0\\} = 0 \\ne 0.5 \\cdot 0.22$: dependent."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(e) $Z$: $1 \\to 0.16$, $2 \\to 0.56$, $3 \\to 0.24$, $4 \\to 0.04$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(e)"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a joint table: $F$, marginals, an event, the law of a sum.\n\n**Answer:** 0.36; 0.12; dependent; Z: 0.16, 0.56, 0.24, 0.04."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** Daniel found Ana's note with 6 variants of her password and tries them one by one (without repetition) until the right one. $X$ = number of wrong passwords tried. Find $EX$ and $DX$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$EX =$"
+          },
+          "answer": 2.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$DX =$"
+          },
+          "answer": 2.9167,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The right password is equally likely in each of the 6 positions: $X$ is uniform on $\\{0, 1, \\dots, 5\\}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = 2.5$; $DX = \\frac{6^2 - 1}{12} = \\frac{35}{12} \\approx 2.917$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Law of $X$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "$EX$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "$DX$"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** trying without repetition.\n\n**Answer:** $2.5$ and $\\frac{35}{12}$.\n\n**Watch out:** without repetition it isn't geometric: every position is equally likely."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** Find the probability that the system works: $A$ in parallel with the parallel pair $B$, $C$; then $D$ in series; then $G$ and $E$ in parallel. Probabilities $A$ 0.8, $B$ 0.9, $C$ 0.9, $D$ 0.7, $E$ 0.6, $G$ 0.5 (component $F$ was struck out on the paper)."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P(\\text{works}) =$"
+          },
+          "answer": 0.5589,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$A \\| B \\| C$: $1 - 0.2 \\cdot 0.1 \\cdot 0.1 = 0.998$; $G \\| E$: $1 - 0.5 \\cdot 0.4 = 0.8$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "System: $0.998 \\cdot 0.7 \\cdot 0.8 = 0.55888$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Parallel blocks"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Series product"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a series–parallel system.\n\n**Answer:** $0.5589$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6** Two children play; $X$ = wins of the first, $Y$ = wins of the second, with the joint law in the table. Find the covariance and the correlation coefficient."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>0</th><td>0.30</td><td>0.10</td><td>0.10</td><td>0.05</td></tr><tr><th>1</th><td>0.10</td><td>0.20</td><td>0.15</td><td>0</td></tr></table>"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$\\mathrm{cov}(X, Y) =$"
+          },
+          "answer": 0.0725,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$\\rho =$"
+          },
+          "answer": 0.1583,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = 0.95$, $EY = 0.45$, $E(XY) = 0.5$, $DX = 0.8475$, $DY = 0.2475$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\mathrm{cov}=0.0725,\\qquad\\rho\\approx0.1583"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Means and $E(XY)$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Variances"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "cov and $\\rho$"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** covariance and correlation from a table.\n\n**Answer:** $0.0725$ and $0.1583$."
+      }
+    }
+  ]
+}

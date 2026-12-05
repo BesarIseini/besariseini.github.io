@@ -44,7 +44,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\binom{{=n}}{{=k}} {=p}^{{=k}} \\cdot {=1 - p}^{{=n - k}} = {=dbinom(k, n, p)#3}$."
+            "en": "**What's asked:** $P\\{X = {=k}\\}$: exactly ${=k}$ hits.\n\n**Formula:** $P_n(k) = \\binom{n}{k}p^k q^{n-k}$: $\\binom{n}{k}$ orders of hits and misses, each with probability $p^k q^{n-k}$.\n\n**Numbers:** $\\binom{{=n}}{{=k}} = {=choose(n, k)}$, ${=p}^{{=k}} \\cdot {=1 - p}^{{=n - k}} = {=p^k*(1 - p)^(n - k)#5}$.\n\n**Answer:** ${=choose(n, k)} \\cdot {=p^k*(1 - p)^(n - k)#5} = {=dbinom(k, n, p)#3}$.\n\n**Watch out:** $p^k q^{n-k}$ alone is one particular order; there are $\\binom{{=n}}{{=k}}$ of them."
           },
           "traps": [
             {
@@ -73,7 +73,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\sum_{j={=k}}^{{=n}} P_{{=n}}(j) = 1 - P\\{X \\le {=k - 1}\\} = {=1 - pbinom(k - 1, n, p)#3}$."
+            "en": "**What's asked:** $P\\{X \\ge {=k}\\}$: at least ${=k}$ hits.\n\n**Formula:** $P\\{X \\ge k\\} = \\sum_{j=k}^{n} P_n(j) = 1 - P\\{X \\le k - 1\\}$ (use whichever sum is shorter).\n\n**Numbers:** $1 - \\sum_{j=0}^{{=k - 1}} \\binom{{=n}}{j}{=p}^j \\, {=1 - p}^{{=n} - j} = 1 - {=pbinom(k - 1, n, p)#4}$.\n\n**Answer:** ${=1 - pbinom(k - 1, n, p)#3}$.\n\n**Watch out:** \"at least ${=k}$\" includes ${=k}$ itself, so the complement stops at ${=k - 1}$."
           },
           "traps": [
             {
@@ -102,7 +102,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "Complement of \"all miss\": $1 - q^{{=n}} = 1 - {=1 - p}^{{=n}} = {=1 - (1 - p)^n#3}$."
+            "en": "**What's asked:** $P\\{\\text{at least one hit}\\}$.\n\n**Idea:** the complement of \"at least one hit\" is \"all ${=n}$ miss\".\n\n**Numbers:** $P\\{\\text{all miss}\\} = q^{{=n}} = {=1 - p}^{{=n}} = {=(1 - p)^n#4}$.\n\n**Answer:** $1 - {=(1 - p)^n#4} = {=1 - (1 - p)^n#3}$.\n\n**Watch out:** \"at least one\" is almost always easiest through the complement."
           },
           "traps": [
             {
@@ -130,7 +130,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$np - q = {=n*p - (1 - p)#2}$ and $np + p = {=n*p + p#2}$: the integer between them is $k_0 = {=ceiling(round(n*p - (1 - p), 9))}$ (if both ends are integers, both are most probable; the smaller is asked)."
+            "en": "**What's asked:** the most probable number of hits $k_0$.\n\n**Formula:** $np - q \\le k_0 \\le np + p$; the interval has length 1, so it holds one integer (two if both ends are integers).\n\n**Numbers:** $np - q = {=n} \\cdot {=p} - {=1 - p} = {=n*p - (1 - p)#2}$ and $np + p = {=n*p + p#2}$.\n\n**Answer:** $k_0 = {=ceiling(round(n*p - (1 - p), 9))}$ (if both ends are integers, both are most probable; the smaller one is asked).\n\n**Watch out:** rounding $np$ is close but can miss; use the inequality."
           },
           "traps": [
             {
@@ -161,7 +161,7 @@
         }
       },
       "explanation": {
-        "en": "Independent shots with the same hit probability: a Bernoulli scheme, $P_n(k) = \\binom{n}{k}p^k q^{n-k}$ with $q = 1 - p = {=1 - p}$."
+        "en": "**Setting:** ${=n}$ independent shots, each a hit with the same probability $p = {=p}$ (miss: $q = {=1 - p}$).\n\n**Plan:** a Bernoulli scheme: the number of hits $X \\sim B({=n}, {=p})$, $P_n(k) = \\binom{n}{k}p^k q^{n-k}$."
       }
     },
     {
@@ -192,7 +192,7 @@
         }
       },
       "explanation": {
-        "en": "$P\\{\\text{at least one hit in } n\\} = 1 - {=q}^n \\ge {=g}$ means ${=q}^n \\le {=1 - g}$, so $n \\ge \\frac{\\ln {=1 - g}}{\\ln {=q}} = {=log(1 - g)/log(q)#2}$. The smallest whole number: ${=ceiling(log(1 - g)/log(q))}$. (Dividing by $\\ln q < 0$ flips the inequality.)"
+        "en": "**What's asked:** the smallest $n$ with $P\\{\\text{at least one hit in } n\\} \\ge {=g}$.\n\n**Formula:** $P\\{\\text{at least one hit}\\} = 1 - q^n$, so we need $1 - q^n \\ge {=g}$, i.e. $q^n \\le {=1 - g}$.\n\n**Steps:** take logarithms: $n \\ln q \\le \\ln({=1 - g})$. Since $\\ln q < 0$, dividing flips the inequality: $n \\ge \\frac{\\ln {=1 - g}}{\\ln {=q}} = {=log(1 - g)/log(q)#2}$.\n\n**Answer:** the smallest whole number: $n = {=ceiling(log(1 - g)/log(q))}$.\n\n**Watch out:** round **up**: a smaller $n$ doesn't reach the probability ${=g}$."
       },
       "traps": [
         {
@@ -231,7 +231,7 @@
         }
       },
       "explanation": {
-        "en": "$X \\sim B({=n}, 0.5)$: $P\\{X \\ge {=m}\\} = 1 - P\\{X \\le {=m - 1}\\} = \\frac{1}{2^{{=n}}}\\sum_{j={=m}}^{{=n}} \\binom{{=n}}{j} = {=1 - pbinom(m - 1, n, 0.5)#3}$."
+        "en": "**What's asked:** $P\\{X \\ge {=m}\\}$ for the number of heads in ${=n}$ tosses of a fair coin.\n\n**Formula:** $X \\sim B({=n}, 0.5)$; with $p = q = \\frac12$ every sequence has probability $\\frac{1}{2^n}$, so $P\\{X = j\\} = \\frac{\\binom{n}{j}}{2^n}$.\n\n**Numbers:** $P\\{X \\ge {=m}\\} = \\frac{1}{2^{{=n}}}\\sum_{j={=m}}^{{=n}} \\binom{{=n}}{j} = 1 - P\\{X \\le {=m - 1}\\}$.\n\n**Answer:** ${=1 - pbinom(m - 1, n, 0.5)#3}$.\n\n**Watch out:** \"at least ${=m}$\" includes ${=m}$."
       },
       "traps": [
         {
@@ -266,7 +266,7 @@
         }
       },
       "explanation": {
-        "en": "One throw gives a double six with $p = \\frac{1}{36}$. In ${=n}$ throws: $1 - \\left(\\frac{35}{36}\\right)^{{=n}} = {=1 - (35/36)^n#3}$."
+        "en": "**What's asked:** the probability of at least one double six in ${=n}$ throws of two dice.\n\n**Idea:** one throw gives a double six with $p = \\frac{1}{36}$; the throws are independent. Complement: no double six at all.\n\n**Numbers:** $P\\{\\text{never}\\} = \\left(\\frac{35}{36}\\right)^{{=n}} = {=(35/36)^n#4}$.\n\n**Answer:** $1 - {=(35/36)^n#4} = {=1 - (35/36)^n#3}$.\n\n**Watch out:** adding $\\frac{1}{36}$ ${=n}$ times overcounts (and could exceed 1); both dice must show six, so $p = \\frac{1}{36}$, not $\\frac16$."
       },
       "traps": [
         {
@@ -301,7 +301,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$q^{{=i - 1}} p = {=1 - p}^{{=i - 1}} \\cdot {=p} = {=(1 - p)^(i - 1)*p#3}$."
+            "en": "**What's asked:** $P\\{\\text{first success on trial } {=i}\\}$.\n\n**Formula:** geometric: $q^{i - 1}p$.\n\n**Numbers:** ${=1 - p}^{{=i - 1}} \\cdot {=p}$.\n\n**Answer:** ${=(1 - p)^(i - 1)*p#3}$.\n\n**Watch out:** before trial ${=i}$ there are ${=i - 1}$ failures, not ${=i}$."
           },
           "traps": [
             {
@@ -330,7 +330,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\binom{{=i - 1}}{{=k - 1}} p^{{=k}} q^{{=i - k}} = {=choose(i - 1, k - 1)*p^k*(1 - p)^(i - k)#3}$: the last trial is the {=k}-th success, the other ${=k - 1}$ successes are anywhere in the first ${=i - 1}$."
+            "en": "**What's asked:** $P\\{\\text{the } {=k}\\text{-th success is on trial } {=i}\\}$.\n\n**Formula:** Pascal: $\\binom{i - 1}{k - 1}p^k q^{i - k}$: trial $i$ is the $k$-th success, and the other $k - 1$ successes are anywhere in the first $i - 1$ trials.\n\n**Numbers:** $\\binom{{=i - 1}}{{=k - 1}} = {=choose(i - 1, k - 1)}$, ${=p}^{{=k}} \\cdot {=1 - p}^{{=i - k}}$.\n\n**Answer:** ${=choose(i - 1, k - 1)*p^k*(1 - p)^(i - k)#3}$.\n\n**Watch out:** $\\binom{{=i}}{{=k}}$ would allow the last trial to be a failure."
           },
           "traps": [
             {
@@ -360,7 +360,7 @@
         }
       },
       "explanation": {
-        "en": "The first success on trial $i$ needs $i - 1$ failures first (geometric). The $k$-th success on trial $i$: $k - 1$ successes in the first $i - 1$ trials, then a success (Pascal)."
+        "en": "**Setting:** a trial with success probability $p = {=p}$ is repeated until success.\n\n**Plan:** first success on trial $i$: $i - 1$ failures, then a success (geometric). The $k$-th success on trial $i$: $k - 1$ successes somewhere in the first $i - 1$ trials, then a success (Pascal)."
       }
     },
     {
@@ -381,7 +381,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "The type I error: $P\\{X \\ge {=c} \\mid p = {=p0}\\} = {=1 - pbinom(c - 1, 5, p0)#3}$."
+            "en": "**What's asked:** the probability of rejecting H₀ when it's true (type I error).\n\n**Formula:** $P\\{X \\ge {=c} \\mid p = {=p0}\\} = 1 - P\\{X \\le {=c - 1}\\}$ with $X \\sim B(5, {=p0})$.\n\n**Numbers:** $1 - {=pbinom(c - 1, 5, p0)#4}$.\n\n**Answer:** ${=1 - pbinom(c - 1, 5, p0)#3}$.\n\n**Watch out:** \"$X \\ge {=c}$\" includes ${=c}$."
           },
           "traps": [
             {
@@ -404,7 +404,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "The power at $p = {=p1}$: $P\\{X \\ge {=c} \\mid p = {=p1}\\} = {=1 - pbinom(c - 1, 5, p1)#3}$."
+            "en": "**What's asked:** the probability of rejecting H₀ when in fact $p = {=p1}$ (the power).\n\n**Formula:** $P\\{X \\ge {=c} \\mid p = {=p1}\\}$ with $X \\sim B(5, {=p1})$.\n\n**Numbers:** $1 - {=pbinom(c - 1, 5, p1)#4}$.\n\n**Answer:** ${=1 - pbinom(c - 1, 5, p1)#3}$.\n\n**Watch out:** not rejecting here would be the type II error, $1 -$ power."
           },
           "traps": [
             {
@@ -436,7 +436,7 @@
         }
       },
       "explanation": {
-        "en": "$X \\sim B(5, p)$. Rejecting means $X \\ge {=c}$; compute it with $p = {=p0}$ (H₀ true) and with $p = {=p1}$."
+        "en": "**Setting:** $X \\sim B(5, p)$ and H₀ is rejected when $X \\ge {=c}$.\n\n**Plan:** both answers are $P\\{X \\ge {=c}\\}$: once with $p = {=p0}$ (H₀ true: the type I error) and once with $p = {=p1}$ (H₀ false: the power)."
       }
     },
     {
@@ -485,7 +485,7 @@
         }
       ],
       "explanation": {
-        "en": "A Bernoulli scheme needs independent trials with the same success probability. Drawing without replacement changes the deck after each card."
+        "en": "**What's asked:** which experiment is not a Bernoulli scheme.\n\n**Formula:** a Bernoulli scheme needs independent trials with the same success probability every time.\n\n**Answer:** drawing cards without replacement: the deck changes after each card, so the trials depend on each other (that's hypergeometric).\n\n**Watch out:** \"with replacement\" restores the same conditions each time; \"without\" doesn't."
       }
     }
   ],

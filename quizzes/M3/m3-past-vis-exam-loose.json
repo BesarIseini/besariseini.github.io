@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-loose",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam tasks from single photos (2020 and undated)"
+  },
+  "description": {
+    "en": "Tasks that survive only as single photos: task 1 of the exam of 07.02.2020 (group 2) and tasks 2–4 of an undated exam (tasks 1 and 5 are cut off)."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 4500,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**07.02.2020 · group 2 · 1** (15) An insurer analyses all clients (old and new) who buy one of its new packages: 90% buy health and 30% life insurance (everyone buys at least one). Old clients are 70% of them. For a new client the probabilities of buying health and life insurance are $\\frac89$ and $\\frac39$ (a hand-written note on the photo; it has them the other way round, which would contradict the 90%). **(a)** A random client is new: the probability that he bought both. **(b)** A client bought both: the probability that he is **not** new."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.2222,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.6667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) A new client buys at least one: $P(HL \\mid N) = \\frac89 + \\frac39 - 1 = \\frac29$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$P(HL) = 0.9 + 0.3 - 1 = 0.2$; $P(\\bar N \\mid HL) = 1 - \\frac{0.3 \\cdot \\frac29}{0.2} = \\frac23$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** inclusion–exclusion and Bayes.\n\n**Watch out:** \"at least one\" is what makes $P(H \\cup L) = 1$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Undated exam (photo) · 2** **(a)** (15) A box has 10 balls: 3 white, 5 blue, 2 black; 3 draws with replacement; white pays 0, blue 5, black 10 den. $X$ = black balls drawn, $Y$ = the total winnings after the third draw. Find the law of $X$ and $P\\{Y \\le 10\\}$. **(b)** (20) The box now has $n \\ge 10$ different balls, one black; $2n$ draws with replacement; $Z$ = number of black draws. Find $EZ$ and $k$ with $P\\{Z < k\\} \\approx 0.95$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 0\\} =$"
+          },
+          "answer": 0.512,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y \\le 10\\} =$"
+          },
+          "answer": 0.441,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$EZ =$"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$k =$"
+          },
+          "answer": 5.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $X \\sim B(3, 0.2)$. Total ≤ 10: all three white/blue with at most two blues, or exactly one black and the rest white: $\\frac{441}{1000}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $Z \\sim B(2n, \\frac1n)$, $EZ = 2$; for large $n$, $Z \\approx P(2)$: $P\\{Z \\le 4\\} = 0.947$, so $k = 5$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 15
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 20
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** binomial and Poisson approximation.\n\n**Watch out:** $Y$ is read as the total after three draws (the wording is ambiguous)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Undated exam (photo) · 3** (20) A computer system has $m$ subsystems with i.i.d. exponential failure times; the system fails when any subsystem fails. **(a)** The distribution function of the system's failure time. **(b)** Each subsystem has mean 800 h and there are 5; find the probability that the system lasts more than 150 h."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.3916,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $T = \\min T_i$: $F_T(t) = 1 - e^{-m\\lambda t}$, $t > 0$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $P\\{T > 150\\} = e^{-5 \\cdot 150/800} = e^{-0.9375} \\approx 0.3916$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the minimum of exponentials."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Undated exam (photo) · 4** (15) 17% of programmers in private firms find their work stressful. In one firm 41 of 130 do. Test at 1% whether this firm matches the private-sector average."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 4.4129,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\hat p = \\frac{41}{130} = 0.315$; $z_0 = \\frac{0.315 - 0.17}{\\sqrt{0.17 \\cdot 0.83/130}} \\approx 4.41 > 2.576$: rejected — the firm differs."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a two-sided proportion test."
+      }
+    }
+  ]
+}

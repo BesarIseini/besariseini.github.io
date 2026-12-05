@@ -1,0 +1,598 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-2016-01",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 22.01.2016 (groups I and II)"
+  },
+  "description": {
+    "en": "The ВиС exam of 22.01.2016: group I (English version) and group II: batches and a repeated draw, drawing until a parity, modules and signals, geometric fits, regression."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (20) A chip is made in 3 batches of 20; they contain 15, 18 and 16 faulty chips. A batch is chosen at random and a chip from it: faulty. The chip is put back and another chip is drawn from the same batch. Find the probability that it is faulty too."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.8214,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "P=\\frac{\\sum_i\\frac13p_i^2}{\\sum_i\\frac13p_i}=\\frac{(15^2+18^2+16^2)/400}{49/20}=\\frac{805}{980}=\\frac{23}{28}\\approx0.8214"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Bayes for the batch"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Second draw"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the second draw from an updated batch.\n\n**Idea:** after a faulty chip, batches with more faulty chips are more likely."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (20) Balls 1–4 are drawn one by one without replacement until an odd number appears. $X$ = sum of the drawn numbers, $Y$ = number of draws. **(a)** The law of $(X, Y)$. **(b)** The marginals. **(c)** $\\mathrm{cov}(X, Y)$. **(d)** Independence."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 5, Y = 2\\} =$"
+          },
+          "answer": 0.1667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) cov ="
+          },
+          "answer": 1.6667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>1</th><th>3</th><th>5</th><th>7</th><th>9</th></tr><tr><th>1</th><td>1/4</td><td>1/4</td><td>0</td><td>0</td><td>0</td></tr><tr><th>2</th><td>0</td><td>1/12</td><td>1/6</td><td>1/12</td><td>0</td></tr><tr><th>3</th><td>0</td><td>0</td><td>0</td><td>1/12</td><td>1/12</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = 4$, $EY = \\frac53$, cov $= \\frac53$. Dependent (e.g. $P\\{X = 1, Y = 2\\} = 0$)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** enumerating draw sequences."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (10+15) A system of 10 independent modules, each failing with probability 0.3; a signal is sent if more than 3 modules failed. **(a)** The law of the indicator $Y$ of a signal. **(b)** 100 such systems: probability of at least 40 signals."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{Y = 1\\} =$"
+          },
+          "answer": 0.3504,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.1492,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $P\\{B(10, 0.3) \\ge 4\\} \\approx 0.3504$: $Y \\sim B(1, 0.3504)$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) Signals $\\sim B(100, 0.3504)$: $1 - \\Phi(\\frac{40 - 35.04}{4.771}) \\approx 0.1492$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 15
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a binomial within a binomial."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (20) A coin is tossed until the first tail; 100 series: 1: 45, 2: 30, 3: 15, 4: 6, 5: 2, 6 or more: 2. Which distribution has the number of tosses for a fair coin? Test the fit at 0.05."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 2.82,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Geometric with $p = \\frac12$: $P\\{X = k\\} = 2^{-k}$. Expected 50, 25, 12.5, 6.25, 3.125, 3.125; merge the last two (6.25)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = 2.82 < \\chi^2_{0.05}(4) = 9.49$: fits."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Distribution"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Expected"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Statistic and conclusion"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a geometric fit."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (15) Hours studied $X$: 12 22 32 7 11 30 17 14; points $Y$: 45 60 88 25 42 85 60 53. **(a)** The regression line of $Y$ on $X$. **(b)** Predict the points of a student who studied 25 hours."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "slope"
+          },
+          "answer": 2.2868,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "intercept"
+          },
+          "answer": 15.8024,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "prediction"
+          },
+          "answer": 72.9715,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\hat y = 15.802 + 2.2868x$; $\\hat y(25) \\approx 72.97$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** least squares."
+      },
+      "r": {
+        "starter": "x <- c(12, 22, 32, 7, 11, 30, 17, 14)\ny <- c(45, 60, 88, 25, 42, 85, 60, 53)\nlm(y ~ x)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**1 (group II)** (20) Batches of 18 with 12, 14, 15 faulty chips; same procedure."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.7656,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\frac{(12^2+14^2+15^2)/324}{41/18}=\\frac{565}{738}\\approx0.7656"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Result"
+          },
+          "points": 20
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the same with other numbers."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2 (group II)** (20) Draw until an **even** number; $X$ = **product** of the numbers, $Y$ = number of draws. Find the law and the covariance."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 12, Y = 3\\} =$"
+          },
+          "answer": 0.0833,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "cov"
+          },
+          "answer": 1.6667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>2</th><th>4</th><th>6</th><th>12</th></tr><tr><th>1</th><td>1/4</td><td>1/4</td><td>0</td><td>0</td></tr><tr><th>2</th><td>1/12</td><td>1/12</td><td>1/12</td><td>1/12</td></tr><tr><th>3</th><td>0</td><td>0</td><td>1/12</td><td>1/12</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "cov $= \\frac53$ ($EX = 5$, $EY = \\frac53$)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Law"
+          },
+          "points": 12
+        },
+        {
+          "text": {
+            "en": "cov"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** enumerating draw sequences."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3 (group II)** (10+15) 8 modules, failure probability 0.2, signal for more than 3 failures; 80 systems, at least 30 signals."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{Y = 1\\} =$"
+          },
+          "answer": 0.0563,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{B(8, 0.2) \\ge 4\\} \\approx 0.0563$; the mean number of signals is $4.50$, so 30 signals have probability ≈ 0."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 15
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the same with other numbers."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4 (group II)** (20) A die is thrown until the first 1; 100 series: 1: 40, 2: 23, 3: 18, 4: 10, 5: 5, 6 or more: 4. Test the fit of the geometric law with $p = \\frac16$ at 0.05."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 75.9581,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Expected 16.67, 13.89, 11.57, 9.65, 8.04, 40.19; $\\chi^2_0 = 75.96 > 11.07$: rejected — far too many early ones for a fair die."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Expected"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Statistic and conclusion"
+          },
+          "points": 12
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a geometric fit that fails."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5 (group II)** (15) Hours 11 32 22 8 12 38 15 13; points 45 88 60 25 42 85 50 53. Regression line and the prediction for 35 hours."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "slope"
+          },
+          "answer": 1.8766,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "intercept"
+          },
+          "answer": 20.5783,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "prediction"
+          },
+          "answer": 86.2609,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\hat y = 20.578 + 1.8766x$; $\\hat y(35) \\approx 86.26$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Line"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Prediction"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** least squares."
+      },
+      "r": {
+        "starter": "x <- c(11, 32, 22, 8, 12, 38, 15, 13)\ny <- c(45, 88, 60, 25, 42, 85, 50, 53)\nlm(y ~ x)\n"
+      }
+    }
+  ]
+}

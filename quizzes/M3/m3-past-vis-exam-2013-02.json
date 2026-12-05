@@ -1,0 +1,444 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-2013-02",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 14.02.2013"
+  },
+  "description": {
+    "en": "The ВиС exam of 14.02.2013 (document, groups 1 and 2): a symbolic total probability, a Poisson sum, a game with a loaded die, moment and ML estimators, Poisson goodness of fit."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** Box 1 has $a$ white and $b$ black balls, box 2 has $c$ white and $d$ black ($a, b \\ge 2$, $c, d \\ge 1$). Two balls go from box 1 into a third box, one ball from box 2 into the third box, and then a ball is drawn from the third box. Find the probability that it is white."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The third box holds 3 balls; the drawn ball is any of them with probability $\\frac13$, so $P(W) = \\frac13E(\\text{whites in box 3})$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(W)=\\frac13\\Big(2\\cdot\\frac a{a+b}+\\frac c{c+d}\\Big)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(Equivalently: total probability over the hypotheses for the composition of the third box.)"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses or the symmetry argument"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Formula"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a symbolic total probability.\n\n**Idea:** each of the 3 balls in the third box is equally likely to be drawn."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** Pedestrians crossing per minute are $P(8)$. If at least 450 cross in an hour, a traffic light will be installed. Find the probability that it will be installed. (Group II: $P(10)$, at least 540; find the probability that it **won't** be installed.)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "group I"
+          },
+          "answer": 0.9145,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "group II"
+          },
+          "answer": 0.0072,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "An hour: $S \\sim P(480)$, approximately $N(480, 480)$: $P\\{S \\ge 450\\} \\approx 1 - \\Phi(\\frac{-30}{21.91}) \\approx 0.9145$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Group II: $S \\sim P(600)$: $P\\{S < 540\\} \\approx \\Phi(\\frac{-60}{24.49}) \\approx 0.0072$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Poisson sum"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Normal approximation"
+          },
+          "points": 12
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a Poisson sum via the CLT.\n\n**Answer:** 0.9145 and 0.0072."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** A ball is drawn from a box with 1 white and 2 black balls; then a loaded die is thrown, on which each odd number is twice as likely as each even number. **(a)** The joint law of $X$ (ball) and $Y$ (die). **(b)** White wins 100 den, black costs 20; a die above 3 costs 50, at most 3 wins 30. $Z$ = total gain: its law, $EZ$, $DZ$ and $P\\{Z > 0\\}$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$EZ =$"
+          },
+          "answer": 14.4444,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$DZ =$"
+          },
+          "answer": 4780.2469,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Z > 0\\} =$"
+          },
+          "answer": 0.7037,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Odd faces $\\frac29$ each, even $\\frac19$ each; $X$, $Y$ independent: $P\\{X = W, Y = k\\} = \\frac13p_k$, $P\\{X = B, Y = k\\} = \\frac23p_k$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{Y > 3\\} = \\frac19 + \\frac29 + \\frac19 = \\frac49$. $Z$: $130 \\to \\frac5{27}$, $50 \\to \\frac4{27}$, $10 \\to \\frac{10}{27}$, $-70 \\to \\frac8{27}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$EZ = \\frac{130}9 \\approx 14.44$, $DZ \\approx 4780.2$, $P\\{Z > 0\\} = \\frac{19}{27}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Law of $Z$"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "$EZ$, $DZ$, probability"
+          },
+          "points": 9
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a game with two independent parts.\n\n**Answer:** 14.44, 4780.2, 19/27."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3 (group II)** The die: each even number three times as likely as each odd one; then a ball from 1 black and 2 white; black wins 100, white costs 20; die above 3 costs 50, else wins 30. Find $EZ$ and $P\\{Z > 0\\}$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$EZ =$"
+          },
+          "answer": 3.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Z > 0\\} =$"
+          },
+          "answer": 0.6111,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Odd $\\frac1{12}$, even $\\frac3{12}$: $P\\{Y > 3\\} = \\frac3{12} + \\frac1{12} + \\frac3{12} = \\frac7{12}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$EZ = \\frac{10}3$, $P\\{Z > 0\\} = \\frac{11}{18}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Die probabilities"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "$EZ$ and probability"
+          },
+          "points": 12
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the same game with other numbers.\n\n**Answer:** 10/3 and 11/18."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** $X$ has density $p(x) = \\lambda x^{\\lambda - 1}$ on $(0, 1)$, $\\lambda > 0$. Find the estimator of $\\lambda$ by **(a)** moments, **(b)** maximum likelihood."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $EX = \\frac{\\lambda}{\\lambda + 1} = \\bar X$ ⇒ $\\hat\\lambda = \\frac{\\bar X}{1 - \\bar X}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $\\ln L = n\\ln\\lambda + (\\lambda - 1)\\sum\\ln x_i$ ⇒ $\\hat\\lambda = -\\frac{n}{\\sum\\ln x_i}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** moment and ML estimators."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** Weeks with $i$ murders: 0: 4, 1: 12, 2: 20, 3: 28, 4: 18, 5: 3, more: 0. Test at 5% whether a Poisson distribution fits."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat\\lambda =$"
+          },
+          "answer": 2.6235,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 15.0485,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$n = 85$, $\\hat\\lambda = \\bar x = 2.6235$. Classes 0, 1, 2, 3, 4, ≥5 with expected 6.17, 16.18, 21.22, 18.56, 12.17, 10.70 (all ≥ 5)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = 15.05 > \\chi^2_{0.05}(4) = 9.488$ (6 classes − 1 − 1 estimated): rejected — not Poisson."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$\\hat\\lambda$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Expected counts"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Statistic and df"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a Poisson goodness-of-fit test.\n\n**Answer:** 15.05: rejected."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5 (group II)** Calls in 30 ten-minute periods: 3 2 1 0 0 1 4 0 0 1 1 1 2 3 2 0 0 1 2 1 1 1 2 2 3 3 2 1 4 1. Can they be modelled by a Poisson distribution (5%)?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 0.2132,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\hat\\lambda = 1.5$; classes 0, 1, 2, ≥3 (merged so expected counts are near 5): observed [6, 11, 7, 6], expected 6.69, 10.04, 7.53, 5.73."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = 0.213 < \\chi^2_{0.05}(2) = 5.991$: the Poisson model is not rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Estimate and classes"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Statistic and conclusion"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a Poisson fit with merged classes.\n\n**Answer:** 0.21: fits."
+      },
+      "r": {
+        "starter": "x <- c(3, 2, 1, 0, 0, 1, 4, 0, 0, 1, 1, 1, 2, 3, 2, 0, 0, 1, 2, 1, 1, 1, 2, 2, 3, 3, 2, 1, 4, 1)\ntable(x); mean(x)\n"
+      }
+    }
+  ]
+}

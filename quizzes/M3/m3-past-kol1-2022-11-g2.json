@@ -1,0 +1,637 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-kol1-2022-11-g2",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1, 23.11.2022 · Group II"
+  },
+  "description": {
+    "en": "The first colloquium of 23.11.2022 (ВиС) with the official solutions: definitions, σ-algebras, a proof, total probability and Bayes, the hypergeometric distribution, a function of a random variable and a random vector. Task 9 (a graph) is left out."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "(3 points) The **product** $AB$ of the events $A$ and $B$ is the event that occurs if and only if …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the definition of the product of events.\n\n**Answer:** both occur ($A \\cap B$).\n\n**Watch out:** sum = union, product = intersection."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "both $A$ and $B$ occur at the same time"
+          },
+          "correct": true,
+          "why": {
+            "en": "That's the intersection."
+          }
+        },
+        {
+          "text": {
+            "en": "at least one of $A$, $B$ occurs"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the sum $A + B$."
+          }
+        },
+        {
+          "text": {
+            "en": "exactly one of $A$, $B$ occurs"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the symmetric difference."
+          }
+        },
+        {
+          "text": {
+            "en": "$A$ occurs and $B$ doesn't"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the difference $A - B$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "(2 points) The relative frequency of the **certain** event equals …"
+      },
+      "points": 2,
+      "answer": 1,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**What's asked:** the relative frequency of the certain event.\n\n**Answer:** 1: it occurs every time, $\\frac{n}{n}$."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "$\\Omega = \\{a, b, \\dots, k\\}$ (11 elements). Is $F = \\{\\emptyset, \\{b,d,e\\}, \\{a,c,e,g,\\dots,k\\}, \\{a,g,\\dots,k\\}, \\{b,c,d,e,f\\}, \\Omega\\}$ a σ-algebra over $\\Omega$? (a)"
+      },
+      "points": 1.5,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** whether the family is a σ-algebra.\n\n**Formula:** a σ-algebra contains $\\emptyset$ and $\\Omega$ and is closed under complements and (countable) unions.\n\n**Answer:** no. the complement of $\\{b,d,e\\}$ is $\\{a,c,f,g,\\dots,k\\}$, which isn't listed.\n\n**Watch out:** on the paper a wrong answer cost points: check every complement and every union of two members."
+      },
+      "negativePoints": 1.5
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "$\\Omega = \\{a, b, \\dots, k\\}$ (11 elements). Is $F = \\{f, g, h, i, j, k\\}$ a σ-algebra over $\\Omega$? (b)"
+      },
+      "points": 1.5,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** whether the family is a σ-algebra.\n\n**Formula:** a σ-algebra contains $\\emptyset$ and $\\Omega$ and is closed under complements and (countable) unions.\n\n**Answer:** no. a single set of outcomes, not a family of events.\n\n**Watch out:** on the paper a wrong answer cost points: check every complement and every union of two members."
+      },
+      "negativePoints": 1.5
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "$\\Omega = \\{a, b, \\dots, k\\}$ (11 elements). Is $F = \\Omega$ a σ-algebra over $\\Omega$? (c)"
+      },
+      "points": 1.5,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** whether the family is a σ-algebra.\n\n**Formula:** a σ-algebra contains $\\emptyset$ and $\\Omega$ and is closed under complements and (countable) unions.\n\n**Answer:** no. a σ-algebra is a family of subsets; it must contain $\\emptyset$ as well.\n\n**Watch out:** on the paper a wrong answer cost points: check every complement and every union of two members."
+      },
+      "negativePoints": 1.5
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "$\\Omega = \\{a, b, \\dots, k\\}$ (11 elements). Is $F = \\{\\emptyset, \\{b,d,e\\}, \\{a,c,f,\\dots,k\\}, \\{a,g,\\dots,k\\}, \\{b,c,d,e,f\\}, \\{c,f\\}, \\{a,b,d,e,g,\\dots,k\\}, \\Omega\\}$ a σ-algebra over $\\Omega$? (d)"
+      },
+      "points": 1.5,
+      "answer": true,
+      "explanation": {
+        "en": "**What's asked:** whether the family is a σ-algebra.\n\n**Formula:** a σ-algebra contains $\\emptyset$ and $\\Omega$ and is closed under complements and (countable) unions.\n\n**Answer:** yes. it's generated by the partition $\\{b,d,e\\}, \\{c,f\\}, \\{a,g,\\dots,k\\}$.\n\n**Watch out:** on the paper a wrong answer cost points: check every complement and every union of two members."
+      },
+      "negativePoints": 1.5
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "(3 points) The classical definition of probability can be used when …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** when the classical definition applies.\n\n**Answer:** finite $\\Omega$ with equally likely elementary events.\n\n**Watch out:** for intervals use geometric probability."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\Omega$ is finite and all elementary events are equally likely"
+          },
+          "correct": true,
+          "why": {
+            "en": "Then $P(A) = \\frac{|A|}{|\\Omega|}$."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\Omega$ is countable"
+          },
+          "correct": false,
+          "why": {
+            "en": "Countable isn't enough: the elementary events must be equally likely, which is impossible for infinitely many."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\Omega$ is an interval of real numbers"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's geometric probability (lengths, areas)."
+          }
+        },
+        {
+          "text": {
+            "en": "the experiment is repeated many times"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the statistical (frequency) definition."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "(13 points) The numbers $a_k$, $k = 1, \\dots, n$, are chosen at random (independently) from $\\{-1, 0, 1\\}$. Find the probability that the sum $\\sum_{k=1}^{n}(1 + a_k)$ is different from zero."
+      },
+      "points": 13,
+      "explanation": {
+        "en": "**What's asked:** $P\\{\\sum(1 + a_k) \\ne 0\\}$.\n\n**Idea:** every term $1 + a_k \\ge 0$, so the sum is zero only when every term is zero (all $a_k = -1$).\n\n**Answer:** $1 - (\\frac13)^n$.\n\n**Watch out:** non-negative terms: a zero sum forces each of them to be zero."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$1 - \\left(\\frac13\\right)^n$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Every term is $\\ge 0$, so the sum is zero iff all $a_k = -1$."
+          }
+        },
+        {
+          "text": {
+            "en": "$1 - \\left(\\frac23\\right)^n$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That would be \"at least one $a_k = -1$\"; here all terms must vanish."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\left(\\frac13\\right)^n$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the probability that the sum **is** zero."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\left(\\frac23\\right)^n$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's \"no $a_k = -1$\"."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "(6 points) Using the definition of independence, prove that the events $C$ and $D$ are independent if and only if $P(CD) = P(C)P(D)$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "($\\Rightarrow$) Independent means $P(D \\mid C) = P(D)$, so $P(CD) = P(C)P(D \\mid C) = P(C)P(D)$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "($\\Leftarrow$) If $P(CD) = P(C)P(D)$, then $P(C \\mid D) = \\frac{P(CD)}{P(D)} = P(C)$: $C$ doesn't depend on $D$, and then $D$ doesn't depend on $C$ either."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Direction $\\Rightarrow$ via the multiplication rule"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Direction $\\Leftarrow$ via the conditional probability"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a proof of the product criterion for independence.\n\n**Idea:** definition: $B$ doesn't depend on $A$ when $P(B \\mid A) = P(B)$; the multiplication rule links it to $P(AB)$.\n\n**Watch out:** prove both directions."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "(3 points) The events $A_1, \\dots, A_n$ are independent **in total** (mutually independent) if …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the definition of mutual independence.\n\n**Answer:** every sub-collection of 2 or more events satisfies the product rule.\n\n**Watch out:** mutual ⇒ pairwise, not the other way."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$P(A_{i_1} \\cdots A_{i_k}) = P(A_{i_1}) \\cdots P(A_{i_k})$ for every $2 \\le k \\le n$ and indices $i_1 < \\dots < i_k$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Every sub-collection multiplies."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(A_iA_j) = P(A_i)P(A_j)$ for all $i \\ne j$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's only pairwise independence."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(A_1 \\cdots A_n) = P(A_1) \\cdots P(A_n)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The whole product alone isn't enough."
+          }
+        },
+        {
+          "text": {
+            "en": "$A_iA_j = \\emptyset$ for all $i \\ne j$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's mutually exclusive."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "(9 + 5 points) 6 missiles are fired at a plane; each hits independently with probability 0.3. The plane can only be shot down if at least 4 missiles hit: with 4 hits it is shot down with probability 0.3, with 5 hits with probability 0.6, and with all 6 hits for sure.\n\n**(a)** Find the probability that the plane is shot down.\n\n**(b)** The plane was shot down. What is the probability that it was hit by 5 missiles?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P(A) =$"
+          },
+          "answer": 0.0247,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.2478,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.0102,
+              "note": {
+                "en": "That's $P(H_{5})$ before knowing the plane fell; use Bayes."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Hypotheses $H_i$: $i$ missiles hit, $P(H_i) = \\binom{6}{i}0.3^i0.7^{6-i}$ (binomial). $A$: the plane is shot down; $P(A \\mid H_i) = 0$ for $i < 4$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)=P(H_{4})\\cdot0.3+P(H_{5})\\cdot0.6+P(H_{6})\\cdot1.0\\approx0.0247"
+        },
+        {
+          "type": "math",
+          "tex": "P(H_{5}\\mid A)=\\frac{P(H_{5})P(A\\mid H_{5})}{P(A)}=\\frac{0.0102\\cdot0.6}{0.0247}\\approx0.2478"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses with binomial probabilities"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Conditional probabilities $P(A \\mid H_i)$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) Total probability"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Bayes"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** (a) the probability that the plane falls; (b) the probability of exactly 5 hits given that it fell.\n\n**Idea:** hypotheses = number of hits, $H_i \\sim$ binomial $B(6, 0.3)$; total probability, then Bayes.\n\n**Answer:** (a) $0.0247$; (b) $0.2478$.\n\n**Watch out:** the hypotheses with fewer than 4 hits contribute 0, but they must still be in the partition."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "(7 points) A box holds 25 products, 15 of them faulty; 14 are drawn at once. Find the distribution of $X$, the number of faulty products among the drawn ones."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "the smallest possible value of $X$"
+          },
+          "answer": 4.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "the largest possible value of $X$"
+          },
+          "answer": 14.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = 5\\} =$"
+          },
+          "answer": 0.0067,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Drawing without replacement: $X$ is hypergeometric with $N = 25$, $M = 15$, $n = 14$. At least $14 - 10 = 4$ faulty must be drawn (only 10 good ones exist), at most 14:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X=i\\}=\\frac{\\binom{15}{i}\\binom{10}{14-i}}{\\binom{25}{14}},\\quad i=4,\\dots,14"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypergeometric distribution recognised"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "The range $R_X = \\{4, \\dots, 14\\}$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The formula for $P\\{X = i\\}$"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the distribution of the number of faulty products in a draw without replacement.\n\n**Formula:** hypergeometric $P\\{X = i\\} = \\frac{\\binom{M}{i}\\binom{N-M}{n-i}}{\\binom{N}{n}}$.\n\n**Answer:** $R_X = \\{4, \\dots, 14\\}$; e.g. $P\\{X = 5\\} \\approx 0.0067$.\n\n**Watch out:** the range doesn't start at 0: only 10 good products exist."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "(15 points) $X$ has density $p(x) = \\frac{x + 1}{2}$ for $-1 < x < 1$ and 0 otherwise. Find the density of $Y = 2X^2 + 2$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$p_Y(3) =$"
+          },
+          "answer": 0.3536,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.1768,
+              "note": {
+                "en": "Only one root: both $\\pm\\sqrt{(y - 2)/2}$ contribute."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$Y \\in (2, 4)$. For $2 < y < 4$, with $s = \\sqrt{(y - 2)/2} \\in (0, 1)$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "F_Y(y)=P\\{-s<X<s\\}=F_X(s)-F_X(-s),\\qquad p_Y(y)=\\frac{p_X(s)+p_X(-s)}{2\\sqrt{2(y-2)}}"
+        },
+        {
+          "type": "math",
+          "tex": "p_X(s)+p_X(-s)=\\frac{s+1}{2}+\\frac{-s+1}{2}=1\\ \\Rightarrow\\ p_Y(y)=\\frac{1}{2\\sqrt{2(y-2)}},\\ 2<y<4"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The range of $Y$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "$F_Y$ through $F_X(\\pm s)$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Differentiation with both roots"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "The final density"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the density of $Y = 2X^2 + 2$.\n\n**Idea:** squaring isn't one-to-one on $(-1, 1)$: two roots $\\pm s$.\n\n**Answer:** $p_Y(y) = \\frac{1}{2\\sqrt{2(y - 2)}}$ on $(2, 4)$; at $y = 3$: $0.3536$.\n\n**Watch out:** the $x$-terms of $p_X(\\pm s)$ cancel."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "A coin is thrown 3 times. If the three sides that fell are not all the same, the coin is thrown once more. $X$ is the number of tails (\"петки\") and $Y$ the number of throws.\n\n**(a)** (9) Find the distribution of $(X, Y)$ and explain how some of the probabilities are obtained.\n\n**(b)** (2) Find the marginal distributions.\n\n**(c)** (2) Are $X$ and $Y$ independent?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 1\\} =$"
+          },
+          "answer": 0.1875,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y = 4\\} =$"
+          },
+          "answer": 0.75,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>3</th><td>1/8</td><td>0</td><td>0</td><td>1/8</td></tr><tr><th>4</th><td>0</td><td>3/16</td><td>6/16</td><td>3/16</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Each sequence of $n$ throws has probability $\\frac{1}{2^n}$; a cell is the number of sequences of its kind times that."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "**(b)** $P\\{X = 1\\} = 3/16$, $P\\{Y = 4\\} = 3/4$ (sum the column / row)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "**(c)** A zero cell whose row and column sums are positive shows they are not independent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The ranges of $X$ and $Y$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The table, with explained cells"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "Marginals"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Independence (counterexample)"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint distribution of the number of tails and the number of throws.\n\n**Idea:** split by whether there is a fourth throw; list which sequences give each $(x, y)$.\n\n**Answer:** $P\\{X = 1\\} = 3/16 \\approx 0.1875$, $P\\{Y = 4\\} = 3/4 = 0.75$; not independent.\n\n**Watch out:** impossible combinations get probability 0, and they still belong in the table."
+      }
+    }
+  ]
+}

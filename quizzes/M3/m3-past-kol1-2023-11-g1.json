@@ -1,0 +1,629 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-kol1-2023-11-g1",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1, 20.11.2023 · Group 1"
+  },
+  "description": {
+    "en": "The first colloquium test of 20.11.2023 (ВиС) with the official solutions: definitions and a proof, Bayes, a distribution function, negative binomial and binomial, a function of an exponential variable and a random vector. 90 points."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1** (3) The **opposite** (complementary) event $\\bar A$ of $A$ is the event that occurs if and only if …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the definition of the opposite event.\n\n**Answer:** $\\bar A$ occurs iff $A$ doesn't; $\\bar A = \\Omega - A$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$A$ doesn't occur"
+          },
+          "correct": true,
+          "why": {
+            "en": "Its elementary events are the complement $\\Omega - A$."
+          }
+        },
+        {
+          "text": {
+            "en": "$A$ occurs"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $A$ itself."
+          }
+        },
+        {
+          "text": {
+            "en": "$A$ occurs with probability 0"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's not a definition of an event."
+          }
+        },
+        {
+          "text": {
+            "en": "$A$ and $\\Omega$ occur together"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $A\\Omega = A$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**2** (5) A family $\\mathcal F$ of subsets of $\\Omega$ is a **σ-algebra** if …"
+      },
+      "points": 5,
+      "explanation": {
+        "en": "**What's asked:** the definition of a σ-algebra.\n\n**Answer:** contains $\\Omega$, closed under complements and countable unions.\n\n**Watch out:** \"σ\" = countable."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\Omega \\in \\mathcal F$; $A \\in \\mathcal F \\Rightarrow \\bar A \\in \\mathcal F$; $A_i \\in \\mathcal F \\Rightarrow \\bigcup_{i=1}^{\\infty} A_i \\in \\mathcal F$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The three conditions."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\Omega \\in \\mathcal F$; closed under complements and **finite** unions"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's an algebra; a σ-algebra needs countable unions."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\emptyset \\in \\mathcal F$ and closed under intersections"
+          },
+          "correct": false,
+          "why": {
+            "en": "Complements are missing, so this isn't enough."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(\\Omega) = 1$ and $P \\ge 0$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are axioms of probability, not of a σ-algebra."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (6) Prove that if $A$ and $B$ are independent, then $\\bar A$ and $B$ are independent."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$B = \\Omega B = (A + \\bar A)B = AB + \\bar AB$ (disjoint), so $P(B) = P(AB) + P(\\bar AB)$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "With $P(AB) = P(A)P(B)$: $P(\\bar AB) = P(B) - P(A)P(B) = P(B)(1 - P(A)) = P(\\bar A)P(B)$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The disjoint decomposition of $B$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Using independence to get $P(\\bar A)P(B)$"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a proof that $\\bar A$ and $B$ are independent.\n\n**Idea:** split $B$ by $A$ and $\\bar A$."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**4** (5) If two events are disjoint, then they are independent."
+      },
+      "points": 5,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** whether disjoint implies independent.\n\n**Answer:** false. A die: $A$ = even, $B$ = odd: $AB = \\emptyset$, but $P(A)P(B) = \\frac14 \\ne 0 = P(AB)$.\n\n**Watch out:** disjoint events with positive probabilities are always dependent: one excludes the other."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (14) 45% of FINKI students attend Probability and Statistics regularly, 15% irregularly, and the rest don't attend it. The probability that a student does machine learning given regular attendance is twice that given irregular attendance and 4 times that given no attendance. A student chosen at random does machine learning. What is the probability that they attended regularly?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P(H_1 \\mid A) =$"
+          },
+          "answer": 0.72,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_1$ regular ($P = 0.45$), $H_2$ irregular ($0.15$), $H_3$ not attending ($0.4$). With $c = P(A \\mid H_1)$: $P(A \\mid H_2) = \\frac c2$, $P(A \\mid H_3) = \\frac c4$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(H_1\\mid A)=\\frac{c\\cdot0.45}{c\\cdot0.45+\\frac c2\\cdot0.15+\\frac c4\\cdot0.4}=\\frac{0.45}{0.6250}\\approx0.7200"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses and their probabilities"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Conditional probabilities in terms of one unknown"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Bayes; the unknown cancels"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a Bayes probability where only ratios of the conditional probabilities are known.\n\n**Idea:** write all three conditionals through $c = P(A \\mid H_1)$; $c$ cancels.\n\n**Answer:** $0.7200$.\n\n**Watch out:** the third group is the rest: $1 - 0.45 - 0.15$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**6** (4) A **random variable** on $(\\Omega, \\mathcal F, P)$ is …"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the definition of a random variable.\n\n**Answer:** an $\\mathcal F$-measurable function $\\Omega \\to \\mathbb R$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a function $X: \\Omega \\to \\mathbb R$ with $\\{E \\mid X(E) < x\\} \\in \\mathcal F$ for every $x \\in \\mathbb R$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Measurability makes $P\\{X < x\\}$ defined."
+          }
+        },
+        {
+          "text": {
+            "en": "any function $X: \\Omega \\to \\mathbb R$"
+          },
+          "correct": false,
+          "why": {
+            "en": "It must be $\\mathcal F$-measurable."
+          }
+        },
+        {
+          "text": {
+            "en": "a function $\\mathcal F \\to [0, 1]$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a probability."
+          }
+        },
+        {
+          "text": {
+            "en": "a number that changes randomly"
+          },
+          "correct": false,
+          "why": {
+            "en": "Informal; the definition is a measurable function."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**7** $F(x) = 0$ for $x \\le m$, $\\frac{1}{4}(x - 3)^2$ for $m < x \\le n$, 1 for $x > n$ is the distribution function of an absolutely continuous $X$.\n\n**(a)** (4) Find $m$ and $n$. **(b)** (3) $P\\{2 < X < 6\\}$. **(c)** (2) $p(2)$. **(d)** (2) $P\\{X = 2\\}$. **(e)** (2) Complete: $F$ is …"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $m =$"
+          },
+          "answer": 3.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) $n =$"
+          },
+          "answer": 5.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{2 < X < 6\\} =$"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $p(2) =$"
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $P\\{X = 2\\} =$"
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$F$ is continuous (absolutely continuous type): $\\frac{(m - 3)^2}{4} = 0$ gives $m = 3$; $\\frac{(n - 3)^2}{4} = 1$ with $n > m$ gives $n = 5$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $F(6) - F(2) = 1$. (c) $F = 0$ for $x \\le 3$, so $p(2) = F'(2) = 0$. (d) continuous: 0."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(e) $\\lim_{x \\to x_0} F(x) = F(x_0)$ for every $x_0$ (continuous everywhere)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Continuity at $m$ and $n$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(e)"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the parameters of a distribution function and values from it.\n\n**Idea:** for a continuous variable $F$ is continuous, so the pieces must match.\n\n**Answer:** $m = 3$, $n = 5$; $P\\{2 < X < 6\\} =$ $1$; $p(2) = 0$; $P\\{X = 2\\} = 0$.\n\n**Watch out:** $n$ solves $(n - 3)^2 = 4$ with the root above $m$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**8** A bug starts at 0 on the $x$-axis. Every minute it moves one step (1 cm) to the right with probability $p$ or stays.\n\n**(a)** (5) Find the distribution of its coordinate after $n$ minutes.\n\n**(b)** (8) With $p = 0.6$, what is the probability that it first reaches coordinate 2 exactly in minute 5?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.0922,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.2304,
+              "note": {
+                "en": "That's \"2 moves in 5 minutes\"; the second move must be exactly in minute 5: $\\binom{4}{1}$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $X \\sim B(n, p)$: $P\\{X = i\\} = \\binom ni p^i(1-p)^{n-i}$, $i = 0, \\dots, n$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) The minute of the 2nd move is negative binomial $NB(2, p)$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X=5\\}=\\binom{4}{1}0.6^2\\,0.4^3=0.09216"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Binomial"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) Negative binomial setup"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Value"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the position distribution and a first-passage probability.\n\n**Formula:** $NB(r, p)$: $P\\{X = k\\} = \\binom{k-1}{r-1}p^r(1-p)^{k-r}$.\n\n**Answer:** (a) $B(n, p)$; (b) $0.09216$.\n\n**Watch out:** \"first reaches\" fixes the last move in minute 5."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9** (12) $X \\sim E(3)$. Find the density of $Y = X^2 + 3$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$p_Y(4) =$"
+          },
+          "answer": 0.0747,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.1494,
+              "note": {
+                "en": "The factor $\\frac{1}{2\\sqrt{y - 3}}$ from the inverse function is missing."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$f(x) = x^2 + 3$ is increasing for $x \\ge 0$, inverse $\\sqrt{y - 3}$, derivative $\\frac{1}{2\\sqrt{y - 3}}$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "p_Y(y)=\\frac{3e^{-3\\sqrt{y-3}}}{2\\sqrt{y-3}},\\quad y>3;\\qquad p_Y(y)=0,\\ y\\le3"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Monotonicity on $x \\ge 0$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Inverse function and its derivative"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "The density with its range"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the density of $Y = X^2 + 3$.\n\n**Idea:** on $x \\ge 0$ the square is increasing: one root.\n\n**Answer:** $p_Y(y) = \\frac{3e^{-3\\sqrt{y - 3}}}{2\\sqrt{y - 3}}$ for $y > 3$; $p_Y(4) \\approx 0.0747$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**10** A box has balls marked 0, 1, 2, 3. Balls are drawn one by one without replacement until the sum of the drawn numbers is **even** (if the first ball is even, the drawing stops). $X$ = number of draws, $Y$ = the sum when it stops.\n\n**(a)** (9) Find the law of $(X, Y)$. **(b)** (2) The marginal law of $X$. **(c)** (2) $P\\{X \\le 3 \\mid Y < 3\\}$. **(d)** (2) $F(2.5, 3.7)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 4, Y = 6\\} =$"
+          },
+          "answer": 0.1667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{X = 1\\} =$"
+          },
+          "answer": 0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $F(2.5, 3.7) =$"
+          },
+          "answer": 0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "List the possible sequences of drawn balls; each sequence of length $k$ has probability $\\frac14 \\cdot \\frac13 \\cdots$ (one factor per draw). Add the sequences of each cell:"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>0</th><td>1/4</td><td>0</td><td>0</td><td>0</td></tr><tr><th>2</th><td>1/4</td><td>0</td><td>0</td><td>0</td></tr><tr><th>4</th><td>0</td><td>1/6</td><td>1/12</td><td>0</td></tr><tr><th>6</th><td>0</td><td>0</td><td>1/12</td><td>1/6</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) and (d) follow by adding cells; $F(x, y) = P\\{X < x, Y < y\\}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Elementary events (the sequences)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "The table"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b) Marginal"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of the number of draws and the final sum.\n\n**Idea:** enumerate the sequences: the drawing stops as soon as the parity condition holds.\n\n**Answer:** see the table; $P\\{X = 4, Y = 6\\} =$ $1/6$, (b) $P\\{X = 1\\} =$ $1/2$, (c) $1$, (d) $F(2.5, 3.7) =$ $1/2$.\n\n**Watch out:** without replacement: the denominators are 4, 3, 2, 1."
+      }
+    }
+  ]
+}

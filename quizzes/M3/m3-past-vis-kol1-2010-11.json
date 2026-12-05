@@ -1,0 +1,635 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol1-2010-11",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1, 17.11.2010 · Group 2"
+  },
+  "description": {
+    "en": "The first ВиС colloquium of 17.11.2010 (text and photos): definitions, geometric probability, conditional probability, a Poisson approximation, generating functions, a joint table and a bonus occupancy task."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (theory) $\\Omega$ is a non-empty set and $\\mathcal F$ a family of its subsets. Which properties must $\\mathcal F$ and $P$ have so that $(\\Omega, \\mathcal F, P)$ is a probability space?"
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\mathcal F$ is a σ-algebra: $\\Omega \\in \\mathcal F$; $A \\in \\mathcal F \\Rightarrow \\bar A \\in \\mathcal F$; $A_i \\in \\mathcal F \\Rightarrow \\bigcup A_i \\in \\mathcal F$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$P: \\mathcal F \\to \\mathbb R$ with $P(A) \\ge 0$, $P(\\Omega) = 1$ and $P(\\sum A_i) = \\sum P(A_i)$ for pairwise disjoint $A_i$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "σ-algebra axioms"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Probability axioms"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the definition of a probability space."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** Because of problems on the line, the train from Bitola to Skopje is late: Emil knows it will arrive between 10:00 and 12:00 (uniformly). He must catch the Belgrade train, which waits in Skopje from 11:00 to 11:15. Find the probability that Emil continues his trip."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.625,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.125,
+              "note": {
+                "en": "Arriving before 11:00 also works: he simply waits for the Belgrade train."
+              }
+            },
+            {
+              "answer": 0.5,
+              "note": {
+                "en": "The Belgrade train leaves at 11:15, not 11:00."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Arrival time $T \\sim U(0, 120)$ minutes after 10:00. He continues iff $T \\le 75$ (before 11:15)."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P=\\frac{75}{120}=\\frac58=0.625"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Model (uniform time)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "The favourable interval"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Result"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a geometric probability on a time interval.\n\n**Answer:** 0.625."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (theory) $B_1, \\dots, B_n$ are mutually exclusive with union $\\Omega$; $P(A) > 0$, and $P(A \\mid B_k)$, $P(B_k)$ are known. Find $P(B_1 \\mid A)$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "P(B_1\\mid A)=\\frac{P(B_1)P(A\\mid B_1)}{\\sum_{k=1}^nP(B_k)P(A\\mid B_k)}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(Bayes' formula; the denominator is total probability.)"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Bayes' formula"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Denominator by total probability"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Bayes' formula."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** Two computers share a password-protected wireless network. With the password removed, a virus attacks the first computer with probability 0.5, the second with 0.7 and both with 0.4. **(a)** The first computer is infected. What is the probability that the second is too? **(b)** The first wasn't attacked at all; what is the probability that the second was?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.8,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.6,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.7,
+              "note": {
+                "en": "That's the unconditional $P(B)$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P(A) = 0.5$, $P(B) = 0.7$, $P(AB) = 0.4$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $P(B \\mid A) = \\frac{0.4}{0.5} = 0.8$. (b) $P(B \\mid \\bar A) = \\frac{P(B) - P(AB)}{1 - P(A)} = \\frac{0.3}{0.5} = 0.6$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** conditional probabilities given an event and its complement.\n\n**Answer:** 0.8 and 0.6."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (theory) $X$ is a discrete random variable on $(\\Omega, \\mathcal F, P)$. Define its distribution function $F(x)$ and list its properties."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$F(x) = P\\{X < x\\}$, $x \\in \\mathbb R$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$0 \\le F \\le 1$; non-decreasing; $F(-\\infty) = 0$, $F(+\\infty) = 1$; left-continuous; $P\\{a \\le X < b\\} = F(b) - F(a)$; for discrete $X$ a step function with jumps $P\\{X = x_k\\}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Definition"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Properties"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the distribution function."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6** (theory) Define the variance of a random variable and give at least two of its properties."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$DX = E(X - EX)^2 = EX^2 - (EX)^2$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$DX \\ge 0$; $D(c) = 0$; $D(cX) = c^2DX$; $D(X + c) = DX$; for independent $X, Y$: $D(X \\pm Y) = DX + DY$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Definition"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Two properties"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the variance and its properties."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**7** In a heavy thunderstorm, on average one in 800 computers has a power problem; 4000 computers of a company were on during a storm. **(a)** Find the probability that fewer than 10 computers had a problem. **(b)** Each damaged computer costs 100 EUR to replace; $Y$ = the cost. Find the distribution of $Y$, its mean and its variance."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X < 10\\} \\approx$"
+          },
+          "answer": 0.9682,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $EY =$"
+          },
+          "answer": 500.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 1
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$DY =$"
+          },
+          "answer": 49937.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 70
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X \\sim B(4000, \\frac1{800}) \\approx P(5)$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X<10\\}=\\sum_{k=0}^{9}e^{-5}\\frac{5^k}{k!}\\approx0.9682"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $Y = 100X$: $P\\{Y = 100k\\} = P\\{X = k\\}$; $EY = 100 \\cdot 5 = 500$; $DY = 100^2 DX = 10000 \\cdot 4000 \\cdot \\frac1{800}\\cdot\\frac{799}{800} \\approx 49937.5$ (Poisson approximation: 50000)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Binomial / Poisson model"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Law of $Y$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$EY$, $DY$"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a rare-event count and a linear function of it.\n\n**Answer:** (a) $0.9682$; (b) $EY = 500$, $DY \\approx 49938$.\n\n**Watch out:** \"fewer than 10\" is $X \\le 9$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**8** (theory) Define the generating function of a discrete random variable. Show that for independent $X$, $Y$: $\\Phi_{X+Y}(t) = \\Phi_X(t)\\Phi_Y(t)$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\Phi_X(t) = Et^X = \\sum_k t^kP\\{X = k\\}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Independence of $X$, $Y$ gives independence of $t^X$, $t^Y$: $\\Phi_{X+Y}(t) = E(t^Xt^Y) = Et^X\\,Et^Y$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Definition"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Proof"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the product rule for generating functions."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9** $X_1 \\sim B(n_1, p)$ and $X_2 \\sim B(n_2, p)$ are independent. Find the distribution of $Y = X_1 + X_2$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\Phi_{X_i}(t) = (q + pt)^{n_i}$, so $\\Phi_Y(t) = (q + pt)^{n_1 + n_2}$: $Y \\sim B(n_1 + n_2, p)$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Generating functions"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the sum of binomials with the same $p$.\n\n**Answer:** $B(n_1 + n_2, p)$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**10** The joint law of $(X, Y)$ is in the table. Find **(a)** the marginals; **(b)** the law of $Y$ given $X = 0$; **(c)** whether $X$ and $Y$ are independent; **(d)** the law of $Z = XY$."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>X \\ Y</th><th>−2</th><th>0</th><th>2</th></tr><tr><th>−1</th><td>1/36</td><td>0</td><td>3/12</td></tr><tr><th>0</th><td>0</td><td>1/18</td><td>1/18</td></tr><tr><th>1</th><td>1/12</td><td>1/36</td><td>6/12</td></tr></table>"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 1\\} =$"
+          },
+          "answer": 0.6111,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y = 2\\} =$"
+          },
+          "answer": 0.8056,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{Y = 2 \\mid X = 0\\} =$"
+          },
+          "answer": 0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $P\\{Z = -2\\} =$"
+          },
+          "answer": 0.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Z = 2\\} =$"
+          },
+          "answer": 0.5278,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $X$: $-1 \\to \\frac5{18}$, $0 \\to \\frac19$, $1 \\to \\frac{11}{18}$; $Y$: $-2 \\to \\frac19$, $0 \\to \\frac1{12}$, $2 \\to \\frac{29}{36}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $Y \\mid X = 0$: $-2 \\to 0$, $0 \\to \\frac12$, $2 \\to \\frac12$. (c) $P\\{X = 0, Y = -2\\} = 0 \\ne \\frac19\\cdot\\frac19$: dependent."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(d) $Z = -2$ from $(-1, 2)$ and $(1, -2)$: $\\frac3{12} + \\frac1{12} = \\frac13$; $Z = 0$: $\\frac5{36}$; $Z = 2$ from $(-1, -2)$ and $(1, 2)$: $\\frac1{36} + \\frac{18}{36} = \\frac{19}{36}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** marginals, a conditional law and the law of a product.\n\n**Answer:** see the solution."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Bonus** $n \\ge r$ balls are put into $r$ boxes, each ball independently into a random box. $X_k$ = number of balls in box $k$; $Y_i$ = number of boxes with exactly $i$ balls. Find the law of $X_k$ and $EY_i$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X_k \\sim B(n, \\frac1r)$: $P\\{X_k = i\\} = \\binom ni\\frac1{r^i}(1 - \\frac1r)^{n-i}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$Y_i = \\sum_{k=1}^r I\\{X_k = i\\}$, so $EY_i = r\\binom ni\\frac1{r^i}\\big(1 - \\frac1r\\big)^{n-i}$ (indicators)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Law of $X_k$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "$EY_i$ via indicators"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** occupancy counts.\n\n**Idea:** write $Y_i$ as a sum of indicators."
+      }
+    }
+  ]
+}

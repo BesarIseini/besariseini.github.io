@@ -1,0 +1,264 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol1-2014-11",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1, 08.11.2014 · Group III"
+  },
+  "description": {
+    "en": "The first ВиС colloquium of 08.11.2014, group III (photo): conditional geometric probability, dice, moving a ball between boxes, a die-then-coins vector. Task 4 (messages through servers) is left out: its symbolic statement isn't fully legible."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (20) Two numbers are chosen at random from $(-1, 1)$. Given that their sum is negative, find the probability that the first is less than $\\frac12$ and its square is less than the second."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.0833,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.1667,
+              "note": {
+                "en": "That's the area; divide by the area of the condition $x + y < 0$, which is 2."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The condition $x + y < 0$ cuts the square $(-1, 1)^2$ (area 4) in half: area 2."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The event: $x < \\frac12$, $y > x^2$ and $x + y < 0$. Since $y > x^2 \\ge 0$ we need $x < -y < 0$, so $x \\in (-1, 0)$ and $x^2 < y < -x$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\int_{-1}^{0}(-x-x^2)\\,dx=\\frac12-\\frac13=\\frac16,\\qquad P=\\frac{1/6}{2}=\\frac1{12}"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The condition region"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "The event region"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Area and ratio"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a conditional geometric probability.\n\n**Answer:** $\\frac1{12}$.\n\n**Watch out:** the condition changes the denominator: area 2, not 4."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**2** (10) Three dice are thrown. Find the probability that an even number falls on at least one of them."
+      },
+      "points": 10,
+      "answer": 0.875,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** at least one even.\n\n**Answer:** $1 - (\\frac12)^3 = \\frac78$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (20) Box 1 has 5 red and 2 blue balls, box 2 has 4 red and 3 blue. A ball is moved at random from box 1 to box 2, then a ball is drawn from box 2. **(a)** Find the probability that it is red. **(b)** It is red; what is the probability that a blue ball was moved?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.5893,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.2424,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_1$: red moved ($\\frac57$), then box 2 has 5 red of 8; $H_2$: blue moved ($\\frac27$), then 4 red of 8."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(R)=\\frac57\\cdot\\frac58+\\frac27\\cdot\\frac48=\\frac{33}{56},\\qquad P(H_2\\mid R)=\\frac{8/56}{33/56}=\\frac8{33}"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 7
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a transfer between boxes.\n\n**Answer:** $\\frac{33}{56}$ and $\\frac8{33}$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (25) A die is thrown; $X$ is the number. Then a coin is tossed $X$ times; $Y$ = number of heads. **(a)** Find the law of $(X, Y)$. **(b)** Are $X$ and $Y$ independent? **(c)** Find the law of $Z = |Y - X|$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 3, Y = 2\\} =$"
+          },
+          "answer": 0.0625,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $P\\{Z = 0\\} =$"
+          },
+          "answer": 0.1641,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Z = 1\\} =$"
+          },
+          "answer": 0.3125,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $P\\{X = x, Y = y\\} = \\frac16\\binom xy\\frac1{2^x}$, $0 \\le y \\le x \\le 6$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $P\\{X = 1, Y = 2\\} = 0$ but $P\\{X = 1\\}P\\{Y = 2\\} > 0$: dependent."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $Z = X - Y$ is the number of tails; by symmetry of heads and tails it has the same law as $Y$: $P\\{Z = 0\\} = \\frac{21}{128}$, $P\\{Z = 1\\} = \\frac{5}{16}$, $P\\{Z = 2\\} = \\frac{33}{128}$, $P\\{Z = 3\\} = \\frac{1}{6}$, $P\\{Z = 4\\} = \\frac{29}{384}$, $P\\{Z = 5\\} = \\frac{1}{48}$, $P\\{Z = 6\\} = \\frac{1}{384}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a two-stage experiment.\n\n**Idea:** $Z = |Y - X| = X - Y$ counts the tails.\n\n**Answer:** $P\\{Z = 0\\} = \\frac{21}{128}$, $P\\{Z = 1\\} = \\frac5{16}$, …"
+      }
+    }
+  ]
+}

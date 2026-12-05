@@ -1,0 +1,477 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2025-02-g1",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 03.02.2025 · Group 1"
+  },
+  "description": {
+    "en": "The exam of 03.02.2025 (ВиС) with the official solutions: total probability with Poisson arrivals, a random vector, the CLT, a parametric and a non-parametric test (on paper and in R) and an MLE."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**Total probability** A call centre receives Poisson $P(3)$ calls per hour. With at most 2 calls no alarm is declared; with 3 or 4, an alarm is declared if at least 2 of them contain a complaint; with at least 5, an alarm is declared anyway. Each call contains a complaint with probability 0.05, independently.\n\n**(a)** Find the probability of an alarm. **(b)** An alarm was declared; find the probability that 4 calls arrived."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.1887,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.0125,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X \\sim P(3)$; hypotheses $X \\le 2$, $X = 3$, $X = 4$, $X \\ge 5$ with probabilities $0.4232, 0.2240, 0.1680, 0.1847$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Given $X = n$, the number of complaints is $B(n, 0.05)$: $P(A \\mid X = 3) = 0.0073$, $P(A \\mid X = 4) = 0.0140$, $P(A \\mid X \\ge 5) = 1$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)\\approx0.1887,\\qquad P(X=4\\mid A)=\\frac{0.1680\\cdot0.0140}{0.1887}\\approx0.0125"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses from the Poisson law"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Binomial conditional probabilities"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) Total probability"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Bayes"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** an alarm probability with a Poisson number of arrivals, and Bayes.\n\n**Answer:** (a) $0.1887$; (b) $0.0125$.\n\n**Watch out:** the last hypothesis is $X \\ge 5$ (complement)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Random vector** A call centre has 5 employees, 2 experienced and 3 not; two are chosen at random to answer a call. The customer is satisfied with probability 0.95 if both are experienced, 0.60 if neither, 0.75 if one is. $X$ = number of experienced ones chosen, $Y$ = indicator of satisfaction.\n\n**(a)** Find the law of $(X, Y)$. **(b)** The marginal of $Y$. **(c)** Are $X$, $Y$ independent? **(d)** $\\mathrm{cov}(X, Y)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 1, Y = 1\\} =$"
+          },
+          "answer": 0.45,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{Y = 1\\} =$"
+          },
+          "answer": 0.725,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) cov ="
+          },
+          "answer": 0.06,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X = 0, 1, 2\\} = \\frac{3}{10}, \\frac{6}{10}, \\frac{1}{10}$ (hypergeometric); $P\\{X = i, Y = j\\} = P\\{X = i\\}P\\{Y = j \\mid X = i\\}$."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>0.120</td><td>0.150</td><td>0.005</td></tr><tr><th>1</th><td>0.180</td><td>0.450</td><td>0.095</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $P\\{X = 0, Y = 0\\} \\ne P\\{X = 0\\}P\\{Y = 0\\}$: dependent. (d) $EX = 0.8$, $EY = 0.725$, $E(XY) = 0.640$, cov $= 0.060$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a joint law with a conditional indicator, and the covariance.\n\n**Answer:** $P\\{Y = 1\\} = 0.725$; cov $= 0.060$.\n\n**Watch out:** $E(XY) = \\sum_i i\\,P\\{X = i, Y = 1\\}$ since $Y$ is 0 or 1."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**CLT** Miko writes 100 numbers, each 1, 2 or 3 with equal probability, independently. Find the probability that their sum is less than 190."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.1103,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX_i = 2$, $EX_i^2 = \\frac{14}{3}$, $DX_i = \\frac23$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{S<190\\}\\approx\\Phi\\Big(\\frac{190-200}{\\sqrt{100\\cdot2/3}}\\Big)=\\Phi(-1.2247)\\approx0.1103"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$EX_i$, $DX_i$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "CLT and result"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a CLT probability for a sum of uniform digits.\n\n**Answer:** $0.1103$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Parametric test** (7 + 4 in R) Gold bought per week (mg) in 35 random weeks after a marketing campaign (data in the R panel). The amount is normal; before the campaign the mean was 95. At level 0.05, test whether the mean increased."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\bar x =$"
+          },
+          "answer": 124.6857,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$s =$"
+          },
+          "answer": 11.0713,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 15.8628,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\mu = 95$, $H_a: \\mu > 95$; large sample: $Z_0 = \\frac{\\bar X - 95}{S}\\sqrt n$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "z_0=\\frac{124.6857-95}{11.0713}\\sqrt{35}\\approx15.863>1.65"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is rejected: the mean increased."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "t.test(x, mu = 95, alternative = \"greater\")"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Statistic and value"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Critical domain and decision"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "R"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a right-sided test for a mean, on paper and in R.\n\n**Answer:** $z_0 \\approx 15.86$: rejected."
+      },
+      "r": {
+        "starter": "x <- c(120, 125, 130, 110, 115, 140, 135, 128, 122, 118, 132, 140, 138, 121, 133, 130, 126, 127, 129, 119, 136, 125, 123, 131, 124, 137, 139, 120, 128, 132, 125, 100, 101, 102, 103)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Non-parametric test** (7 + 3 in R) A virus-detection algorithm is tested on 100 infected computers: detected within ≤ 2 tries on 20, at try 3 on 45, at try 4 on 20, at try ≥ 5 on 15. At level 5%, is the number of tries to the first detection geometric $Geo(0.3)$?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X \\ge 5\\} =$"
+          },
+          "answer": 0.2401,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 93.842,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.1
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Probabilities: $P\\{X \\le 2\\} = 0.51$, $P\\{X = 3\\} = 0.1470$, $P\\{X = 4\\} = 0.1029$, $P\\{X \\ge 5\\} = 0.7^4 = 0.2401$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0\\approx93.84>\\chi^2_{0.05,3}=7.81"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is rejected. (The official table mixes up $P\\{X \\ge 5\\}$ = 0.3241 and 0.2401; 0.2401 is right.)"
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "p <- c(0.51, 0.7^2*0.3, 0.7^3*0.3, 0.7^4)\nchisq.test(c(20, 45, 20, 15), p = p)"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses and probabilities"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Decision"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "R"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² fit to a geometric distribution.\n\n**Answer:** $\\chi^2_0 \\approx 93.8$: not $Geo(0.3)$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Point estimator** (5 + 4 in R) $X$ takes 0, 1, 2 with probabilities $\\frac{3a}{6}$, $\\frac{2a}{6}$, $\\frac{6 - 5a}{6}$. Sample: four 0s, four 1s, ten 2s. Find the maximum likelihood estimate of $a$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat a =$"
+          },
+          "answer": 0.5333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\ln L=4\\ln\\tfrac{3a}{6}+4\\ln\\tfrac{2a}{6}+10\\ln\\tfrac{6-5a}{6},\\quad \\frac{8}{a}-\\frac{50}{6-5a}=0\\ \\Rightarrow\\ \\hat a=\\frac{48}{90}\\approx0.5333"
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "nll <- function(a) -(4*log(3*a/6) + 4*log(2*a/6) + 10*log((6 - 5*a)/6))\noptimize(nll, c(0.01, 1.19))$minimum"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Likelihood"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Derivative and estimate"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "R"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** an MLE from a small sample.\n\n**Answer:** $\\hat a = \\frac{8}{15} \\approx 0.533$."
+      }
+    }
+  ]
+}

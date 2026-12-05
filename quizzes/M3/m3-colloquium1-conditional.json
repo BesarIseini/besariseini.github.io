@@ -152,7 +152,7 @@
         }
       },
       "explanation": {
-        "en": "(a) Hypotheses $H_A$, $H_B$ with probability $\\frac12$ each. $P(C \\mid H_A) = \\frac{{=ra}}{6}$, $P(C \\mid H_B) = \\frac{{=rb}}{6}$, so $P(C) = \\frac12 \\cdot \\frac{{=ra}}{6} + \\frac12 \\cdot \\frac{{=rb}}{6} = \\frac{{=ra + rb}}{12} = {=(ra + rb)/12#4}$. (b) Bayes for one repetition: $P(H_A \\mid C) = \\frac{{=ra}/12}{{=ra + rb}/12} = \\frac{{=ra}}{{=ra + rb}}$. The repetitions are independent, so $P(\\text{A every time} \\mid \\text{red every time}) = \\left(\\frac{{=ra}}{{=ra + rb}}\\right)^{{=n}}$, and B at least once: $1 - \\left(\\frac{{=ra}}{{=ra + rb}}\\right)^{{=n}} = {=1 - (ra/(ra + rb))^n#4}$."
+        "en": "**What's asked:** (a) the probability of red in one repetition; (b) the probability that die B was used at least once, given red every time in ${=n}$ repetitions.\n\n**Idea:** hypotheses $H_A$, $H_B$ (which die), each with probability $\\frac12$. Total probability for (a), Bayes for (b), and the repetitions are independent.\n\n**Steps:** \n\n**(a)** $P(C \\mid H_A) = \\frac{{=ra}}{6}$, $P(C \\mid H_B) = \\frac{{=rb}}{6}$. $P(C) = \\frac12 \\cdot \\frac{{=ra}}{6} + \\frac12 \\cdot \\frac{{=rb}}{6} = \\frac{{=ra + rb}}{12} = {=(ra + rb)/12#4}$.\n\n**(b)** Bayes for one repetition: $P(H_A \\mid C) = \\frac{{=ra}/12}{{=ra + rb}/12} = \\frac{{=ra}}{{=ra + rb}}$. Independent repetitions: $P(\\text{A every time} \\mid \\text{red every time}) = \\left(\\frac{{=ra}}{{=ra + rb}}\\right)^{{=n}}$. B at least once is the complement: $1 - \\left(\\frac{{=ra}}{{=ra + rb}}\\right)^{{=n}} = {=1 - (ra/(ra + rb))^n#4}$.\n\n**Watch out:** after seeing red, the die with more red sides is more likely than $\\frac12$; and \"at least once\" is the complement of \"every time\"."
       }
     },
     {
@@ -304,7 +304,7 @@
         }
       },
       "explanation": {
-        "en": "(a) Total probability: $\\sum P(H_i)P(D \\mid H_i) = {=sum(s*f)/10000#4}$. (b) Bayes: $P(H_3 \\mid D) = \\frac{{=s[3]/100} \\cdot {=f[3]/100}}{{=sum(s*f)/10000#4}} = {=s[3]*f[3]/sum(s*f)#4}$. (c) The two products are chosen independently, so $P(\\text{both from line 3} \\mid \\text{both defective}) = P(H_3 \\mid D)^2 = {=(s[3]*f[3]/sum(s*f))^2#4}$."
+        "en": "**What's asked:** (a) $P(\\text{defective})$; (b) $P(\\text{line 3} \\mid \\text{defective})$; (c) both of two defective products come from line 3.\n\n**Idea:** the lines are a complete system of hypotheses: total probability, then Bayes; two products are independent.\n\n**Steps:** \n\n**(a)** $P(D) = \\sum P(H_i)P(D \\mid H_i) = {=s[1]/100} \\cdot {=f[1]/100} + {=s[2]/100} \\cdot {=f[2]/100} + {=s[3]/100} \\cdot {=f[3]/100} = {=sum(s*f)/10000#4}$.\n\n**(b)** $P(H_3 \\mid D) = \\frac{{=s[3]/100} \\cdot {=f[3]/100}}{{=sum(s*f)/10000#4}} = {=s[3]*f[3]/sum(s*f)#4}$.\n\n**(c)** the two products are independent, so $P(\\text{both from line 3} \\mid \\text{both defective}) = P(H_3 \\mid D)^2 = {=(s[3]*f[3]/sum(s*f))^2#4}$.\n\n**Watch out:** in (c) condition on \"defective\": square $P(H_3 \\mid D)$, not the prior share."
       }
     }
   ],

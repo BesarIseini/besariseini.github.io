@@ -1,0 +1,603 @@
+{
+  "key": "c-a71e0eacadc2",
+  "date": "2026-12-02",
+  "math": false,
+  "timed": false,
+  "title": {
+    "en": "Generics: theory"
+  },
+  "topicId": "generics-np",
+  "category": "Lecture",
+  "courseId": "NP",
+  "duration": 1500,
+  "markdown": true,
+  "revision": 1,
+  "languages": [
+    "en"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "// Line 1\nList<Integer> a = new ArrayList<>();\n// Line 2\nList<int> b = new ArrayList<>();\n// Line 3\nList<? extends Number> c = new ArrayList<Integer>();\n// Line 4\nList<Object> d = new ArrayList<>();",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "Line 1"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Line 2"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "Line 3"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Line 4"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "Which line does **not** compile?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "// Line 1\nList<Number> nums = new ArrayList<Integer>();\n// Line 2\nList<? extends Number> nums = new ArrayList<Integer>();\n// Line 3\nNumber[] arr = new Integer[3];\n// Line 4\nList<Number> nums = new ArrayList<>(); nums.add(5);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "Line 1"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "Line 2"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Line 3"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Line 4"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "Which line does **not** compile?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "`new ArrayList<String>().getClass() == new ArrayList<Integer>().getClass()` is `true`, because type arguments are erased at run time."
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "Object[] arr = new String[2];\narr[0] = 42;",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "It compiles and throws `ArrayStoreException` at run time"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "It does not compile"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It stores 42 in the array"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It throws `ClassCastException`"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What happens when this code runs?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "multiple_choice",
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "a list of `Integer`"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "a list of `Double`"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "a list of `Number`"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "a list of `Object`"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "a list of `String`"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "A method is declared as `static double sum(List<? extends Number> list)`. Which arguments can be passed to it?"
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "a list of `Integer`"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "a list of `Number`"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "a list of `Object`"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "a list of `Double`"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "A method is declared as `static void fill(List<? super Integer> list)`. Which arguments can be passed to it?"
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "// Line 1\npublic static T first(List<T> list)\n// Line 2\npublic static <T> T first(List<T> list)\n// Line 3\npublic <T> static T first(List<T> list)\n// Line 4\npublic static T<T> first(List<T> list)",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "Line 1"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Line 2"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "Line 3"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Line 4"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "Which line is a correct header of a generic method?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "// Line 1\nT[] items = new T[10];\n// Line 2\nList<T> list = new ArrayList<>();\n// Line 3\nT item = null;\n// Line 4\nstatic <U> U id(U u) { return u; }",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "Line 1"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "Line 2"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Line 3"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Line 4"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "These lines are inside `class Box<T>`. Which one does **not** compile?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "code_completion",
+      "blanks": [
+        {
+          "type": "select",
+          "answer": "extends",
+          "choices": [
+            "extends",
+            "super",
+            "implements"
+          ],
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "Comparable",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "compareTo",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        }
+      ],
+      "points": 3,
+      "language": "java",
+      "question": {
+        "en": "Complete the generic method that returns the largest element of a list."
+      },
+      "template": "public static <T [[0]] [[1]]<T>> T max(List<T> list) {\n    T best = list.get(0);\n    for (T x : list)\n        if (x.[[2]](best) > 0) best = x;\n    return best;\n}"
+    },
+    {
+      "type": "numeric",
+      "answer": 2,
+      "points": 1,
+      "content": [
+        {
+          "code": "static <T> int countIf(List<T> list, Predicate<? super T> p) {\n    int c = 0;\n    for (T t : list) if (p.test(t)) c++;\n    return c;\n}\n\nSystem.out.println(countIf(List.of(1, 2, 3, 4, 5, 6), x -> x % 3 == 0));",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "tolerance": {
+        "type": "strict"
+      }
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "With the same `countIf`, the call `countIf(Arrays.asList(\"a\", null, \"b\"), notNull)` with `Predicate<Object> notNull = o -> o != null` compiles, because `Object` is a supertype of `String`."
+      }
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "`List list = new ArrayList(); list.add(\"a\"); list.add(1);` compiles (with a warning about raw types)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "blanks": [
+        {
+          "type": "string",
+          "answer": {
+            "en": "erasure"
+          },
+          "mistakes": 1,
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "Removing the type arguments at compile time, so that a List of String and a List of Integer are the same class at run time, is called type"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "? extends T"
+          },
+          "choices": [
+            {
+              "en": "? extends T"
+            },
+            {
+              "en": "? super T"
+            },
+            {
+              "en": "T only"
+            }
+          ],
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "A method that only reads elements of type T from a list should take a list of"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "? super T"
+          },
+          "choices": [
+            {
+              "en": "? extends T"
+            },
+            {
+              "en": "? super T"
+            },
+            {
+              "en": "T only"
+            }
+          ],
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "A method that only adds elements of type T to a list should take a list of"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 3,
+      "question": {
+        "en": "Complete the sentences."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "blanks": [
+        {
+          "type": "select",
+          "answer": {
+            "en": "fixed"
+          },
+          "choices": [
+            {
+              "en": "fixed"
+            },
+            {
+              "en": "changed automatically"
+            }
+          ],
+          "textAfter": {
+            "en": "after it is created."
+          },
+          "textBefore": {
+            "en": "The length of an array is"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "an array"
+          },
+          "choices": [
+            {
+              "en": "an array"
+            },
+            {
+              "en": "a linked list"
+            },
+            {
+              "en": "a hash table"
+            }
+          ],
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "An `ArrayList` is backed internally by"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "Integer objects"
+          },
+          "choices": [
+            {
+              "en": "Integer objects"
+            },
+            {
+              "en": "int values"
+            },
+            {
+              "en": "Number arrays"
+            }
+          ],
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "A list of numbers cannot hold the primitive `int` directly; it holds"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 3,
+      "question": {
+        "en": "Complete the sentences about arrays and `ArrayList`."
+      }
+    },
+    {
+      "type": "ordering",
+      "items": [
+        {
+          "en": "Object"
+        },
+        {
+          "en": "Integer"
+        },
+        {
+          "en": "Number"
+        }
+      ],
+      "layout": "verticalNumbered",
+      "points": 2,
+      "question": {
+        "en": "Put the types in order, from the most specific to the most general."
+      },
+      "correctOrder": [
+        {
+          "en": "Integer"
+        },
+        {
+          "en": "Number"
+        },
+        {
+          "en": "Object"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "content": [
+        {
+          "code": "class Box<T> {\n    private final List<T> items = new ArrayList<>();\n    void add(T item) { items.add(item); }\n    T drawItem() { return items.isEmpty() ? null : items.remove(items.size() - 1); }\n    int size() { return items.size(); }\n}\n\nBox<String> b = new Box<>();\nb.add(\"a\"); b.add(\"b\"); b.add(\"c\");\nString x = b.drawItem();\nString y = b.drawItem();",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "Answer the questions about this code."
+      },
+      "questions": [
+        {
+          "type": "short_text",
+          "points": 1,
+          "answers": {
+            "en": [
+              "c"
+            ]
+          },
+          "mistakes": 0,
+          "question": {
+            "en": "What is the value of `x`?"
+          }
+        },
+        {
+          "type": "numeric",
+          "answer": 1,
+          "points": 1,
+          "question": {
+            "en": "What is `b.size()` after the code runs?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "true_false",
+          "answer": false,
+          "points": 1,
+          "question": {
+            "en": "`b.add(5);` compiles."
+          }
+        }
+      ]
+    }
+  ],
+  "description": {
+    "en": "Generic classes and methods, bounded types, wildcards (`? extends` / `? super`), type erasure, arrays vs `ArrayList`."
+  },
+  "formatVersion": 1,
+  "defaultLanguage": "en",
+  "shuffleQuestions": true
+}

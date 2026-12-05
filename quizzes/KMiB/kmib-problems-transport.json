@@ -62,7 +62,11 @@
           "mistakes": 0
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the UDP checksum field's size and value.\nInternet checksum: split the data into 16-bit words, add them, add any carry out of the top bit back into the low end (wrap-around), then flip every bit (one's complement).\nNumbers: 0x64f3 + 0xa2fc = 0x107ef; the carry 1 wraps around: 0x07ef + 1 = 0x07f0; flip the bits: 0x07f0 → 0xf80f.\nAnswer: 16 bits, f80f.\nWatch out: hex digits flip as 15 − d (0 ↔ f, 7 ↔ 8); don't forget the wrapped carry.",
+        "mk": "Што се бара: големината и вредноста на checksum полето во UDP.\nИнтернет checksum: подели ги податоците на 16-битни зборови, собери ги, пренесувањето од најгорниот бит додај го назад на дното (wrap-around), па преврти го секој бит (комплемент до 1).\nПресметка: 0x64f3 + 0xa2fc = 0x107ef; пренесувањето 1 се враќа: 0x07ef + 1 = 0x07f0; превртување на битовите: 0x07f0 → 0xf80f.\nОдговор: 16 бита, f80f.\nВнимавај: хекс цифрите се превртуваат како 15 − d (0 ↔ f, 7 ↔ 8); не заборавај го пренесувањето."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -84,7 +88,11 @@
           "mistakes": 0
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the data followed by its Internet checksum.\nInternet checksum: split the data into 16-bit words, add them, add any carry out of the top bit back into the low end (wrap-around), then flip every bit (one's complement).\nNumbers: 0xab23 + 0x9312 = 0x13e35; wrap the carry: 0x3e35 + 1 = 0x3e36; flip: 0xc1c9.\nAnswer: ab239312 followed by c1c9: ab239312c1c9.\nWatch out: the checksum is appended after the data, the data itself doesn't change.",
+        "mk": "Што се бара: податоците проследени со нивниот Интернет checksum.\nИнтернет checksum: подели ги податоците на 16-битни зборови, собери ги, пренесувањето од најгорниот бит додај го назад на дното (wrap-around), па преврти го секој бит (комплемент до 1).\nПресметка: 0xab23 + 0x9312 = 0x13e35; пренесувањето назад: 0x3e35 + 1 = 0x3e36; превртување: 0xc1c9.\nОдговор: ab239312 па c1c9: ab239312c1c9.\nВнимавај: checksum-от се додава по податоците, самите податоци не се менуваат."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -106,7 +114,11 @@
           "mistakes": 0
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the UDP checksum of 31210ab9.\nInternet checksum: split the data into 16-bit words, add them, add any carry out of the top bit back into the low end (wrap-around), then flip every bit (one's complement).\nNumbers: 0x3121 + 0x0ab9 = 0x3bda (no carry); flip: 0xc425.\nAnswer: c425.\nWatch out: the receiver adds all words including the checksum; with no errors the sum is ffff.",
+        "mk": "Што се бара: UDP checksum-от на 31210ab9.\nИнтернет checksum: подели ги податоците на 16-битни зборови, собери ги, пренесувањето од најгорниот бит додај го назад на дното (wrap-around), па преврти го секој бит (комплемент до 1).\nПресметка: 0x3121 + 0x0ab9 = 0x3bda (без пренесување); превртување: 0xc425.\nОдговор: c425.\nВнимавај: примачот ги собира сите зборови заедно со checksum-от; без грешки збирот е ffff."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -125,7 +137,11 @@
           "mistakes": 0
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the Internet checksum with 8-bit words.\nSame steps with 8-bit words: add, wrap any carry (out of bit 8) back in, flip all bits.\nNumbers: 11000011 + 10101000 = 1 01101011 → wrap: 01101100; + 01101011 = 11010111; + 00000000 = 11010111; + 01111111 = 1 01010110 → wrap: 01010111.\nFlip: 01010111 → 10101000.\nAnswer: 10101000.\nWatch out: wrap each carry as soon as it appears (or all at the end: the result is the same).",
+        "mk": "Што се бара: Интернет checksum со 8-битни зборови.\nИстите чекори со 8-битни зборови: собери, секое пренесување (над 8-миот бит) врати го назад, преврти ги сите битови.\nПресметка: 11000011 + 10101000 = 1 01101011 → назад: 01101100; + 01101011 = 11010111; + 00000000 = 11010111; + 01111111 = 1 01010110 → назад: 01010111.\nПревртување: 01010111 → 10101000.\nОдговор: 10101000.\nВнимавај: секое пренесување врати го веднаш (или сите на крај: резултатот е ист)."
+      }
     },
     {
       "type": "numeric",
@@ -137,7 +153,27 @@
       "answer": 399,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the time to load a page with 4 objects (persistent, up to 7 in parallel).\nSteps: DNS lookup; then the base HTML takes 2 RTT (TCP handshake + request/response); then the objects.\nPersistent HTTP keeps the connection open: each round of objects costs 1 RTT. With 7 parallel requests the 4 objects need ⌈4/7⌉ = 1 rounds.\nNumbers: 6 + 2 · 131 + 1 · 131 = 399 ms.\nAnswer: 399 ms.\nWatch out: the HTML always comes first (its 2 RTT can't overlap with the objects), and the DNS lookup is paid once.",
+        "mk": "Што се бара: времето за вчитување страница со 4 објекти (перзистентен, до 7 паралелно).\nЧекори: DNS пребарување; потоа основниот HTML трае 2 RTT (TCP воспоставување + барање/одговор); потоа објектите.\nПерзистентниот HTTP ја држи врската отворена: секој круг објекти чини 1 RTT. Со 7 паралелни барања, на 4 објекти им требаат ⌈4/7⌉ = 1 кругови.\nПресметка: 6 + 2 · 131 + 1 · 131 = 399 ms.\nОдговор: 399 ms.\nВнимавај: HTML секогаш доаѓа прв (неговите 2 RTT не се преклопуваат со објектите), а DNS се плаќа еднаш."
+      },
+      "traps": [
+        {
+          "answer": 393,
+          "note": {
+            "en": "The DNS lookup is missing: it comes first.",
+            "mk": "Недостасува DNS пребарувањето: тоа е прво."
+          }
+        },
+        {
+          "answer": 530,
+          "note": {
+            "en": "With persistent HTTP the connection stays open: 1 RTT per round, not 2.",
+            "mk": "Кај перзистентен HTTP врската останува отворена: 1 RTT по круг, не 2."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -149,7 +185,27 @@
       "answer": 1005,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the time to load a page with 9 objects (non-persistent, one at a time).\nSteps: DNS lookup; then the base HTML takes 2 RTT (TCP handshake + request/response); then the objects.\nNon-persistent HTTP opens a new TCP connection for every object: 2 RTT each. One at a time: 9 rounds.\nNumbers: 5 + 2 · 50 + 9 · 100 = 1005 ms.\nAnswer: 1005 ms.\nWatch out: the HTML always comes first (its 2 RTT can't overlap with the objects), and the DNS lookup is paid once.",
+        "mk": "Што се бара: времето за вчитување страница со 9 објекти (неперзистентен, еден по еден).\nЧекори: DNS пребарување; потоа основниот HTML трае 2 RTT (TCP воспоставување + барање/одговор); потоа објектите.\nНеперзистентниот HTTP отвора нова TCP врска за секој објект: по 2 RTT. Еден по еден: 9 кругови.\nПресметка: 5 + 2 · 50 + 9 · 100 = 1005 ms.\nОдговор: 1005 ms.\nВнимавај: HTML секогаш доаѓа прв (неговите 2 RTT не се преклопуваат со објектите), а DNS се плаќа еднаш."
+      },
+      "traps": [
+        {
+          "answer": 1000,
+          "note": {
+            "en": "The DNS lookup is missing: it comes first.",
+            "mk": "Недостасува DNS пребарувањето: тоа е прво."
+          }
+        },
+        {
+          "answer": 555,
+          "note": {
+            "en": "Non-persistent: each object needs a new TCP connection, 2 RTT.",
+            "mk": "Неперзистентен: секој објект бара нова TCP врска, 2 RTT."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -161,7 +217,27 @@
       "answer": 140,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the time to load a page with 9 objects (persistent, up to 9 in parallel).\nSteps: DNS lookup; then the base HTML takes 2 RTT (TCP handshake + request/response); then the objects.\nPersistent HTTP keeps the connection open: each round of objects costs 1 RTT. With 9 parallel requests the 9 objects need ⌈9/9⌉ = 1 rounds.\nNumbers: 11 + 2 · 43 + 1 · 43 = 140 ms.\nAnswer: 140 ms.\nWatch out: the HTML always comes first (its 2 RTT can't overlap with the objects), and the DNS lookup is paid once.",
+        "mk": "Што се бара: времето за вчитување страница со 9 објекти (перзистентен, до 9 паралелно).\nЧекори: DNS пребарување; потоа основниот HTML трае 2 RTT (TCP воспоставување + барање/одговор); потоа објектите.\nПерзистентниот HTTP ја држи врската отворена: секој круг објекти чини 1 RTT. Со 9 паралелни барања, на 9 објекти им требаат ⌈9/9⌉ = 1 кругови.\nПресметка: 11 + 2 · 43 + 1 · 43 = 140 ms.\nОдговор: 140 ms.\nВнимавај: HTML секогаш доаѓа прв (неговите 2 RTT не се преклопуваат со објектите), а DNS се плаќа еднаш."
+      },
+      "traps": [
+        {
+          "answer": 129,
+          "note": {
+            "en": "The DNS lookup is missing: it comes first.",
+            "mk": "Недостасува DNS пребарувањето: тоа е прво."
+          }
+        },
+        {
+          "answer": 183,
+          "note": {
+            "en": "With persistent HTTP the connection stays open: 1 RTT per round, not 2.",
+            "mk": "Кај перзистентен HTTP врската останува отворена: 1 RTT по круг, не 2."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -173,7 +249,27 @@
       "answer": 387,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the time to load a page with 13 objects (persistent, up to 8 in parallel).\nSteps: DNS lookup; then the base HTML takes 2 RTT (TCP handshake + request/response); then the objects.\nPersistent HTTP keeps the connection open: each round of objects costs 1 RTT. With 8 parallel requests the 13 objects need ⌈13/8⌉ = 2 rounds.\nNumbers: 7 + 2 · 95 + 2 · 95 = 387 ms.\nAnswer: 387 ms.\nWatch out: the HTML always comes first (its 2 RTT can't overlap with the objects), and the DNS lookup is paid once.",
+        "mk": "Што се бара: времето за вчитување страница со 13 објекти (перзистентен, до 8 паралелно).\nЧекори: DNS пребарување; потоа основниот HTML трае 2 RTT (TCP воспоставување + барање/одговор); потоа објектите.\nПерзистентниот HTTP ја држи врската отворена: секој круг објекти чини 1 RTT. Со 8 паралелни барања, на 13 објекти им требаат ⌈13/8⌉ = 2 кругови.\nПресметка: 7 + 2 · 95 + 2 · 95 = 387 ms.\nОдговор: 387 ms.\nВнимавај: HTML секогаш доаѓа прв (неговите 2 RTT не се преклопуваат со објектите), а DNS се плаќа еднаш."
+      },
+      "traps": [
+        {
+          "answer": 380,
+          "note": {
+            "en": "The DNS lookup is missing: it comes first.",
+            "mk": "Недостасува DNS пребарувањето: тоа е прво."
+          }
+        },
+        {
+          "answer": 577,
+          "note": {
+            "en": "With persistent HTTP the connection stays open: 1 RTT per round, not 2.",
+            "mk": "Кај перзистентен HTTP врската останува отворена: 1 RTT по круг, не 2."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -185,7 +281,27 @@
       "answer": 477,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the time to load a page with 11 objects (persistent, up to 6 in parallel).\nSteps: DNS lookup; then the base HTML takes 2 RTT (TCP handshake + request/response); then the objects.\nPersistent HTTP keeps the connection open: each round of objects costs 1 RTT. With 6 parallel requests the 11 objects need ⌈11/6⌉ = 2 rounds.\nNumbers: 5 + 2 · 118 + 2 · 118 = 477 ms.\nAnswer: 477 ms.\nWatch out: the HTML always comes first (its 2 RTT can't overlap with the objects), and the DNS lookup is paid once.",
+        "mk": "Што се бара: времето за вчитување страница со 11 објекти (перзистентен, до 6 паралелно).\nЧекори: DNS пребарување; потоа основниот HTML трае 2 RTT (TCP воспоставување + барање/одговор); потоа објектите.\nПерзистентниот HTTP ја држи врската отворена: секој круг објекти чини 1 RTT. Со 6 паралелни барања, на 11 објекти им требаат ⌈11/6⌉ = 2 кругови.\nПресметка: 5 + 2 · 118 + 2 · 118 = 477 ms.\nОдговор: 477 ms.\nВнимавај: HTML секогаш доаѓа прв (неговите 2 RTT не се преклопуваат со објектите), а DNS се плаќа еднаш."
+      },
+      "traps": [
+        {
+          "answer": 472,
+          "note": {
+            "en": "The DNS lookup is missing: it comes first.",
+            "mk": "Недостасува DNS пребарувањето: тоа е прво."
+          }
+        },
+        {
+          "answer": 713,
+          "note": {
+            "en": "With persistent HTTP the connection stays open: 1 RTT per round, not 2.",
+            "mk": "Кај перзистентен HTTP врската останува отворена: 1 RTT по круг, не 2."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -197,7 +313,27 @@
       "answer": 764,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the time to load a page with 21 objects (persistent, up to 4 in parallel).\nSteps: DNS lookup; then the base HTML takes 2 RTT (TCP handshake + request/response); then the objects.\nPersistent HTTP keeps the connection open: each round of objects costs 1 RTT. With 4 parallel requests the 21 objects need ⌈21/4⌉ = 6 rounds.\nNumbers: 12 + 2 · 94 + 6 · 94 = 764 ms.\nAnswer: 764 ms.\nWatch out: the HTML always comes first (its 2 RTT can't overlap with the objects), and the DNS lookup is paid once.",
+        "mk": "Што се бара: времето за вчитување страница со 21 објекти (перзистентен, до 4 паралелно).\nЧекори: DNS пребарување; потоа основниот HTML трае 2 RTT (TCP воспоставување + барање/одговор); потоа објектите.\nПерзистентниот HTTP ја држи врската отворена: секој круг објекти чини 1 RTT. Со 4 паралелни барања, на 21 објекти им требаат ⌈21/4⌉ = 6 кругови.\nПресметка: 12 + 2 · 94 + 6 · 94 = 764 ms.\nОдговор: 764 ms.\nВнимавај: HTML секогаш доаѓа прв (неговите 2 RTT не се преклопуваат со објектите), а DNS се плаќа еднаш."
+      },
+      "traps": [
+        {
+          "answer": 752,
+          "note": {
+            "en": "The DNS lookup is missing: it comes first.",
+            "mk": "Недостасува DNS пребарувањето: тоа е прво."
+          }
+        },
+        {
+          "answer": 1328,
+          "note": {
+            "en": "With persistent HTTP the connection stays open: 1 RTT per round, not 2.",
+            "mk": "Кај перзистентен HTTP врската останува отворена: 1 RTT по круг, не 2."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -209,7 +345,27 @@
       "answer": 359,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the time to load a page with 4 objects (persistent, one at a time).\nSteps: DNS lookup; then the base HTML takes 2 RTT (TCP handshake + request/response); then the objects.\nPersistent HTTP keeps the connection open: each round of objects costs 1 RTT. One at a time: 4 rounds.\nNumbers: 5 + 2 · 59 + 4 · 59 = 359 ms.\nAnswer: 359 ms.\nWatch out: the HTML always comes first (its 2 RTT can't overlap with the objects), and the DNS lookup is paid once.",
+        "mk": "Што се бара: времето за вчитување страница со 4 објекти (перзистентен, еден по еден).\nЧекори: DNS пребарување; потоа основниот HTML трае 2 RTT (TCP воспоставување + барање/одговор); потоа објектите.\nПерзистентниот HTTP ја држи врската отворена: секој круг објекти чини 1 RTT. Еден по еден: 4 кругови.\nПресметка: 5 + 2 · 59 + 4 · 59 = 359 ms.\nОдговор: 359 ms.\nВнимавај: HTML секогаш доаѓа прв (неговите 2 RTT не се преклопуваат со објектите), а DNS се плаќа еднаш."
+      },
+      "traps": [
+        {
+          "answer": 354,
+          "note": {
+            "en": "The DNS lookup is missing: it comes first.",
+            "mk": "Недостасува DNS пребарувањето: тоа е прво."
+          }
+        },
+        {
+          "answer": 595,
+          "note": {
+            "en": "With persistent HTTP the connection stays open: 1 RTT per round, not 2.",
+            "mk": "Кај перзистентен HTTP врската останува отворена: 1 RTT по круг, не 2."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -221,7 +377,27 @@
       "answer": 480,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the time to load a page with 9 objects (non-persistent, up to 3 in parallel).\nSteps: DNS lookup; then the base HTML takes 2 RTT (TCP handshake + request/response); then the objects.\nNon-persistent HTTP opens a new TCP connection for every object: 2 RTT each. With 3 parallel requests the 9 objects need ⌈9/3⌉ = 3 rounds.\nNumbers: 16 + 2 · 58 + 3 · 116 = 480 ms.\nAnswer: 480 ms.\nWatch out: the HTML always comes first (its 2 RTT can't overlap with the objects), and the DNS lookup is paid once.",
+        "mk": "Што се бара: времето за вчитување страница со 9 објекти (неперзистентен, до 3 паралелно).\nЧекори: DNS пребарување; потоа основниот HTML трае 2 RTT (TCP воспоставување + барање/одговор); потоа објектите.\nНеперзистентниот HTTP отвора нова TCP врска за секој објект: по 2 RTT. Со 3 паралелни барања, на 9 објекти им требаат ⌈9/3⌉ = 3 кругови.\nПресметка: 16 + 2 · 58 + 3 · 116 = 480 ms.\nОдговор: 480 ms.\nВнимавај: HTML секогаш доаѓа прв (неговите 2 RTT не се преклопуваат со објектите), а DNS се плаќа еднаш."
+      },
+      "traps": [
+        {
+          "answer": 464,
+          "note": {
+            "en": "The DNS lookup is missing: it comes first.",
+            "mk": "Недостасува DNS пребарувањето: тоа е прво."
+          }
+        },
+        {
+          "answer": 306,
+          "note": {
+            "en": "Non-persistent: each object needs a new TCP connection, 2 RTT.",
+            "mk": "Неперзистентен: секој објект бара нова TCP врска, 2 RTT."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -233,7 +409,27 @@
       "answer": 3032,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the time to load a page with 13 objects (non-persistent, one at a time).\nSteps: DNS lookup; then the base HTML takes 2 RTT (TCP handshake + request/response); then the objects.\nNon-persistent HTTP opens a new TCP connection for every object: 2 RTT each. One at a time: 13 rounds.\nNumbers: 8 + 2 · 108 + 13 · 216 = 3032 ms.\nAnswer: 3032 ms.\nWatch out: the HTML always comes first (its 2 RTT can't overlap with the objects), and the DNS lookup is paid once.",
+        "mk": "Што се бара: времето за вчитување страница со 13 објекти (неперзистентен, еден по еден).\nЧекори: DNS пребарување; потоа основниот HTML трае 2 RTT (TCP воспоставување + барање/одговор); потоа објектите.\nНеперзистентниот HTTP отвора нова TCP врска за секој објект: по 2 RTT. Еден по еден: 13 кругови.\nПресметка: 8 + 2 · 108 + 13 · 216 = 3032 ms.\nОдговор: 3032 ms.\nВнимавај: HTML секогаш доаѓа прв (неговите 2 RTT не се преклопуваат со објектите), а DNS се плаќа еднаш."
+      },
+      "traps": [
+        {
+          "answer": 3024,
+          "note": {
+            "en": "The DNS lookup is missing: it comes first.",
+            "mk": "Недостасува DNS пребарувањето: тоа е прво."
+          }
+        },
+        {
+          "answer": 1628,
+          "note": {
+            "en": "Non-persistent: each object needs a new TCP connection, 2 RTT.",
+            "mk": "Неперзистентен: секој објект бара нова TCP врска, 2 RTT."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -246,7 +442,27 @@
       "tolerance": {
         "type": "absolute",
         "value": 0.05
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the time to load a page with 5 objects (persistent, up to 5 in parallel).\nSteps: DNS lookup; then the base HTML takes 2 RTT (TCP handshake + request/response); then the objects.\nPersistent HTTP keeps the connection open: each round of objects costs 1 RTT. With 5 parallel requests the 5 objects need ⌈5/5⌉ = 1 rounds.\nNumbers: RTT = 2 · 71.2 = 142.4 ms (the propagation delay is one way). 7.9 + 2 · 142.4 + 1 · 142.4 = 435.1 ms.\nAnswer: 435.1 ms.\nWatch out: the HTML always comes first (its 2 RTT can't overlap with the objects), and the DNS lookup is paid once.",
+        "mk": "Што се бара: времето за вчитување страница со 5 објекти (перзистентен, до 5 паралелно).\nЧекори: DNS пребарување; потоа основниот HTML трае 2 RTT (TCP воспоставување + барање/одговор); потоа објектите.\nПерзистентниот HTTP ја држи врската отворена: секој круг објекти чини 1 RTT. Со 5 паралелни барања, на 5 објекти им требаат ⌈5/5⌉ = 1 кругови.\nПресметка: RTT = 2 · 71.2 = 142.4 ms (доцнењето на пропагација е во еден правец). 7.9 + 2 · 142.4 + 1 · 142.4 = 435.1 ms.\nОдговор: 435.1 ms.\nВнимавај: HTML секогаш доаѓа прв (неговите 2 RTT не се преклопуваат со објектите), а DNS се плаќа еднаш."
+      },
+      "traps": [
+        {
+          "answer": 427.2,
+          "note": {
+            "en": "The DNS lookup is missing: it comes first.",
+            "mk": "Недостасува DNS пребарувањето: тоа е прво."
+          }
+        },
+        {
+          "answer": 577.5,
+          "note": {
+            "en": "With persistent HTTP the connection stays open: 1 RTT per round, not 2.",
+            "mk": "Кај перзистентен HTTP врската останува отворена: 1 RTT по круг, не 2."
+          }
+        }
+      ]
     },
     {
       "type": "fill_in_the_blanks",
@@ -291,10 +507,23 @@
           "answer": 180,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 100,
+              "note": {
+                "en": "Add the download time of the 4 objects (4 · 20 ms).",
+                "mk": "Додај го времето за преземање на 4-те објекти (4 · 20 ms)."
+              }
+            }
+          ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: connections, RTTs and the total time with persistent HTTP, one object at a time.\nPersistent: one TCP connection for everything. RTTs: 1 (handshake) + 1 (HTML) + 3 (one per image) = 5.\nTime: 5 RTT · 20 ms = 100 ms, plus downloading 4 objects (HTML + 3 images) · 20 ms = 80 ms.\nAnswer: 1 connection, 5 RTTs, 180 ms.\nWatch out: here the download time of each object is given separately, so it's added to the RTTs.",
+        "mk": "Што се бара: врски, RTT-а и вкупното време со перзистентен HTTP, објект по објект.\nПерзистентен: една TCP врска за сè. RTT-а: 1 (воспоставување) + 1 (HTML) + 3 (по една слика) = 5.\nВреме: 5 RTT · 20 ms = 100 ms, плус преземање на 4 објекти (HTML + 3 слики) · 20 ms = 80 ms.\nОдговор: 1 врска, 5 RTT-а, 180 ms.\nВнимавај: тука времето за преземање на секој објект е дадено посебно, па се додава на RTT-ата."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -315,7 +544,16 @@
           "answer": 808,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 800,
+              "note": {
+                "en": "Add the DNS lookup (8 ms).",
+                "mk": "Додај го DNS пребарувањето (8 ms)."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -342,7 +580,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: three HTTP variants for an HTML page with 3 images.\nNon-persistent, serial: DNS + 2 RTT (HTML) + 3 · 2 RTT = 8 + 200 + 600 = 808 ms.\nNon-persistent, 3 in parallel: DNS + 2 RTT + 2 RTT (all images at once) = 8 + 200 + 200 = 408 ms.\nPersistent, serial: DNS + 2 RTT + 3 · 1 RTT = 8 + 200 + 300 = 508 ms.\nAnswer: 808, 408, 508.\nWatch out: non-persistent costs 2 RTT per object (new TCP connection each time), persistent 1.",
+        "mk": "Што се бара: три варијанти на HTTP за HTML страница со 3 слики.\nНеперзистентен, сериски: DNS + 2 RTT (HTML) + 3 · 2 RTT = 8 + 200 + 600 = 808 ms.\nНеперзистентен, 3 паралелно: DNS + 2 RTT + 2 RTT (сите слики одеднаш) = 8 + 200 + 200 = 408 ms.\nПерзистентен, сериски: DNS + 2 RTT + 3 · 1 RTT = 8 + 200 + 300 = 508 ms.\nОдговор: 808, 408, 508.\nВнимавај: неперзистентен чини 2 RTT по објект (секогаш нова TCP врска), перзистентен 1."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -371,7 +613,16 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.011
-          }
+          },
+          "traps": [
+            {
+              "answer": 49.06,
+              "note": {
+                "en": "Use the new EstimatedRTT (206.25) in DevRTT, as in Kurose.",
+                "mk": "Во DevRTT користи го новиот EstimatedRTT (206.25), како кај Kurose."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -414,7 +665,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: two updates of TCP's RTT estimate and timeout.\nFormulas: EstimatedRTT = (1 − α) · EstimatedRTT + α · SampleRTT; DevRTT = (1 − β) · DevRTT + β · |SampleRTT − EstimatedRTT| (with the new EstimatedRTT); Timeout = EstimatedRTT + 4 · DevRTT.\n1st sample 110: Est = 0.875 · 220 + 0.125 · 110 = 206.25; Dev = 0.75 · 30 + 0.25 · |110 − 206.25| = 22.5 + 24.06 = 46.56; Timeout = 206.25 + 4 · 46.56 = 392.5.\n2nd sample 150: Est = 0.875 · 206.25 + 0.125 · 150 = 199.22; Dev = 0.75 · 46.5625 + 0.25 · |150 − 199.22| = 34.92 + 12.30 = 47.23; Timeout = 199.22 + 4 · 47.23 = 388.13.\nWatch out: carry the unrounded values into the second step.",
+        "mk": "Што се бара: две ажурирања на TCP проценката на RTT и timeout-от.\nФормули: EstimatedRTT = (1 − α) · EstimatedRTT + α · SampleRTT; DevRTT = (1 − β) · DevRTT + β · |SampleRTT − EstimatedRTT| (со новиот EstimatedRTT); Timeout = EstimatedRTT + 4 · DevRTT.\n1. мерење 110: Est = 0.875 · 220 + 0.125 · 110 = 206.25; Dev = 0.75 · 30 + 0.25 · |110 − 206.25| = 22.5 + 24.06 = 46.56; Timeout = 206.25 + 4 · 46.56 = 392.5.\n2. мерење 150: Est = 0.875 · 206.25 + 0.125 · 150 = 199.22; Dev = 0.75 · 46.5625 + 0.25 · |150 − 199.22| = 34.92 + 12.30 = 47.23; Timeout = 199.22 + 4 · 47.23 = 388.13.\nВнимавај: во вториот чекор користи ги незаокружените вредности."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -440,7 +695,16 @@
           "tolerance": {
             "type": "absolute",
             "value": 0.011
-          }
+          },
+          "traps": [
+            {
+              "answer": 25.0,
+              "note": {
+                "en": "Use the new EstimatedRTT (105): |140 − 105| = 35.",
+                "mk": "Користи го новиот EstimatedRTT (105): |140 − 105| = 35."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -453,7 +717,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: one update of the RTT estimate.\nEstimatedRTT = 0.875 · 100 + 0.125 · 140 = 105 ms.\nDevRTT = 0.75 · 20 + 0.25 · |140 − 105| = 15 + 8.75 = 23.75 ms.\nTimeoutInterval = 105 + 4 · 23.75 = 200 ms.\nWatch out: the deviation uses the new estimate (105), not the old one (100).",
+        "mk": "Што се бара: едно ажурирање на проценката на RTT.\nEstimatedRTT = 0.875 · 100 + 0.125 · 140 = 105 ms.\nDevRTT = 0.75 · 20 + 0.25 · |140 − 105| = 15 + 8.75 = 23.75 ms.\nTimeoutInterval = 105 + 4 · 23.75 = 200 ms.\nВнимавај: отстапувањето го користи новиот проценет RTT (105), не стариот (100)."
+      }
     },
     {
       "type": "numeric",
@@ -467,7 +735,20 @@
         "type": "range",
         "min": 4027,
         "max": 4028
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the window N for 75 % utilisation.\nFormula: U = N · (L/R) / (RTT + L/R), so N = U · (RTT + L/R) / (L/R).\nNumbers: L = 1000 B = 8000 b, R = 1 · 1024³ = 1073741824 b/s, L/R = 7.4506 µs; RTT = 2 · 20 ms = 4 ms.\nN = 0.75 · (4 ms + 7.4506 µs) / 7.4506 µs = 4027.28.\nAnswer: round up to 4028.\nWatch out: RTT is twice the propagation delay, and 1 Gbps is 1024³ b/s here.",
+        "mk": "Што се бара: прозорецот N за искористеност од 75 %.\nФормула: U = N · (L/R) / (RTT + L/R), па N = U · (RTT + L/R) / (L/R).\nПресметка: L = 1000 B = 8000 b, R = 1 · 1024³ = 1073741824 b/s, L/R = 7.4506 µs; RTT = 2 · 20 ms = 4 ms.\nN = 0.75 · (4 ms + 7.4506 µs) / 7.4506 µs = 4027.28.\nОдговор: заокружено нагоре 4028.\nВнимавај: RTT е двојното доцнење на пропагација, а 1 Gbps тука е 1024³ b/s."
+      },
+      "traps": [
+        {
+          "answer": 2015,
+          "note": {
+            "en": "RTT is there and back: twice the propagation delay.",
+            "mk": "RTT е таму и назад: двојно доцнење на пропагација."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -481,7 +762,20 @@
         "type": "range",
         "min": 1208,
         "max": 1209
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the window N for 9 % utilisation.\nFormula: U = N · (L/R) / (RTT + L/R), so N = U · (RTT + L/R) / (L/R).\nNumbers: L = 3000 B = 24000 b, R = 1 · 1024³ = 1073741824 b/s, L/R = 22.3517 µs; RTT = 2 · 15 ms = 3 ms.\nN = 0.9 · (3 ms + 22.3517 µs) / 22.3517 µs = 1208.86.\nAnswer: round up to 1209.\nWatch out: RTT is twice the propagation delay, and 1 Gbps is 1024³ b/s here.",
+        "mk": "Што се бара: прозорецот N за искористеност од 9 %.\nФормула: U = N · (L/R) / (RTT + L/R), па N = U · (RTT + L/R) / (L/R).\nПресметка: L = 3000 B = 24000 b, R = 1 · 1024³ = 1073741824 b/s, L/R = 22.3517 µs; RTT = 2 · 15 ms = 3 ms.\nN = 0.9 · (3 ms + 22.3517 µs) / 22.3517 µs = 1208.86.\nОдговор: заокружено нагоре 1209.\nВнимавај: RTT е двојното доцнење на пропагација, а 1 Gbps тука е 1024³ b/s."
+      },
+      "traps": [
+        {
+          "answer": 605,
+          "note": {
+            "en": "RTT is there and back: twice the propagation delay.",
+            "mk": "RTT е таму и назад: двојно доцнење на пропагација."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -495,7 +789,20 @@
         "type": "range",
         "min": 3020,
         "max": 3021
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the window N for 9 % utilisation.\nFormula: U = N · (L/R) / (RTT + L/R), so N = U · (RTT + L/R) / (L/R).\nNumbers: L = 6000 B = 48000 b, R = 1.5 · 1024³ = 1610612736 b/s, L/R = 29.8023 µs; RTT = 2 · 50 ms = 1 ms.\nN = 0.9 · (1 ms + 29.8023 µs) / 29.8023 µs = 3020.80.\nAnswer: round up to 3021.\nWatch out: RTT is twice the propagation delay, and 1 Gbps is 1024³ b/s here.",
+        "mk": "Што се бара: прозорецот N за искористеност од 9 %.\nФормула: U = N · (L/R) / (RTT + L/R), па N = U · (RTT + L/R) / (L/R).\nПресметка: L = 6000 B = 48000 b, R = 1.5 · 1024³ = 1610612736 b/s, L/R = 29.8023 µs; RTT = 2 · 50 ms = 1 ms.\nN = 0.9 · (1 ms + 29.8023 µs) / 29.8023 µs = 3020.80.\nОдговор: заокружено нагоре 3021.\nВнимавај: RTT е двојното доцнење на пропагација, а 1 Gbps тука е 1024³ b/s."
+      },
+      "traps": [
+        {
+          "answer": 1511,
+          "note": {
+            "en": "RTT is there and back: twice the propagation delay.",
+            "mk": "RTT е таму и назад: двојно доцнење на пропагација."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -509,7 +816,20 @@
         "type": "range",
         "min": 806,
         "max": 807
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the window N for 8 % utilisation.\nFormula: U = N · (L/R) / (RTT + L/R), so N = U · (RTT + L/R) / (L/R).\nNumbers: L = 2000 B = 16000 b, R = 0.5 · 1024³ = 536870912 b/s, L/R = 29.8023 µs; RTT = 2 · 15 ms = 3 ms.\nN = 0.8 · (3 ms + 29.8023 µs) / 29.8023 µs = 806.11.\nAnswer: round up to 807.\nWatch out: RTT is twice the propagation delay, and 1 Gbps is 1024³ b/s here.",
+        "mk": "Што се бара: прозорецот N за искористеност од 8 %.\nФормула: U = N · (L/R) / (RTT + L/R), па N = U · (RTT + L/R) / (L/R).\nПресметка: L = 2000 B = 16000 b, R = 0.5 · 1024³ = 536870912 b/s, L/R = 29.8023 µs; RTT = 2 · 15 ms = 3 ms.\nN = 0.8 · (3 ms + 29.8023 µs) / 29.8023 µs = 806.11.\nОдговор: заокружено нагоре 807.\nВнимавај: RTT е двојното доцнење на пропагација, а 1 Gbps тука е 1024³ b/s."
+      },
+      "traps": [
+        {
+          "answer": 404,
+          "note": {
+            "en": "RTT is there and back: twice the propagation delay.",
+            "mk": "RTT е таму и назад: двојно доцнење на пропагација."
+          }
+        }
+      ]
     },
     {
       "type": "fill_in_the_blanks",
@@ -560,7 +880,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: utilisation with stop-and-wait, with a window, and the window for a target.\nFormula: U = N · (L/R) / (RTT + L/R) (stop-and-wait is N = 1).\nNumbers: L/R = 10000 / 10⁸ = 0.1000 ms; RTT = 2 · 70 = 140 ms.\nStop-and-wait: 0.1000 / 140.1000 = 0.071 %.\nN = 125: 125 · 0.0714 % ≈ 9 %.\nFor 6 %: N = 0.6 · 140.1000 / 0.1000 = 840.60 → 841.\nWatch out: RTT = 2 × propagation; the window simply multiplies the utilisation (until it reaches 100 %).",
+        "mk": "Што се бара: искористеноста со stop-and-wait, со прозорец, и прозорецот за дадена цел.\nФормула: U = N · (L/R) / (RTT + L/R) (stop-and-wait е N = 1).\nПресметка: L/R = 10000 / 10⁸ = 0.1000 ms; RTT = 2 · 70 = 140 ms.\nStop-and-wait: 0.1000 / 140.1000 = 0.071 %.\nN = 125: 125 · 0.0714 % ≈ 9 %.\nЗа 6 %: N = 0.6 · 140.1000 / 0.1000 = 840.60 → 841.\nВнимавај: RTT = 2 × пропагација; прозорецот едноставно ја множи искористеноста (додека не стигне 100 %)."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -611,7 +935,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: utilisation with stop-and-wait, with a window, and the window for a target.\nFormula: U = N · (L/R) / (RTT + L/R) (stop-and-wait is N = 1).\nNumbers: L/R = 3500 / 1.95 · 10⁸ = 0.0179 ms; RTT = 2 · 80 = 160 ms.\nStop-and-wait: 0.0179 / 160.0179 = 0.011 %.\nN = 142: 142 · 0.0112 % ≈ 2 %.\nFor 7 %: N = 0.7 · 160.0179 / 0.0179 = 6240.70 → 6241.\nWatch out: RTT = 2 × propagation; the window simply multiplies the utilisation (until it reaches 100 %).",
+        "mk": "Што се бара: искористеноста со stop-and-wait, со прозорец, и прозорецот за дадена цел.\nФормула: U = N · (L/R) / (RTT + L/R) (stop-and-wait е N = 1).\nПресметка: L/R = 3500 / 1.95 · 10⁸ = 0.0179 ms; RTT = 2 · 80 = 160 ms.\nStop-and-wait: 0.0179 / 160.0179 = 0.011 %.\nN = 142: 142 · 0.0112 % ≈ 2 %.\nЗа 7 %: N = 0.7 · 160.0179 / 0.0179 = 6240.70 → 6241.\nВнимавај: RTT = 2 × пропагација; прозорецот едноставно ја множи искористеноста (додека не стигне 100 %)."
+      }
     },
     {
       "type": "numeric",
@@ -624,7 +952,20 @@
       "tolerance": {
         "type": "absolute",
         "value": 0.5
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the packet size L that gives 99 % utilisation with a window of 2724.\nFormula: U = N · (L/R) / (RTT + L/R). Write x = L/R: 0.99 = 2724 x / (0.03 + x), so x (2724 − 0.99) = 0.99 · 0.03.\nNumbers: RTT = 2 · 15 ms = 0.03 s; x = 0.0297 / 2723.01 = 1.0907 · 10⁻⁵ s; L = x · R = 1.0907 · 10⁻⁵ · 10⁹.\nAnswer: 10907 bits.\nWatch out: RTT is twice the propagation delay; here 1 Gbps = 10⁹ b/s.",
+        "mk": "Што се бара: големината на пакетот L за 99 % искористеност со прозорец 2724.\nФормула: U = N · (L/R) / (RTT + L/R). Нека x = L/R: 0.99 = 2724 x / (0.03 + x), па x (2724 − 0.99) = 0.99 · 0.03.\nПресметка: RTT = 2 · 15 ms = 0.03 s; x = 0.0297 / 2723.01 = 1.0907 · 10⁻⁵ s; L = x · R = 1.0907 · 10⁻⁵ · 10⁹.\nОдговор: 10907 бита.\nВнимавај: RTT е двојното доцнење на пропагација; тука 1 Gbps = 10⁹ b/s."
+      },
+      "traps": [
+        {
+          "answer": 5453,
+          "note": {
+            "en": "RTT is twice the propagation delay (0.03 s, not 0.015 s).",
+            "mk": "RTT е двојното доцнење на пропагација (0.03 s, не 0.015 s)."
+          }
+        }
+      ]
     },
     {
       "type": "fill_in_the_blanks",
@@ -642,7 +983,16 @@
           "answer": 10,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 11,
+              "note": {
+                "en": "Divide by RTT + t = 10 ms, not by the RTT alone.",
+                "mk": "Дели со RTT + t = 10 ms, не само со RTT."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -669,7 +1019,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: utilisation for windows of 1 and 4, and the window for 85 %.\nFormula: U = W · t / (RTT + t) = W · 1 / (9 + 1) = W / 10.\nW = 1: 10 %. W = 4: 40 %. 85 %: W ≥ 8.5, the smallest whole W is 9.\nAnswer: 10, 40, 9.\nWatch out: the cycle is RTT + t = 10 ms, not just the RTT.",
+        "mk": "Што се бара: искористеноста за прозорци 1 и 4, и прозорецот за 85 %.\nФормула: U = W · t / (RTT + t) = W · 1 / (9 + 1) = W / 10.\nW = 1: 10 %. W = 4: 40 %. 85 %: W ≥ 8.5, најмалиот цел W е 9.\nОдговор: 10, 40, 9.\nВнимавај: циклусот е RTT + t = 10 ms, не само RTT."
+      }
     },
     {
       "type": "numeric",
@@ -681,7 +1035,20 @@
       "answer": 15,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: transmissions for 11 packets with Go-Back-4 when every 8th transmission is lost.\nTransmissions 1–7 carry packets 0–6. Transmission 8 (packet 7) is lost, but the window (packets 7–10) keeps going: transmissions 9–11 send packets 8, 9, 10, which the receiver discards. After the timeout, packets 7–10 are sent again: transmissions 12–15 (the next loss would be the 16th).\nAnswer: 15.\nWatch out: Go-Back-N resends the lost packet and everything after it in the window, not just the lost one.",
+        "mk": "Што се бара: преносите за 11 пакети со Go-Back-4 кога се губи секој 8-ми пренос.\nПреносите 1–7 носат пакети 0–6. Пренос 8 (пакет 7) се губи, но прозорецот (пакети 7–10) продолжува: преносите 9–11 праќаат пакети 8, 9, 10, кои примачот ги отфрла. По timeout, пакетите 7–10 се праќаат повторно: преноси 12–15 (следната загуба би била 16-тиот).\nОдговор: 15.\nВнимавај: Go-Back-N го праќа повторно изгубениот пакет и сè по него во прозорецот, не само изгубениот."
+      },
+      "traps": [
+        {
+          "answer": 12,
+          "note": {
+            "en": "Go-Back-N also resends the packets sent after the lost one.",
+            "mk": "Go-Back-N ги праќа повторно и пакетите пратени по изгубениот."
+          }
+        }
+      ]
     },
     {
       "type": "numeric",
@@ -693,7 +1060,20 @@
       "answer": 11,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: transmissions for 8 packets with Go-Back-5 when every 6th transmission is lost.\nTransmissions 1–5 carry packets 0–4. Transmission 6 (packet 5) is lost; the window continues with packets 6 and 7 (transmissions 7–8), discarded by the receiver. Then packets 5, 6, 7 are sent again: transmissions 9–11.\nAnswer: 11.\nWatch out: count the wasted transmissions after the loss too.",
+        "mk": "Што се бара: преносите за 8 пакети со Go-Back-5 кога се губи секој 6-ти пренос.\nПреносите 1–5 носат пакети 0–4. Пренос 6 (пакет 5) се губи; прозорецот продолжува со пакети 6 и 7 (преноси 7–8), кои примачот ги отфрла. Потоа пакетите 5, 6, 7 се праќаат повторно: преноси 9–11.\nОдговор: 11.\nВнимавај: брои ги и залудните преноси по загубата."
+      },
+      "traps": [
+        {
+          "answer": 9,
+          "note": {
+            "en": "Count the transmissions sent after the loss (discarded) too.",
+            "mk": "Брои ги и преносите пратени по загубата (отфрлени)."
+          }
+        }
+      ]
     },
     {
       "type": "fill_in_the_blanks",
@@ -728,7 +1108,16 @@
           "tolerance": {
             "type": "percentage",
             "value": 2
-          }
+          },
+          "traps": [
+            {
+              "answer": 50000000.0,
+              "note": {
+                "en": "The window averages 3/4 of the maximum: 0.75 · R.",
+                "mk": "Прозорецот во просек е 3/4 од максимумот: 0.75 · R."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -744,7 +1133,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: TCP Reno's sawtooth on a single link.\na) The window peaks when it fills the link: W = R · RTT / segment = 50·10⁶ · 0.2 / 40000 = 250 segments.\nb) The window swings between W/2 and W, so on average 3/4 of the link: 0.75 · 50·10⁶ = 37500000 bps.\nc) After a loss it drops to W/2 and grows by 1 segment per RTT: W/2 · RTT = 125 · 0.2 = 25 s.\nWatch out: segment sizes are in bytes (× 8); the recovery time counts RTTs, one per added segment.",
+        "mk": "Што се бара: „пилата“ на TCP Reno на една врска.\nа) Прозорецот е најголем кога ја полни врската: W = R · RTT / сегмент = 50·10⁶ · 0.2 / 40000 = 250 сегменти.\nб) Прозорецот се движи меѓу W/2 и W, па во просек 3/4 од врската: 0.75 · 50·10⁶ = 37500000 bps.\nв) По загуба паѓа на W/2 и расте за 1 сегмент по RTT: W/2 · RTT = 125 · 0.2 = 25 s.\nВнимавај: сегментите се во бајти (× 8); времето за опоравување брои RTT-а, по еден за секој додаден сегмент."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -779,7 +1172,16 @@
           "tolerance": {
             "type": "percentage",
             "value": 2
-          }
+          },
+          "traps": [
+            {
+              "answer": 10000000.0,
+              "note": {
+                "en": "The window averages 3/4 of the maximum: 0.75 · R.",
+                "mk": "Прозорецот во просек е 3/4 од максимумот: 0.75 · R."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -795,7 +1197,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: TCP Reno's sawtooth on a single link.\na) The window peaks when it fills the link: W = R · RTT / segment = 10·10⁶ · 0.1 / 8000 = 125 segments.\nb) The window swings between W/2 and W, so on average 3/4 of the link: 0.75 · 10·10⁶ = 7500000 bps.\nc) After a loss it drops to W/2 and grows by 1 segment per RTT: W/2 · RTT = 62.5 · 0.1 = 6.25 s.\nWatch out: segment sizes are in bytes (× 8); the recovery time counts RTTs, one per added segment.",
+        "mk": "Што се бара: „пилата“ на TCP Reno на една врска.\nа) Прозорецот е најголем кога ја полни врската: W = R · RTT / сегмент = 10·10⁶ · 0.1 / 8000 = 125 сегменти.\nб) Прозорецот се движи меѓу W/2 и W, па во просек 3/4 од врската: 0.75 · 10·10⁶ = 7500000 bps.\nв) По загуба паѓа на W/2 и расте за 1 сегмент по RTT: W/2 · RTT = 62.5 · 0.1 = 6.25 s.\nВнимавај: сегментите се во бајти (× 8); времето за опоравување брои RTT-а, по еден за секој додаден сегмент."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -830,7 +1236,16 @@
           "tolerance": {
             "type": "percentage",
             "value": 2
-          }
+          },
+          "traps": [
+            {
+              "answer": 4000000.0,
+              "note": {
+                "en": "The window averages 3/4 of the maximum: 0.75 · R.",
+                "mk": "Прозорецот во просек е 3/4 од максимумот: 0.75 · R."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -846,7 +1261,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: TCP Reno's sawtooth on a single link.\na) The window peaks when it fills the link: W = R · RTT / segment = 4·10⁶ · 0.106 / 9824 = 43.16 → 44 segments (rounded up).\nb) The window swings between W/2 and W, so on average 3/4 of the link: 0.75 · 4·10⁶ = 3000000 bps.\nc) After a loss it drops to W/2 and grows by 1 segment per RTT: W/2 · RTT = 22 · 0.106 = 2.33 s.\nWatch out: segment sizes are in bytes (× 8); the recovery time counts RTTs, one per added segment.",
+        "mk": "Што се бара: „пилата“ на TCP Reno на една врска.\nа) Прозорецот е најголем кога ја полни врската: W = R · RTT / сегмент = 4·10⁶ · 0.106 / 9824 = 43.16 → 44 сегменти (заокружено нагоре).\nб) Прозорецот се движи меѓу W/2 и W, па во просек 3/4 од врската: 0.75 · 4·10⁶ = 3000000 bps.\nв) По загуба паѓа на W/2 и расте за 1 сегмент по RTT: W/2 · RTT = 22 · 0.106 = 2.33 s.\nВнимавај: сегментите се во бајти (× 8); времето за опоравување брои RTT-а, по еден за секој додаден сегмент."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -881,7 +1300,16 @@
           "tolerance": {
             "type": "percentage",
             "value": 2
-          }
+          },
+          "traps": [
+            {
+              "answer": 7000000.0,
+              "note": {
+                "en": "The window averages 3/4 of the maximum: 0.75 · R.",
+                "mk": "Прозорецот во просек е 3/4 од максимумот: 0.75 · R."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -897,7 +1325,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: TCP Reno's sawtooth on a single link.\na) The window peaks when it fills the link: W = R · RTT / segment = 7·10⁶ · 0.136 / 15600 = 61.03 → 62 segments (rounded up).\nb) The window swings between W/2 and W, so on average 3/4 of the link: 0.75 · 7·10⁶ = 5250000 bps.\nc) After a loss it drops to W/2 and grows by 1 segment per RTT: W/2 · RTT = 31 · 0.136 = 4.22 s.\nWatch out: segment sizes are in bytes (× 8); the recovery time counts RTTs, one per added segment.",
+        "mk": "Што се бара: „пилата“ на TCP Reno на една врска.\nа) Прозорецот е најголем кога ја полни врската: W = R · RTT / сегмент = 7·10⁶ · 0.136 / 15600 = 61.03 → 62 сегменти (заокружено нагоре).\nб) Прозорецот се движи меѓу W/2 и W, па во просек 3/4 од врската: 0.75 · 7·10⁶ = 5250000 bps.\nв) По загуба паѓа на W/2 и расте за 1 сегмент по RTT: W/2 · RTT = 31 · 0.136 = 4.22 s.\nВнимавај: сегментите се во бајти (× 8); времето за опоравување брои RTT-а, по еден за секој додаден сегмент."
+      }
     }
   ]
 }

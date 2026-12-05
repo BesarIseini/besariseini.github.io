@@ -41,30 +41,50 @@
             "mk": "Мрежен",
             "en": "Network"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The network layer works end to end, across many links.",
+            "mk": "Мрежниот слој работи крај-до-крај, преку многу врски."
+          }
         },
         {
           "text": {
             "mk": "Транспортен",
             "en": "Transport"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Between processes on two hosts.",
+            "mk": "Меѓу процеси на два хоста."
+          }
         },
         {
           "text": {
             "mk": "Апликациски",
             "en": "Application"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Between applications.",
+            "mk": "Меѓу апликации."
+          }
         },
         {
           "text": {
             "mk": "Линк",
             "en": "Link"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One link, two neighbours.",
+            "mk": "Една врска, два соседи."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the layer for transfers between neighbours.\nThe link layer moves frames over one link, between directly connected devices (host–switch, router–router). The layers above work across many links.\nAnswer: link.\nWatch out: \"neighbouring\" is the clue for the link layer.",
+        "mk": "Што се бара: слојот за пренос меѓу соседи.\nЛинк слојот пренесува рамки по една врска, меѓу директно поврзани уреди (хост–свич, рутер–рутер). Слоевите над него работат преку многу врски.\nОдговор: линк.\nВнимавај: „соседни“ е знакот за линк слојот."
+      }
     },
     {
       "type": "single_choice",
@@ -76,21 +96,41 @@
       "options": [
         {
           "text": "RAL ≈ 0",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The units don't make sense: R should divide.",
+            "mk": "Единиците немаат смисла: R треба да дели."
+          }
         },
         {
           "text": "LA/R ≈ 0",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Load / capacity.",
+            "mk": "Оптоварување / капацитет."
+          }
         },
         {
           "text": "RA/L ≈ 0",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "R doesn't belong in the numerator.",
+            "mk": "R не припаѓа во броителот."
+          }
         },
         {
           "text": "RL/A ≈ 0",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Upside down.",
+            "mk": "Превртено."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the condition for small queuing delay.\nTraffic intensity = L·A / R: the bits arriving per second divided by the bits the link can send per second. Near 0 the queue is almost always empty; near 1 delays explode.\nAnswer: LA / R ≈ 0.\nWatch out: the arrival rate times the packet length is the load, the link rate is the capacity.",
+        "mk": "Што се бара: условот за мало доцнење во редицата.\nИнтензитет = L·A / R: битови што пристигнуваат во секунда поделени со битовите што врската може да ги прати во секунда. Близу 0 редицата е речиси секогаш празна; близу 1 доцнењата експлодираат.\nОдговор: LA / R ≈ 0.\nВнимавај: брзината на пристигнување по должината на пакетот е оптоварувањето, брзината на врската е капацитетот."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -137,10 +177,23 @@
           "answer": 8,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 28,
+              "note": {
+                "en": "The next bottleneck is R / 6 = 20, not Rs = 40.",
+                "mk": "Следното тесно грло е R / 6 = 20, не Rs = 40."
+              }
+            }
+          ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the bottleneck and how much Rc must grow to move it.\nPer connection: min(Rc, Rs, R / 6) = min(12, 40, 20) = 12: Rc is the bottleneck. The next smallest is R / 6 = 20, so Rc must grow by 20 − 12 = 8 Mbps before R becomes the bottleneck.\nAnswer: the Rc link, 8 Mbps.\nWatch out: the shared link counts as R / 6 per connection, not 120.",
+        "mk": "Што се бара: тесното грло и колку мора да порасне Rc за да се помести.\nПо врска: min(Rc, Rs, R / 6) = min(12, 40, 20) = 12: Rc е тесното грло. Следно најмало е R / 6 = 20, па Rc мора да порасне за 20 − 12 = 8 Mbps пред R да стане тесно грло.\nОдговор: Rc линкот, 8 Mbps.\nВнимавај: заедничката врска се брои како R / 6 по врска, не 120."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -218,7 +271,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: how UDP and TCP sockets are identified.\nA UDP socket is identified only by its destination IP and port: (20.20.20.20, 200). The HTTP (TCP) connection is the full 4-tuple: source 10.10.10.10 port 20000, destination 20.20.20.20 port 80.\nWatch out: HTTP's server port is 80, regardless of the client's port.",
+        "mk": "Што се бара: како се идентификуваат UDP и TCP сокетите.\nUDP сокетот се идентификува само со одредишна IP и порта: (20.20.20.20, 200). HTTP (TCP) врската е целата четворка: извор 10.10.10.10 порта 20000, одредиште 20.20.20.20 порта 80.\nВнимавај: портата на HTTP серверот е 80, без оглед на портата на клиентот."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -242,7 +299,16 @@
           "answer": 10,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 8,
+              "note": {
+                "en": "The HTML needs its own connection too: 5 objects · 2 RTT.",
+                "mk": "И HTML бара своја врска: 5 објекти · 2 RTT."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -257,7 +323,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: RTTs and total time with non-persistent HTTP.\nNon-persistent: each of the 5 objects (HTML + 3 images + video) needs its own TCP connection: 2 RTT each, 10 RTT = 10 ms.\nDownloads: HTML 10 + 3 · 10 + 50 = 90 ms.\nAnswer: 10 RTTs, 10 + 90 = 100 ms.\nWatch out: count the HTML itself as one of the objects.",
+        "mk": "Што се бара: RTT-а и вкупно време со неперзистентен HTTP.\nНеперзистентен: секој од 5-те објекти (HTML + 3 слики + видео) бара своја TCP врска: по 2 RTT, 10 RTT = 10 ms.\nПреземања: HTML 10 + 3 · 10 + 50 = 90 ms.\nОдговор: 10 RTT-а, 10 + 90 = 100 ms.\nВнимавај: брои го и самиот HTML како еден од објектите."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -309,7 +379,11 @@
           ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the records that make the web server reachable.\nAn alias record (CNAME) maps the name people use to the server's canonical name fobos.kmib.com.mk, and an A record gives fobos's IP 11.30.122.1.\nThe official solution writes the alias as kmib.com.mk; strictly, for www.kmib.com.mk the alias record's name would be www.kmib.com.mk.\nWatch out: CNAME is (alias, canonical name), A is (canonical name, IP).",
+        "mk": "Што се бара: записите што го прават веб серверот достапен.\nЗапис за алијас (CNAME) го мапира името што го користат луѓето во каноничното име на серверот fobos.kmib.com.mk, а A запис ја дава IP на fobos 11.30.122.1.\nОфицијалното решение го пишува алијасот како kmib.com.mk; строго, за www.kmib.com.mk името на записот би било www.kmib.com.mk.\nВнимавај: CNAME е (алијас, канонично име), A е (канонично име, IP)."
+      }
     },
     {
       "type": "multiple_choice",
@@ -324,51 +398,83 @@
             "mk": "Може да се прочита само целата порака одеднаш, не само делови (пр. наслов)",
             "en": "Only the whole message can be read at once, not parts (e.g. the subject)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Whole messages only.",
+            "mk": "Само цели пораки."
+          }
         },
         {
           "text": {
             "mk": "По авторизација, корисникот добива листа на пораки и пристапува до секоја поединечно",
             "en": "After authorization the user gets a list of messages and accesses each one individually"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "List, then retrieve.",
+            "mk": "Листа, па преземање."
+          }
         },
         {
           "text": {
             "mk": "Единствениот начин на работа е „симни и зачувај“",
             "en": "The only mode is “download and keep”"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Also \"download and delete\".",
+            "mk": "Има и „преземи и избриши“."
+          }
         },
         {
           "text": {
             "mk": "Комплексен е за имплементација",
             "en": "It is complex to implement"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's very simple.",
+            "mk": "Многу е едноставен."
+          }
         },
         {
           "text": {
             "mk": "Овозможува папки на серверот, видливи од различни уреди",
             "en": "It allows folders on the server, visible from different devices"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's IMAP.",
+            "mk": "Тоа е IMAP."
+          }
         },
         {
           "text": {
             "mk": "Се користи и за примање и за испраќање пораки",
             "en": "It is used both to receive and to send messages"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Sending is SMTP.",
+            "mk": "Праќањето е SMTP."
+          }
         },
         {
           "text": {
             "mk": "Протоколот е push-based",
             "en": "The protocol is push-based"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's pull.",
+            "mk": "Тој е pull."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: POP3's properties.\nPOP3 downloads whole messages (no partial fetch like IMAP); after authorisation the client gets a list and retrieves messages one by one. It has two modes (download and delete, download and keep), is simple, has no folders on the server, only receives, and is pull.\nWatch out: anything about folders or partial reading is IMAP.",
+        "mk": "Што се бара: својствата на POP3.\nPOP3 презема цели пораки (без делумно читање како IMAP); по авторизацијата клиентот добива листа и ги презема пораките една по една. Има два режима (преземи и избриши, преземи и чувај), едноставен е, нема папки на серверот, само прима и е pull.\nВнимавај: сè што е за папки или делумно читање е IMAP."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -494,7 +600,16 @@
           "answer": 301,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 501,
+              "note": {
+                "en": "A has received B's bytes up to 300; it still waits for 301.",
+                "mk": "A ги примил бајтите на B до 300; сè уште чека 301."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -506,7 +621,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: seq and ack numbers through setup and data.\nSYN uses one number: A's SYN seq 500, B's SYNACK seq 200 ack 501. A's ACK + 100 B: seq 501, ack 201. B's data: seq 201, ack 601 (501 + 100). A's data: seq 601, ack 301. B's next segments: 301 (lost), 401. A still expects 301: ack 301. After the timeout B resends seq 301.\nWatch out: the SYN takes one sequence number, so data starts at ISN + 1.",
+        "mk": "Што се бара: seq и ack броеви низ воспоставувањето и податоците.\nSYN користи еден број: SYN на A seq 500, SYNACK на B seq 200 ack 501. ACK + 100 B од A: seq 501, ack 201. Податоци од B: seq 201, ack 601 (501 + 100). Податоци од A: seq 601, ack 301. Следните сегменти на B: 301 (изгубен), 401. A сè уште очекува 301: ack 301. По timeout B повторно праќа seq 301.\nВнимавај: SYN зема еден реден број, па податоците почнуваат од ISN + 1."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -527,7 +646,16 @@
           "answer": 8,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 5,
+              "note": {
+                "en": "Slow start doubles: 4 → 8.",
+                "mk": "Slow start дуплира: 4 → 8."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -626,7 +754,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: simulate TCP Reno step by step.\nSlow start from 4: step 1 → 8, step 2 → 10 (capped at ssthresh). Timeout at step 2: ssthresh = 5, cwnd = 1.\nSteps 3–6: 1, 2, 4, 5 (capped). Then +1: 6 (step 7), 7 (step 8). rwnd = 9 after step 8: step 9 = min(8, 9) = 8, step 10 = min(9, 9) = 9.\nTriple duplicate ACK after step 10: ssthresh = 4, cwnd = 4 (step 11), 5 (step 12). Triple duplicate ACK after step 12: ssthresh = 2, cwnd = 2 (step 13).\nRetransmissions: 1 (timeout) + 1 + 1 (two fast retransmits) = 3.\nWatch out: the sender is always limited by min(cwnd, rwnd).",
+        "mk": "Што се бара: симулација на TCP Reno чекор по чекор.\nSlow start од 4: чекор 1 → 8, чекор 2 → 10 (ограничено на ssthresh). Timeout во чекор 2: ssthresh = 5, cwnd = 1.\nЧекори 3–6: 1, 2, 4, 5 (ограничено). Потоа +1: 6 (чекор 7), 7 (чекор 8). rwnd = 9 по чекор 8: чекор 9 = min(8, 9) = 8, чекор 10 = min(9, 9) = 9.\nТројно дупликат ACK по чекор 10: ssthresh = 4, cwnd = 4 (чекор 11), 5 (чекор 12). Тројно дупликат ACK по чекор 12: ssthresh = 2, cwnd = 2 (чекор 13).\nПовторни праќања: 1 (timeout) + 1 + 1 (две брзи) = 3.\nВнимавај: испраќачот секогаш е ограничен со min(cwnd, rwnd)."
+      }
     }
   ]
 }

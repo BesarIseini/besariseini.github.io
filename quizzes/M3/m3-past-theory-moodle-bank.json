@@ -1,0 +1,1082 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-theory-moodle-bank",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Theory questions from Moodle tests (collected, 2021–2023)"
+  },
+  "description": {
+    "en": "Moodle theory questions that students collected as screenshots (only those the February 2021 theory test doesn't already have): distributions, independence, Bayes, Bernoulli schemes, exponential waiting times, joint tables. Keys re-derived."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 2700,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1** Which distribution: the number of exams **checked until** the first one that passed (each passes with probability $p$)?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** recognising the geometric law.\n\n**Answer:** geometric."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "geometric"
+          },
+          "correct": true,
+          "why": {
+            "en": "Trials until the first success."
+          }
+        },
+        {
+          "text": {
+            "en": "binomial"
+          },
+          "correct": false,
+          "why": {
+            "en": "That counts successes in a fixed number of trials."
+          }
+        },
+        {
+          "text": {
+            "en": "hypergeometric"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's sampling without replacement."
+          }
+        },
+        {
+          "text": {
+            "en": "Poisson"
+          },
+          "correct": false,
+          "why": {
+            "en": "No fixed rate here."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**2** The number of students who passed among the first group of 20 (each passes with probability $p$, independently):"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** recognising the binomial law.\n\n**Answer:** $B(20, p)$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "binomial"
+          },
+          "correct": true,
+          "why": {
+            "en": "20 independent trials."
+          }
+        },
+        {
+          "text": {
+            "en": "geometric"
+          },
+          "correct": false,
+          "why": {
+            "en": "That waits for the first success."
+          }
+        },
+        {
+          "text": {
+            "en": "hypergeometric"
+          },
+          "correct": false,
+          "why": {
+            "en": "Probabilities here don't change."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**3** The number of passed students in an arbitrary group of 20, if of the 100 who took the exam exactly 40 passed:"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** recognising the hypergeometric law.\n\n**Answer:** hypergeometric."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "hypergeometric"
+          },
+          "correct": true,
+          "why": {
+            "en": "20 drawn without replacement from 100 with 40 \"successes\"."
+          }
+        },
+        {
+          "text": {
+            "en": "binomial"
+          },
+          "correct": false,
+          "why": {
+            "en": "The 40 are fixed: drawing without replacement."
+          }
+        },
+        {
+          "text": {
+            "en": "geometric"
+          },
+          "correct": false,
+          "why": {
+            "en": "No waiting here."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**4** (2) $197.4 < \\mu < 201.8$ is a 95% confidence interval for the mean, computed from a sample. What is the sample mean (2 decimals)?"
+      },
+      "points": 2,
+      "answer": 199.6,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.01
+      },
+      "explanation": {
+        "en": "**What's asked:** the centre of a symmetric interval.\n\n**Answer:** $\\frac{197.4 + 201.8}2 = 199.6$.\n\n**Watch out:** the screenshot shows 199.70 marked correct (Moodle's tolerance); the centre is 199.60."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**5a** There exists an event that is independent of itself."
+      },
+      "points": 1,
+      "answer": true,
+      "explanation": {
+        "en": "**What's asked:** self-independence.\n\n**Answer:** true: $P(AA) = P(A)^2$ holds for $P(A) = 0$ or 1, e.g. $\\Omega$ and $\\emptyset$."
+      },
+      "negativePoints": 0.5
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**5b** If two events are disjoint, then they are **not** independent."
+      },
+      "points": 1,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** disjoint versus independent.\n\n**Answer:** false in general: $\\emptyset$ is disjoint from $A$ and independent of it. (With positive probabilities it would be true.)"
+      },
+      "negativePoints": 0.5
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**5c** If $A$ implies $B$, then $A$ and $B$ are not independent."
+      },
+      "points": 1,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** inclusion versus independence.\n\n**Answer:** false: $A \\subseteq \\Omega$ and $A$, $\\Omega$ are independent."
+      },
+      "negativePoints": 0.5
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6** (8) $F(x) = 0$ for $x \\le a$; $(x - 1)^2$ for $a < x \\le b$; $1$ for $x > b$. **(a)** Find $a$, $b$ so that $F$ is a distribution function. **(b)** For $X$ with this $F$ find $P\\{X = b\\}$ and $P\\{X \\in (1.5, 2.5)\\}$. **(c)** For its density $p$ find $p(\\frac{a+b}2)$ and $p(4)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$a =$"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$b =$"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{X = b\\} =$"
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 1.0,
+              "note": {
+                "en": "$F$ is continuous: single points have probability 0."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "$P\\{X \\in (1.5, 2.5)\\} =$"
+          },
+          "answer": 0.75,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$p(1.5) =$"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$p(4) =$"
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Continuity: $(a - 1)^2 = 0$ ⇒ $a = 1$; $(b - 1)^2 = 1$ ⇒ $b = 2$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X = 2\\} = 0$; $P\\{1.5 < X < 2.5\\} = 1 - 0.25 = 0.75$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$p(x) = 2(x - 1)$ on $(1, 2)$: $p(1.5) = 1$, $p(4) = 0$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$a$, $b$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** making $F$ continuous and using it.\n\n**Answer:** $a = 1$, $b = 2$; $0$, $0.75$; $1$, $0$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**7a** (1) For $P(H_j \\mid A) = \\frac{P(H_j)P(A \\mid H_j)}{\\sum_i P(H_i)P(A \\mid H_i)}$ to hold, the events $H_i$ must be …"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the hypotheses of Bayes' formula.\n\n**Answer:** a complete system of disjoint events."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a disjoint decomposition of $\\Omega$ (pairwise disjoint, union $\\Omega$)"
+          },
+          "correct": true,
+          "why": {
+            "en": "The denominator is total probability."
+          }
+        },
+        {
+          "text": {
+            "en": "independent and disjoint"
+          },
+          "correct": false,
+          "why": {
+            "en": "Independence isn't needed (and non-trivial disjoint events aren't independent)."
+          }
+        },
+        {
+          "text": {
+            "en": "independent"
+          },
+          "correct": false,
+          "why": {
+            "en": "They must be disjoint."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**7b** (1) $H_1, H_2, H_3$ are disjoint and $P(A \\mid H_1) = 0.3$, $P(A \\mid H_2) = 0.4$, $P(A \\mid H_3) = 0.3$. Then $P(A)$ …"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** whether total probability can be applied.\n\n**Answer:** not enough data."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "can't be computed: there isn't enough data"
+          },
+          "correct": true,
+          "why": {
+            "en": "The $P(H_i)$ are missing (and their union needn't be $\\Omega$)."
+          }
+        },
+        {
+          "text": {
+            "en": "can be computed with total probability"
+          },
+          "correct": false,
+          "why": {
+            "en": "Total probability needs $P(H_i)$."
+          }
+        },
+        {
+          "text": {
+            "en": "equals $1$"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "**8** (4) Which experiments are Bernoulli schemes? (tick all)"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the conditions of a Bernoulli scheme.\n\n**Answer:** the survey and the ten boxes."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Asking 5 people whether they got the Covid vaccine"
+          },
+          "correct": true,
+          "why": {
+            "en": "5 repeated trials with two outcomes."
+          }
+        },
+        {
+          "text": {
+            "en": "Ten draws, one from each of 10 different boxes with 5 white and 4 black balls, noting whether the ball is white"
+          },
+          "correct": true,
+          "why": {
+            "en": "Independent trials with the same $p = \\frac59$."
+          }
+        },
+        {
+          "text": {
+            "en": "Throwing a die 10 times and noting which number falls"
+          },
+          "correct": false,
+          "why": {
+            "en": "Six outcomes, not two."
+          }
+        },
+        {
+          "text": {
+            "en": "Two draws without replacement from a box with 3 white and 3 black balls, noting whether the ball is white"
+          },
+          "correct": false,
+          "why": {
+            "en": "Without replacement the trials aren't independent."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**9** (2) A random variable on $(\\Omega, \\mathcal F, P)$ is a function $X$: ____ that is ____-measurable, i.e. $\\{E \\mid X(E) < x\\} \\in$ ____ for every $x \\in$ ____."
+      },
+      "points": 2,
+      "negativePoints": 1,
+      "explanation": {
+        "en": "**What's asked:** the definition of a random variable.\n\n**Answer:** $X: \\Omega \\to \\mathbb R$, $\\mathcal F$-measurable: $\\{X < x\\} \\in \\mathcal F$ for all real $x$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\Omega \\to \\mathbb R$; $\\mathcal F$; $\\mathcal F$; $\\mathbb R$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The definition."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\mathcal F \\to \\mathbb R$; $\\mathcal F$; $\\mathbb R$; $\\mathbb R$"
+          },
+          "correct": false,
+          "why": {
+            "en": "$X$ maps outcomes, not events; the preimage must be an event."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\Omega \\to \\mathbb R$; $P$; $\\mathcal F$; $\\Omega$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Measurability is with respect to $\\mathcal F$, for real $x$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**10** (2) If $F$ is a distribution function, then $F$ is ______ and $\\lim_{x \\to -\\infty}F(x) =$ ____."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** properties of $F$.\n\n**Answer:** non-decreasing, limit 0 at $-\\infty$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "monotonic non-decreasing; 0"
+          },
+          "correct": true,
+          "why": {
+            "en": "Basic properties."
+          }
+        },
+        {
+          "text": {
+            "en": "monotonic increasing; 0"
+          },
+          "correct": false,
+          "why": {
+            "en": "It can be constant on intervals."
+          }
+        },
+        {
+          "text": {
+            "en": "non-decreasing; 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "1 is the limit at $+\\infty$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**11** (4) A Covid centre admits on average 20 patients a day, independently. What distribution has the time between two consecutive admissions, and what is the probability that it is less than 1 hour?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{T < 1\\text{ h}\\} \\approx$"
+          },
+          "answer": 0.5654,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 1.0,
+              "note": {
+                "en": "The rate is per day: 1 hour is $\\frac1{24}$ of a day."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Poisson arrivals ⇒ exponential waiting times with rate $\\lambda = 20$ per day $= \\frac{20}{24}$ per hour."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{T<1\\}=1-e^{-20/24}\\approx0.565"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Exponential"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The probability"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** waiting time between Poisson arrivals.\n\n**Answer:** exponential; $0.565$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**12** (8) Find the moment generating function of $X \\sim P(\\lambda)$ and use it to find $EX$ and $DX$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$M(t) = \\sum_k e^{tk}\\frac{\\lambda^k}{k!}e^{-\\lambda} = e^{-\\lambda}e^{\\lambda e^t} = e^{\\lambda(e^t - 1)}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$M'(t) = \\lambda e^tM(t)$, $M''(t) = (\\lambda e^t + \\lambda^2e^{2t})M(t)$: $EX = M'(0) = \\lambda$, $EX^2 = \\lambda + \\lambda^2$, $DX = \\lambda$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$M(t)$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "$EX$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$DX$"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the Poisson MGF and its moments.\n\n**Answer:** $M(t) = e^{\\lambda(e^t-1)}$, $EX = DX = \\lambda$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**13** (3) $X \\sim N(1, 4)$, $Y \\sim N(-1, 9)$, $Z \\sim N(0, 1)$. Then $Y$ = "
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** building $N(-1, 9)$ from $N(0, 1)$.\n\n**Answer:** $Y = 3Z - 1$ (and $Z = \\frac{X - 1}2$)."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$3Z - 1$"
+          },
+          "correct": true,
+          "why": {
+            "en": "$\\sigma_Y = 3$, $\\mu_Y = -1$."
+          }
+        },
+        {
+          "text": {
+            "en": "$9Z - 1$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Multiply by $\\sigma = 3$, not the variance."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\frac{Z - 1}{3}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That standardises; here we un-standardise."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "**14** (4) Ana and Bobi play until one of them wins twice. Tick **all** elementary events (A at position $i$ = Ana won game $i$)."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the sample space of a stopped game.\n\n**Answer:** AA, BB, ABA, ABB, BAA, BAB.\n\n**Watch out:** the game stops as soon as someone has two wins."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "AA"
+          },
+          "correct": true,
+          "why": {
+            "en": "Ana wins the first two."
+          }
+        },
+        {
+          "text": {
+            "en": "BB"
+          },
+          "correct": true,
+          "why": {
+            "en": "Bobi wins the first two."
+          }
+        },
+        {
+          "text": {
+            "en": "ABA"
+          },
+          "correct": true,
+          "why": {
+            "en": "Ana wins games 1 and 3."
+          }
+        },
+        {
+          "text": {
+            "en": "ABB"
+          },
+          "correct": true,
+          "why": {
+            "en": "Bobi wins games 2 and 3."
+          }
+        },
+        {
+          "text": {
+            "en": "BAA"
+          },
+          "correct": true,
+          "why": {
+            "en": "Ana wins games 2 and 3."
+          }
+        },
+        {
+          "text": {
+            "en": "BAB"
+          },
+          "correct": true,
+          "why": {
+            "en": "Bobi wins games 1 and 3."
+          }
+        },
+        {
+          "text": {
+            "en": "AABB"
+          },
+          "correct": false,
+          "why": {
+            "en": "The game ends after AA."
+          }
+        },
+        {
+          "text": {
+            "en": "BBA"
+          },
+          "correct": false,
+          "why": {
+            "en": "Ends after BB."
+          }
+        },
+        {
+          "text": {
+            "en": "AAB"
+          },
+          "correct": false,
+          "why": {
+            "en": "Ends after AA."
+          }
+        },
+        {
+          "text": {
+            "en": "BBAA"
+          },
+          "correct": false,
+          "why": {
+            "en": "Ends after BB."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "**15** (3) Which conditions must $P: \\mathcal F \\to \\mathbb R$ satisfy to be a probability? (tick all)"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** Kolmogorov's axioms.\n\n**Answer:** non-negative, normalised, countably additive."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$P(A) \\ge 0$ for every $A \\in \\mathcal F$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Non-negativity."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(\\Omega) = 1$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Normalisation."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(\\sum_i A_i) = \\sum_i P(A_i)$ for pairwise disjoint $A_1, A_2, \\dots$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Countable additivity."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(\\emptyset) = 0$"
+          },
+          "correct": false,
+          "why": {
+            "en": "A consequence, not an axiom."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(A \\cup B) = P(A) + P(B)$ for all $A$, $B$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only for disjoint events."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**16** (8) The law of $(X, Y)$: $X = 1$: $P\\{Y = 1, 2, 3\\} = 0.12, 0.12, 0.14$; $X = 2$: $0.14, 0.22, 0.26$. Find the law of $Z = XY$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{Z = 2\\} =$"
+          },
+          "answer": 0.26,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.12,
+              "note": {
+                "en": "$Z = 2$ comes from $(1, 2)$ **and** $(2, 1)$."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "$P\\{Z = 6\\} =$"
+          },
+          "answer": 0.26,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Z = 4\\} =$"
+          },
+          "answer": 0.22,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$Z$: $1 \\to 0.12$; $2 \\to 0.12 + 0.14 = 0.26$; $3 \\to 0.14$; $4 \\to 0.22$; $6 \\to 0.26$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Values of $Z$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Probabilities"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the law of a product.\n\n**Answer:** 1: 0.12, 2: 0.26, 3: 0.14, 4: 0.22, 6: 0.26."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**17** (3) $X_1, \\dots, X_n$ are independent with MGFs $M_{X_i}(t)$. Then the MGF of their **sum** is …"
+      },
+      "points": 3,
+      "negativePoints": 1,
+      "explanation": {
+        "en": "**What's asked:** MGF of a sum.\n\n**Answer:** product."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the product of the MGFs"
+          },
+          "correct": true,
+          "why": {
+            "en": "$Ee^{t\\sum X_i} = \\prod Ee^{tX_i}$ by independence."
+          }
+        },
+        {
+          "text": {
+            "en": "the sum of the MGFs"
+          },
+          "correct": false,
+          "why": {
+            "en": "Exponentials multiply."
+          }
+        },
+        {
+          "text": {
+            "en": "of the product: the sum of the MGFs"
+          },
+          "correct": false,
+          "why": {
+            "en": "No simple rule for products."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**18** (18) A survey: $X = 1$ if the respondent will vote, 0 otherwise; $Y$ = age group (1: 18–34, 2: 35–54, 3: 55–74, 4: 75+). $X = 0$: 0.12, 0.12, 0.10, 0.04; $X = 1$: 0.14, 0.22, 0.20, 0.06. Find (2 decimals): $P(A)$ that a respondent is 35–54; $P(B)$ that a respondent votes and is 55–74; $P(C)$ that a respondent doesn't vote **if** 75 or older; $P(D)$ that a respondent who votes is younger than 35; $F_Y(3)$; $F_{XY}(1, 3)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P(A) =$"
+          },
+          "answer": 0.34,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P(B) =$"
+          },
+          "answer": 0.2,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P(C) =$"
+          },
+          "answer": 0.4,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.04,
+              "note": {
+                "en": "That's the joint probability; divide by $P\\{Y = 4\\} = 0.1$."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "$P(D) =$"
+          },
+          "answer": 0.2258,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.006
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$F_Y(3) =$"
+          },
+          "answer": 0.6,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.9,
+              "note": {
+                "en": "$F_Y(3) = P\\{Y < 3\\}$: groups 1 and 2 only."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "$F_{XY}(1, 3) =$"
+          },
+          "answer": 0.24,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.9,
+              "note": {
+                "en": "$P\\{X < 1, Y < 3\\} = P\\{X = 0, Y \\le 2\\}$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{Y = 2\\} = 0.34$; $P\\{X = 1, Y = 3\\} = 0.2$; $P\\{X = 0 \\mid Y = 4\\} = \\frac{0.04}{0.10} = 0.4$; $P\\{Y = 1 \\mid X = 1\\} = \\frac{0.14}{0.62} \\approx 0.23$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$F_Y(3) = P\\{Y < 3\\} = 0.26 + 0.34 = 0.6$; $F_{XY}(1, 3) = P\\{X < 1, Y < 3\\} = 0.12 + 0.12 = 0.24$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$P(A)$, $P(B)$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "$P(C)$, $P(D)$ (conditional)"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "$F_Y(3)$, $F_{XY}(1, 3)$"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** marginal, joint and conditional probabilities, and $F$ with strict inequalities.\n\n**Answer:** 0.34, 0.2, 0.4, 0.23, 0.6, 0.24.\n\n**Watch out:** $F(x, y) = P\\{X < x, Y < y\\}$ (strict)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,769 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2024-02-g2",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 06.02.2024 · Group II"
+  },
+  "description": {
+    "en": "The exam of 06.02.2024 (ВиС) with the official solutions: definitions, classical probability, Bayes, a uniform variable, a random walk, the CLT for a capacity, tests and intervals for proportions, and a χ² fit. Task 11 (choosing a scatter plot) is left out."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1** (3) The event $A$ **implies** the event $B$ when …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the definition of implication.\n\n**Answer:** $A \\subseteq B$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "whenever $A$ occurs, $B$ occurs too ($A \\subseteq B$)"
+          },
+          "correct": true,
+          "why": {
+            "en": "The definition."
+          }
+        },
+        {
+          "text": {
+            "en": "whenever $B$ occurs, $A$ occurs"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $B \\subseteq A$."
+          }
+        },
+        {
+          "text": {
+            "en": "$A$ and $B$ can't occur together"
+          },
+          "correct": false,
+          "why": {
+            "en": "Disjoint."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(A) \\le P(B)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "A consequence, not the definition."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (2+2+3+3) Eight cards: five yellow numbered 0–4 and three green numbered 2–4. One is drawn at random. $A$: green, $B$: odd number. Find $P(B)$, $P(A \\mid B)$ and $P(A \\cup B)$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P(B) =$"
+          },
+          "answer": 0.375,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P(A \\mid B) =$"
+          },
+          "answer": 0.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P(A \\cup B) =$"
+          },
+          "answer": 0.625,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\Omega$ has 8 equally likely cards."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Odd: yellow 1, 3 and green 3, so $P(B) = \\frac38$; $|AB| = 1$: $P(A \\mid B) = \\frac13$, $P(A \\cup B) = \\frac{3 + 3 - 1}{8} = \\frac58$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$\\Omega$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "First probability"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Conditional probability"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Union"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** classical probabilities with cards.\n\n**Answer:** $3/8$, $1/3$, $5/8$.\n\n**Watch out:** the same number can appear in both colours."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**3** (2) $A$ and $B$ are **independent** with $P(A) = 0.5$, $P(B) = 0.3$. Are they disjoint?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the relation between disjoint and independent.\n\n**Answer:** no.\n\n**Watch out:** with positive probabilities, disjoint and independent exclude each other."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "no"
+          },
+          "correct": true,
+          "why": {
+            "en": "$P(AB) = 0.15 \\ne 0$."
+          }
+        },
+        {
+          "text": {
+            "en": "yes"
+          },
+          "correct": false,
+          "why": {
+            "en": "Check $P(AB)$ against 0."
+          }
+        },
+        {
+          "text": {
+            "en": "can't be decided"
+          },
+          "correct": false,
+          "why": {
+            "en": "The given probabilities decide it."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (8) A bag holds 5 cards, at least one red; every number of red ones is equally likely. 3 are drawn without replacement and all are red. What is the probability that all of them in the bag are of that colour?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.6667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.2,
+              "note": {
+                "en": "That's the prior; condition on the draw (Bayes)."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_i$: $i$ coloured, $i = 1, \\dots, 5$, each $\\frac15$; $P(A \\mid H_i) = \\frac{\\binom ik}{\\binom 53}$: $0$, $0$, $1/10$, $2/5$, $1$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(H_5\\mid A)=\\frac{1}{3/2}=2/3"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Conditional probabilities"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Bayes"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a Bayes probability with equally likely compositions.\n\n**Answer:** $2/3$.\n\n**Watch out:** the prior $\\frac1{n}$ cancels."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**5** (3) The properties of a density $p$ are …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the properties of a density.\n\n**Answer:** non-negative, integrates to 1, gives probabilities by integration."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$p \\ge 0$, $\\int_{-\\infty}^{\\infty} p = 1$, $P\\{a < X < b\\} = \\int_a^b p$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The three properties."
+          }
+        },
+        {
+          "text": {
+            "en": "$0 \\le p \\le 1$"
+          },
+          "correct": false,
+          "why": {
+            "en": "A density can exceed 1."
+          }
+        },
+        {
+          "text": {
+            "en": "$p$ is non-decreasing"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $F$."
+          }
+        },
+        {
+          "text": {
+            "en": "$p(x) = P\\{X = x\\}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's 0 for continuous $X$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6** (2+1+2+2) $X \\sim U(a, 5)$ with $2 \\in (a, 5)$ and $P\\{2 < X < 5\\} = \\frac34$. Find $a$, the density, $EX$ and $DX$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$a =$"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$EX =$"
+          },
+          "answer": 3.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$DX =$"
+          },
+          "answer": 1.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\frac{5 - 2}{5 - a} = \\frac34$ gives $a = 1$; $p(x) = \\frac14$ on $(1, 5)$; $EX = 3$, $DX = \\frac{16}{12} = \\frac43$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$a$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "density"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "$EX$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$DX$"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** parameters and moments of a uniform variable.\n\n**Answer:** $a = 1$, $EX = 3$, $DX = \\frac43$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**7** (9+4+3) A drunk man walks from $(1, 1)$: each step is one unit north, south, east or west with equal probabilities. $Y_1$, $Y_2$ are his $y$-coordinates after the first and second step.\n\n**(a)** Find the law of $(Y_1, Y_2)$. **(b)** $\\mathrm{cov}(Y_1, Y_2)$. **(c)** The law of $Z = Y_1 + Y_2$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{Y_1 = 1, Y_2 = 1\\} =$"
+          },
+          "answer": 0.25,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) covariance"
+          },
+          "answer": 0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $P\\{Z = 3\\} =$"
+          },
+          "answer": 0.1875,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Each step changes the $y$-coordinate by $-1$, 0, $+1$ with probabilities $\\frac14, \\frac12, \\frac14$, independently."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y2 \\ Y1</th><th>0</th><th>1</th><th>2</th></tr><tr><th>-1</th><td>1/16</td><td>0</td><td>0</td></tr><tr><th>0</th><td>1/8</td><td>1/8</td><td>0</td></tr><tr><th>1</th><td>1/16</td><td>1/4</td><td>1/16</td></tr><tr><th>2</th><td>0</td><td>1/8</td><td>1/8</td></tr><tr><th>3</th><td>0</td><td>0</td><td>1/16</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $\\mathrm{cov} = 1/2$ (= $DY_1$, since $Y_2 = Y_1 + $ an independent step). (c) $Z$: $-1$: $1/16$, $0$: $1/8$, $1$: $3/16$, $2$: $1/4$, $3$: $3/16$, $4$: $1/8$, $5$: $1/16$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The law"
+          },
+          "points": 9
+        },
+        {
+          "text": {
+            "en": "(b) Covariance"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(c) Law of $Z$"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of a coordinate after one and two steps.\n\n**Idea:** $Y_2 = Y_1 + $ an independent step, so $\\mathrm{cov} = DY_1 = \\frac12$.\n\n**Answer:** cov $= 1/2$.\n\n**Watch out:** east/west change $x$, north/south change $y$: the coordinate stays with probability $\\frac12$."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**8** (7) A village has 100 inhabitants, each travelling to town 6 times a month on average, choosing days independently. The train runs once a day, 25 days a month. What is the smallest capacity so that the probability that a day's train is big enough is at least 0.05 (0.95)?"
+      },
+      "points": 7,
+      "answer": 32,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**What's asked:** the train capacity from a CLT inequality.\n\n**Formula:** each person travels on a given day with $p = \\frac{6}{25}$; the count is $\\approx N(np, npq)$.\n\n**Numbers:** $np = 24$, $\\sqrt{npq} = 4.27$; $k \\ge 24 + 1.645 \\cdot 4.27 = 31.02$.\n\n**Answer:** $32$ seats.\n\n**Watch out:** round **up** to a whole number of seats."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**9a** (2) A new drug is tested with $H_0$: the drug is unsafe. The type I error is …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** type I and type II errors in words.\n\n**Answer:** rejecting a true $H_0$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "concluding the drug is safe when it is actually unsafe"
+          },
+          "correct": true,
+          "why": {
+            "en": "Type I: rejecting a true $H_0$."
+          }
+        },
+        {
+          "text": {
+            "en": "not concluding the drug is safe when it actually is safe"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's type II."
+          }
+        },
+        {
+          "text": {
+            "en": "concluding the drug is safe when it is safe"
+          },
+          "correct": false,
+          "why": {
+            "en": "A correct decision."
+          }
+        },
+        {
+          "text": {
+            "en": "not concluding the drug is unsafe when it is unsafe"
+          },
+          "correct": false,
+          "why": {
+            "en": "Confused wording; $H_0$ (unsafe) is never \"concluded\"."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9b** (6) FINKI students are believed to sleep more than 7 hours on average. 88 students: mean 7.24; sleep time is normal with known standard deviation 2. At level 0.01, test whether the mean is greater than 7. Give the statistic, its distribution and the critical domain."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 1.1257,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "critical value $z_{0.01}$"
+          },
+          "answer": 2.33,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$Z = \\frac{\\bar X - \\mu_0}{\\sigma}\\sqrt n \\sim N(0, 1)$; $C = (2.33, \\infty)$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$z_0 = 1.126 \\notin C$: not rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Distribution"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Critical domain"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a right-sided $z$-test with known σ.\n\n**Answer:** $z_0 \\approx 1.13$: not rejected.\n\n**Watch out:** σ = 2 is known, so use it (not $s = 1.93$)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**10** 63 of 273 teenagers in Skopje use a photo-sharing app. **(a)** (5) Find a 90% confidence interval for the proportion. **(b)** (8) At level 0.05, test whether the proportion is 20%."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat p =$"
+          },
+          "answer": 0.2308,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 1.271,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.03
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "interval lower bound"
+          },
+          "answer": 0.1888,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "interval upper bound"
+          },
+          "answer": 0.2727,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\hat p = \\frac{63}{273} \\approx 0.231$. $H_0: p = 0.2$, $H_a: p \\ne 0.2$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "z_0=\\frac{\\hat p-0.2}{\\sqrt{0.2\\cdot0.8/273}}\\approx1.271"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Critical domain $|z| > 1.960$: not rejected."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\hat p\\pm z\\sqrt{\\hat p(1-\\hat p)/n}\\approx(0.189,\\ 0.273)"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses and $z_0$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Decision"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Interval"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a two-sided test and an interval for a proportion.\n\n**Answer:** $z_0 \\approx 1.27$, not rejected; $(0.189, 0.273)$.\n\n**Watch out:** the test's standard error uses $p_0$, the interval's uses $\\hat p$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**12** (10) Duration (h) of a drug's effect in 200 women: [0, 3): 40, [3, 6): 31, [6, 9): 31, [9, 12): 22, [12, 18): 23, [18, 24): 53. At level 0.01, is it exponential with mean 12?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 4.2521,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.4
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "degrees of freedom"
+          },
+          "answer": 5.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$F(x) = 1 - e^{-x/12}$; the last class is extended to $\\infty$. Probabilities: 0.221, 0.172, 0.134, 0.104, 0.145, 0.223."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0\\approx4.25<\\chi^2_{0.01,5}=15.09"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is not rejected. (The official solution rounds the probabilities to 2 decimals and gets 4.62.)"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Probabilities, last class to ∞"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Critical domain and decision"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² fit to an exponential distribution.\n\n**Answer:** $\\chi^2_0 \\approx 4.25$: fits.\n\n**Watch out:** mean $12$ means rate $\\frac{1}{12}$."
+      }
+    }
+  ]
+}

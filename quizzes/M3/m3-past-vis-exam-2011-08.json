@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-2011-08",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, August 2011"
+  },
+  "description": {
+    "en": "The ВиС exam of August 2011 (photo): total probability, a random walk with the CLT, an exponential density, a mean test, regression."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (20) A class has 12 excellent, 7 average and 8 weak students. An excellent student can only get an excellent grade; an average one gets excellent or good with equal probability; a weak one gets good, satisfactory or weak with equal probability. A random student is called. Find the probability of a good or excellent grade."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.8025,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P = \\frac{12}{27}\\cdot1 + \\frac7{27}\\cdot1 + \\frac8{27}\\cdot\\frac13 = \\frac{65}{81} \\approx 0.8025$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Total probability"
+          },
+          "points": 12
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** total probability.\n\n**Answer:** $\\frac{65}{81}$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (20) A rabbit at 0 on the x-axis jumps one unit per time step, left with probability $\\frac13$, right otherwise. With $X = \\pm1$ per jump, find the probability that after 100 jumps it is more than 10 units from the start."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.9933,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = \\frac13$, $DX = 1 - \\frac19 = \\frac89$; $S_{100}$: mean $33.3$, sd $\\sqrt{800/9} = 9.43$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{|S|>10\\}\\approx1-\\Phi(-2.47)+\\Phi(-4.6)\\approx0.9933"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Moments of a jump"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "CLT"
+          },
+          "points": 12
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a random walk via the CLT.\n\n**Answer:** 0.9933."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (20) $f(x) = \\frac{k}{\\theta}e^{-x/\\theta}$, $x > 0$. **(a)** Find $k$ and $P\\{X > 3\\}$. **(b)** A sample of 10 has sum 160; estimate $\\theta$ by moments."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$k =$"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $\\hat\\theta =$"
+          },
+          "answer": 16.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $\\int_0^\\infty f = k = 1$; $P\\{X > 3\\} = e^{-3/\\theta}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $EX = \\theta = \\bar x = 16$ (then $P\\{X > 3\\} \\approx e^{-3/16} = 0.829$)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** an exponential density.\n\n**Answer:** $k = 1$, $e^{-3/\\theta}$; 16."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (20) 30 students have mean weight 61.2 kg and variance 99.56. Test at $\\alpha = 0.02$ that the mean is 60."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 0.6587,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Large sample: $z_0 = \\frac{61.2 - 60}{\\sqrt{99.56/30}} = 0.659$, $|z_0| < 2.326$: not rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 12
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a two-sided mean test.\n\n**Answer:** 0.66: not rejected."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (20) Hardness $y$ against compression $x$: $y$: 1, 2.28, 2.04, 2.61, 1.72, 1.36, 2.82, 3.06; $x$: 0, 0.7, 1.3, 1.38, 0.9, 0.4, 1.73, 1.79. Find the regression line $Y = aX + b$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$a =$"
+          },
+          "answer": 1.0489,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$b =$"
+          },
+          "answer": 1.0361,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$a = 1.0489$, $b = 1.0361$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Slope"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Intercept"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** least squares.\n\n**Answer:** $y = 1.049x + 1.036$."
+      },
+      "r": {
+        "starter": "x <- c(0, 0.7, 1.3, 1.38, 0.9, 0.4, 1.73, 1.79)\ny <- c(1, 2.28, 2.04, 2.61, 1.72, 1.36, 2.82, 3.06)\nlm(y ~ x)\n"
+      }
+    }
+  ]
+}

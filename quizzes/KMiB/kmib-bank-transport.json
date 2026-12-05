@@ -131,10 +131,23 @@
           "answer": 7200,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 3600,
+              "note": {
+                "en": "The receiver already buffered 3600–7199: the cumulative ACK is 7200.",
+                "mk": "Примачот веќе ги чувал 3600–7199: кумулативниот ACK е 7200."
+              }
+            }
+          ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: sequence and ACK numbers around a loss and fast retransmit.\nEach segment's SEQ is the number of its first byte; segments of 1200 bytes go 1200, 2400, 3600, 4800, 6000. The ACK is the next byte the receiver expects.\nSEQ 2400 is lost, so every later segment (3600, 4800, 6000) makes the receiver repeat ACK 2400. After the third duplicate the sender retransmits 2400 at once (fast retransmit). The receiver had buffered 3600–7199, so its ACK jumps to 7200.\nWatch out: ACKs are cumulative: one ACK 7200 confirms everything up to byte 7199.",
+        "mk": "Што се бара: SEQ и ACK броевите околу загуба и брзо повторно праќање.\nSEQ на секој сегмент е бројот на неговиот прв бајт; сегментите од 1200 бајти одат 1200, 2400, 3600, 4800, 6000. ACK е следниот бајт што примачот го очекува.\nSEQ 2400 се губи, па секој следен сегмент (3600, 4800, 6000) го тера примачот да го повтори ACK 2400. По третиот дупликат испраќачот веднаш го праќа 2400 (fast retransmit). Примачот ги чувал 3600–7199, па неговиот ACK скока на 7200.\nВнимавај: ACK-овите се кумулативни: еден ACK 7200 потврдува сè до бајт 7199."
+      }
     },
     {
       "type": "single_choice",
@@ -149,30 +162,50 @@
             "mk": "Врз основа на портата на примачот",
             "en": "Based on the receiver's port"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The destination port.",
+            "mk": "Одредишната порта."
+          }
         },
         {
           "text": {
             "mk": "Врз основа на портата на испраќачот",
             "en": "Based on the sender's port"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The source port matters only together with the destination (TCP), never alone.",
+            "mk": "Изворната порта е важна само заедно со одредиштето (TCP), никогаш сама."
+          }
         },
         {
           "text": {
             "mk": "Врз основа на IP адресата на примачот",
             "en": "Based on the receiver's IP address"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The IP address finds the host, not the process.",
+            "mk": "IP адресата го наоѓа хостот, не процесот."
+          }
         },
         {
           "text": {
             "mk": "Врз основа на IP адресата на испраќачот",
             "en": "Based on the sender's IP address"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nor does the sender's address alone.",
+            "mk": "Ниту само адресата на испраќачот."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: how a host demultiplexes.\nThe destination port in the segment's header tells the operating system which socket, and so which process, the data is for.\nAnswer: the receiver's port.\nWatch out: a TCP socket also uses the source IP and port, so several connections can share port 80; but the receiver's port is always the first part.",
+        "mk": "Што се бара: како хостот демултиплексира.\nОдредишната порта во заглавјето на сегментот му кажува на оперативниот систем за кој сокет, а со тоа за кој процес, се податоците.\nОдговор: портата на примачот.\nВнимавај: TCP сокетот ги користи и изворната IP и порта, па повеќе врски можат да ја делат порта 80; но портата на примачот е секогаш првиот дел."
+      }
     },
     {
       "type": "ordering",
@@ -213,7 +246,11 @@
           "en": "Client sends ACK (SYN=0, seq=x+1, ack=y+1), which may carry data"
         }
       ],
-      "layout": "verticalNumbered"
+      "layout": "verticalNumbered",
+      "explanation": {
+        "en": "What's asked: the order of the TCP handshake.\n1. The client sends SYN with its initial sequence number x. 2. The server allocates buffers and answers SYNACK (its own y, ack = x + 1). 3. The client sends ACK (ack = y + 1), which may already carry data. A FIN only comes when the connection is closed.\nWatch out: each side acknowledges the other's sequence number + 1.",
+        "mk": "Што се бара: редоследот на TCP воспоставувањето.\n1. Клиентот праќа SYN со својот почетен број x. 2. Серверот алоцира бафери и одговара SYNACK (свој y, ack = x + 1). 3. Клиентот праќа ACK (ack = y + 1), кој веќе може да носи податоци. FIN доаѓа дури при затворање на врската.\nВнимавај: секоја страна го потврдува редниот број на другата + 1."
+      }
     },
     {
       "type": "multiple_choice",
@@ -228,51 +265,83 @@
             "mk": "Изворна порта",
             "en": "Source port"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Part of the 4-tuple.",
+            "mk": "Дел од четворката."
+          }
         },
         {
           "text": {
             "mk": "Дестинациска IP",
             "en": "Destination IP"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Part of the 4-tuple.",
+            "mk": "Дел од четворката."
+          }
         },
         {
           "text": {
             "mk": "Изворна IP",
             "en": "Source IP"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Part of the 4-tuple.",
+            "mk": "Дел од четворката."
+          }
         },
         {
           "text": {
             "mk": "Дестинациска порта",
             "en": "Destination port"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Part of the 4-tuple.",
+            "mk": "Дел од четворката."
+          }
         },
         {
           "text": {
             "mk": "Должина",
             "en": "Length"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The length is a header field, not an identifier.",
+            "mk": "Должината е поле во заглавјето, не идентификатор."
+          }
         },
         {
           "text": {
             "mk": "Протокол",
             "en": "Protocol"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Protocol is implied (it's a TCP socket).",
+            "mk": "Протоколот се подразбира (TCP сокет е)."
+          }
         },
         {
           "text": {
             "mk": "ID на процес",
             "en": "Process ID"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The OS maps sockets to processes; the PID isn't in the packet.",
+            "mk": "ОС ги мапира сокетите во процеси; PID не е во пакетот."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what identifies a TCP socket.\nA TCP connection is the 4-tuple: source IP, source port, destination IP, destination port. That's how a web server tells apart many clients on its port 80.\nWatch out: UDP sockets use only the destination IP and port.",
+        "mk": "Што се бара: што идентификува TCP сокет.\nTCP врската е четворката: изворна IP, изворна порта, одредишна IP, одредишна порта. Така веб серверот разликува многу клиенти на својата порта 80.\nВнимавај: UDP сокетите користат само одредишна IP и порта."
+      }
     },
     {
       "type": "matching",
@@ -315,7 +384,11 @@
           "en": "Source IP and port + dest. IP and port"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: demultiplexing with UDP and with TCP.\nUDP (connectionless): destination IP + destination port: datagrams from different senders to the same port go to the same socket. TCP (connection-oriented): all four values, source IP and port + destination IP and port: each connection has its own socket.\nWatch out: that's why a TCP server has one socket per client.",
+        "mk": "Што се бара: демултиплексирање кај UDP и кај TCP.\nUDP (без врска): одредишна IP + одредишна порта: датаграмите од различни испраќачи до иста порта одат во ист сокет. TCP (со врска): сите четири, изворна IP и порта + одредишна IP и порта: секоја врска има свој сокет.\nВнимавај: затоа TCP серверот има по еден сокет за секој клиент."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -408,7 +481,11 @@
           ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: TCP's byte stream and windows.\nTCP numbers bytes, not segments: it's a byte stream. rwnd is the receiver's free buffer (flow control); cwnd is the sender's estimate of what the network can take (congestion control). The sender may have at most min(rwnd, cwnd) bytes unacknowledged. Slow start changes cwnd.\nWatch out: rwnd protects the receiver, cwnd protects the network.",
+        "mk": "Што се бара: TCP текот на бајти и прозорците.\nTCP брои бајти, не сегменти: тоа е тек на бајти. rwnd е слободниот бафер на примачот (контрола на проток); cwnd е проценката на испраќачот колку може мрежата (контрола на загушување). Испраќачот смее да има најмногу min(rwnd, cwnd) непотврдени бајти. Slow start го менува cwnd.\nВнимавај: rwnd го штити примачот, cwnd ја штити мрежата."
+      }
     },
     {
       "type": "matching",
@@ -473,7 +550,11 @@
         "M > W",
         "M ≥ 2W"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: GBN vs SR.\nGBN: one timer (for the oldest unacknowledged packet); the receiver keeps only the next expected packet (buffer 1) and discards out-of-order ones; sequence space M > W. SR: a timer per packet (W timers); the receiver buffers out-of-order packets (buffer W); it needs M ≥ 2W so a new packet can't be mistaken for an old retransmission.\nWatch out: SR's buffer is the price of resending only what was lost.",
+        "mk": "Што се бара: GBN наспроти SR.\nGBN: еден тајмер (за најстариот непотврден пакет); примачот го чува само следниот очекуван пакет (бафер 1) и ги фрла оние вон редослед; простор на броеви M > W. SR: тајмер за секој пакет (W тајмери); примачот ги чува пакетите вон редослед (бафер W); бара M ≥ 2W за нов пакет да не се помеша со старо повторно праќање.\nВнимавај: баферот на SR е цената за праќање повторно само на изгубеното."
+      }
     },
     {
       "type": "single_choice",
@@ -485,13 +566,25 @@
       "options": [
         {
           "text": "Selective Repeat",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Only the lost packet again.",
+            "mk": "Само изгубениот пакет повторно."
+          }
         },
         {
           "text": "Go-Back-N",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Resends the whole rest of the window.",
+            "mk": "Го праќа повторно целиот остаток од прозорецот."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: GBN or SR under losses.\nSR resends only the lost packet; GBN resends the lost packet and everything after it in the window, even if those arrived fine.\nAnswer: Selective Repeat.\nWatch out: with W = 12 and packet 8 lost, GBN resends 5 packets, SR 1.",
+        "mk": "Што се бара: GBN или SR при загуби.\nSR го праќа повторно само изгубениот пакет; GBN го праќа изгубениот и сè по него во прозорецот, дури и ако стигнале во ред.\nОдговор: Selective Repeat.\nВнимавај: со W = 12 и изгубен пакет 8, GBN праќа повторно 5 пакети, SR 1."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -512,7 +605,16 @@
           "answer": 6,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 5,
+              "note": {
+                "en": "Count segments: round 5 sends 16–31, round 6 sends 32–63.",
+                "mk": "Брои сегменти: рунда 5 праќа 16–31, рунда 6 праќа 32–63."
+              }
+            }
+          ]
         },
         {
           "type": "select",
@@ -580,7 +682,11 @@
             "en": "cwnd graph: 1–32, drop to 1, 1–16, drop to 1, then 1,2,4,8,9…13"
           }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: read a cwnd graph.\nTCP Reno rules (rounds): slow start doubles cwnd each round until it reaches ssthresh, then congestion avoidance adds 1 per round. Triple duplicate ACK: ssthresh = cwnd / 2 and cwnd = ssthresh (Tahoe: cwnd = 1). Timeout: ssthresh = cwnd / 2, cwnd = 1, slow start again.\nSegments sent: round 1 → 1, 2 → 2–3, 3 → 4–7, 4 → 8–15, 5 → 16–31, 6 → 32–63: segment 50 is in round 6. In rounds 6 and 11 cwnd drops to 1: a timeout. Before the drop in round 11 cwnd was 16, so ssthresh = 8 in round 12. From round 12: 1, 2, 4, 8, then 9 in round 16: above ssthresh, so congestion avoidance (AIMD). Rounds 17–21: 10, 11, 12, 13, 14.\nWatch out: a drop to 1 means timeout; a drop to half means triple duplicate ACK.",
+        "mk": "Што се бара: читање на cwnd граф.\nПравила на TCP Reno (по рунди): slow start го дуплира cwnd секоја рунда додека не стигне ssthresh, потоа congestion avoidance додава 1 по рунда. Тројно дупликат ACK: ssthresh = cwnd / 2 и cwnd = ssthresh (Tahoe: cwnd = 1). Timeout: ssthresh = cwnd / 2, cwnd = 1, повторно slow start.\nПратени сегменти: рунда 1 → 1, 2 → 2–3, 3 → 4–7, 4 → 8–15, 5 → 16–31, 6 → 32–63: сегментот 50 е во рунда 6. Во рундите 6 и 11 cwnd паѓа на 1: timeout. Пред падот во рунда 11 cwnd беше 16, па ssthresh = 8 во рунда 12. Од рунда 12: 1, 2, 4, 8, па 9 во рунда 16: над ssthresh, значи congestion avoidance (AIMD). Рунди 17–21: 10, 11, 12, 13, 14.\nВнимавај: пад на 1 значи timeout; пад на половина значи тројно дупликат ACK."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -661,10 +767,23 @@
           "answer": 38,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 39,
+              "note": {
+                "en": "One of the segments in t = 7 is the fast retransmission, not an original.",
+                "mk": "Еден од сегментите во t = 7 е повторното праќање, не оригинал."
+              }
+            }
+          ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: simulate TCP Reno with ssthresh 9.\nTCP Reno rules (rounds): slow start doubles cwnd each round until it reaches ssthresh, then congestion avoidance adds 1 per round. Triple duplicate ACK: ssthresh = cwnd / 2 and cwnd = ssthresh (Tahoe: cwnd = 1). Timeout: ssthresh = cwnd / 2, cwnd = 1, slow start again.\nRounds: 1, 2, 4, 8, then 9 (capped at ssthresh), 10 in t = 6. Triple duplicate ACK in t = 6: ssthresh = 5, cwnd = 5 in t = 7, then 6 (t = 8), 7, 8 (t = 10). Timeout in t = 10: ssthresh = 4, cwnd 1 (t = 11), 2 (t = 12). With rwnd = 10 the sender sends min(2, 10) = 2.\nOriginal segments up to t = 7: 1 + 2 + 4 + 8 + 9 + 10 + 5 = 39, minus the one fast-retransmitted in t = 7: 38.\nWatch out: slow start stops at ssthresh (9), it doesn't jump to 16.",
+        "mk": "Што се бара: симулација на TCP Reno со ssthresh 9.\nПравила на TCP Reno (по рунди): slow start го дуплира cwnd секоја рунда додека не стигне ssthresh, потоа congestion avoidance додава 1 по рунда. Тројно дупликат ACK: ssthresh = cwnd / 2 и cwnd = ssthresh (Tahoe: cwnd = 1). Timeout: ssthresh = cwnd / 2, cwnd = 1, повторно slow start.\nРунди: 1, 2, 4, 8, потоа 9 (ограничено на ssthresh), 10 во t = 6. Тројно дупликат ACK во t = 6: ssthresh = 5, cwnd = 5 во t = 7, па 6 (t = 8), 7, 8 (t = 10). Timeout во t = 10: ssthresh = 4, cwnd 1 (t = 11), 2 (t = 12). Со rwnd = 10 испраќачот праќа min(2, 10) = 2.\nОригинални сегменти до t = 7: 1 + 2 + 4 + 8 + 9 + 10 + 5 = 39, минус оној повторно пратен во t = 7: 38.\nВнимавај: slow start застанува на ssthresh (9), не скока на 16."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -766,7 +885,11 @@
           ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: basic TCP facts.\nTCP is a transport-layer protocol; setup takes 3 steps (SYN, SYNACK, ACK); the header is at least 20 bytes (more with options); fast retransmit happens after 3 duplicate ACKs; Reno halves cwnd on a triple duplicate ACK, while Tahoe drops it to 1.\nWatch out: UDP's header is 8 bytes; TCP's minimum is 20.",
+        "mk": "Што се бара: основни факти за TCP.\nTCP е протокол на транспортниот слој; воспоставувањето трае 3 чекори (SYN, SYNACK, ACK); заглавјето е најмалку 20 бајти (повеќе со опции); брзото повторно праќање е по 3 дупликат ACK; Reno го преполовува cwnd при тројно дупликат ACK, а Tahoe го спушта на 1.\nВнимавај: заглавјето на UDP е 8 бајти; минимумот на TCP е 20."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -847,10 +970,23 @@
           "answer": 90,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 91,
+              "note": {
+                "en": "The segment in t = 9 is the retransmission of the lost one, not an original.",
+                "mk": "Сегментот во t = 9 е повторно праќање на изгубениот, не оригинал."
+              }
+            }
+          ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: simulate TCP Reno with ssthresh 18.\nTCP Reno rules (rounds): slow start doubles cwnd each round until it reaches ssthresh, then congestion avoidance adds 1 per round. Triple duplicate ACK: ssthresh = cwnd / 2 and cwnd = ssthresh (Tahoe: cwnd = 1). Timeout: ssthresh = cwnd / 2, cwnd = 1, slow start again.\nRounds: 1, 2, 4, 8, 16, 18 (capped), 19, 20 in t = 8. Timeout in t = 8: ssthresh = 10, cwnd = 1. Then 1 (t = 9), 2, 4, 8, 10 (capped, t = 13), 11 (t = 14), 12 (t = 15). Triple duplicate ACK in t = 15: ssthresh = 6, cwnd = 6 (t = 16), 7 (t = 17), 8 (t = 18). With rwnd = 5 the sender sends min(8, 5) = 5.\nOriginal segments up to t = 10: 1 + 2 + 4 + 8 + 16 + 18 + 19 + 20 + 1 + 2 = 91, minus the retransmission after the timeout (t = 9): 90.\nWatch out: after a timeout, slow start begins again from 1.",
+        "mk": "Што се бара: симулација на TCP Reno со ssthresh 18.\nПравила на TCP Reno (по рунди): slow start го дуплира cwnd секоја рунда додека не стигне ssthresh, потоа congestion avoidance додава 1 по рунда. Тројно дупликат ACK: ssthresh = cwnd / 2 и cwnd = ssthresh (Tahoe: cwnd = 1). Timeout: ssthresh = cwnd / 2, cwnd = 1, повторно slow start.\nРунди: 1, 2, 4, 8, 16, 18 (ограничено), 19, 20 во t = 8. Timeout во t = 8: ssthresh = 10, cwnd = 1. Потоа 1 (t = 9), 2, 4, 8, 10 (ограничено, t = 13), 11 (t = 14), 12 (t = 15). Тројно дупликат ACK во t = 15: ssthresh = 6, cwnd = 6 (t = 16), 7 (t = 17), 8 (t = 18). Со rwnd = 5 испраќачот праќа min(8, 5) = 5.\nОригинални сегменти до t = 10: 1 + 2 + 4 + 8 + 16 + 18 + 19 + 20 + 1 + 2 = 91, минус повторното праќање по timeout (t = 9): 90.\nВнимавај: по timeout, slow start почнува одново од 1."
+      }
     },
     {
       "type": "multiple_choice",
@@ -865,44 +1001,72 @@
             "mk": "Прави контрола на проток и застој",
             "en": "It does flow and congestion control"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "rwnd and cwnd.",
+            "mk": "rwnd и cwnd."
+          }
         },
         {
           "text": {
             "mk": "Обезбедува во-редослед проток на бајти",
             "en": "It provides an in-order byte stream"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "A reliable, ordered byte stream.",
+            "mk": "Сигурен тек на бајти по ред."
+          }
         },
         {
           "text": {
             "mk": "Серверот на SYN одговара со SYNACK",
             "en": "The server answers a SYN with a SYNACK"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Step 2 of the handshake.",
+            "mk": "Чекор 2 од воспоставувањето."
+          }
         },
         {
           "text": {
             "mk": "Мултиплексира кај испраќачот и демултиплексира кај примачот",
             "en": "It multiplexes at the sender and demultiplexes at the receiver"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Ports at both ends.",
+            "mk": "Порти на двата краја."
+          }
         },
         {
           "text": {
             "mk": "Гарантира минимален пропусен опсег",
             "en": "It guarantees a minimum bandwidth"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "IP is best effort; TCP can't guarantee bandwidth.",
+            "mk": "IP е best effort; TCP не може да гарантира опсег."
+          }
         },
         {
           "text": {
             "mk": "Гарантира максимално доцнење",
             "en": "It guarantees a maximum delay"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nor delay.",
+            "mk": "Ниту доцнење."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what TCP provides.\nTCP gives reliable, in-order byte delivery, flow control (rwnd), congestion control (cwnd), the SYN/SYNACK handshake, and (like every transport protocol) multiplexing and demultiplexing.\nIt gives no guarantees about bandwidth or delay: it runs over best-effort IP.\nWatch out: \"reliable\" ≠ \"fast\" or \"timely\".",
+        "mk": "Што се бара: што обезбедува TCP.\nTCP дава сигурна испорака на бајти по ред, контрола на проток (rwnd), контрола на загушување (cwnd), SYN/SYNACK воспоставување и (како секој транспортен протокол) мултиплексирање и демултиплексирање.\nНе дава гаранции за опсег или доцнење: работи врз best-effort IP.\nВнимавај: „сигурен“ ≠ „брз“ или „навремен“."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -943,10 +1107,23 @@
           "answer": 80,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 1400,
+              "note": {
+                "en": "1400 is the client's port; the web server listens on 80.",
+                "mk": "1400 е портата на клиентот; веб серверот слуша на 80."
+              }
+            }
+          ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the 4-tuple of the client's connection.\nFrom the client: source = the client (100.100.100.100, port 1400), destination = the web server (200.200.200.200, port 80, HTTP's well-known port).\nWatch out: the server's replies have source and destination swapped.",
+        "mk": "Што се бара: четворката на врската на клиентот.\nОд клиентот: извор = клиентот (100.100.100.100, порта 1400), одредиште = веб серверот (200.200.200.200, порта 80, познатата порта на HTTP).\nВнимавај: одговорите на серверот имаат заменети извор и одредиште."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1009,7 +1186,16 @@
           "answer": 5,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 4,
+              "note": {
+                "en": "Packet 8 itself is resent too: 8, 9, 10, 11, 12.",
+                "mk": "Се праќа повторно и самиот пакет 8: 8, 9, 10, 11, 12."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -1021,7 +1207,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: timers, receiver buffers and retransmissions for GBN and SR.\nGBN: 1 timer, receiver buffer 1; packet 8 is lost, so 9–12 are discarded and 8–12 are resent: 5 packets.\nSR: a timer per packet, 12; receiver buffer 12 (9–12 are kept); only 8 is resent: 1 packet.\nWatch out: GBN's receiver throws away correct packets that come after a gap.",
+        "mk": "Што се бара: тајмери, бафери кај примачот и повторни праќања за GBN и SR.\nGBN: 1 тајмер, бафер кај примачот 1; пакетот 8 се губи, па 9–12 се фрлаат, а 8–12 се праќаат повторно: 5 пакети.\nSR: тајмер за секој пакет, 12; бафер кај примачот 12 (9–12 се чуваат); повторно се праќа само 8: 1 пакет.\nВнимавај: примачот кај GBN ги фрла исправните пакети што доаѓаат по празнина."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1054,10 +1244,23 @@
           "answer": 5000,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 3000,
+              "note": {
+                "en": "3000 and 4000 were already buffered: the ACK jumps to 5000.",
+                "mk": "3000 и 4000 веќе се чувани: ACK скока на 5000."
+              }
+            }
+          ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: fast retransmit with 1000-byte segments.\nSeq 2000 is lost; 3000 and 4000 arrive out of order and each triggers ACK 2000. Three ACK 2000 → the sender resends Seq 2000 at once (X = 2000). The receiver now has 1000–4999, so it acknowledges 5000 (Y).\nWatch out: the ACK jumps past the buffered segments: cumulative acknowledgement.",
+        "mk": "Што се бара: брзо повторно праќање со сегменти од 1000 бајти.\nSeq 2000 се губи; 3000 и 4000 стигнуваат вон редослед и секој предизвикува ACK 2000. Три ACK 2000 → испраќачот веднаш го праќа повторно Seq 2000 (X = 2000). Примачот сега ги има 1000–4999, па потврдува 5000 (Y).\nВнимавај: ACK прескокнува преку чуваните сегменти: кумулативна потврда."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1091,7 +1294,11 @@
             "en": "cwnd graph: 1,2,4,8,9,10,11, drop in round 8"
           }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: ssthresh from the graph.\ncwnd doubles 1, 2, 4, 8 (slow start) and then grows by 1: 9, 10, 11. The switch from doubling to +1 happens at ssthresh.\nAnswer: 8.\nWatch out: look for the point where the growth turns linear.",
+        "mk": "Што се бара: ssthresh од графот.\ncwnd се дуплира 1, 2, 4, 8 (slow start), а потоа расте за 1: 9, 10, 11. Преминот од дуплирање во +1 е на ssthresh.\nОдговор: 8.\nВнимавај: барај ја точката каде растот станува линеарен."
+      }
     },
     {
       "type": "single_choice",
@@ -1103,21 +1310,41 @@
       "options": [
         {
           "text": "congestion avoidance",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "+1 per round.",
+            "mk": "+1 по рунда."
+          }
         },
         {
           "text": "slow start",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Slow start doubles each round.",
+            "mk": "Slow start дуплира секоја рунда."
+          }
         },
         {
           "text": "fast recovery",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the phase right after a triple duplicate ACK.",
+            "mk": "Тоа е фазата веднаш по тројно дупликат ACK."
+          }
         },
         {
           "text": "slow start threshold",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "ssthresh is a value, not a phase.",
+            "mk": "ssthresh е вредност, не фаза."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the phase with linear growth.\nAbove ssthresh, TCP adds one segment per RTT: congestion avoidance (the additive increase of AIMD).\nAnswer: congestion avoidance.\nWatch out: slow start doubles; fast recovery follows a triple duplicate ACK.",
+        "mk": "Што се бара: фазата со линеарен раст.\nНад ssthresh, TCP додава по еден сегмент на RTT: congestion avoidance (адитивното зголемување во AIMD).\nОдговор: congestion avoidance.\nВнимавај: slow start дуплира; fast recovery следи по тројно дупликат ACK."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1198,7 +1425,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: Seq and Ack numbers with 250-byte segments.\nSeq = number of the segment's first byte; Ack = next byte expected.\nSeq 0, then X = 250; its ACK = 500. A segment resent after a timeout keeps its Seq: 500. If Seq 250 is lost, every later segment is acknowledged with 250 (duplicates). With X = 500: the segments at 500 and 750 get ACKs 750 and 1000; if the first is lost, the cumulative 1000 covers both. If the ACK of 500 arrives in time: 750.\nWatch out: a retransmission never gets a new sequence number.",
+        "mk": "Што се бара: Seq и Ack броеви со сегменти од 250 бајти.\nSeq = бројот на првиот бајт на сегментот; Ack = следниот очекуван бајт.\nSeq 0, па X = 250; неговиот ACK = 500. Сегмент пратен повторно по timeout го задржува својот Seq: 500. Ако Seq 250 се изгуби, секој следен сегмент се потврдува со 250 (дупликати). Со X = 500: сегментите на 500 и 750 добиваат ACK 750 и 1000; ако првиот се изгуби, кумулативниот 1000 ги покрива двата. Ако ACK за 500 стигне навреме: 750.\nВнимавај: повторното праќање никогаш не добива нов реден број."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1252,7 +1483,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: Seq and Ack numbers with 450-byte segments.\nSeq 0, then X = 450; its ACK = 900. With segments 450 and 900: their ACKs are 900 and 1350; if the first is lost, the cumulative 1350 still arrives. With X = 900 and its ACK on time: 1350.\nWatch out: Ack = Seq + segment length.",
+        "mk": "Што се бара: Seq и Ack броеви со сегменти од 450 бајти.\nSeq 0, па X = 450; неговиот ACK = 900. Со сегменти 450 и 900: нивните ACK се 900 и 1350; ако првиот се изгуби, кумулативниот 1350 сепак стигнува. Со X = 900 и навремен ACK: 1350.\nВнимавај: Ack = Seq + должина на сегментот."
+      }
     },
     {
       "type": "numeric",
@@ -1264,7 +1499,20 @@
       "answer": 700,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: the Seq of a retransmitted segment.\nThe timer expired before the ACK arrived, so the sender resends the same segment: same bytes, same Seq.\nAnswer: 700.\nWatch out: the receiver gets a duplicate and simply re-acknowledges it (1050).",
+        "mk": "Што се бара: Seq на сегмент пратен повторно.\nТајмерот истекол пред да стигне ACK, па испраќачот го праќа истиот сегмент: исти бајти, ист Seq.\nОдговор: 700.\nВнимавај: примачот добива дупликат и само повторно го потврдува (1050)."
+      },
+      "traps": [
+        {
+          "answer": 1050,
+          "note": {
+            "en": "That's the ACK; the retransmitted segment keeps Seq 700.",
+            "mk": "Тоа е ACK; повторно пратениот сегмент го задржува Seq 700."
+          }
+        }
+      ]
     },
     {
       "type": "single_choice",
@@ -1279,30 +1527,50 @@
             "mk": "Два процеси",
             "en": "Two processes"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Process to process.",
+            "mk": "Процес до процес."
+          }
         },
         {
           "text": {
             "mk": "Два хоста",
             "en": "Two hosts"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the network layer.",
+            "mk": "Тоа е мрежниот слој."
+          }
         },
         {
           "text": {
             "mk": "Два рутери",
             "en": "Two routers"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Routers don't run TCP connections for users.",
+            "mk": "Рутерите не водат TCP врски за корисниците."
+          }
         },
         {
           "text": {
             "mk": "Две мрежи",
             "en": "Two networks"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Networks are connected by routers (network layer).",
+            "mk": "Мрежите се поврзуваат со рутери (мрежен слој)."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: who TCP connects.\nThe network layer connects hosts; the transport layer (TCP, UDP) connects processes running on them, through ports.\nAnswer: two processes.\nWatch out: host-to-host is IP's job.",
+        "mk": "Што се бара: кого поврзува TCP.\nМрежниот слој поврзува хостови; транспортниот (TCP, UDP) поврзува процеси што работат на нив, преку порти.\nОдговор: два процеси.\nВнимавај: хост-до-хост е задача на IP."
+      }
     },
     {
       "type": "single_choice",
@@ -1317,30 +1585,50 @@
             "mk": "Продолжи со праќање",
             "en": "Keep sending"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "There's space in the buffer.",
+            "mk": "Има место во баферот."
+          }
         },
         {
           "text": {
             "mk": "Престани со праќање",
             "en": "Stop sending"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's rwnd = 0.",
+            "mk": "Тоа е rwnd = 0."
+          }
         },
         {
           "text": {
             "mk": "Препрати сè",
             "en": "Resend everything"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "rwnd says nothing about losses.",
+            "mk": "rwnd не кажува ништо за загуби."
+          }
         },
         {
           "text": {
             "mk": "Затвори ја врската",
             "en": "Close the connection"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Closing uses FIN.",
+            "mk": "Затворањето користи FIN."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what a positive rwnd means.\nrwnd is the free space in the receiver's buffer. rwnd > 0: there's room, so the sender may keep sending (up to rwnd unacknowledged bytes). rwnd = 0 would mean stop.\nAnswer: keep sending.\nWatch out: with rwnd = 0 the sender still sends tiny probe segments to learn when space frees up.",
+        "mk": "Што се бара: што значи позитивен rwnd.\nrwnd е слободниот простор во баферот на примачот. rwnd > 0: има место, па испраќачот смее да продолжи (до rwnd непотврдени бајти). rwnd = 0 би значело стоп.\nОдговор: продолжи да праќаш.\nВнимавај: со rwnd = 0 испраќачот сепак праќа мали пробни сегменти за да дознае кога ќе се ослободи место."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1405,7 +1693,11 @@
             "en": "cwnd graph: 1–32, 33–36, 18–20, 10–14, 1,2,4"
           }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: phases and loss events in a cwnd graph.\nSlow start = doubling: 1 → 32 at the start and 1, 2, 4 at the end: 2 intervals. Congestion avoidance = +1 per round: 33–36, 18–20 and 10–14: 3 intervals. In transmission 10 cwnd drops to about half (20 → 10), not to 1: a triple duplicate ACK.\nWatch out: halving = triple duplicate ACK; back to 1 = timeout.",
+        "mk": "Што се бара: фазите и настаните на загуба во cwnd граф.\nSlow start = дуплирање: 1 → 32 на почетокот и 1, 2, 4 на крајот: 2 интервали. Congestion avoidance = +1 по рунда: 33–36, 18–20 и 10–14: 3 интервали. Во пренос 10 cwnd паѓа на околу половина (20 → 10), не на 1: тројно дупликат ACK.\nВнимавај: преполовување = тројно дупликат ACK; назад на 1 = timeout."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1426,7 +1718,16 @@
           "answer": 13,
           "tolerance": {
             "type": "strict"
-          }
+          },
+          "traps": [
+            {
+              "answer": 16,
+              "note": {
+                "en": "Slow start stops at ssthresh 12 (t = 5), then +1: 13 in t = 6.",
+                "mk": "Slow start застанува на ssthresh 12 (t = 5), потоа +1: 13 во t = 6."
+              }
+            }
+          ]
         },
         {
           "type": "number",
@@ -1489,7 +1790,11 @@
           }
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: Tahoe and Reno side by side.\nTCP Reno rules (rounds): slow start doubles cwnd each round until it reaches ssthresh, then congestion avoidance adds 1 per round. Triple duplicate ACK: ssthresh = cwnd / 2 and cwnd = ssthresh (Tahoe: cwnd = 1). Timeout: ssthresh = cwnd / 2, cwnd = 1, slow start again.\nBoth: 1, 2, 4, 8, 12 (capped at ssthresh, t = 5), 13 (t = 6), 14, 15 (t = 8).\nTCP1 (Tahoe), triple duplicate ACK in t = 9 with cwnd 16: ssthresh = 8, cwnd = 1 (t = 10), 2 (t = 11).\nTCP2 (Reno): 16 (t = 9), 17, 18 (t = 11); triple duplicate ACK: ssthresh = 9, cwnd = 9 (t = 12), 10, 11 (t = 14).\nWatch out: Tahoe treats a triple duplicate ACK like a timeout (back to 1); Reno only halves.",
+        "mk": "Што се бара: Tahoe и Reno паралелно.\nПравила на TCP Reno (по рунди): slow start го дуплира cwnd секоја рунда додека не стигне ssthresh, потоа congestion avoidance додава 1 по рунда. Тројно дупликат ACK: ssthresh = cwnd / 2 и cwnd = ssthresh (Tahoe: cwnd = 1). Timeout: ssthresh = cwnd / 2, cwnd = 1, повторно slow start.\nДвата: 1, 2, 4, 8, 12 (ограничено на ssthresh, t = 5), 13 (t = 6), 14, 15 (t = 8).\nTCP1 (Tahoe), тројно дупликат ACK во t = 9 со cwnd 16: ssthresh = 8, cwnd = 1 (t = 10), 2 (t = 11).\nTCP2 (Reno): 16 (t = 9), 17, 18 (t = 11); тројно дупликат ACK: ssthresh = 9, cwnd = 9 (t = 12), 10, 11 (t = 14).\nВнимавај: Tahoe го третира тројниот дупликат ACK како timeout (назад на 1); Reno само преполовува."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1566,7 +1871,11 @@
             "en": "cwnd graph: 1,2,4,8,9,10,11,12, then 6…11"
           }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: ssthresh, the loss type and a timeout's effect.\nDoubling 1, 2, 4, 8 then +1: the first ssthresh was 8. At transmission 7 cwnd falls from 12 to 6, half: a triple duplicate ACK. A timeout at 13 (cwnd 11): cwnd = 1 and ssthresh = ⌊11 / 2⌋ = 5.\nWatch out: ssthresh is half of cwnd at the moment of the loss.",
+        "mk": "Што се бара: ssthresh, видот на загуба и ефектот од timeout.\nДуплирање 1, 2, 4, 8, па +1: првиот ssthresh беше 8. Во пренос 7 cwnd паѓа од 12 на 6, на половина: тројно дупликат ACK. Timeout во 13 (cwnd 11): cwnd = 1 и ssthresh = ⌊11 / 2⌋ = 5.\nВнимавај: ssthresh е половина од cwnd во моментот на загубата."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1647,7 +1956,11 @@
             "en": "cwnd graph: 1,2,4,8,9…12, 6…17, then 1,2,4,8"
           }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: phases and loss events in a longer cwnd graph.\nSlow start: 1, 2, 4, 8 at the start and again 1, 2, 4, 8 at the end: 2 intervals. At 7 cwnd halves (12 → 6): triple duplicate ACK. At 19 it drops to 1: timeout. At the timeout cwnd was 17, so ssthresh = ⌊17 / 2⌋ = 8, which the last slow start stops at.\nWatch out: the last slow start ends at 8, confirming ssthresh.",
+        "mk": "Што се бара: фазите и настаните на загуба во подолг cwnd граф.\nSlow start: 1, 2, 4, 8 на почетокот и пак 1, 2, 4, 8 на крајот: 2 интервали. Во 7 cwnd се преполовува (12 → 6): тројно дупликат ACK. Во 19 паѓа на 1: timeout. При timeout cwnd беше 17, па ssthresh = ⌊17 / 2⌋ = 8, каде што застанува последниот slow start.\nВнимавај: последниот slow start завршува на 8, што го потврдува ssthresh."
+      }
     }
   ]
 }

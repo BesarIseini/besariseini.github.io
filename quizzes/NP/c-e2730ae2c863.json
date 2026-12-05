@@ -1,0 +1,627 @@
+{
+  "key": "c-e2730ae2c863",
+  "date": "2026-11-26",
+  "math": false,
+  "timed": false,
+  "title": {
+    "en": "Maps: theory"
+  },
+  "topicId": "maps-np",
+  "category": "Lecture",
+  "courseId": "NP",
+  "duration": 1500,
+  "revision": 1,
+  "languages": [
+    "en"
+  ],
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "A TreeMap keeps its keys sorted, by natural order or by a Comparator given to the constructor"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "A LinkedHashMap iterates its keys in insertion order"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "A HashMap allows one null key"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "A HashMap iterates its keys in insertion order"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "A TreeMap with natural ordering accepts a null key"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "Which statements about the Map implementations are true?"
+      }
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "map.put(key, value) returns the value that was previously stored for key, or null if there was none."
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "Map<String, Integer> m = new LinkedHashMap<>();\nm.put(\"b\", 1);\nm.put(\"a\", 2);\nm.put(\"c\", 3);\nm.put(\"a\", 4);\nSystem.out.println(m);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "{b=1, a=4, c=3}"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "{b=1, c=3, a=4}"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "{a=4, b=1, c=3}"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "{b=1, a=2, c=3, a=4}"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "Map<String, Integer> m = new TreeMap<>();\nm.put(\"banana\", 3);\nm.put(\"Apple\", 1);\nm.put(\"cherry\", 2);\nm.put(\"apple\", 5);\nSystem.out.println(m.keySet());",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "[Apple, apple, banana, cherry]"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "[apple, Apple, banana, cherry]"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "[Apple, banana, cherry, apple]"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "[banana, Apple, cherry, apple]"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "numeric",
+      "answer": 32,
+      "points": 1,
+      "content": [
+        {
+          "code": "String[] words = {\"a\", \"b\", \"a\", \"c\", \"a\", \"b\"};\nMap<String, Integer> counts = new HashMap<>();\nfor (String w : words) counts.merge(w, 1, Integer::sum);\nSystem.out.println(counts.get(\"a\") * 10 + counts.get(\"b\"));",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "tolerance": {
+        "type": "strict"
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "Map<String, List<Integer>> map = new HashMap<>();\n// ... \"x\" was added earlier ...\nList<Integer> list = map.computeIfAbsent(\"x\", k -> new ArrayList<>());",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "The list already stored for \"x\""
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "A new empty list that replaces the old one"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "null, because nothing was computed"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "true or false, depending on whether a value was added"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "The key \"x\" is already in the map. What does computeIfAbsent return here?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "bank": [
+        {
+          "en": "returns the value, or d if the key is missing, without changing the map"
+        },
+        {
+          "en": "stores v only if the key is missing and returns the old value or null"
+        },
+        {
+          "en": "if the key is missing, computes a value with f, stores it and returns the value for the key"
+        },
+        {
+          "en": "stores v if the key is missing, otherwise replaces the old value with f(old, v)"
+        },
+        {
+          "en": "removes the key and returns its value"
+        },
+        {
+          "en": "always replaces the value and returns the new value"
+        }
+      ],
+      "type": "matching",
+      "slots": [
+        {
+          "answer": {
+            "en": "returns the value, or d if the key is missing, without changing the map"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "getOrDefault(k, d)"
+          }
+        },
+        {
+          "answer": {
+            "en": "stores v only if the key is missing and returns the old value or null"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "putIfAbsent(k, v)"
+          }
+        },
+        {
+          "answer": {
+            "en": "if the key is missing, computes a value with f, stores it and returns the value for the key"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "computeIfAbsent(k, f)"
+          }
+        },
+        {
+          "answer": {
+            "en": "stores v if the key is missing, otherwise replaces the old value with f(old, v)"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "merge(k, v, f)"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 4,
+      "question": {
+        "en": "Match each Map method with what it does."
+      }
+    },
+    {
+      "type": "code_completion",
+      "blanks": [
+        {
+          "type": "select",
+          "answer": "computeIfAbsent",
+          "choices": [
+            "computeIfAbsent",
+            "putIfAbsent",
+            "getOrDefault",
+            "merge"
+          ],
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "entrySet",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "getKey",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "getValue",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        }
+      ],
+      "points": 4,
+      "language": "java",
+      "question": {
+        "en": "Complete the code that groups words by their first letter and prints the groups in alphabetical order (for example a: [apple, avocado])."
+      },
+      "template": "Map<Character, List<String>> groups = new TreeMap<>();\nfor (String w : words) {\n    groups.[[0]](w.charAt(0), k -> new ArrayList<>()).add(w);\n}\nfor (Map.Entry<Character, List<String>> e : groups.[[1]]()) {\n    System.out.println(e.[[2]]() + \": \" + e.[[3]]());\n}"
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "blanks": [
+        {
+          "type": "select",
+          "answer": {
+            "en": "O(log n)"
+          },
+          "choices": [
+            {
+              "en": "O(1)"
+            },
+            {
+              "en": "O(log n)"
+            },
+            {
+              "en": "O(n)"
+            }
+          ],
+          "textAfter": {
+            "en": "time."
+          },
+          "textBefore": {
+            "en": "get and put on a TreeMap with n keys take"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "O(1)"
+          },
+          "choices": [
+            {
+              "en": "O(1)"
+            },
+            {
+              "en": "O(log n)"
+            },
+            {
+              "en": "O(n)"
+            }
+          ],
+          "textAfter": {
+            "en": "time."
+          },
+          "textBefore": {
+            "en": "get on a HashMap takes on average"
+          }
+        },
+        {
+          "type": "string",
+          "answer": {
+            "en": "LinkedHashMap"
+          },
+          "mistakes": 1,
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "A map that iterates its keys in insertion order is the"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 3,
+      "question": {
+        "en": "Complete the sentences."
+      }
+    },
+    {
+      "type": "ordering",
+      "items": [
+        {
+          "en": "Iterate over entrySet()"
+        },
+        {
+          "en": "Create a TreeMap from city to count"
+        },
+        {
+          "en": "Print the key and the value of each entry"
+        },
+        {
+          "en": "For each student call merge(city, 1, Integer::sum)"
+        }
+      ],
+      "layout": "verticalNumbered",
+      "points": 2,
+      "question": {
+        "en": "Put the steps in order: count the students in each city and print the cities alphabetically."
+      },
+      "correctOrder": [
+        {
+          "en": "Create a TreeMap from city to count"
+        },
+        {
+          "en": "For each student call merge(city, 1, Integer::sum)"
+        },
+        {
+          "en": "Iterate over entrySet()"
+        },
+        {
+          "en": "Print the key and the value of each entry"
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "Map<String, Integer> m = new HashMap<>(Map.of(\"a\", 1, \"b\", 2, \"c\", 3));\nfor (String k : m.keySet()) {\n    if (m.get(k) % 2 == 1) m.remove(k);\n}\nSystem.out.println(m);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "It throws ConcurrentModificationException"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "It prints {b=2}"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It does not compile"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It prints {a=1, b=2, c=3}"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What happens when this code runs?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "var result = students.stream()\n        .collect(Collectors.groupingBy(Student::getCity, TreeMap::new, Collectors.counting()));",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "A TreeMap with String keys and Long values"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "A TreeMap with String keys and Integer values"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "A HashMap with String keys and Long values"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "A TreeMap with String keys and List of Student values"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "getCity() returns a String. What is the type of result?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "equals and hashCode"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "compareTo"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "toString"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Nothing, HashMap compares the references"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "Objects of your own class are used as keys in a HashMap. What must the class override so that equal keys are found?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "In a TreeMap, two keys count as the same key when the comparison returns 0, even if equals returns false."
+      }
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "If the remapping function given to merge returns null, the key is removed from the map."
+      }
+    },
+    {
+      "type": "group",
+      "content": [
+        {
+          "code": "Map<String, Integer> m = new HashMap<>();\nm.put(\"a\", 1);\nm.put(\"b\", 2);\nm.putIfAbsent(\"a\", 5);\nm.putIfAbsent(\"c\", 3);\nm.merge(\"b\", 10, Integer::sum);\nm.merge(\"d\", 4, Integer::sum);\nm.computeIfAbsent(\"a\", k -> 100);\nm.remove(\"c\");",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "Answer the questions about the map m after this code runs."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "answer": 3,
+          "points": 1,
+          "question": {
+            "en": "What is m.size()?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "answer": 1,
+          "points": 1,
+          "question": {
+            "en": "What is m.get(\"a\")?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "answer": 12,
+          "points": 1,
+          "question": {
+            "en": "What is m.get(\"b\")?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "answer": 0,
+          "points": 1,
+          "question": {
+            "en": "What is m.getOrDefault(\"c\", 0)?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    }
+  ],
+  "description": {
+    "en": "HashMap, TreeMap and LinkedHashMap, put/putIfAbsent/computeIfAbsent/merge, iterating with entrySet and grouping with Collectors."
+  },
+  "formatVersion": 1,
+  "defaultLanguage": "en",
+  "shuffleQuestions": true
+}

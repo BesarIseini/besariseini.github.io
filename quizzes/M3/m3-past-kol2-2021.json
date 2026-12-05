@@ -1,0 +1,420 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-kol2-2021",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 2, 2021"
+  },
+  "description": {
+    "en": "The second colloquium of 2020/21 (ВиС) with the official solutions: the CLT for a mean, a maximum likelihood estimator, a confidence interval with tests for two families, and a χ² goodness-of-fit test."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (20) A shop's scale makes an error of $-0.15, -0.05, 0, 0.05$ or $0.15$ kg, each with the same probability. A 60 kg weight is weighed 49 times. Estimate the probability that the mean of the 49 measurements is between 59.85 and 60.25."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$DX_i =$"
+          },
+          "answer": 0.01,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Let $X_i$ be the error of measurement $i$: uniform on the five values, $EX_i = 0$, $DX_i = EX_i^2 = \\frac15(0.0225 + 0.0025 + 0 + 0.0025 + 0.0225) = 0.01$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The mean of the measurements is $60 + \\bar X_{49}$, and by the CLT $\\bar X_{49} \\approx N(0, \\frac{0.01}{49})$, $\\sigma_{\\bar X} = \\frac{0.1}{7}$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{-0.15<\\bar X_{49}<0.25\\}=\\Phi\\Big(\\frac{0.25}{0.1/7}\\Big)-\\Phi\\Big(\\frac{-0.15}{0.1/7}\\Big)=\\Phi(17.5)-\\Phi(-10.5)\\approx1"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The distribution of one error (or one measurement)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "$EX_i$ and $DX_i$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "CLT for the mean and the result"
+          },
+          "points": 12
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the probability that the mean of 49 measurements lies in $(59.85, 60.25)$.\n\n**Formula:** CLT: $\\bar X_n \\approx N(EX_i, \\frac{DX_i}{n})$.\n\n**Numbers:** $\\sigma_{\\bar X} = \\sqrt{0.01/49} = 0.0143$; $z = 17.5$ and $-10.5$.\n\n**Answer:** $\\approx 1$.\n\n**Watch out:** the mean's standard deviation is $\\sqrt{DX_i/n}$, not $\\sqrt{DX_i}$ (that would give $\\Phi(2.5) - \\Phi(-1.5) \\approx 0.927$)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (15) A sample of size $n$ is taken from the density $p(x) = \\frac{1}{2\\theta}e^{-|x|/\\theta}$, $\\theta > 0$. Find the maximum likelihood estimator of $\\theta$. Is it unbiased?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "For the sample $-1, 2, 0.5, -3$: $\\hat\\theta =$"
+          },
+          "answer": 1.625,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": -0.375,
+              "note": {
+                "en": "Absolute values: $\\hat\\theta = \\frac1n\\sum|x_i|$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "L(\\theta)=\\prod\\frac{1}{2\\theta}e^{-|x_i|/\\theta}=\\frac{1}{(2\\theta)^n}e^{-\\frac1\\theta\\sum|x_i|},\\quad \\ell(\\theta)=-n\\ln2-n\\ln\\theta-\\frac1\\theta\\sum|x_i|"
+        },
+        {
+          "type": "math",
+          "tex": "\\ell'(\\theta)=-\\frac n\\theta+\\frac{1}{\\theta^2}\\sum|x_i|=0\\ \\Rightarrow\\ \\hat\\theta=\\frac1n\\sum_{i=1}^n|X_i|"
+        },
+        {
+          "type": "math",
+          "tex": "E\\hat\\theta=E|X|=2\\int_0^\\infty x\\frac{1}{2\\theta}e^{-x/\\theta}dx=\\theta"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "So the estimator is unbiased (centred): $|X|$ is exponential with mean $\\theta$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Likelihood and log-likelihood"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Derivative and the estimator"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Unbiasedness: $E\\hat\\theta = \\theta$"
+          },
+          "points": 7
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the maximum likelihood estimator of $\\theta$ (Laplace distribution) and whether it is unbiased.\n\n**Formula:** maximise $\\ell = \\ln L$; unbiased means $E\\hat\\theta = \\theta$.\n\n**Answer:** $\\hat\\theta = \\frac1n\\sum|X_i|$; unbiased. For the sample in the box: $\\frac{1 + 2 + 0.5 + 3}{4} = 1.625$.\n\n**Watch out:** the absolute value stays; $|X|$ is $E(1/\\theta)$-distributed, with mean $\\theta$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** The daily mass of pellets a family burns is normal. Measurements (kg) — $n_i$ days with $x_i$ kg: $x_i$: 1, 2, 2.5, 3, 4; $n_i$: 4, 15, 6, 11, 13 (sample mean 2.73, variance 0.88).\n\n**(a)** (15) Find a 95% confidence interval for the mean daily mass.\n\n**(b)** (30) A second family (normal too) burned on average 1.5 kg per day over 36 days (variance 1.8). At level 0.05 test that both families burn the same on average against the second burning less. Also test equality of variances."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) lower bound"
+          },
+          "answer": 2.4673,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) upper bound"
+          },
+          "answer": 2.9927,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $F_0 = S_Y^2/S_X^2 =$"
+          },
+          "answer": 2.0455,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $z_0 =$"
+          },
+          "answer": -4.7183,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": -0.7513,
+              "note": {
+                "en": "Each variance is divided by its own sample size: $\\sqrt{S_Y^2/m + S_X^2/n}$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Check: $\\bar x = \\frac{134}{49} = 2.735$, $s^2 = 0.876$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "**(a)** $n = 49$ is large: $\\bar x \\pm z_{0.025}\\frac{s}{\\sqrt n} = 2.73 \\pm 1.96\\frac{\\sqrt{0.88}}{7} = (2.47,\\ 2.99)$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "**(b)** Variances: $H_0: \\sigma_Y^2 = \\sigma_X^2$ vs $\\ne$. $F_0 = \\frac{1.8}{0.88} = 2.045$; with $(35, 48)$ degrees of freedom the two-sided bounds are about $0.50$ and $1.94$ (table rows 30/40). $F_0 > 1.94$: the variances differ."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Means (large samples, unequal variances): $H_0: \\mu_Y = \\mu_X$, $H_A: \\mu_Y < \\mu_X$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "Z_0=\\frac{\\bar Y-\\bar X}{\\sqrt{S_Y^2/m+S_X^2/n}}=\\frac{1.5-2.73}{\\sqrt{1.8/36+0.88/49}}\\approx-4.72"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Critical domain $(-\\infty, -1.65)$: $H_0$ is rejected, the second family burns less on average."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The interval with $z_{0.025} = 1.96$"
+          },
+          "points": 15
+        },
+        {
+          "text": {
+            "en": "(b) Variance test: $F_0$, critical values, decision"
+          },
+          "points": 12
+        },
+        {
+          "text": {
+            "en": "(b) Mean test: hypotheses and $Z_0$"
+          },
+          "points": 12
+        },
+        {
+          "text": {
+            "en": "(b) Critical domain and conclusion"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a confidence interval for a mean and two tests comparing two families.\n\n**Idea:** large samples ($n = 49$, $m = 36$): $z$-based interval and $z$-test; the $F$-test decides whether variances may be pooled.\n\n**Answer:** (a) $(2.47, 2.99)$; (b) $F_0 \\approx 2.045$, variances differ; $z_0 \\approx -4.72$, reject $H_0$: the second family burns less.\n\n**Watch out:** the alternative \"second burns less\" is left-sided: critical domain $(-\\infty, -z_{0.05})$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (20) Execution times (ms) of a program, 1000 runs, in classes: $(-\\infty, 1)$: 150, $[1, 2)$: 350, $[2, 3)$: 400, $[3, \\infty)$: 100. At level 0.05, can the time be modelled by an exponential distribution with $\\lambda = 2.1$?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$p_1 = P\\{X < 1\\} =$"
+          },
+          "answer": 0.8775,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$\\chi^2_0$ (after merging classes)"
+          },
+          "answer": 16837.1725,
+          "tolerance": {
+            "type": "absolute",
+            "value": 1
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 17770.0362,
+              "note": {
+                "en": "The last class has $np_4 = 1.8 < 5$: merge it with $[2, 3)$ first."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "degrees of freedom"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$: $X \\sim E(2.1)$, $F(x) = 1 - e^{-2.1x}$. Class probabilities:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "p_1=F(1)=0.8775,\\ p_2=F(2)-F(1)=0.1075,\\ p_3=F(3)-F(2)=0.0132,\\ p_4=1-F(3)=0.0018"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Expected counts $877.5, 107.5, 13.2, 1.8$: the last one is below 5, so $[2, 3)$ and $[3, \\infty)$ are merged (observed 500, expected 15)."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0=\\frac{(150-877.5)^2}{877.5}+\\frac{(350-107.5)^2}{107.5}+\\frac{(500-15)^2}{15}\\approx16837.2"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "3 classes, no estimated parameter: $3 - 1 = 2$ degrees of freedom, $\\chi^2_{0.05,2} = 5.99$. $\\chi^2_0$ is far in the critical domain: $H_0$ is rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Class probabilities"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Test statistic"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Merging the small class"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Table value $\\chi^2_{0.05,2}$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Critical domain"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Decision"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Interpretation"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² goodness-of-fit test for $E(2.1)$.\n\n**Formula:** $\\chi^2 = \\sum\\frac{(n_i - np_i)^2}{np_i}$ with $k - 1$ degrees of freedom (no estimated parameters).\n\n**Answer:** $\\chi^2_0 \\approx 16837 > 5.99$: not exponential with $\\lambda = 2.1$.\n\n**Watch out:** merge classes with $np_i < 5$ and count the degrees of freedom after merging."
+      }
+    }
+  ]
+}

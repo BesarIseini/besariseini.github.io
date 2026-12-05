@@ -1,0 +1,355 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-kol2-2025-01-g1",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 2, January 2025 · Group 1"
+  },
+  "description": {
+    "en": "The second colloquium of January 2025 (ВиС) with the official solutions: the CLT, a confidence interval, a parametric test and a Pearson test with maximum likelihood. Data are in the R panels."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**CLT** In a support centre, the waiting time after the 5th minute of a call is paid by the company. A client's waiting time after the 5th minute is exponential with mean 3 minutes, independently of the others. What is the probability that 200 clients who waited longer than 5 minutes wait on average at least 2.5 minutes more?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.9908,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.0092,
+              "note": {
+                "en": "That's \"less than 2.5\"; \"at least\" is $1 - \\Phi(z)$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X_i \\sim E(\\frac13)$: $EX_i = 3$, $DX_i = 9$. CLT: $\\bar X \\approx N(3, \\frac{9}{200})$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{\\bar X\\ge2.5\\}\\approx1-\\Phi\\Big(\\frac{2.5-3}{\\sqrt{9/200}}\\Big)=1-\\Phi(-2.357)\\approx0.9908"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Distribution, $EX_i$, $DX_i$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "CLT for the mean"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Standardising and the result"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a CLT probability for the mean of 200 exponential waiting times.\n\n**Answer:** $\\approx 0.9908$.\n\n**Watch out:** exponential: variance = mean²; memorylessness makes \"after the 5th minute\" again exponential."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Confidence interval** To check how much the lifetime of bulbs varies, 50 bulbs were tested (hours; data in the R panel). Assuming a normal lifetime, find a 99% confidence interval for the variance of the lifetime."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$s^2 =$"
+          },
+          "answer": 1803.1531,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "lower bound"
+          },
+          "answer": 1129.4094,
+          "tolerance": {
+            "type": "absolute",
+            "value": 1
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "upper bound"
+          },
+          "answer": 3242.4444,
+          "tolerance": {
+            "type": "absolute",
+            "value": 2
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$s^2 = 1803.153$, $n = 50$, $\\alpha = 0.01$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\Big(\\frac{49s^2}{\\chi^2_{49,0.005}},\\ \\frac{49s^2}{\\chi^2_{49,0.995}}\\Big)=\\Big(\\frac{49\\cdot1803.153}{78.231},\\ \\frac{49\\cdot1803.153}{27.249}\\Big)\\approx(1129.4,\\ 3242.4)"
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "s2 <- var(x)\nc(49*s2/qchisq(0.995, 49), 49*s2/qchisq(0.005, 49))"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$s^2$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "The interval formula"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Table values and the result"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a 99% confidence interval for $\\sigma^2$.\n\n**Formula:** $\\big(\\frac{(n-1)s^2}{\\chi^2_{n-1,\\alpha/2}}, \\frac{(n-1)s^2}{\\chi^2_{n-1,1-\\alpha/2}}\\big)$.\n\n**Answer:** $(1129.4, 3242.4)$.\n\n**Watch out:** the larger χ² value gives the lower bound."
+      },
+      "r": {
+        "starter": "x <- c(1007, 1023, 972, 929, 997, 1012, 946, 999, 1001, 987, 986, 958, 1016, 912, 1025, 952, 970, 946, 899, 908, 894, 943, 964, 948, 996, 1042, 937, 945, 906, 922, 959, 908, 894, 894, 928, 977, 1007, 937, 983, 923, 857, 935, 930, 974, 908, 911, 927, 962, 895, 924)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Test** A new sleeping aid should help patients fall asleep faster. 10 patients' times (min): 15, 20, 16, 20, 21, 22, 18, 17, 21, 21. Without it the expected time is 25 minutes. Assuming normality, at level 5% test whether the aid reduced the expected time."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$t_0 =$"
+          },
+          "answer": -7.6957,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "critical value $t_{9,0.05}$"
+          },
+          "answer": 1.8331,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\mu = 25$, $H_a: \\mu < 25$; small sample, unknown variance: $T_0 = \\frac{\\bar X - \\mu_0}{S}\\sqrt n \\sim t_{n-1}$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\bar x=19.1,\\ s=2.4244,\\ t_0=\\frac{19.1-25}{2.4244}\\sqrt{10}\\approx-7.696"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Critical domain $(-\\infty, -1.833)$: $t_0$ is in it, $H_0$ is rejected; the aid reduced the expected time."
+          }
+        },
+        {
+          "type": "code",
+          "language": "r",
+          "code": "t.test(x, mu = 25, alternative = \"less\")"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The $t$ statistic"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "$\\bar x$, $s$ and $t_0$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Critical domain and conclusion"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a left-sided one-sample $t$-test.\n\n**Answer:** $t_0 \\approx -7.70 < -1.833$: rejected.\n\n**Watch out:** $\\sigma$ unknown and $n = 10$: $t$ with 9 degrees of freedom, not $z$."
+      },
+      "r": {
+        "starter": "x <- c(15, 20, 16, 20, 21, 22, 18, 17, 21, 21)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Pearson** SSDs are packed 2 per box. 200 boxes were tested; the number of working disks per box: 0 in 8 boxes, 1 in 20, 2 in 172.\n\n**(a)** At level 5%, test whether the number of working disks is $B(2, 0.8)$. **(b)** Assuming $B(2, p)$, find the maximum likelihood estimate of $p$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\chi^2_0 =$"
+          },
+          "answer": 45.375,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $\\hat p =$"
+          },
+          "answer": 0.91,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $p_k = 0.04, 0.32, 0.64$; expected $8, 64, 128$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0=0+\\frac{44^2}{64}+\\frac{44^2}{128}=45.375"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "2 degrees of freedom, $\\chi^2_{0.05,2} = 5.99$: $H_0$ is rejected."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\ln L=\\sum\\Big(\\ln\\tbinom2{x_i}+x_i\\ln p+(2-x_i)\\ln(1-p)\\Big),\\quad \\frac{\\sum x_i}{p}-\\frac{2n-\\sum x_i}{1-p}=0\\ \\Rightarrow\\ \\hat p=\\frac{\\bar X}{2}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $\\bar x = \\frac{364}{200} = 1.82$, $\\hat p = 0.91$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Hypotheses and probabilities"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) Statistic"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) Critical domain and decision"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Likelihood and derivative"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b) Value"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² fit to $B(2, 0.8)$ and the MLE of $p$.\n\n**Answer:** (a) $\\chi^2_0 = 45.375 > 5.99$: rejected; (b) $\\hat p = 0.91$.\n\n**Watch out:** $\\hat p = \\bar X / 2$: each box has 2 disks."
+      }
+    }
+  ]
+}

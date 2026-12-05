@@ -44,7 +44,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "Only $X = 0$ gives $X^2 = 0$, so $P\\{Y = 0\\} = P\\{X = 0\\} = {=p[3]}$."
+            "en": "What's asked: $P\\{Y = 0\\}$.\nSteps: $X^2 = 0$ only for $X = 0$.\nAnswer: $P\\{X = 0\\} = {=p[3]}$."
           }
         },
         {
@@ -59,7 +59,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$X^2 = 1$ for $X = -1$ **and** $X = 1$: $P\\{Y = 1\\} = {=p[2]} + {=p[4]} = {=p[2] + p[4]}$."
+            "en": "What's asked: $P\\{Y = 1\\}$.\nNumbers: ${=p[2]} + {=p[4]}$.\nSteps: $X^2 = 1$ for $X = -1$ and $X = 1$: add both.\nAnswer: ${=p[2] + p[4]}$.\nWatch out: squaring maps two values of $X$ to one value of $Y$."
           },
           "traps": [
             {
@@ -88,7 +88,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$X^2 = 4$ for $X = -2$ and $X = 2$: ${=p[1]} + {=p[5]} = {=p[1] + p[5]}$."
+            "en": "What's asked: $P\\{Y = 4\\}$.\nNumbers: ${=p[1]} + {=p[5]}$.\nSteps: $X^2 = 4$ for $X = -2$ and $X = 2$.\nAnswer: ${=p[1] + p[5]}$."
           },
           "traps": [
             {
@@ -117,7 +117,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$W = 2X - 1 > 0$ means $X > \\tfrac12$, i.e. $X \\in \\{1, 2\\}$: ${=p[4]} + {=p[5]} = {=p[4] + p[5]}$."
+            "en": "What's asked: $P\\{W > 0\\}$ for $W = 2X - 1$.\nNumbers: ${=p[4]} + {=p[5]}$.\nSteps: solve for $X$ first: $2X - 1 > 0 \\iff X > \\frac12$, so $X \\in \\{1, 2\\}$.\nAnswer: ${=p[4] + p[5]}$.\nWatch out: $X = 0$ gives $W = -1$, not positive."
           },
           "traps": [
             {
@@ -178,7 +178,7 @@
         }
       ],
       "explanation": {
-        "en": "A function of a discrete variable keeps the probabilities and only moves them: every value of $X$ sends its probability to $g(x)$, and values with the same image add up. Here $-1$ and $1$ both go to $Y = 1$, and $-2$ and $2$ both go to $Y = 4$."
+        "en": "Setting: $X$ takes $-2, -1, 0, 1, 2$ with the probabilities in the table; $Y = X^2$ and $W = 2X - 1$.\nPlan: a function of a discrete variable only moves probabilities: every value $x$ sends its probability to $g(x)$, and values with the same image add up. Here $-1$ and $1$ both go to $Y = 1$, and $-2$ and $2$ both go to $Y = 4$."
       }
     },
     {
@@ -199,7 +199,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "${=a}X + {=b} = {=a*2+b}$ exactly when $X = 2$, so $P\\{Y = {=a*2+b}\\} = P\\{X = 2\\} = \\binom{{=n}}{2}\\,{=p}^2\\,(1 - {=p})^{{=n-2}} = {=dbinom(2, n, p)#3}$."
+            "en": "What's asked: $P\\{Y = {=a*2+b}\\}$.\nFormula: $P\\{X = 2\\} = \\binom{n}{2}p^2(1 - p)^{n-2}$.\nNumbers: $\\binom{{=n}}{2}\\,{=p}^2\\,(1 - {=p})^{{=n-2}}$.\nSteps: ${=a}X + {=b} = {=a*2+b}$ exactly when $X = 2$.\nAnswer: ${=dbinom(2, n, p)#3}$.\nWatch out: it's one value of $X$, not $P\\{X \\le 2\\}$."
           },
           "traps": [
             {
@@ -228,7 +228,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$EY = {=a}\\,EX + {=b} = {=a} \\cdot {=n} \\cdot {=p} + {=b} = {=a*n*p + b}$."
+            "en": "What's asked: $EY$.\nFormula: $EY = {=a}\\,EX + {=b}$, $EX = np$.\nNumbers: ${=a} \\cdot {=n} \\cdot {=p} + {=b}$.\nAnswer: ${=a*n*p + b}$.\nWatch out: the constant ${=b}$ stays in the expectation."
           },
           "traps": [
             {
@@ -257,13 +257,13 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "Shifting doesn't change the spread and the factor goes in squared: $DY = {=a}^2\\,DX = {=a^2} \\cdot {=n} \\cdot {=p}(1 - {=p}) = {=a^2*n*p*(1-p)}$."
+            "en": "What's asked: $DY$.\nFormula: $D(aX + b) = a^2DX$, $DX = np(1 - p)$.\nNumbers: ${=a}^2 \\cdot {=n} \\cdot {=p}(1 - {=p}) = {=a^2} \\cdot {=n*p*(1-p)}$.\nAnswer: ${=a^2*n*p*(1-p)}$.\nWatch out: the factor goes in squared, and adding a constant doesn't change the spread."
           },
           "traps": [
             {
               "answer": "=a*n*p*(1-p)",
               "note": {
-                "en": "The factor goes in **squared**: $D(aX + b) = a^2 DX$."
+                "en": "The factor goes in squared: $D(aX + b) = a^2 DX$."
               }
             },
             {
@@ -304,7 +304,7 @@
         }
       },
       "explanation": {
-        "en": "$Y = {=a}X + {=b}$ is a one-to-one linear change: each value of $Y$ comes from exactly one value of $X$, and $E(aX + b) = aEX + b$, $D(aX + b) = a^2 DX$. For the binomial, $EX = np$ and $DX = np(1-p)$."
+        "en": "Setting: $X \\sim B({=n}, {=p})$ and $Y = {=a}X + {=b}$.\nPlan: a linear change is one-to-one: each value of $Y$ comes from exactly one value of $X$. $E(aX + b) = aEX + b$, $D(aX + b) = a^2DX$; for the binomial $EX = np$, $DX = np(1 - p)$."
       }
     },
     {
@@ -366,7 +366,7 @@
         }
       },
       "explanation": {
-        "en": "For $y > 0$: $P\\{Y > y\\} = P\\{X > y/{=k}\\} = e^{-{=lam}\\,y/{=k}}$, which is the tail of an exponential distribution with rate ${=lam}/{=k} = {=lam/k}$. Stretching the time axis $k$ times lowers the rate $k$ times (and raises the mean from $1/\\lambda$ to $k/\\lambda$)."
+        "en": "What's asked: the distribution of $Y = {=k}X$ for $X \\sim E({=lam})$.\nFormula: for an exponential variable $P\\{X > x\\} = e^{-\\lambda x}$.\nSteps: for $y > 0$: $P\\{Y > y\\} = P\\{X > y/{=k}\\} = e^{-{=lam}\\,y/{=k}}$, the tail of an exponential distribution with rate $\\frac{{=lam}}{{=k}} = {=lam/k}$.\nAnswer: $Y \\sim E({=lam/k})$.\nWatch out: stretching the time ${=k}$ times lowers the rate ${=k}$ times (the mean grows from $\\frac{1}{\\lambda}$ to $\\frac{k}{\\lambda}$)."
       }
     },
     {
@@ -387,7 +387,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$EY = -2EX + 3 = -2 \\cdot {=m} + 3 = {=-2*m + 3}$."
+            "en": "What's asked: $EY$.\nFormula: $E(-2X + 3) = -2EX + 3$.\nNumbers: $-2 \\cdot {=m} + 3$.\nAnswer: ${=-2*m + 3}$.\nWatch out: keep the minus sign."
           },
           "traps": [
             {
@@ -410,7 +410,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$DY = (-2)^2 DX = 4 \\cdot {=s^2} = {=4*s^2}$: the sign disappears and the shift doesn't matter."
+            "en": "What's asked: $DY$.\nFormula: $D(-2X + 3) = (-2)^2DX = 4DX$.\nNumbers: $4 \\cdot {=s^2}$.\nAnswer: ${=4*s^2}$.\nWatch out: the sign disappears when squared, the shift doesn't matter, and $DX$ is the variance ${=s^2}$ (not ${=s}$)."
           },
           "traps": [
             {
@@ -445,7 +445,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$Y \\sim N({=-2*m + 3}, {=4*s^2})$, so $\\sigma_Y = {=2*s}$ and $P\\{Y > {=-2*m + 3 + 2*s*z}\\} = 1 - \\Phi\\!\\left(\\frac{{=-2*m + 3 + 2*s*z} - ({=-2*m + 3})}{{=2*s}}\\right) = 1 - \\Phi({=z}) = {=1 - pnorm(z)#3}$."
+            "en": "What's asked: $P\\{Y > {=-2*m + 3 + 2*s*z}\\}$.\nFormula: $P\\{Y > y\\} = 1 - \\Phi\\left(\\frac{y - EY}{\\sigma_Y}\\right)$, $\\sigma_Y = {=2*s}$.\nNumbers: $z = \\frac{{=-2*m + 3 + 2*s*z} - ({=-2*m + 3})}{{=2*s}} = {=z}$.\nAnswer: $1 - \\Phi({=z}) = {=1 - pnorm(z)#3}$.\nWatch out: standardise with $\\sigma_Y = {=2*s}$ (the standard deviation of $Y$, not of $X$), and \"greater than\" needs $1 - \\Phi$."
           },
           "traps": [
             {
@@ -491,7 +491,7 @@
         }
       },
       "explanation": {
-        "en": "A linear function of a normal variable is normal again: $Y = -2X + 3 \\sim N(-2\\mu + 3,\\ 4\\sigma^2)$, here $N({=-2*m + 3}, {=4*s^2})$ with standard deviation ${=2*s}$."
+        "en": "Setting: $X \\sim N({=m}, {=s}^2)$ and $Y = -2X + 3$.\nPlan: a linear function of a normal variable is normal: $Y \\sim N(-2\\mu + 3,\\ 4\\sigma^2) = N({=-2*m + 3}, {=4*s^2})$, with standard deviation ${=2*s}$."
       }
     },
     {
@@ -622,7 +622,7 @@
         }
       },
       "explanation": {
-        "en": "$Y = X^2$ takes values in $(0, {=a^2})$. For $0 < y < {=a^2}$: $F_Y(y) = P\\{X^2 < y\\} = P\\{X < \\sqrt y\\} = \\frac{\\sqrt y}{{=a}}$ (here $X > 0$, so only the positive root). Differentiating: $p_Y(y) = \\frac{1}{2 \\cdot {=a}\\sqrt y}$. So $p_Y({=c}) = \\frac{1}{2 \\cdot {=a}\\sqrt{{=c}}} = {=1/(2*a*sqrt(c))#4}$ and $P\\{Y < {=c}\\} = \\frac{\\sqrt{{=c}}}{{=a}} = {=sqrt(c)/a#4}$."
+        "en": "What's asked: $F_Y$ and $p_Y$ for $Y = X^2$ with $X$ uniform on $(0, {=a})$, then $p_Y({=c})$ and $P\\{Y < {=c}\\}$.\nIdea: start from $F_Y(y) = P\\{Y < y\\}$, turn it into an event about $X$, use $F_X$, then differentiate.\nSteps: \n(1) $Y$ takes values in $(0, {=a^2})$: $F_Y(y) = 0$ for $y \\le 0$ and $1$ for $y > {=a^2}$.\n(2) for $0 < y < {=a^2}$: $F_Y(y) = P\\{X^2 < y\\} = P\\{X < \\sqrt y\\} = \\frac{\\sqrt y}{{=a}}$ (here $X > 0$, so only the positive root).\n(3) differentiate: $p_Y(y) = \\frac{1}{2 \\cdot {=a}\\sqrt y}$ on $(0, {=a^2})$, 0 elsewhere.\n(4) $p_Y({=c}) = \\frac{1}{2 \\cdot {=a}\\sqrt{{=c}}} = {=1/(2*a*sqrt(c))#4}$ and $P\\{Y < {=c}\\} = \\frac{\\sqrt{{=c}}}{{=a}} = {=sqrt(c)/a#4}$.\nWatch out: $Y$ is not uniform: squaring crowds the values near 0 (the chain-rule factor $\\frac{1}{2\\sqrt y}$)."
       }
     },
     {
@@ -713,7 +713,7 @@
       ],
       "vars": {},
       "explanation": {
-        "en": "$Y \\in (0, 1]$. For $0 < y < 1$: $Y < y \\iff X^2 > 1 - y \\iff |X| > \\sqrt{1 - y}$, so $F_Y(y) = 1 - F_X(\\sqrt{1-y}) + F_X(-\\sqrt{1-y})$. Both roots contribute $\\frac{p_X(\\pm\\sqrt{1-y})}{2\\sqrt{1-y}}$, and $p_X$ is even, so $p_Y(y) = \\frac{2 \\cdot \\frac{3}{10}(2 - (1 - y))}{2\\sqrt{1-y}} = \\frac{3(1 + y)}{10\\sqrt{1 - y}}$. At $y = 0.5$: $\\frac{3 \\cdot 1.5}{10\\sqrt{0.5}} \\approx 0.636$."
+        "en": "What's asked: the density of $Y = 1 - X^2$ and its value at $y = 0.5$.\nIdea: squaring isn't one-to-one on $(-1, 1)$: both $\\pm\\sqrt{1 - y}$ give the same $Y$, so two terms appear.\nSteps: \n(1) $Y \\in (0, 1]$. For $0 < y < 1$: $Y < y \\iff X^2 > 1 - y \\iff |X| > \\sqrt{1 - y}$.\n(2) $F_Y(y) = 1 - F_X(\\sqrt{1-y}) + F_X(-\\sqrt{1-y})$.\n(3) differentiate: each root contributes $\\frac{p_X(\\pm\\sqrt{1-y})}{2\\sqrt{1-y}}$; $p_X$ is even, so $p_Y(y) = \\frac{2 \\cdot \\frac{3}{10}(2 - (1 - y))}{2\\sqrt{1-y}} = \\frac{3(1 + y)}{10\\sqrt{1 - y}}$.\n(4) at $y = 0.5$: $\\frac{3 \\cdot 1.5}{10\\sqrt{0.5}} \\approx 0.636$.\nWatch out: forgetting one of the two roots halves the answer."
       }
     },
     {
@@ -792,7 +792,7 @@
       ],
       "vars": {},
       "explanation": {
-        "en": "$Y \\in [1, 2)$. For $1 < y < 2$: $Y < y \\iff X^2 < y - 1 \\iff |X| < \\sqrt{y - 1}$, so $F_Y(y) = F_X(\\sqrt{y-1}) - F_X(-\\sqrt{y-1})$ and $p_Y(y) = \\frac{2\\,p_X(\\sqrt{y-1})}{2\\sqrt{y-1}} = \\frac{3(3 - y)}{10\\sqrt{y - 1}}$. At $y = 1.5$: $\\frac{3 \\cdot 1.5}{10\\sqrt{0.5}} \\approx 0.636$."
+        "en": "What's asked: the density of $Y = X^2 + 1$ and its value at $y = 1.5$.\nIdea: again two roots, $\\pm\\sqrt{y - 1}$.\nSteps: \n(1) $Y \\in [1, 2)$. For $1 < y < 2$: $Y < y \\iff X^2 < y - 1 \\iff |X| < \\sqrt{y - 1}$.\n(2) $F_Y(y) = F_X(\\sqrt{y-1}) - F_X(-\\sqrt{y-1})$.\n(3) differentiate: $p_Y(y) = \\frac{2\\,p_X(\\sqrt{y-1})}{2\\sqrt{y-1}} = \\frac{3(3 - y)}{10\\sqrt{y - 1}}$.\n(4) at $y = 1.5$: $\\frac{3 \\cdot 1.5}{10\\sqrt{0.5}} \\approx 0.636$.\nWatch out: both roots contribute; $p_X$ is even, so the two terms are equal."
       }
     },
     {
@@ -886,7 +886,7 @@
         }
       },
       "explanation": {
-        "en": "For $y > 0$: $F_Y(y) = P\\{\\sqrt X < y\\} = P\\{X < y^2\\} = 1 - e^{-{=lam}y^2}$, and $F_Y(y) = 0$ for $y \\le 0$. Then $p_Y(y) = 2 \\cdot {=lam}\\,y\\,e^{-{=lam}y^2}$. At $y = 1$: $p_Y(1) = {=2*lam}e^{-{=lam}} = {=2*lam*exp(-lam)#4}$ and $P\\{Y < 1\\} = 1 - e^{-{=lam}} = {=1 - exp(-lam)#4}$."
+        "en": "What's asked: the density of $Y = \\sqrt X$ for $X \\sim E({=lam})$, then $p_Y(1)$ and $P\\{Y < 1\\}$.\nSteps: \n(1) for $y > 0$: $F_Y(y) = P\\{\\sqrt X < y\\} = P\\{X < y^2\\} = 1 - e^{-{=lam}y^2}$; $F_Y(y) = 0$ for $y \\le 0$.\n(2) differentiate (chain rule): $p_Y(y) = 2 \\cdot {=lam}\\,y\\,e^{-{=lam}y^2}$.\n(3) $p_Y(1) = {=2*lam}e^{-{=lam}} = {=2*lam*exp(-lam)#4}$; $P\\{Y < 1\\} = 1 - e^{-{=lam}} = {=1 - exp(-lam)#4}$.\nWatch out: the inner derivative $2y$ of $y^2$; and $\\sqrt X < 1 \\iff X < 1$."
       }
     },
     {
@@ -907,7 +907,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$Z = 1$ only for $(0, 1)$: ${=q} \\cdot {=y[1]} = {=q*y[1]}$."
+            "en": "What's asked: $P\\{Z = 1\\}$.\nNumbers: ${=q} \\cdot {=y[1]}$.\nSteps: only the pair $(0, 1)$ gives $Z = 1$.\nAnswer: ${=q*y[1]}$."
           }
         },
         {
@@ -922,7 +922,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$Z = 2$ for $(0, 2)$ and $(1, 1)$: ${=q} \\cdot {=y[2]} + {=1-q} \\cdot {=y[1]} = {=q*y[2] + (1-q)*y[1]}$."
+            "en": "What's asked: $P\\{Z = 2\\}$.\nNumbers: ${=q} \\cdot {=y[2]} + {=1-q} \\cdot {=y[1]}$.\nSteps: the pairs $(0, 2)$ and $(1, 1)$.\nAnswer: ${=q*y[2] + (1-q)*y[1]}$.\nWatch out: two pairs give the same sum."
           },
           "traps": [
             {
@@ -951,7 +951,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$Z = 4$ only for $(1, 3)$: ${=1-q} \\cdot {=y[3]} = {=(1-q)*y[3]}$."
+            "en": "What's asked: $P\\{Z = 4\\}$.\nNumbers: ${=1-q} \\cdot {=y[3]}$.\nSteps: only $(1, 3)$.\nAnswer: ${=(1-q)*y[3]}$."
           }
         },
         {
@@ -966,7 +966,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$Y$ is never $0$, so $XY = 0$ exactly when $X = 0$: $P\\{W = 0\\} = {=q}$."
+            "en": "What's asked: $P\\{W = 0\\}$.\nSteps: $Y$ is never 0, so $XY = 0$ exactly when $X = 0$.\nAnswer: $P\\{X = 0\\} = {=q}$."
           }
         }
       ],
@@ -1014,7 +1014,7 @@
         }
       ],
       "explanation": {
-        "en": "$X$ and $Y$ are independent, so each pair has probability $P\\{X = x\\}P\\{Y = y\\}$. For each value of $Z$ or $W$, list the pairs $(x, y)$ that give it and add their probabilities."
+        "en": "Setting: $X \\in \\{0, 1\\}$ and $Y \\in \\{1, 2, 3\\}$ independent; $Z = X + Y$, $W = XY$.\nPlan: each pair $(x, y)$ has probability $P\\{X = x\\}P\\{Y = y\\}$. For each value of $Z$ or $W$, list the pairs that give it and add their probabilities."
       }
     },
     {
@@ -1035,7 +1035,7 @@
         }
       },
       "explanation": {
-        "en": "$Z \\le k$ means both dice are $\\le k$: $k^2$ of the 36 pairs. So $P\\{Z = k\\} = \\frac{k^2 - (k-1)^2}{36} = \\frac{2k - 1}{36}$; for $k = {=k}$: $\\frac{{=2*k - 1}}{36} = {=(2*k - 1)/36#3}$."
+        "en": "What's asked: $P\\{Z = {=k}\\}$ for $Z$ = the larger of two dice.\nIdea: it's easier to count $Z \\le k$: both dice $\\le k$, $k^2$ of the 36 pairs. Then subtract.\nFormula: $P\\{Z = k\\} = P\\{Z \\le k\\} - P\\{Z \\le k - 1\\} = \\frac{k^2 - (k - 1)^2}{36} = \\frac{2k - 1}{36}$.\nNumbers: $k = {=k}$: $\\frac{{=2*k - 1}}{36}$.\nAnswer: ${=(2*k - 1)/36#3}$.\nWatch out: the pair $({=k}, {=k})$ is one pair, so it's $2k - 1$, not $2k$."
       },
       "traps": [
         {
@@ -1080,7 +1080,7 @@
         }
       },
       "explanation": {
-        "en": "$Z^2 < {=c}$ means $-\\sqrt{{=c}} < Z < \\sqrt{{=c}}$: $P = \\Phi(\\sqrt{{=c}}) - \\Phi(-\\sqrt{{=c}}) = 2\\Phi({=sqrt(c)}) - 1 = {=2*pnorm(sqrt(c)) - 1#3}$."
+        "en": "What's asked: $P\\{Z^2 < {=c}\\}$ for $Z \\sim N(0, 1)$.\nFormula: $P\\{|Z| < a\\} = \\Phi(a) - \\Phi(-a) = 2\\Phi(a) - 1$.\nNumbers: $a = \\sqrt{{=c}} = {=sqrt(c)}$: $2\\Phi({=sqrt(c)}) - 1$.\nSteps: $Z^2 < {=c} \\iff -\\sqrt{{=c}} < Z < \\sqrt{{=c}}$.\nAnswer: ${=2*pnorm(sqrt(c)) - 1#3}$.\nWatch out: both sides of 0, and the square root of ${=c}$."
       },
       "traps": [
         {
@@ -1142,7 +1142,7 @@
         }
       ],
       "explanation": {
-        "en": "For $y > 0$: $P\\{Y \\le y\\} = P\\{\\ln(1 - U) \\ge -\\lambda y\\} = P\\{U \\le 1 - e^{-\\lambda y}\\} = 1 - e^{-\\lambda y}$, the exponential distribution function. This is the inverse-transform method: solving $u = F(y)$ for $y$ turns a uniform number into one with distribution $F$."
+        "en": "What's asked: the distribution of $Y = -\\frac{1}{\\lambda}\\ln(1 - U)$, $U$ uniform on $(0, 1)$.\nSteps: for $y > 0$: $P\\{Y \\le y\\} = P\\{\\ln(1 - U) \\ge -\\lambda y\\} = P\\{U \\le 1 - e^{-\\lambda y}\\} = 1 - e^{-\\lambda y}$.\nAnswer: exponential with rate $\\lambda$.\nWatch out: this is the inverse-transform method: solving $u = F(y)$ for $y$ turns a uniform number into one with distribution $F$."
       }
     },
     {
@@ -1190,7 +1190,7 @@
         }
       ],
       "explanation": {
-        "en": "$X^2 < y \\iff |X| < \\sqrt y \\iff -\\sqrt y < X < \\sqrt y$. Squaring is not monotone on $(-1, 1)$, so both the negative and the positive values of $X$ count."
+        "en": "What's asked: $P\\{X^2 < y\\}$ as an event about $X$.\nSteps: $X^2 < y \\iff |X| < \\sqrt y \\iff -\\sqrt y < X < \\sqrt y$.\nAnswer: $P\\{-\\sqrt y < X < \\sqrt y\\}$.\nWatch out: squaring isn't monotone on $(-1, 1)$: negative values of $X$ count too."
       }
     },
     {
@@ -1201,7 +1201,7 @@
       "points": 1,
       "answer": true,
       "explanation": {
-        "en": "For an increasing $g$, $g(X) < y \\iff X < g^{-1}(y)$, so $F_Y(y) = F_X(g^{-1}(y))$. For a decreasing $g$ the inequality flips: $F_Y(y) = 1 - F_X(g^{-1}(y))$."
+        "en": "What's asked: $F_Y$ for $Y = g(X)$ with $g$ strictly increasing.\nSteps: increasing $g$ keeps inequalities: $g(X) < y \\iff X < g^{-1}(y)$.\nAnswer: $F_Y(y) = F_X(g^{-1}(y))$.\nWatch out: for a decreasing $g$ the inequality flips: $F_Y(y) = 1 - F_X(g^{-1}(y))$ (for continuous $X$)."
       }
     }
   ]

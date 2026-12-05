@@ -1,0 +1,409 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-2012-06-08",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 08.06.2012"
+  },
+  "description": {
+    "en": "The ВиС exam of 08.06.2012 (photos), theory and tasks: tests and coins, passwords, Chebyshev, descriptive statistics, Laplace MLE, sample size, error probabilities."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**2** A program is checked by three independent tests that detect an error with probabilities 0.3, 0.4, 0.5. If the program has an error, find the probability that at least one test detects it."
+      },
+      "points": 10,
+      "answer": 0.79,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** at least one of independent events.\n\n**Answer:** $1 - 0.7 \\cdot 0.6 \\cdot 0.5 = 0.79$."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**3** A box has a fair coin and a coin with heads on both sides. A coin is drawn at random and thrown three times: three heads. Find the probability that it's the fair coin."
+      },
+      "points": 10,
+      "answer": 0.1111,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** Bayes.\n\n**Numbers:** $\\frac{\\frac12\\cdot\\frac18}{\\frac12\\cdot\\frac18 + \\frac12\\cdot1}$.\n\n**Answer:** $\\frac19$."
+      },
+      "traps": [
+        {
+          "answer": 0.125,
+          "note": {
+            "en": "That's $P(HHH \\mid \\text{fair})$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** A user knows his password is one of 4 and tries them (without repetition) until the right one. $X$ = number of wrong passwords. Find the law, $EX$, $DX$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$EX =$"
+          },
+          "answer": 1.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$DX =$"
+          },
+          "answer": 1.25,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X$ is uniform on $\\{0, 1, 2, 3\\}$: $EX = 1.5$, $DX = \\frac{4^2 - 1}{12} = 1.25$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Law"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "$EX$, $DX$"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** trying without repetition.\n\n**Answer:** 1.5 and 1.25."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6** State Chebyshev's inequality. For $X \\sim B(20, 0.5)$ compare $P\\{|X - \\mu| < 3.5\\}$ by Chebyshev and by the normal approximation."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "Chebyshev bound"
+          },
+          "answer": 0.5918,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "normal"
+          },
+          "answer": 0.8825,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$DX = 5$: $\\ge 1 - \\frac{5}{12.25} = 0.5918$; normal: $2\\Phi(1.565) - 1 \\approx 0.8825$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Chebyshev"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Normal"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Chebyshev versus normal."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**7** A disk has 300 MB free. Find the probability that 300 independent pictures fit, if a picture has mean 1 MB and sd 0.5 MB."
+      },
+      "points": 10,
+      "answer": 0.5,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** the CLT at the mean.\n\n**Answer:** $\\Phi(0) = 0.5$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**8** 30 third-year students reported passed exams: 11, 11, 12, 13, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 19, 19, 19, 19, 19, 20, 20, 22, 23, 24, 25, 25, 26, 27, 31, 31 ($\\sum x_i = 581$, $\\sum x_i^2 = 12055$). Find the mean, the variance, the mode, the median and the quartiles."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "mean"
+          },
+          "answer": 19.3667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "variance $s^2$"
+          },
+          "answer": 27.6885,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "mode"
+          },
+          "answer": 19.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "median"
+          },
+          "answer": 19.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$Q_1$"
+          },
+          "answer": 16.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$Q_3$"
+          },
+          "answer": 22.75,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x = 19.367$; $s^2 = \\frac{12055 - 581^2/30}{29} = 27.689$ (with $n$: 26.77). Mode 19, median 19, $Q_1 = 16$, $Q_3 \\approx 22.75$–23 (convention)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Mean, variance"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Mode, median"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Quartiles"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** descriptive statistics.\n\n**Answer:** 19.37, 27.69, 19, 19, 16, ≈ 23."
+      },
+      "r": {
+        "starter": "x <- c(11, 11, 12, 13, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 19, 19, 19, 19, 19, 20, 20, 22, 23, 24, 25, 25, 26, 27, 31, 31)\nmean(x); var(x); median(x); quantile(x)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9** $X$ has the Laplace distribution $f(x) = \\frac\\alpha2e^{-\\alpha|x - \\beta|}$. Find the maximum-likelihood estimators of $\\alpha$ and $\\beta$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\ln L = n\\ln\\frac\\alpha2 - \\alpha\\sum|x_i - \\beta|$; for fixed $\\alpha$ this is maximal when $\\sum|x_i - \\beta|$ is minimal: $\\hat\\beta$ = the sample median."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\frac{\\partial\\ln L}{\\partial\\alpha} = \\frac n\\alpha - \\sum|x_i - \\hat\\beta| = 0$ ⇒ $\\hat\\alpha = \\frac{n}{\\sum|x_i - \\hat\\beta|}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$\\hat\\beta$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "$\\hat\\alpha$"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** Laplace MLE."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**10** How large must a sample from $B(1, p)$ be for the confidence interval of $p$ (95%) to be narrower than 0.2?"
+      },
+      "points": 10,
+      "answer": 97.0,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.5
+      },
+      "explanation": {
+        "en": "**What's asked:** sample size.\n\n**Numbers:** margin 0.1: $n \\ge \\frac{1.96^2 \\cdot 0.25}{0.01} = 96.04$.\n\n**Answer:** 97."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**11** To test that a box has 3 white and 2 black balls against 2 white and 3 black, two balls are drawn; the first hypothesis is kept iff both are white. Find the probabilities of type I and type II errors."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\alpha =$"
+          },
+          "answer": 0.7,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$\\beta =$"
+          },
+          "answer": 0.1,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\alpha = P(\\text{not both white} \\mid 3W2B) = 1 - \\frac{\\binom32}{\\binom52} = 0.7$; $\\beta = P(\\text{both white} \\mid 2W3B) = \\frac{1}{10} = 0.1$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$\\alpha$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "$\\beta$"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** error probabilities.\n\n**Answer:** 0.7 and 0.1."
+      }
+    }
+  ]
+}

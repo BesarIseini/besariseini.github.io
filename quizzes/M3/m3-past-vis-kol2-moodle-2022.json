@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol2-moodle-2022",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 2 tasks (Moodle screenshots, 2021/22)"
+  },
+  "description": {
+    "en": "Second-colloquium tasks that students posted as Moodle screenshots (2021/22): powder bags and drops of water (CLT), a $t$ interval and test, a $z$ test. Solutions checked and corrected here."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (15) A bag of powder has mean 3.6 kg and standard deviation 0.05 kg, independently of other bags. At most how many bags fit in a box so that the total is less than 400 kg with probability at least 0.9?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$n =$"
+          },
+          "answer": 110.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 111.0,
+              "note": {
+                "en": "$n = 111$ gives $z = 0.76 < 1.28$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{S_n < 400\\} \\approx \\Phi\\Big(\\frac{400 - 3.6n}{0.05\\sqrt n}\\Big) \\ge 0.9$ ⇔ $\\frac{400 - 3.6n}{0.05\\sqrt n} \\ge 1.2816$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$n = 110$: 7.63 ✓; $n = 111$: 0.76 ✗. So 110 bags."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "CLT inequality"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Largest $n$"
+          },
+          "points": 7
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a maximal $n$ by the CLT.\n\n**Answer:** 110.\n\n**Watch out:** the variance is $0.05^2 = 0.0025$ (the student's 0.025 was wrong; here it doesn't change $n$)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (15) A 100 ml glass stands under a tap that drips every 5 seconds; a drop has mean 3 ml and sd 0.8 ml, independently. Find the probability that the glass overflows within 3 minutes."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.9522,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.0478,
+              "note": {
+                "en": "That's the probability that it does **not** overflow."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "3 minutes = 36 drops: $ES = 108$, $\\sigma_S = 0.8\\sqrt{36} = 4.8$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{S>100\\}\\approx1-\\Phi\\Big(\\frac{100-108}{4.8}\\Big)=\\Phi(1.667)\\approx0.9522"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Number of drops"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "CLT"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Result"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the CLT for a sum of drops.\n\n**Answer:** 0.9522."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (10+10) A family's daily water use is normal. Litres $x_k$ and number of days $n_k$: 2.5: 1, 7.5: 3, 12.5: 4, 17.5: 8, 22.5: 6, 27.5: 4, 32.5: 2 (mean 18.75, variance 58.5648, sd 7.6528). **(a)** A 95% confidence interval for the mean. **(b)** Test at 0.05 that the mean daily use is 24 litres."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) lower"
+          },
+          "answer": 15.7826,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "upper"
+          },
+          "answer": 21.7174,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $t_0 =$"
+          },
+          "answer": -3.6301,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$n = 28$ (small sample, unknown variance): $t_{0.025}(27) = 2.052$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "18.75\\pm2.052\\cdot\\frac{7.6528}{\\sqrt{28}}=(15.783,\\ 21.717)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $t_0 = \\frac{18.75 - 24}{7.6528/\\sqrt{28}} = -3.630$, $|t_0| > 2.052$: rejected — the mean isn't 24 (24 lies outside the interval)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a $t$ interval and test.\n\n**Answer:** (15.78, 21.72); rejected."
+      },
+      "r": {
+        "starter": "x <- rep(c(2.5, 7.5, 12.5, 17.5, 22.5, 27.5, 32.5), c(1, 3, 4, 8, 6, 4, 2))\nt.test(x, mu = 24)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (15) The average salary in March was 28 000 denars. A June sample of 100 employees has mean 30 000; the standard deviation is known to be 2 500. At 0.05, is the June mean higher than the March one?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 8.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\mu = 28\\,000$, $H_a: \\mu > 28\\,000$ (the posted solution wrote $\\mu > 30\\,000$ by mistake)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$z_0 = \\frac{30\\,000 - 28\\,000}{2\\,500/10} = 8 > z_{0.05} = 1.645$: rejected — the June mean is higher."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Critical region"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a right-sided $z$ test.\n\n**Answer:** $z_0 = 8$: higher.\n\n**Watch out:** the alternative compares with the **old** mean 28 000."
+      }
+    }
+  ]
+}

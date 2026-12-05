@@ -24,21 +24,36 @@
       "options": [
         {
           "text": "It's implicitly implemented with recursion",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The call stack is the stack behind recursion."
+          }
         },
         {
           "text": "It's implicitly implemented with iteration",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A loop doesn't need a stack."
+          }
         },
         {
           "text": "It can only be implemented with a doubly linked list",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "An array or a singly linked list is enough."
+          }
         },
         {
           "text": "It uses priority",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Priority is a priority queue's idea; a stack is LIFO."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a true statement about stacks.\nEvery recursive call pushes a frame (parameters, local variables, return address) onto the call stack, and returning pops it: recursion uses a stack implicitly.\nAnswer: it's implicitly implemented with recursion.\nWatch out: that's also why any recursion can be rewritten as a loop with an explicit stack."
+      }
     },
     {
       "type": "single_choice",
@@ -47,21 +62,36 @@
       "options": [
         {
           "text": "last-in-last-out",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The last one in comes out first, not last."
+          }
         },
         {
           "text": "last-in-first-out",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "LIFO."
+          }
         },
         {
           "text": "first-in-last-out",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "FILO describes the same thing in reverse words, but the standard name is LIFO."
+          }
         },
         {
           "text": "first-in-first-out",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's a queue."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the stack's order.\nThe last element pushed is the first one popped: like a pile of plates, you take from the top.\nAnswer: last-in-first-out (LIFO).\nWatch out: first-in-first-out is a queue."
+      }
     },
     {
       "type": "single_choice",
@@ -70,21 +100,36 @@
       "options": [
         {
           "text": "is done from the bottom",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The bottom is the oldest element."
+          }
         },
         {
           "text": "depends on the stack's implementation",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Every implementation works at its top, whichever end that is in memory."
+          }
         },
         {
           "text": "is done from the top",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Always the top."
+          }
         },
         {
           "text": "depends on how full the stack is",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Fullness only decides whether push is possible."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: where a stack adds and removes.\nBoth push and pop work on the top; the bottom element is reached last.\nAnswer: from the top.\nWatch out: \"top\" is the abstract end; in an array it's the last used index, in a list it's the head."
+      }
     },
     {
       "type": "single_choice",
@@ -93,21 +138,36 @@
       "options": [
         {
           "text": "At the start of the list",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Both operations O(1) at the head."
+          }
         },
         {
           "text": "At the end of the list",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Deleting the last node of a singly linked list needs a walk to its predecessor."
+          }
         },
         {
           "text": "At an arbitrary location in the list",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A stack only works at one end."
+          }
         },
         {
           "text": "In the middle of the list",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A stack only works at one end."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: which end of a linked list is the top.\nAt the start (head) both inserting and deleting are O(1) in a singly linked list; at the end, deleting needs the predecessor (O(n)).\nAnswer: at the start of the list.\nWatch out: the head is the top."
+      }
     },
     {
       "type": "single_choice",
@@ -116,21 +176,36 @@
       "options": [
         {
           "text": "O(n) / O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing is shifted."
+          }
         },
         {
           "text": "O(1) / O(1)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Both just move the top index."
+          }
         },
         {
           "text": "O(1) / O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Pop is as cheap as push."
+          }
         },
         {
           "text": "O(n) / O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Push is as cheap as pop."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: push and pop on an array stack.\nKeep the index of the top: push writes a[++top], pop reads a[top--]. No shifting either way.\nAnswer: O(1) / O(1).\nWatch out: the top is the end of the used part of the array, never index 0 (that would mean shifting)."
+      }
     },
     {
       "type": "single_choice",
@@ -139,21 +214,36 @@
       "options": [
         {
           "text": "The middle element of the list is the top of the stack",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Reaching the middle takes a walk."
+          }
         },
         {
           "text": "The first element of the list is the top of the stack, but the stack has a fixed maximum size",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The top is right, but a list has no fixed maximum size."
+          }
         },
         {
           "text": "The first element of the list is the top of the stack, and the stack is unbounded",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Head = top, no size limit."
+          }
         },
         {
           "text": "The last element of the list is the top of the stack, and the stack is bounded",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The end is the wrong place (deleting it is O(n)), and a list isn't bounded."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the shape of a linked-list stack.\nThe first node is the top (O(1) push and pop), and since nodes are allocated one by one there's no fixed capacity.\nAnswer: the first element is the top, the stack is unbounded.\nWatch out: the fixed maximum size belongs to the array implementation."
+      }
     },
     {
       "type": "single_choice",
@@ -162,21 +252,36 @@
       "options": [
         {
           "text": "Is unbounded, it grows as needed",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The array's length limits it."
+          }
         },
         {
           "text": "Adds and removes elements at index 0, shifting the rest",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The top is at the end of the used part; no shifting."
+          }
         },
         {
           "text": "Has O(n) push and pop",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Both are O(1)."
+          }
         },
         {
           "text": "Has a limited length that depends on the length of the array (maxdepth)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Bounded by maxdepth."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a property of the array stack.\nThe array is allocated with a length (maxdepth); pushing onto a full stack is an overflow.\nAnswer: limited length, set by the array's length.\nWatch out: push and pop are both O(1); the array's cost is the limit, not speed."
+      }
     },
     {
       "type": "single_choice",
@@ -192,21 +297,36 @@
       "options": [
         {
           "text": "5",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The last top() sees 5."
+          }
         },
         {
           "text": "4",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the first top(); 4 is popped afterwards."
+          }
         },
         {
           "text": "20",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "20 is popped before the last top()."
+          }
         },
         {
           "text": "stack underflow",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Two pops on a stack of two elements is fine."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what the last top() returns.\npush(20) → [20]; push(4) → [20, 4]; top() → 4; pop() → [20]; pop() → []; push(5) → [5]; top() → 5.\nAnswer: 5.\nWatch out: top() reads without removing; the two pops empty the stack before 5 is pushed, so there's no underflow."
+      }
     },
     {
       "type": "single_choice",
@@ -222,21 +342,36 @@
       "options": [
         {
           "text": "8 5 5 2 1",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "2 comes out before the bottom 5."
+          }
         },
         {
           "text": "8 5 2 5 1",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "8, 5, 2, 5, 1."
+          }
         },
         {
           "text": "8 2 5 5 1",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The 5 pushed after 2 is on top of it, so it comes out first."
+          }
         },
         {
           "text": "8 1 2 5 5",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "1 is pushed last of all."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the printed sequence of pops.\npush 5, push 8 → [5, 8]; pop → 8; push 2, push 5 → [5, 2, 5]; pop → 5; pop → 2; pop → 5; push 1; pop → 1.\nAnswer: 8 5 2 5 1.\nWatch out: the second 5 is popped before 2 (it's on top), the first 5 after."
+      }
     },
     {
       "type": "single_choice",
@@ -245,21 +380,36 @@
       "options": [
         {
           "text": "a stack",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "LIFO matches nesting."
+          }
         },
         {
           "text": "a priority list",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Priority plays no role."
+          }
         },
         {
           "text": "a queue",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A queue would match the first opened bracket with the first closing one: wrong for nesting."
+          }
         },
         {
           "text": "none of the offered abstract data structures",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A stack does it."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the structure for checking brackets.\nPush every opening bracket; at a closing bracket pop and check that it matches. The expression is fine if every pop matches and the stack ends empty.\nAnswer: a stack.\nWatch out: the most recently opened bracket must close first: that's LIFO."
+      }
     },
     {
       "type": "single_choice",
@@ -268,21 +418,36 @@
       "options": [
         {
           "text": "A circular list",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It keeps the order."
+          }
         },
         {
           "text": "A queue",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "FIFO keeps the order."
+          }
         },
         {
           "text": "A stack",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "LIFO reverses it."
+          }
         },
         {
           "text": "A priority queue",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It orders by priority, not by reversing."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the structure that reverses order.\nPush all elements, then pop them all: they come out last first.\nAnswer: a stack.\nWatch out: a queue keeps the order (FIFO)."
+      }
     },
     {
       "type": "single_choice",
@@ -291,13 +456,22 @@
       "options": [
         {
           "text": "ABCD",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "FIFO: the insertion order."
+          }
         },
         {
           "text": "DCBA",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's a stack's order."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the order elements leave a queue.\nFirst in, first out: A leaves first, then B, C, D.\nAnswer: ABCD.\nWatch out: DCBA would be a stack."
+      }
     },
     {
       "type": "single_choice",
@@ -306,21 +480,36 @@
       "options": [
         {
           "text": "A one-dimensional linear sequence of elements that works by the last-in-first-out (LIFO) principle",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's a stack."
+          }
         },
         {
           "text": "A sequence where elements are always removed by priority",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's a priority queue."
+          }
         },
         {
           "text": "A one-dimensional linear sequence of elements that works by the first-in-first-out (FIFO) principle: added at the tail, removed from the head",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "FIFO: tail in, head out."
+          }
         },
         {
           "text": "A sequence where elements are added and removed only at the head",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Adding and removing at the same end is a stack."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of a queue.\nA linear sequence where elements join at the tail (enqueue) and leave from the head (dequeue): first in, first out.\nAnswer: FIFO, added at the tail, removed from the head.\nWatch out: LIFO is a stack; removal by priority is a priority queue."
+      }
     },
     {
       "type": "single_choice",
@@ -329,21 +518,36 @@
       "options": [
         {
           "text": "start (head), dequeue",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The head is where elements leave, with dequeue."
+          }
         },
         {
           "text": "start (head), enqueue",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Enqueue is right, but it adds at the tail."
+          }
         },
         {
           "text": "end (tail), dequeue",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The tail is right, but dequeue removes."
+          }
         },
         {
           "text": "end (tail), enqueue",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Tail + enqueue."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: where and how a queue adds an element.\nNew elements join at the end (tail) with enqueue; dequeue removes from the start (head).\nAnswer: at the end (tail), with enqueue.\nWatch out: both parts must match: the place and the operation's name."
+      }
     },
     {
       "type": "single_choice",
@@ -352,21 +556,36 @@
       "options": [
         {
           "text": "Dequeue",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Removes from the head."
+          }
         },
         {
           "text": "Push",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A stack operation."
+          }
         },
         {
           "text": "Pop",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A stack operation."
+          }
         },
         {
           "text": "Enqueue",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Enqueue adds at the tail."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the operation that removes from a queue.\nDequeue takes the element at the head.\nAnswer: dequeue.\nWatch out: push and pop are the stack's operations."
+      }
     },
     {
       "type": "single_choice",
@@ -375,21 +594,36 @@
       "options": [
         {
           "text": "Deleting the element at the start of the SLL",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The first node is the queue's head."
+          }
         },
         {
           "text": "Deleting the element at the end of the SLL",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The end is where elements are added; deleting there is O(n)."
+          }
         },
         {
           "text": "Inserting an element at the start of the SLL",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's adding, not removing."
+          }
         },
         {
           "text": "Deleting an element in the middle of the SLL",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A queue never removes from the middle."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: dequeue on a singly linked list.\nThe head of the list is the head of the queue: dequeue deletes the first node, O(1). Enqueue adds at the end (O(1) with a tail pointer).\nAnswer: deleting the element at the start of the SLL.\nWatch out: deleting at the end of an SLL is O(n), so the end is used for adding, not removing."
+      }
     },
     {
       "type": "single_choice",
@@ -398,21 +632,36 @@
       "options": [
         {
           "text": "2",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Two stacks: one for input, one for output."
+          }
         },
         {
           "text": "4",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Two are enough."
+          }
         },
         {
           "text": "1",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "One stack only gives LIFO."
+          }
         },
         {
           "text": "3",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Two are enough."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: building FIFO from LIFO.\nEnqueue pushes onto stack 1. Dequeue pops from stack 2; when stack 2 is empty, pop everything from stack 1 onto stack 2 first, which reverses the order so the oldest element ends up on top.\nAnswer: 2.\nWatch out: one stack can't do it; each element is moved at most once, so the amortised cost per operation is O(1)."
+      }
     },
     {
       "type": "single_choice",
@@ -421,21 +670,36 @@
       "options": [
         {
           "text": "e[f…r−1]",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "f up to just before r."
+          }
         },
         {
           "text": "e[f…maxlen−1] and e[0…r−1]",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's only the wrapped-around case of a cyclic array."
+          }
         },
         {
           "text": "e[0…maxlen−1]",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Not every slot holds an element."
+          }
         },
         {
           "text": "e[f…r−1] or e[f…maxlen−1] and e[0…r−1]",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The answer for the plain array is e[f…r−1]."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: where the elements of an array queue are.\nf points to the first element, r to the place after the last: the elements are e[f], e[f+1], …, e[r−1].\nAnswer: e[f…r−1].\nWatch out: in a cyclic array the queue can wrap around (e[f…maxlen−1] then e[0…r−1]); this question is about the plain array."
+      }
     },
     {
       "type": "single_choice",
@@ -444,21 +708,36 @@
       "options": [
         {
           "text": "In sorting, to merge two halves",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Merging doesn't wrap around."
+          }
         },
         {
           "text": "In a stack, so it never overflows",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A stack only moves one end; it doesn't need wrapping, and wrapping wouldn't add space."
+          }
         },
         {
           "text": "In a sparse matrix, to store only the non-zero values",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Sparse matrices use other compact forms."
+          }
         },
         {
           "text": "In a queue, so the elements don't have to be shifted: a[0] comes after a[n−1]",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "a[0] follows a[n−1], so nothing shifts."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: why a cyclic array.\nIn an array queue both f and r move right; without wrapping, the free space at the start is lost or the elements must be shifted back. In a cyclic array index n − 1 is followed by 0 (i = (i + 1) mod n), so the free slots at the start are reused.\nAnswer: in a queue, so elements don't have to be shifted.\nWatch out: it doesn't make the queue unbounded; it still holds at most n elements."
+      }
     },
     {
       "type": "single_choice",
@@ -467,21 +746,36 @@
       "options": [
         {
           "text": "Both adding an element and deleting the whole queue",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Deleting the queue isn't the issue that the rear pointer solves."
+          }
         },
         {
           "text": "Adding an element",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Walking to the end: O(n)."
+          }
         },
         {
           "text": "Deleting the whole queue",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Not what a rear pointer changes."
+          }
         },
         {
           "text": "Removing an element",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Removal at the front stays O(1)."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what gets slow without a rear pointer.\nEnqueue adds at the end; without a pointer to the last node you walk the whole list to reach it: O(n). Dequeue still removes at the front in O(1).\nAnswer: adding an element.\nWatch out: keeping a rear pointer makes enqueue O(1) again."
+      }
     },
     {
       "type": "single_choice",
@@ -490,21 +784,36 @@
       "options": [
         {
           "text": "enters first",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Elements can enter in any order."
+          }
         },
         {
           "text": "leaves first",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Highest priority out first."
+          }
         },
         {
           "text": "doesn't leave",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's the first to leave."
+          }
         },
         {
           "text": "enters first and leaves last",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It leaves first."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what priority means in a priority queue.\nThe element with the highest priority is removed first, regardless of when it was inserted.\nAnswer: it leaves first.\nWatch out: the insertion order doesn't matter, only the priority."
+      }
     },
     {
       "type": "single_choice",
@@ -513,21 +822,36 @@
       "options": [
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "One pass at most."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One pass to find the place."
+          }
         },
         {
           "text": "O(n*log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No sorting on each insertion."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's a heap, not the list/array versions."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: insertion into a priority queue (the list/array implementations from the lectures).\nWith a sorted list or array, inserting means finding the place for the new element (and in an array shifting): up to n steps.\nAnswer: O(n).\nWatch out: a binary heap (later in the course) inserts in O(log n)."
+      }
     },
     {
       "type": "single_choice",
@@ -536,21 +860,36 @@
       "options": [
         {
           "text": "O(1) and O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Keeping it sorted costs a walk."
+          }
         },
         {
           "text": "O(log n) and O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A linked list can't be binary-searched."
+          }
         },
         {
           "text": "O(1) and O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the unsorted list."
+          }
         },
         {
           "text": "O(n) and O(1)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Walk to insert, take the head to remove."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a priority queue on a sorted singly linked list.\nInsert: walk to the right place to keep the order, O(n). Remove: the highest priority is at the head, O(1).\nAnswer: O(n) and O(1).\nWatch out: an unsorted list is the opposite: insert O(1), remove O(n)."
+      }
     },
     {
       "type": "single_choice",
@@ -559,21 +898,36 @@
       "options": [
         {
           "text": "O(1) - O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Inserting needs shifting."
+          }
         },
         {
           "text": "O(N) - O(1)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Insert shifts, remove takes the end."
+          }
         },
         {
           "text": "O(N) - O(N)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Removing from the end doesn't shift."
+          }
         },
         {
           "text": "O(1) - O(N)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's the other way round (that's an unsorted array)."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a priority queue on a sorted array.\nInsert: find the place and shift the elements after it, O(N). Remove: keep the highest priority at the end of the array, so it's taken without shifting, O(1).\nAnswer: O(N) – O(1).\nWatch out: with the highest priority at index 0, removing would shift everything (O(N)); the end is chosen for that reason."
+      }
     },
     {
       "type": "single_choice",
@@ -582,21 +936,36 @@
       "options": [
         {
           "text": "Adding an element O(1), removing an element O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Append, then search on removal."
+          }
         },
         {
           "text": "Adding an element O(n), removing an element O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the sorted array."
+          }
         },
         {
           "text": "Adding and removing are both O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Something has to pay for finding the maximum."
+          }
         },
         {
           "text": "Adding and removing are both O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's a heap."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a priority queue on an unsorted array.\nInsert: append at the end, O(1). Remove: search the whole array for the highest priority, O(n), then move the last element into its place.\nAnswer: add O(1), remove O(n).\nWatch out: the sorted array is the opposite."
+      }
     },
     {
       "type": "single_choice",
@@ -605,21 +974,36 @@
       "options": [
         {
           "text": "Implement it with an array first",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The implementation isn't fixed by the ADT."
+          }
         },
         {
           "text": "Specify the set of values and the operations on those values (without saying how they're implemented)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Values + operations, no implementation."
+          }
         },
         {
           "text": "Choose the programming language and the memory layout of the data",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Language and memory layout are implementation details."
+          }
         },
         {
           "text": "Specify only its implementation, not its operations",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's the operations, not the implementation."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what using an ADT requires.\nAn abstract data type is defined by its values and its operations (what they do), not by how they're implemented. You program against that interface.\nAnswer: specify the values and the operations, without the implementation.\nWatch out: the implementation (array, list) is a separate, later choice."
+      }
     },
     {
       "type": "single_choice",
@@ -628,21 +1012,36 @@
       "options": [
         {
           "text": "43",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Recompute: 28 + 30."
+          }
         },
         {
           "text": "58",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "(5 + 9)·2 + 6·5 = 58."
+          }
         },
         {
           "text": "76",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Recompute: 28 + 30."
+          }
         },
         {
           "text": "100",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Recompute: 28 + 30."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the value of a postfix expression.\nPush numbers; at an operator pop two, apply, push the result.\n5 9 + → 14; 14 2 * → 28; 6 5 * → 30; 28 30 + → 58.\nAnswer: 58.\nWatch out: it's (5 + 9)·2 + 6·5."
+      }
     },
     {
       "type": "single_choice",
@@ -651,21 +1050,36 @@
       "options": [
         {
           "text": "+ * + 5 9 2 * 6 5",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Operators before operands is prefix notation (and this one isn't even a correct prefix form)."
+          }
         },
         {
           "text": "5 9 + 2 * 6 5 * +",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Each operator after its operands."
+          }
         },
         {
           "text": "5 + 9 * 2 + 6 * 5",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's still infix (without the brackets, so it means something else)."
+          }
         },
         {
           "text": "5 9 2 + * 6 5 * +",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's 5·(9 + 2) + 6·5."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: infix to postfix.\nOperands keep their order; each operator comes after its two operands. (5+9) → 5 9 +; times 2 → 5 9 + 2 *; 6*5 → 6 5 *; the final + joins them: 5 9 + 2 * 6 5 * +.\nAnswer: 5 9 + 2 * 6 5 * +.\nWatch out: \"5 9 2 + * …\" would mean 5·(9 + 2)."
+      }
     },
     {
       "type": "single_choice",
@@ -674,21 +1088,36 @@
       "options": [
         {
           "text": "4",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Recompute: 3 + 4·2 − 5."
+          }
         },
         {
           "text": "6",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "3 + 8 − 5 = 6."
+          }
         },
         {
           "text": "9",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Recompute: 3 + 4·2 − 5."
+          }
         },
         {
           "text": "30",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Recompute: 3 + 4·2 − 5."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the value of a postfix expression.\n4 2 * → 8; 3 8 + → 11; 11 5 − → 6.\nAnswer: 6.\nWatch out: with − the order matters: the first popped is the right operand (11 − 5, not 5 − 11)."
+      }
     },
     {
       "type": "single_choice",
@@ -697,21 +1126,36 @@
       "options": [
         {
           "text": "The operator is pushed onto the stack",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Operators are pushed when converting infix to postfix, not when evaluating."
+          }
         },
         {
           "text": "Two elements are popped, the operation is applied to them and the result is pushed",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Pop two, compute, push."
+          }
         },
         {
           "text": "One element is popped and printed",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "An operator needs two operands."
+          }
         },
         {
           "text": "The stack is emptied",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only at the end does the stack hold just the result."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the step of postfix evaluation at an operator.\nPop the right operand, pop the left operand, compute left op right, push the result. At the end the stack holds the value.\nAnswer: pop two, apply, push the result.\nWatch out: operators are never pushed when evaluating postfix; they are when converting infix to postfix."
+      }
     },
     {
       "type": "single_choice",
@@ -720,21 +1164,36 @@
       "options": [
         {
           "text": "Because they only allow + and *",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "They work with any operators."
+          }
         },
         {
           "text": "Because the position of each operator already determines the order of operations",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Position fixes the order."
+          }
         },
         {
           "text": "Because they are evaluated right to left",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Direction alone wouldn't remove ambiguity; the position does."
+          }
         },
         {
           "text": "They do need brackets",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "They don't."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: why postfix and prefix need no brackets.\nEach operator stands right before (prefix) or after (postfix) its operands, so the order of operations is fully fixed by position; there's nothing left for brackets to decide.\nAnswer: the position of each operator determines the order.\nWatch out: infix needs brackets (and precedence rules) because the operator sits between its operands."
+      }
     }
   ]
 }

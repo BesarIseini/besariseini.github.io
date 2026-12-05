@@ -1,0 +1,422 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol1-2011-11-12",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1, 12.11.2011"
+  },
+  "description": {
+    "en": "The first ВиС colloquium of 12.11.2011 (photos): Bayes, a series–parallel system, joint tables, covariance, binomial and negative binomial probabilities."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** All Champions League footballers are tested for drugs. The test is positive for 95% of users and also for 3% of non-users; 4% of the footballers use drugs. A footballer tests positive; what is the probability that he doesn't use drugs?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.4311,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P(+) = 0.04 \\cdot 0.95 + 0.96 \\cdot 0.03 = 0.038 + 0.0288 = 0.0668$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(\\bar D\\mid+)=\\frac{0.0288}{0.0668}\\approx0.4311"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Total probability"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Bayes"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a false-positive probability.\n\n**Answer:** 0.4311.\n\n**Watch out:** with a rare condition, almost half the positives are false."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** Find the probability that the system works: $A$ and $B$ in parallel, then $C$ in series, then a parallel block of $D$, $E$ and the series pair $F$–$G$. The components work independently with probabilities $A$ 0.8, $B$ 0.9, $C$ 0.9, $D$ 0.7, $E$ 0.6, $F$ 0.8, $G$ 0.5. (The paper shows a diagram.)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P(\\text{works}) =$"
+          },
+          "answer": 0.8185,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$A \\| B$: $1 - 0.2 \\cdot 0.1 = 0.98$. Series pair $FG$: $0.8 \\cdot 0.5 = 0.4$. $D \\| E \\| FG$: $1 - 0.3 \\cdot 0.4 \\cdot 0.6 = 0.928$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Whole system: $0.98 \\cdot 0.9 \\cdot 0.928 = 0.8185$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Parallel blocks"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Series pair"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Product"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** reliability of a series–parallel system.\n\n**Formula:** series: multiply; parallel: $1 - \\prod(1 - p_i)$.\n\n**Answer:** $0.8185$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** $X$ and $Y$ are the numbers of crashes of two programs in a period; their joint law is in the table. **(a)** Find $F(1.5, 1.5)$ of $(X, Y)$. **(b)** The marginals. **(c)** The probability that at least one program crashes. **(d)** Are $X$, $Y$ independent?"
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>0.44</td><td>0.20</td><td>0.05</td></tr><tr><th>1</th><td>0.10</td><td>0.05</td><td>0.06</td></tr><tr><th>2</th><td>0.03</td><td>0.01</td><td>0.06</td></tr></table>"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $F(1.5, 1.5) =$"
+          },
+          "answer": 0.79,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{X = 0\\} =$"
+          },
+          "answer": 0.57,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y = 0\\} =$"
+          },
+          "answer": 0.69,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.56,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.44,
+              "note": {
+                "en": "That's the probability that **neither** crashes."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $F(1.5, 1.5) = P\\{X < 1.5, Y < 1.5\\} = 0.44 + 0.20 + 0.10 + 0.05 = 0.79$ (with $F(x, y) = P\\{X < x, Y < y\\}$)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $X$: $0.57, 0.26, 0.17$; $Y$: $0.69, 0.21, 0.10$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $1 - P\\{X = 0, Y = 0\\} = 0.56$. (d) $0.44 \\ne 0.57 \\cdot 0.69$: dependent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** reading a joint table.\n\n**Answer:** 0.79; marginals; 0.56; dependent."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** A program has two modules; $X$ = errors in the first, $Y$ = errors in the second, with the joint law in the table. Find the covariance and the correlation coefficient."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>0</th><td>0.2</td><td>0.2</td><td>0.05</td><td>0.05</td></tr><tr><th>1</th><td>0.2</td><td>0.1</td><td>0.10</td><td>0.1</td></tr></table>"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$\\mathrm{cov}(X, Y) =$"
+          },
+          "answer": 0.075,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$\\rho =$"
+          },
+          "answer": 0.14,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = 1.05$, $EY = 0.5$, $E(XY) = 0.6$, $DX = 1.1475$, $DY = 0.25$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\mathrm{cov}=0.6-1.05\\cdot0.5=0.075,\\qquad\\rho=\\frac{0.075}{\\sqrt{1.1475\\cdot0.25}}\\approx0.1400"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Means"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "$E(XY)$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Variances"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "cov and $\\rho$"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** covariance and correlation from a table.\n\n**Answer:** cov $= 0.075$, $\\rho \\approx 0.1400$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** After a virus enters a system, each important file is damaged with probability 0.2, independently. **(a)** Find the probability that at least 5 of the first 20 files are damaged. **(b)** Find the probability that the administrator must check at least 6 files to find 3 undamaged ones."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.3704,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.0579,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.9421,
+              "note": {
+                "en": "That's \"at most 5 checks\"."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $X \\sim B(20, 0.2)$: $P\\{X \\ge 5\\} = 1 - \\sum_{k=0}^4\\binom{20}k0.2^k0.8^{20-k} \\approx 0.3704$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) At least 6 checks ⇔ fewer than 3 undamaged among the first 5: $P\\{B(5, 0.8) \\le 2\\} = 0.2^5 + 5 \\cdot 0.8 \\cdot 0.2^4 + 10 \\cdot 0.8^2 \\cdot 0.2^3 = 0.05792$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "(b) Negative binomial ↔ binomial"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** binomial and negative binomial probabilities.\n\n**Answer:** 0.3704 and 0.0579."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**6** A company released a new program: 70% of the interested clients will buy the basic version and 20% the advanced one. Of 20 clients, what is the expected number buying the advanced version?"
+      },
+      "points": 5,
+      "answer": 4.0,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** the mean of a binomial count.\n\n**Answer:** $20 \\cdot 0.2 = 4$."
+      }
+    }
+  ]
+}

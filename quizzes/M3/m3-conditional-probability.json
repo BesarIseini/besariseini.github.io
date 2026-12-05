@@ -44,7 +44,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$P(AB) = P(A)P(B \\mid A) = {=a} \\cdot {=b} = {=a*b#3}$."
+            "en": "**What's asked:** $P(A \\cap B)$.\n\n**Formula:** multiplication rule: $P(AB) = P(A)\\,P(B \\mid A)$.\n\n**Numbers:** ${=a} \\cdot {=b}$.\n\n**Answer:** ${=a*b#3}$.\n\n**Watch out:** $P(B \\mid A)$ alone is the probability of $B$ among the cases where $A$ happened, not of both."
           },
           "traps": [
             {
@@ -73,7 +73,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "Total probability: $P(B) = P(A)P(B \\mid A) + P(\\bar A)P(B \\mid \\bar A) = {=a} \\cdot {=b} + {=1 - a} \\cdot {=c} = {=a*b + (1 - a)*c#3}$."
+            "en": "**What's asked:** $P(B)$.\n\n**Formula:** total probability over the hypotheses $A$, $\\bar A$: $P(B) = P(A)P(B \\mid A) + P(\\bar A)P(B \\mid \\bar A)$.\n\n**Numbers:** ${=a} \\cdot {=b} + {=1 - a} \\cdot {=c} = {=a*b#4} + {=(1 - a)*c#4}$.\n\n**Answer:** ${=a*b + (1 - a)*c#3}$.\n\n**Watch out:** the second term is weighted by $P(\\bar A) = {=1 - a}$."
           },
           "traps": [
             {
@@ -102,7 +102,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "Bayes: $P(A \\mid B) = \\frac{P(AB)}{P(B)} = \\frac{{=a*b#4}}{{=a*b + (1 - a)*c#4}} = {=a*b/(a*b + (1 - a)*c)#3}$."
+            "en": "**What's asked:** $P(A \\mid B)$, the condition turned around.\n\n**Formula:** Bayes: $P(A \\mid B) = \\frac{P(AB)}{P(B)}$.\n\n**Numbers:** $\\frac{{=a*b#4}}{{=a*b + (1 - a)*c#4}}$ (both from the previous parts).\n\n**Answer:** ${=a*b/(a*b + (1 - a)*c)#3}$.\n\n**Watch out:** $P(A \\mid B) \\ne P(B \\mid A)$ in general."
           },
           "traps": [
             {
@@ -145,7 +145,7 @@
         }
       },
       "explanation": {
-        "en": "Multiplication rule $P(AB) = P(A)P(B \\mid A)$, total probability over $A$ and $\\bar A$, then Bayes for the reverse condition."
+        "en": "**Setting:** $P(A) = {=a}$, $P(B \\mid A) = {=b}$, $P(B \\mid \\bar A) = {=c}$.\n\n**Plan:** multiplication rule for $P(AB)$; total probability over $A$ and $\\bar A$ for $P(B)$; Bayes to turn the condition around."
       }
     },
     {
@@ -166,7 +166,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$P(R \\mid D) = \\frac{P(RD)}{P(D)} = \\frac{{=b/100}}{{=d/100}} = {=b/d#3}$."
+            "en": "**What's asked:** $P(R \\mid D)$.\n\n**Formula:** $P(R \\mid D) = \\frac{P(RD)}{P(D)}$.\n\n**Numbers:** $\\frac{{=b/100}}{{=d/100}}$.\n\n**Answer:** ${=b/d#3}$.\n\n**Watch out:** the condition is \"departed on time\", so divide by $P(D)$."
           },
           "traps": [
             {
@@ -195,7 +195,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$P(D \\mid R) = \\frac{{=b/100}}{{=r/100}} = {=b/r#3}$."
+            "en": "**What's asked:** $P(D \\mid R)$.\n\n**Formula:** $P(D \\mid R) = \\frac{P(RD)}{P(R)}$.\n\n**Numbers:** $\\frac{{=b/100}}{{=r/100}}$.\n\n**Answer:** ${=b/r#3}$.\n\n**Watch out:** same intersection as before, different condition."
           },
           "traps": [
             {
@@ -218,7 +218,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$P(R\\bar D) = P(R) - P(RD) = {=(r - b)/100}$ and $P(\\bar D) = {=(100 - d)/100}$, so $P(R \\mid \\bar D) = \\frac{{=(r - b)/100}}{{=(100 - d)/100}} = {=(r - b)/(100 - d)#3}$."
+            "en": "**What's asked:** $P(R \\mid \\bar D)$: arrives on time although it left late.\n\n**Formula:** $P(R \\mid \\bar D) = \\frac{P(R\\bar D)}{P(\\bar D)}$, with $P(R\\bar D) = P(R) - P(RD)$.\n\n**Numbers:** $P(R\\bar D) = {=r/100} - {=b/100} = {=(r - b)/100}$; $P(\\bar D) = 1 - {=d/100} = {=(100 - d)/100}$.\n\n**Answer:** $\\frac{{=(r - b)/100}}{{=(100 - d)/100}} = {=(r - b)/(100 - d)#3}$.\n\n**Watch out:** $R = RD \\cup R\\bar D$ (disjoint) is how you get $P(R\\bar D)$."
           },
           "traps": [
             {
@@ -263,7 +263,7 @@
         "b <= d"
       ],
       "explanation": {
-        "en": "$P(X \\mid Y) = \\frac{P(XY)}{P(Y)}$: divide the \"both\" share by the share of the condition. Let $D$ = departs on time, $R$ = arrives on time."
+        "en": "**Setting:** $D$ = departs on time, $R$ = arrives on time; $P(D) = {=d/100}$, $P(R) = {=r/100}$, $P(RD) = {=b/100}$.\n\n**Plan:** $P(X \\mid Y) = \\frac{P(XY)}{P(Y)}$: the share of \"both\" among the cases where the condition holds. Always divide by the condition."
       }
     },
     {
@@ -284,7 +284,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\sum P(H_i)P(D \\mid H_i) = {=s[1]/100} \\cdot {=f[1]/100} + {=s[2]/100} \\cdot {=f[2]/100} + {=s[3]/100} \\cdot {=f[3]/100} = {=sum(s*f)/10000#4}$."
+            "en": "**What's asked:** the probability that a random product is defective.\n\n**Formula:** total probability: $P(D) = \\sum_i P(H_i)P(D \\mid H_i)$.\n\n**Numbers:** ${=s[1]/100} \\cdot {=f[1]/100} + {=s[2]/100} \\cdot {=f[2]/100} + {=s[3]/100} \\cdot {=f[3]/100}$.\n\n**Answer:** ${=sum(s*f)/10000#4}$.\n\n**Watch out:** each defect rate is weighted by its machine's share, not averaged equally."
           },
           "traps": [
             {
@@ -307,7 +307,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$P(H_1 \\mid D) = \\frac{{=s[1]/100} \\cdot {=f[1]/100}}{{=sum(s*f)/10000#4}} = {=s[1]*f[1]/sum(s*f)#3}$."
+            "en": "**What's asked:** $P(H_1 \\mid D)$: a defective product came from machine 1.\n\n**Formula:** Bayes: $P(H_1 \\mid D) = \\frac{P(H_1)P(D \\mid H_1)}{P(D)}$.\n\n**Numbers:** $\\frac{{=s[1]/100} \\cdot {=f[1]/100}}{{=sum(s*f)/10000#4}}$.\n\n**Answer:** ${=s[1]*f[1]/sum(s*f)#3}$.\n\n**Watch out:** the prior share ${=s[1]/100}$ changes once we know the product is defective."
           },
           "traps": [
             {
@@ -366,7 +366,7 @@
         }
       },
       "explanation": {
-        "en": "The machines split all products into disjoint groups (a complete system of hypotheses): total probability, then Bayes."
+        "en": "**Setting:** three machines make ${=s[1]}\\%$, ${=s[2]}\\%$, ${=s[3]}\\%$ of the products, with defect rates ${=f[1]}\\%$, ${=f[2]}\\%$, ${=f[3]}\\%$.\n\n**Plan:** $H_i$ = made on machine $i$ is a complete system of hypotheses (disjoint, together everything). Total probability gives $P(D)$; Bayes gives $P(H_i \\mid D)$."
       }
     },
     {
@@ -387,7 +387,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$P(\\text{right}) = {=p} \\cdot 1 + {=1 - p} \\cdot \\frac{1}{{=m}} = {=p + (1 - p)/m#3}$."
+            "en": "**What's asked:** $P(\\text{right})$.\n\n**Formula:** total probability: $P(\\text{right}) = P(\\text{knows}) \\cdot 1 + P(\\text{guesses}) \\cdot \\frac{1}{m}$.\n\n**Numbers:** ${=p} \\cdot 1 + {=1 - p} \\cdot \\frac{1}{{=m}}$.\n\n**Answer:** ${=p + (1 - p)/m#3}$.\n\n**Watch out:** a guess is right sometimes, so the answer is more than ${=p}$."
           },
           "traps": [
             {
@@ -410,7 +410,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "Bayes: $\\frac{{=p}}{{=p + (1 - p)/m#4}} = {=p/(p + (1 - p)/m)#3}$."
+            "en": "**What's asked:** $P(\\text{knew} \\mid \\text{right})$.\n\n**Formula:** Bayes: $\\frac{P(\\text{knows}) \\cdot 1}{P(\\text{right})}$.\n\n**Numbers:** $\\frac{{=p}}{{=p + (1 - p)/m#4}}$.\n\n**Answer:** ${=p/(p + (1 - p)/m)#3}$.\n\n**Watch out:** a right answer makes \"he knew it\" more likely than the prior ${=p}$."
           },
           "traps": [
             {
@@ -446,7 +446,7 @@
         }
       },
       "explanation": {
-        "en": "Hypotheses: he knows ($p = {=p}$) or guesses (${=1 - p}$, then right with $1/{=m}$)."
+        "en": "**Setting:** the student knows the answer with probability ${=p}$; otherwise (${=1 - p}$) he guesses one of ${=m}$ options and is right with $\\frac{1}{{=m}}$.\n\n**Plan:** two hypotheses (knows / guesses): total probability for a right answer, Bayes for \"knew it, given right\"."
       }
     },
     {
@@ -467,7 +467,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "${=p1} \\cdot {=p2} \\cdot {=p3} = {=p1*p2*p3#3}$."
+            "en": "**What's asked:** $P(\\text{series system works})$: all three must work.\n\n**Formula:** independent events: $P(A_1A_2A_3) = P(A_1)P(A_2)P(A_3)$.\n\n**Numbers:** ${=p1} \\cdot {=p2} \\cdot {=p3}$.\n\n**Answer:** ${=p1*p2*p3#3}$.\n\n**Watch out:** \"and\" multiplies; adding probabilities can even exceed 1."
           },
           "traps": [
             {
@@ -490,7 +490,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$1 - ({=1 - p1})({=1 - p2})({=1 - p3}) = {=1 - (1 - p1)*(1 - p2)*(1 - p3)#3}$."
+            "en": "**What's asked:** $P(\\text{parallel system works})$: at least one part works.\n\n**Formula:** complement: $1 - P(\\text{all fail}) = 1 - (1 - p_1)(1 - p_2)(1 - p_3)$.\n\n**Numbers:** $1 - {=1 - p1} \\cdot {=1 - p2} \\cdot {=1 - p3} = 1 - {=(1 - p1)*(1 - p2)*(1 - p3)#4}$.\n\n**Answer:** ${=1 - (1 - p1)*(1 - p2)*(1 - p3)#3}$.\n\n**Watch out:** \"at least one\" almost always goes through the complement."
           },
           "traps": [
             {
@@ -519,7 +519,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "${=p1} \\cdot [1 - ({=1 - p2})({=1 - p3})] = {=p1*(1 - (1 - p2)*(1 - p3))#3}$."
+            "en": "**What's asked:** part 1 in series with the parallel pair 2, 3.\n\n**Formula:** $P = p_1 \\cdot [1 - (1 - p_2)(1 - p_3)]$ (independence).\n\n**Numbers:** ${=p1} \\cdot [1 - {=1 - p2} \\cdot {=1 - p3}] = {=p1} \\cdot {=1 - (1 - p2)*(1 - p3)#4}$.\n\n**Answer:** ${=p1*(1 - (1 - p2)*(1 - p3))#3}$.\n\n**Watch out:** parts 2 and 3 are in parallel: one of them is enough."
           },
           "traps": [
             {
@@ -555,7 +555,7 @@
         }
       },
       "explanation": {
-        "en": "Independent parts: \"all work\" multiplies probabilities; \"at least one works\" is $1 - P(\\text{all fail})$."
+        "en": "**Setting:** three independent parts working with probabilities ${=p1}$, ${=p2}$, ${=p3}$.\n\n**Plan:** series (all must work): multiply. Parallel (one is enough): $1 - P(\\text{all fail})$. Mixed systems combine the two."
       }
     },
     {
@@ -580,7 +580,7 @@
         }
       },
       "explanation": {
-        "en": "Multiplication rule, each time one red ball fewer: $\\frac{{=r}}{{=r + b}} \\cdot \\frac{{=r - 1}}{{=r + b - 1}} \\cdot \\frac{{=r - 2}}{{=r + b - 2}} = {=r/(r + b)*(r - 1)/(r + b - 1)*(r - 2)/(r + b - 2)#3}$ (the same as $\\binom{{=r}}{3} / \\binom{{=r + b}}{3}$)."
+        "en": "**What's asked:** the probability that all three balls drawn without replacement are red.\n\n**Formula:** multiplication rule: $P(A_1A_2A_3) = P(A_1)P(A_2 \\mid A_1)P(A_3 \\mid A_1A_2)$.\n\n**Numbers:** each draw has one red ball and one ball fewer: $\\frac{{=r}}{{=r + b}} \\cdot \\frac{{=r - 1}}{{=r + b - 1}} \\cdot \\frac{{=r - 2}}{{=r + b - 2}}$.\n\n**Answer:** ${=r/(r + b)*(r - 1)/(r + b - 1)*(r - 2)/(r + b - 2)#3}$ (the same as $\\binom{{=r}}{3} / \\binom{{=r + b}}{3}$).\n\n**Watch out:** without replacement the box changes after every draw."
       },
       "traps": [
         {
@@ -613,7 +613,7 @@
         }
       },
       "explanation": {
-        "en": "Total probability over the coin: $\\frac12 \\cdot \\frac{{=ra}}{6} + \\frac12 \\cdot \\frac{{=rb}}{6} = {=(ra/6 + rb/6)/2#3}$."
+        "en": "**What's asked:** the probability of the event when the die is chosen by a coin toss.\n\n**Formula:** total probability over the coin: $P = \\frac12 P(\\cdot \\mid \\text{die 1}) + \\frac12 P(\\cdot \\mid \\text{die 2})$.\n\n**Numbers:** $\\frac12 \\cdot \\frac{{=ra}}{6} + \\frac12 \\cdot \\frac{{=rb}}{6}$.\n\n**Answer:** ${=(ra/6 + rb/6)/2#3}$.\n\n**Watch out:** only one die is thrown, and each is used half the time."
       },
       "traps": [
         {
@@ -638,7 +638,7 @@
       "points": 1,
       "answer": false,
       "explanation": {
-        "en": "False. Exclusive means $P(AB) = 0$, but independence needs $P(AB) = P(A)P(B) > 0$. Knowing $A$ happened tells you $B$ didn't: they're strongly dependent."
+        "en": "**What's asked:** whether exclusive events with positive probabilities can be independent.\n\n**Idea:** exclusive means $P(AB) = 0$. Independence needs $P(AB) = P(A)P(B)$, and that product is $> 0$.\n\n**Answer:** false: they're never independent. Knowing $A$ happened tells you for sure that $B$ didn't, so they're strongly dependent.\n\n**Watch out:** \"exclusive\" and \"independent\" are often mixed up; they nearly exclude each other."
       }
     },
     {
@@ -649,7 +649,7 @@
       "points": 1,
       "answer": true,
       "explanation": {
-        "en": "True: $P(\\bar A B) = P(B) - P(AB) = P(B) - P(A)P(B) = P(\\bar A)P(B)$."
+        "en": "**What's asked:** whether complements of independent events stay independent.\n\n**Steps:** $P(\\bar A B) = P(B) - P(AB) = P(B) - P(A)P(B) = (1 - P(A))P(B) = P(\\bar A)P(B)$.\n\n**Answer:** true.\n\n**Watch out:** the same works for $A, \\bar B$ and for $\\bar A, \\bar B$."
       }
     },
     {
@@ -698,7 +698,7 @@
         }
       ],
       "explanation": {
-        "en": "Mutual independence also needs $P(ABC) = P(A)P(B)P(C)$, which doesn't follow from the pairs. Bernstein's tetrahedron (faces red, green, blue and one with all three colours): each pair is independent, the three together aren't."
+        "en": "**What's asked:** whether pairwise independence implies mutual independence.\n\n**Idea:** mutual independence also needs $P(ABC) = P(A)P(B)P(C)$, which doesn't follow from the pairs.\n\n**Steps:** Bernstein's tetrahedron: faces red, green, blue and one face with all three colours. $P(\\text{red}) = P(\\text{green}) = P(\\text{blue}) = \\frac12$, every pair has $P = \\frac14 = \\frac12 \\cdot \\frac12$, but $P(\\text{all three}) = \\frac14 \\ne \\frac18$.\n\n**Answer:** no: pairwise independent events need not be mutually independent.\n\n**Watch out:** three conditions on pairs plus one on the triple; all four are needed."
       }
     }
   ],

@@ -1,0 +1,171 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-2013-08",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 21.08.2013 · Group 1"
+  },
+  "description": {
+    "en": "The ВиС exam of 21.08.2013 (document): derangements, exponential service times, χ² independence. Task 2 (a coin game between two boxes) is left out: its rules are ambiguous as written."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 5400,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**1** (15) A secretary wrote 3 letters to 3 people, mixed the envelopes and wrote the addresses at random. Find the probability that nobody gets his own letter."
+      },
+      "points": 15,
+      "answer": 0.3333,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** derangements of 3.\n\n**Numbers:** of the $3! = 6$ orders only 2 move everything.\n\n**Answer:** $\\frac13$."
+      },
+      "traps": [
+        {
+          "answer": 0.1667,
+          "note": {
+            "en": "There are two derangements (231 and 312)."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (35) Service time at a bank counter is exponential with parameter $\\lambda$. **(a)** Times of 10 clients: 7.4, 7.5, 8.5, 29.2, 5.5, 21.6, 4.3, 8.1, 5.3, 1.7. Estimate $\\lambda$ and the mean service time. **(b)** A client has been served for 5 minutes; find the probability that you wait at least 3 more minutes. (Part (c) is left out: as printed it has no sensible answer.)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat\\lambda =$"
+          },
+          "answer": 0.1009,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "mean time"
+          },
+          "answer": 9.91,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.7388,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $\\hat\\lambda = \\frac1{\\bar x} = \\frac1{9.91} \\approx 0.1009$; mean ≈ 9.91 min."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) Memorylessness: $P\\{T > 8 \\mid T > 5\\} = e^{-3\\hat\\lambda} \\approx 0.7388$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 15
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 20
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** exponential estimation and memorylessness.\n\n**Answer:** 0.1009, 9.91; 0.7388."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (15) 100 pupils by interest (great, interested, indifferent, uninterested) and success (good: 15 12 10 5; medium: 8 12 5 5; weak: 5 8 9 6). Test independence. (The level is illegible in the source; 0.05 is used.)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 5.2083,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = 5.208 < \\chi^2_{0.05}(6) = 12.59$: independent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Expected counts"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "Statistic and conclusion"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** χ² independence.\n\n**Answer:** 5.21: not rejected."
+      }
+    }
+  ]
+}

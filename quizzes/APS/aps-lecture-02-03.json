@@ -24,21 +24,36 @@
       "options": [
         {
           "text": "Deleting element a[x]",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Moving the tail left closes the hole where a[x] was."
+          }
         },
         {
           "text": "None of the offered answers",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It is one of them: deletion."
+          }
         },
         {
           "text": "Adding element a[x]",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Insertion shifts right, to make room."
+          }
         },
         {
           "text": "Copying one array into another",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Copying an array doesn't shift by one position inside the same array."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: which operation shifts the tail of the array one place to the left.\nCopying a[x+1…right] into a[x…right−1] overwrites a[x] with its right neighbour and moves everything after it one step left: the gap left by a[x] is closed.\nAnswer: deleting a[x].\nWatch out: inserting shifts the other way, a[x…right] into a[x+1…right+1], to open a gap."
+      }
     },
     {
       "type": "single_choice",
@@ -47,21 +62,36 @@
       "options": [
         {
           "text": "none of the offered",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "One of the sentences is true."
+          }
         },
         {
           "text": "…at the start of a singly linked list than at the start of an array (A[0])",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The list's head insertion is O(1); the array's is O(n)."
+          }
         },
         {
           "text": "…at the end of an array (A[n], n is known) than at the end of a singly linked list",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "At the end the array (A[n] with known n) is the cheap one."
+          }
         },
         {
           "text": "…at the start of an array (A[0]) than at the start of a singly linked list",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Array: shift n elements; list: relink one pointer."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: where inserting is more expensive.\nAt the start of an array every element must move one place right: O(n). At the start of a singly linked list you create a node and point it at the old head: O(1).\nAnswer: harder at the start of an array than at the start of a singly linked list.\nWatch out: at the end it's the other way round: an array with known n writes A[n] in O(1), a singly linked list without a tail pointer walks to the end, O(n)."
+      }
     },
     {
       "type": "single_choice",
@@ -70,21 +100,36 @@
       "options": [
         {
           "text": "Memory may go unused if there are fewer elements than the allocated size",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Allocated but unused space is wasted memory: a disadvantage."
+          }
         },
         {
           "text": "Adding an element at a given position",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Inserting at a position shifts the elements after it, O(n): a disadvantage."
+          }
         },
         {
           "text": "Access to elements at a specified position",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Direct access by index is the array's main strength."
+          }
         },
         {
           "text": "Fixed size",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A fixed size is a disadvantage: it can fill up or waste space."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: an array property that is an advantage.\nAccess by index is O(1): the address is start + i · size. The other three are real disadvantages.\nAnswer: access to elements at a specified position.\nWatch out: \"adding at a given position\" is a disadvantage because of the shifting, even though finding the position is O(1)."
+      }
     },
     {
       "type": "single_choice",
@@ -93,21 +138,36 @@
       "options": [
         {
           "text": "it has constant access time to an element via its index",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "O(1) index access is an advantage."
+          }
         },
         {
           "text": "its size can't be changed",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The fixed size is the disadvantage."
+          }
         },
         {
           "text": "it doesn't store extra helper data in memory (e.g. pointers)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No pointers per element means less memory: an advantage."
+          }
         },
         {
           "text": "traversing the whole array is fast",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Fast traversal (one continuous block) is an advantage."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a disadvantage of arrays.\nAn array is allocated as one block of a given size; growing it means allocating a new block and copying.\nAnswer: its size can't be changed.\nWatch out: the other three options are advantages."
+      }
     },
     {
       "type": "single_choice",
@@ -116,21 +176,36 @@
       "options": [
         {
           "text": "elements (nodes) containing a value and a pointer to the next node",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Missing that the nodes are ordered: the order is what makes it a list."
+          }
         },
         {
           "text": "ordered elements (nodes) containing a value and a pointer to the next node",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Ordered nodes, value + pointer to the next node."
+          }
         },
         {
           "text": "ordered elements (nodes) containing a value and pointers to an arbitrary number of nodes",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Pointers to an arbitrary number of nodes describe a tree or graph."
+          }
         },
         {
           "text": "ordered elements (nodes) containing a value and a pointer to the next value",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The pointer points to a node (which holds the value and its own pointer), not to a value."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of a (singly) linked list.\nIt's a sequence: the nodes have an order, each node holds a value and a pointer to the next node.\nAnswer: ordered elements (nodes) with a value and a pointer to the next node.\nWatch out: the pointer goes to the next node, not the next value; pointers to many nodes describe a tree or graph."
+      }
     },
     {
       "type": "single_choice",
@@ -139,21 +214,36 @@
       "options": [
         {
           "text": "Adding and deleting elements is simpler than with an array",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: relinking pointers, no shifting."
+          }
         },
         {
           "text": "a singly linked list doesn't allow efficient access to an arbitrary element",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: reaching element i means walking i nodes."
+          }
         },
         {
           "text": "a singly linked list can't fill up (unless memory fills up)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: nodes are allocated one by one as needed."
+          }
         },
         {
           "text": "a singly linked list needs no extra memory to store a pointer",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "False: each node carries a pointer, that's the extra memory."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a false statement about singly linked lists.\nEvery node stores a pointer to the next node besides its value, so a list does need extra memory.\nAnswer: \"needs no extra memory to store a pointer\" is false.\nWatch out: the other three are true: easy insert/delete (relinking), no O(1) access by index, no fixed capacity."
+      }
     },
     {
       "type": "single_choice",
@@ -162,21 +252,36 @@
       "options": [
         {
           "text": "a matrix with many zeros that should be compressed",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Close, but the answer names the reason: memory."
+          }
         },
         {
           "text": "a matrix with zeros that should be compressed in terms of the indexes it uses",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Compression isn't \"in terms of the indexes\"; it's about memory."
+          }
         },
         {
           "text": "a matrix with many zero values that should be compressed in terms of the indexes it uses",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Same mix-up: the goal is memory, not the indexes."
+          }
         },
         {
           "text": "a matrix with many zero values that should be compressed memory-wise",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Many zeros, stored compactly to save memory."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what a sparse matrix is and why it's stored differently.\nMost entries are zero, so instead of the full m × n table only the non-zero entries are stored (e.g. as (row, column, value) triples). The point is saving memory.\nAnswer: a matrix with many zero values that should be compressed memory-wise.\nWatch out: the compression is about memory, not about the indexes."
+      }
     },
     {
       "type": "single_choice",
@@ -185,21 +290,36 @@
       "options": [
         {
           "text": "Delete an element",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Deletion shifts the rest of the array: O(n)."
+          }
         },
         {
           "text": "Find the i-th largest element",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "a[n − i] directly: O(1)."
+          }
         },
         {
           "text": "Find the i-th smallest element",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "a[i − 1] directly: O(1)."
+          }
         },
         {
           "text": "All of the above",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Two of the three are O(1)."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: which operation on a sorted array takes more than constant time.\nThe i-th smallest is a[i − 1] and the i-th largest is a[n − i]: O(1), the array is sorted. Deleting an element shifts all elements after it: O(n).\nAnswer: delete an element.\nWatch out: \"sorted\" makes finding by rank O(1), not deleting."
+      }
     },
     {
       "type": "single_choice",
@@ -208,21 +328,36 @@
       "options": [
         {
           "text": "A set of nodes, each with a value and a pointer to the next node",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's a linked list."
+          }
         },
         {
           "text": "A set of elements that can only be accessed from the top",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's a stack."
+          }
         },
         {
           "text": "A set of (key, value) pairs stored in arbitrary memory locations",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's a map / dictionary."
+          }
         },
         {
           "text": "A consecutive set of memory locations, i.e. a set of ordered pairs (index, value), where every index has a corresponding value",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Consecutive memory, (index, value) pairs."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of an array.\nAn array occupies consecutive memory locations; it's a set of (index, value) pairs where every index in the range has a value, and the index gives the address directly.\nAnswer: a consecutive set of memory locations, ordered (index, value) pairs.\nWatch out: value + pointer is a linked list, access only from the top is a stack, (key, value) anywhere is a map."
+      }
     },
     {
       "type": "single_choice",
@@ -231,21 +366,36 @@
       "options": [
         {
           "text": "It uses less memory per element",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A list uses more memory per element (the pointer)."
+          }
         },
         {
           "text": "Access by index is O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "O(1) index access is the array's advantage; a list walks i nodes."
+          }
         },
         {
           "text": "The number of elements doesn't have to be known in advance",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Grows on demand."
+          }
         },
         {
           "text": "Its elements are stored in one continuous block of memory",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Continuous memory is the array; list nodes are scattered."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what a linked list does better than an array.\nNodes are allocated one at a time, so the list grows and shrinks as needed: you don't fix the number of elements in advance.\nAnswer: the number of elements doesn't have to be known in advance.\nWatch out: the other options describe arrays."
+      }
     },
     {
       "type": "single_choice",
@@ -254,21 +404,36 @@
       "options": [
         {
           "text": "In linked lists, inserting a new element is only allowed at the start or the end of the list",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "False: insertion works anywhere in the list."
+          }
         },
         {
           "text": "An array's size is fixed when it is created",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: an array is allocated with its size."
+          }
         },
         {
           "text": "Linked lists need extra memory for pointers",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: each node stores a pointer."
+          }
         },
         {
           "text": "Arrays allow access by index in O(1), linked lists don't",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: an array computes the address, a list walks."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a false statement comparing arrays and linked lists.\nA node can be inserted anywhere in a linked list: after any node you have reached, by relinking two pointers.\nAnswer: \"inserting is only allowed at the start or the end\" is false.\nWatch out: the other three are true."
+      }
     },
     {
       "type": "single_choice",
@@ -277,21 +442,36 @@
       "options": [
         {
           "text": "O(1)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Address arithmetic: constant time."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No halving is involved."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's searching by value."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing quadratic happens."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: index access in an array.\nThe address of a[i] is start + i · (element size): one computation, regardless of n.\nAnswer: O(1).\nWatch out: that's access by position; access by value is a search, O(n)."
+      }
     },
     {
       "type": "single_choice",
@@ -300,21 +480,36 @@
       "options": [
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "One pass is enough; no pairs of elements are compared."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Binary search needs the array sorted."
+          }
         },
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's access by index, not by value."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Linear search."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: finding a value in an unsorted array.\nWithout order there's no shortcut: in the worst case every element is compared once (linear search).\nAnswer: O(n).\nWatch out: O(log n) (binary search) needs a sorted array."
+      }
     },
     {
       "type": "single_choice",
@@ -323,21 +518,36 @@
       "options": [
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No nested work at all."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing is halved."
+          }
         },
         {
           "text": "O(1)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Constant: no shifting."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's deleting elsewhere, with shifting."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: deleting the last element.\nNothing comes after it, so nothing shifts: just decrease the element count.\nAnswer: O(1).\nWatch out: deleting from the start or the middle shifts the rest, O(n)."
+      }
     },
     {
       "type": "single_choice",
@@ -346,21 +556,36 @@
       "options": [
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Shifting is one pass, not two nested ones."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "In general elements must be shifted."
+          }
         },
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only appending at the end is O(1)."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing is halved."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: inserting into an array in general.\nInserting at position i shifts the n − i elements after it one place right; in the worst case (at the start) all n.\nAnswer: O(n).\nWatch out: only appending at the end (with room left) is O(1)."
+      }
     },
     {
       "type": "single_choice",
@@ -369,21 +594,36 @@
       "options": [
         {
           "text": "O(1) / O(n) / O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "End / middle / start."
+          }
         },
         {
           "text": "O(n) / O(n) / O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The best case (at the end) shifts nothing: O(1)."
+          }
         },
         {
           "text": "O(1) / O(n) / O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "At the start every element shifts: O(n), not O(1)."
+          }
         },
         {
           "text": "O(1) / O(log n) / O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing halves; the general case is linear."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: inserting into an array in three situations.\nBest case: at the end, nothing to shift, O(1). General case: somewhere inside, shift the tail, O(n). Always at the start: shift all n, O(n).\nAnswer: O(1) / O(n) / O(n).\nWatch out: \"at the start\" is the worst place for an array."
+      }
     },
     {
       "type": "single_choice",
@@ -392,21 +632,36 @@
       "options": [
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One pass of shifting."
+          }
         },
         {
           "text": "O(n log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No sorting involved."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No halving."
+          }
         },
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only the last element; in general the rest shifts."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: deleting an element from an array in general.\nDeleting a[i] shifts the n − i − 1 elements after it one place left to close the gap; at worst n − 1.\nAnswer: O(n).\nWatch out: only the last element is O(1)."
+      }
     },
     {
       "type": "single_choice",
@@ -415,21 +670,36 @@
       "options": [
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Walking a list can't skip half of it."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "One walk, not nested ones."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Finding the position takes up to n steps."
+          }
         },
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only at the head (or with the predecessor in hand)."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: inserting into a singly linked list in general.\nLinking the node in is O(1), but first you have to walk to the place (after node k), up to n steps.\nAnswer: O(n).\nWatch out: at the head it's O(1); if you already have a pointer to the predecessor, too."
+      }
     },
     {
       "type": "single_choice",
@@ -438,21 +708,36 @@
       "options": [
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No halving."
+          }
         },
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only with a tail pointer."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Walk to the end, then link."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "One walk."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: appending to a singly linked list.\nWith only a head pointer you must walk all n nodes to find the last one, then link the new node.\nAnswer: O(n).\nWatch out: keeping a tail pointer makes it O(1); the question assumes a plain list."
+      }
     },
     {
       "type": "single_choice",
@@ -461,21 +746,36 @@
       "options": [
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No halving."
+          }
         },
         {
           "text": "O(1)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Just move the head pointer."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing nested."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the array version."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: removing the head of a list.\nhead = head.next (and free the old node): a fixed number of steps.\nAnswer: O(1).\nWatch out: for an array the same operation is O(n) (shift everything left)."
+      }
     },
     {
       "type": "single_choice",
@@ -484,21 +784,36 @@
       "options": [
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "One walk."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No halving."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Finding the predecessor is linear."
+          }
         },
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only if you already have the predecessor."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: deleting any element of a singly linked list.\nYou walk to its predecessor (up to n steps) and relink predecessor.next = node.next.\nAnswer: O(n).\nWatch out: the relinking itself is O(1); the search is what costs."
+      }
     },
     {
       "type": "single_choice",
@@ -507,21 +822,36 @@
       "options": [
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "One walk."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No halving in a list."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Walk all nodes."
+          }
         },
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only with a tail pointer."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: reaching the last node of a singly linked list.\nFrom the head follow next until it's null: n steps.\nAnswer: O(n).\nWatch out: a tail pointer would make it O(1)."
+      }
     },
     {
       "type": "single_choice",
@@ -530,21 +860,36 @@
       "options": [
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That would be copying the list."
+          }
         },
         {
           "text": "Either O(1) or O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's always constant space."
+          }
         },
         {
           "text": "O(1)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "A few pointers."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No halving structure is built."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the extra memory deletion needs.\nDeleting uses a few pointer variables (current, previous), whatever the list's size; no copy of the list is made.\nAnswer: O(1).\nWatch out: the time is O(n) (finding the node); the extra space is constant."
+      }
     },
     {
       "type": "single_choice",
@@ -553,21 +898,36 @@
       "options": [
         {
           "text": "It would sort the array again and then search",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Sorting an already sorted array is pointless, and not the brute-force idea."
+          }
         },
         {
           "text": "It would use binary search, halving the range",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Binary search is the clever way, using the order."
+          }
         },
         {
           "text": "It would check only the first and the last element",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That doesn't check the element at all in general."
+          }
         },
         {
           "text": "It would go through all the elements of the array",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Check everything, one by one."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what brute force does.\nBrute force tries every possibility without using any structure of the input: compare the element with every array element (linear search).\nAnswer: it goes through all the elements.\nWatch out: binary search uses the sorting, so it's not brute force."
+      }
     },
     {
       "type": "single_choice",
@@ -576,21 +936,36 @@
       "options": [
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Every element has to be looked at."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the unsorted case's naive method."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One parallel pass."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Every element must be compared."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: comparing two sorted collections.\nBeing sorted, equal collections have equal elements at equal positions: walk both together and compare pairwise, n comparisons.\nAnswer: O(n).\nWatch out: you can't avoid looking at every element, so less than O(n) is impossible."
+      }
     },
     {
       "type": "single_choice",
@@ -599,21 +974,36 @@
       "options": [
         {
           "text": "O(n^2)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Each element is searched for in the other collection."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing halves."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A single pass works only when both are sorted."
+          }
         },
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Every element must be checked."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: comparing two unsorted collections (the lectures' straightforward method).\nFor each of the n elements of the first, search the second (n comparisons): n · n.\nAnswer: O(n²).\nWatch out: smarter ways exist (sort both, O(n log n), then compare in O(n); or count with a hash table), but the naive search is the one asked."
+      }
     },
     {
       "type": "single_choice",
@@ -622,21 +1012,36 @@
       "options": [
         {
           "text": "DFS",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "DFS explores graphs."
+          }
         },
         {
           "text": "Binary search",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Bisection on the installment amount."
+          }
         },
         {
           "text": "Merge sort",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Sorting doesn't compute a value."
+          }
         },
         {
           "text": "BFS",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "BFS explores graphs."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: an algorithm that finds the installment.\nThe remaining debt after all payments goes down as the installment goes up. So guess an installment in [low, high]: if the loan isn't paid off, raise low, otherwise lower high. Halving the interval each time converges quickly (bisection).\nAnswer: binary search.\nWatch out: binary search works on any monotonic yes/no question, not just on sorted arrays."
+      }
     },
     {
       "type": "single_choice",
@@ -645,21 +1050,36 @@
       "options": [
         {
           "text": "Inserting a node after a node at a given location",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "After a known node both lists insert in O(1)."
+          }
         },
         {
           "text": "Traversing the list to process every node",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Visiting every node is O(n) in both."
+          }
         },
         {
           "text": "Searching for a given node in an unsorted list",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Searching unsorted data is O(n) in both."
+          }
         },
         {
           "text": "Deleting a node at a given location",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "node.prev avoids the walk to the predecessor."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what the predecessor pointer speeds up.\nTo delete a node you need its predecessor. In a singly linked list you must walk from the head to find it (O(n)); in a doubly linked list node.prev gives it at once (O(1)).\nAnswer: deleting a node at a given location.\nWatch out: inserting after a node you hold is O(1) in both lists."
+      }
     },
     {
       "type": "single_choice",
@@ -668,21 +1088,36 @@
       "options": [
         {
           "text": "O(n*log(n))",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing is sorted or halved."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That includes finding the node, but you already have it."
+          }
         },
         {
           "text": "O(n*n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing nested."
+          }
         },
         {
           "text": "none of the offered",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "It's O(1), not offered."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: inserting after a node you already hold, in a doubly linked list.\nSet the new node's prev and next, fix the neighbours' pointers: four assignments, no walking. That's O(1), which isn't among the options.\nAnswer: none of the offered.\nWatch out: O(n) would be the cost of first finding the node."
+      }
     },
     {
       "type": "single_choice",
@@ -691,21 +1126,36 @@
       "options": [
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No halving."
+          }
         },
         {
           "text": "O(1)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Relink the two neighbours."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's when you must search for the node first."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing nested."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: deleting a node you hold in a doubly linked list.\nnode.prev.next = node.next and node.next.prev = node.prev: two assignments.\nAnswer: O(1).\nWatch out: in a singly linked list you'd still need to find the predecessor, O(n)."
+      }
     },
     {
       "type": "single_choice",
@@ -714,21 +1164,36 @@
       "options": [
         {
           "text": "Every node has a pointer to its predecessor and to its successor",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: prev and next."
+          }
         },
         {
           "text": "It needs more memory per node than a singly linked list",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: two pointers per node."
+          }
         },
         {
           "text": "There is a direct link between the first and the last element",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "False: that's a circular list."
+          }
         },
         {
           "text": "It can be traversed in both directions",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: next forwards, prev backwards."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a false statement about doubly linked lists.\nA plain doubly linked list ends with null in both directions; a direct link between the last and the first node is what a circular list adds.\nAnswer: \"there is a direct link between the first and the last element\" is false.\nWatch out: the other three are true."
+      }
     },
     {
       "type": "single_choice",
@@ -737,21 +1202,36 @@
       "options": [
         {
           "text": "It must start from the first node and stop at null",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "There is no null in a circular list."
+          }
         },
         {
           "text": "It can start from any node",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Any node is a fine starting point."
+          }
         },
         {
           "text": "It isn't possible, because the list never ends",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's possible: stop when you get back to the start."
+          }
         },
         {
           "text": "It can only go backwards",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A singly linked list only has next pointers: forwards."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: how a circular singly linked list is traversed.\nThe last node points back to the first, so there's no null at the end: start at any node and go around until you return to it.\nAnswer: it can start from any node.\nWatch out: stop when you're back at the start node, or the loop never ends."
+      }
     },
     {
       "type": "single_choice",
@@ -760,21 +1240,36 @@
       "options": [
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "One walk, nothing nested."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Finding the node is linear."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A list can't be halved."
+          }
         },
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only when you already hold the node."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: deleting an element of a doubly linked list in general.\nThe relinking is O(1), but in general you first have to find the element (by value or position): up to n steps.\nAnswer: O(n).\nWatch out: with a pointer to the node already in hand it's O(1) (question \"if you already have a pointer to it\")."
+      }
     },
     {
       "type": "single_choice",
@@ -783,21 +1278,36 @@
       "options": [
         {
           "text": "It requires more memory than a singly linked list",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: an extra prev pointer per node."
+          }
         },
         {
           "text": "Implementing a doubly linked list is easier than a singly linked list",
-          "correct": false
+          "correct": true,
+          "why": {
+            "en": "False: more pointers to keep consistent makes it harder."
+          }
         },
         {
           "text": "The insertion and deletion of a node take a bit longer",
-          "correct": true
+          "correct": false,
+          "why": {
+            "en": "True: more pointers to update in each operation."
+          }
         },
         {
           "text": "We can navigate in both directions",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: next and prev."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a false statement about doubly linked lists.\nA doubly linked list has two pointers per node to keep consistent on every insertion and deletion, so it is harder, not easier, to implement than a singly linked list.\nAnswer: \"implementing a doubly linked list is easier than a singly linked list\" is false.\nWatch out: \"insertion and deletion take a bit longer\" is true: twice as many pointers get updated (still O(1) per relink)."
+      }
     }
   ]
 }

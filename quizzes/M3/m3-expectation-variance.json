@@ -43,7 +43,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "${=k} \\cdot {=a} = {=k*a}$."
+            "en": "What's asked: $E({=k}X)$.\nFormula: $E(aX) = a\\,EX$.\nNumbers: ${=k} \\cdot {=a}$.\nAnswer: ${=k*a}$."
           }
         },
         {
@@ -57,7 +57,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$2 \\cdot {=a} + 3 \\cdot {=c} - 4 = {=2*a + 3*c - 4}$."
+            "en": "What's asked: $E(2X + 3Y - 4)$.\nFormula: linearity: $E(2X + 3Y - 4) = 2EX + 3EY - 4$.\nNumbers: $2 \\cdot {=a} + 3 \\cdot {=c} - 4$.\nAnswer: ${=2*a + 3*c - 4}$.\nWatch out: the constant stays in the expectation (it only vanishes in the variance)."
           },
           "traps": [
             {
@@ -79,7 +79,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$D(X - Y) = DX + (-1)^2 DY = {=b} + {=d} = {=b + d}$: variances always add for independent variables."
+            "en": "What's asked: $D(X - Y)$.\nFormula: independent: $D(aX + bY) = a^2DX + b^2DY$; here $a = 1$, $b = -1$.\nNumbers: ${=b} + (-1)^2 \\cdot {=d}$.\nAnswer: ${=b + d}$.\nWatch out: variances of independent variables always add: the minus sign is squared away."
           },
           "traps": [
             {
@@ -107,7 +107,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$DX + (-3)^2 DY = {=b} + 9 \\cdot {=d} = {=b + 9*d}$."
+            "en": "What's asked: $D(X - 3Y)$.\nFormula: $D(X - 3Y) = DX + (-3)^2DY$.\nNumbers: ${=b} + 9 \\cdot {=d}$.\nAnswer: ${=b + 9*d}$.\nWatch out: the factor goes in squared: $(-3)^2 = 9$."
           },
           "traps": [
             {
@@ -135,7 +135,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$DX = EX^2 - (EX)^2$, so $EX^2 = DX + (EX)^2 = {=b} + {=a}^2 = {=b + a^2}$."
+            "en": "What's asked: $EX^2$.\nFormula: $DX = EX^2 - (EX)^2$, so $EX^2 = DX + (EX)^2$.\nNumbers: ${=b} + {=a}^2 = {=b} + {=a^2}$.\nAnswer: ${=b + a^2}$.\nWatch out: $EX^2$ (expectation of the square) is not $(EX)^2$ (square of the expectation)."
           },
           "traps": [
             {
@@ -179,7 +179,7 @@
         }
       },
       "explanation": {
-        "en": "$E$ is linear: $E(aX + bY + c) = aEX + bEY + c$ (always). For independent $X$, $Y$: $D(aX + bY + c) = a^2DX + b^2DY$ (constants vanish, factors are squared, signs disappear)."
+        "en": "Setting: $X$, $Y$ independent with $EX = {=a}$, $DX = {=b}$, $EY = {=c}$, $DY = {=d}$.\nPlan: $E$ is linear: $E(aX + bY + c) = aEX + bEY + c$ (always). For independent $X$, $Y$: $D(aX + bY + c) = a^2DX + b^2DY$: constants vanish, factors are squared, signs disappear."
       }
     },
     {
@@ -200,7 +200,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$-1 \\cdot {=p[1]} + 0 \\cdot {=p[2]} + 2 \\cdot {=p[3]} + 3 \\cdot {=p[4]} = {=sum(x*p)#3}$."
+            "en": "What's asked: $EX$.\nFormula: $EX = \\sum x_i p_i$.\nNumbers: $-1 \\cdot {=p[1]} + 0 \\cdot {=p[2]} + 2 \\cdot {=p[3]} + 3 \\cdot {=p[4]}$.\nAnswer: ${=sum(x*p)#3}$.\nWatch out: weight every value by its probability; the plain average of the values ignores them."
           },
           "traps": [
             {
@@ -223,7 +223,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$1 \\cdot {=p[1]} + 0 + 4 \\cdot {=p[3]} + 9 \\cdot {=p[4]} = {=sum(x^2*p)#3}$."
+            "en": "What's asked: $EX^2$.\nFormula: $EX^2 = \\sum x_i^2 p_i$: square the values, keep the probabilities.\nNumbers: $1 \\cdot {=p[1]} + 0 \\cdot {=p[2]} + 4 \\cdot {=p[3]} + 9 \\cdot {=p[4]}$.\nAnswer: ${=sum(x^2*p)#3}$.\nWatch out: square the values, not the probabilities, and not the result $EX$."
           },
           "traps": [
             {
@@ -246,7 +246,7 @@
             "value": 0.001
           },
           "explanation": {
-            "en": "$EX^2 - (EX)^2 = {=sum(x^2*p)#3} - {=sum(x*p)#3}^2 = {=sum(x^2*p) - sum(x*p)^2#3}$."
+            "en": "What's asked: $DX$.\nFormula: $DX = EX^2 - (EX)^2$.\nNumbers: ${=sum(x^2*p)#3} - {=sum(x*p)#3}^2 = {=sum(x^2*p)#3} - {=sum(x*p)^2#4}$.\nAnswer: ${=sum(x^2*p) - sum(x*p)^2#3}$.\nWatch out: a variance is never negative; if you get a negative number, a step went wrong."
           },
           "traps": [
             {
@@ -269,7 +269,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$3EX - 1 = 3 \\cdot {=sum(x*p)#3} - 1 = {=3*sum(x*p) - 1#3}$."
+            "en": "What's asked: $E(3X - 1)$.\nFormula: $E(aX + b) = aEX + b$.\nNumbers: $3 \\cdot {=sum(x*p)#3} - 1$.\nAnswer: ${=3*sum(x*p) - 1#3}$.\nWatch out: the constant stays."
           },
           "traps": [
             {
@@ -321,7 +321,7 @@
         }
       ],
       "explanation": {
-        "en": "$EX = \\sum x_i p_i$, $EX^2 = \\sum x_i^2 p_i$, $DX = EX^2 - (EX)^2$, and $E(aX + b) = aEX + b$."
+        "en": "Setting: $X$ takes $-1, 0, 2, 3$ with probabilities ${=p[1]}$, ${=p[2]}$, ${=p[3]}$, ${=p[4]}$.\nPlan: $EX = \\sum x_i p_i$, $EX^2 = \\sum x_i^2 p_i$, $DX = EX^2 - (EX)^2$, $E(aX + b) = aEX + b$."
       }
     },
     {
@@ -342,7 +342,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\int_0^1 {=k+1}x^{{=k + 1}}dx = \\frac{{=k+1}}{{=k+2}} = {=(k+1)/(k+2)#3}$."
+            "en": "What's asked: $EX$.\nFormula: $EX = \\int_0^1 x \\cdot {=k+1}x^{{=k}}dx = {=k+1}\\int_0^1 x^{{=k + 1}}dx$.\nNumbers: ${=k+1} \\cdot \\frac{1}{{=k+2}}$.\nAnswer: $\\frac{{=k+1}}{{=k+2}} = {=(k+1)/(k+2)#3}$.\nWatch out: the density grows towards 1, so the mean is above $\\frac12$."
           },
           "traps": [
             {
@@ -365,7 +365,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\int_0^1 {=k+1}x^{{=k + 2}}dx = \\frac{{=k+1}}{{=k+3}} = {=(k+1)/(k+3)#3}$."
+            "en": "What's asked: $EX^2$.\nFormula: $EX^2 = \\int_0^1 x^2 \\cdot {=k+1}x^{{=k}}dx = {=k+1}\\int_0^1 x^{{=k + 2}}dx$.\nNumbers: ${=k+1} \\cdot \\frac{1}{{=k+3}}$.\nAnswer: $\\frac{{=k+1}}{{=k+3}} = {=(k+1)/(k+3)#3}$.\nWatch out: integrate $x^2p(x)$; squaring $EX$ gives $(EX)^2$."
           },
           "traps": [
             {
@@ -388,7 +388,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\frac{{=k+1}}{{=k+3}} - \\left(\\frac{{=k+1}}{{=k+2}}\\right)^2 = {=(k+1)/(k+3) - ((k+1)/(k+2))^2#4}$."
+            "en": "What's asked: $DX$.\nFormula: $DX = EX^2 - (EX)^2$.\nNumbers: $\\frac{{=k+1}}{{=k+3}} - \\left(\\frac{{=k+1}}{{=k+2}}\\right)^2 = {=(k+1)/(k+3)#4} - {=((k+1)/(k+2))^2#4}$.\nAnswer: ${=(k+1)/(k+3) - ((k+1)/(k+2))^2#4}$.\nWatch out: keep enough decimals: the two terms are close, so early rounding hurts."
           }
         }
       ],
@@ -399,7 +399,7 @@
         }
       },
       "explanation": {
-        "en": "$EX = \\int x\\,p(x)\\,dx$, $EX^2 = \\int x^2 p(x)\\,dx$, $DX = EX^2 - (EX)^2$."
+        "en": "Setting: $X$ has density $p(x) = {=k+1}x^{{=k}}$ on $[0, 1]$.\nPlan: $EX = \\int x\\,p(x)\\,dx$, $EX^2 = \\int x^2 p(x)\\,dx$, $DX = EX^2 - (EX)^2$; the integrals are powers of $x$."
       }
     },
     {
@@ -420,7 +420,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$EX = np = {=n} \\cdot {=p} = {=n*p}$."
+            "en": "What's asked: $EX$ for the number of misses in ${=n}$ shots.\nFormula: $X \\sim B(n, p)$: $EX = np$.\nNumbers: ${=n} \\cdot {=p}$.\nAnswer: ${=n*p}$."
           }
         },
         {
@@ -435,7 +435,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$npq = {=n} \\cdot {=p} \\cdot {=1-p} = {=n*p*(1-p)#3}$."
+            "en": "What's asked: $DX$.\nFormula: $DX = npq$.\nNumbers: ${=n} \\cdot {=p} \\cdot {=1-p}$.\nAnswer: ${=n*p*(1-p)#3}$.\nWatch out: the variance has the extra factor $q = {=1-p}$."
           },
           "traps": [
             {
@@ -458,7 +458,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$Y$ counts shots up to and including the first miss: $EY = \\frac1p = \\frac{1}{{=p}} = {=1/p}$."
+            "en": "What's asked: $EY$, the expected number of shots up to and including the first miss.\nFormula: geometric (counting the success): $EY = \\frac1p$.\nNumbers: $\\frac{1}{{=p}}$.\nAnswer: ${=1/p}$.\nWatch out: $\\frac{q}{p}$ counts only the hits before the miss."
           },
           "traps": [
             {
@@ -488,7 +488,7 @@
         }
       },
       "explanation": {
-        "en": "Misses in a fixed number of shots: binomial, $EX = np$, $DX = npq$. Shots until the first miss (counting it): geometric, $EY = 1/p$."
+        "en": "Setting: each shot is a miss with probability $p = {=p}$, independently.\nPlan: misses in a fixed number of shots: binomial, $EX = np$, $DX = npq$. Shots until the first miss (counting it): geometric, $EY = \\frac1p$."
       }
     },
     {
@@ -509,7 +509,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$EW = {=(3*w/(w + bl))#4}$, so $EX = {=a} \\cdot {=(3*w/(w + bl))#4} + {=b}(3 - {=(3*w/(w + bl))#4}) = {=a*3*w/(w+bl) + b*(3 - 3*w/(w+bl))#3}$."
+            "en": "What's asked: $EX$, the expected score.\nFormula: $EX = {=a}\\,EW + {=b}(3 - EW)$, $EW = n\\frac{M}{N}$.\nNumbers: $EW = 3 \\cdot \\frac{{=w}}{{=w + bl}} = {=(3*w/(w + bl))#4}$; $EX = {=a} \\cdot {=(3*w/(w + bl))#4} + {=b} \\cdot (3 - {=(3*w/(w + bl))#4})$.\nAnswer: ${=a*3*w/(w+bl) + b*(3 - 3*w/(w+bl))#3}$.\nWatch out: the expectation is the same with or without replacement."
           }
         },
         {
@@ -524,7 +524,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$DW = {=3*(w/(w+bl))*(bl/(w+bl))*((w+bl-3)/(w+bl-1))#4}$ and $DX = ({=a - b})^2 \\cdot DW = {=(a-b)^2 * 3*(w/(w+bl))*(bl/(w+bl))*((w+bl-3)/(w+bl-1))#3}$."
+            "en": "What's asked: $DX$.\nFormula: $DX = ({=a - b})^2 DW$, $DW = n\\frac{M}{N}\\frac{N - M}{N}\\frac{N - n}{N - 1}$ (hypergeometric).\nNumbers: $DW = {=(3*(w/(w+bl))*(bl/(w+bl))*((w+bl-3)/(w+bl-1)))#4}$; $DX = ({=a - b})^2 \\cdot {=(3*(w/(w+bl))*(bl/(w+bl))*((w+bl-3)/(w+bl-1)))#4}$.\nAnswer: ${=(a-b)^2 * (3*(w/(w+bl))*(bl/(w+bl))*((w+bl-3)/(w+bl-1)))#3}$.\nWatch out: without replacement the variance has the factor $\\frac{N - n}{N - 1}$, and the coefficient $({=a - b})$ goes in squared."
           },
           "traps": [
             {
@@ -565,7 +565,7 @@
         }
       },
       "explanation": {
-        "en": "Let $W$ be the number of white balls drawn (hypergeometric): $X = {=a}W + {=b}(3 - W) = {=3*b} + {=a - b}W$. So $EX = {=3*b} + {=a - b}\\,EW$ and $DX = ({=a - b})^2 DW$, with $EW = 3\\frac{{=w}}{{=w + bl}}$ and $DW = 3 \\cdot \\frac{{=w}}{{=w + bl}} \\cdot \\frac{{=bl}}{{=w + bl}} \\cdot \\frac{{=w + bl} - 3}{{=w + bl} - 1}$."
+        "en": "Setting: 3 balls drawn without replacement from ${=w}$ white and ${=bl}$ black; a white ball scores ${=a}$, a black ${=b}$.\nPlan: let $W$ = the number of white balls (hypergeometric). Then $X = {=a}W + {=b}(3 - W) = {=3*b} + {=a - b}W$, so $EX = {=3*b} + {=a - b}\\,EW$ and $DX = ({=a - b})^2 DW$, with $EW = 3\\frac{{=w}}{{=w + bl}}$ and $DW = 3 \\cdot \\frac{{=w}}{{=w + bl}} \\cdot \\frac{{=bl}}{{=w + bl}} \\cdot \\frac{{=w + bl} - 3}{{=w + bl} - 1}$."
       }
     },
     {
@@ -586,7 +586,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$P\\{X = 1, 3, 5\\} = {=j[1] + j[4]}, {=j[2] + j[5]}, {=j[3] + j[6]}$: $EX = {=sum(c(1,3,5)*(j[1:3] + j[4:6]))#3}$."
+            "en": "What's asked: $EX$.\nSteps: the marginal of $X$ (column sums): $P\\{X = 1\\} = {=j[1] + j[4]}$, $P\\{X = 3\\} = {=j[2] + j[5]}$, $P\\{X = 5\\} = {=j[3] + j[6]}$. $EX = 1 \\cdot {=j[1] + j[4]} + 3 \\cdot {=j[2] + j[5]} + 5 \\cdot {=j[3] + j[6]}$.\nAnswer: ${=sum(c(1,3,5)*(j[1:3] + j[4:6]))#3}$."
           }
         },
         {
@@ -601,7 +601,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$P\\{Y = 1\\} = {=sum(j[1:3])}$, $P\\{Y = 2\\} = {=sum(j[4:6])}$: $EY = {=(sum(j[1:3]) + 2*sum(j[4:6]))#3}$."
+            "en": "What's asked: $EY$.\nSteps: the marginal of $Y$ (row sums): $P\\{Y = 1\\} = {=sum(j[1:3])}$, $P\\{Y = 2\\} = {=sum(j[4:6])}$. $EY = 1 \\cdot {=sum(j[1:3])} + 2 \\cdot {=sum(j[4:6])}$.\nAnswer: ${=(sum(j[1:3]) + 2*sum(j[4:6]))#3}$."
           }
         },
         {
@@ -616,7 +616,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\sum xy\\,p(x,y) = {=(sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6]))#3}$."
+            "en": "What's asked: $E(XY)$.\nFormula: $E(XY) = \\sum_{x,y} xy\\,p(x, y)$ over every cell.\nNumbers: row $Y = 1$: $1 \\cdot {=j[1]} + 3 \\cdot {=j[2]} + 5 \\cdot {=j[3]}$; row $Y = 2$: $2(1 \\cdot {=j[4]} + 3 \\cdot {=j[5]} + 5 \\cdot {=j[6]})$.\nAnswer: ${=(sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6]))#3}$.\nWatch out: $E(XY) = EX \\cdot EY$ only for uncorrelated variables; sum over the cells."
           },
           "traps": [
             {
@@ -639,7 +639,7 @@
             "value": 0.001
           },
           "explanation": {
-            "en": "${=(sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6]))#3} - {=sum(c(1,3,5)*(j[1:3] + j[4:6]))#3} \\cdot {=(sum(j[1:3]) + 2*sum(j[4:6]))#3} = {=((sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6])))#3}$."
+            "en": "What's asked: $\\mathrm{cov}(X, Y)$.\nFormula: $\\mathrm{cov}(X, Y) = E(XY) - EX\\,EY$.\nNumbers: ${=(sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6]))#3} - {=sum(c(1,3,5)*(j[1:3] + j[4:6]))#3} \\cdot {=(sum(j[1:3]) + 2*sum(j[4:6]))#3}$.\nAnswer: ${=((sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6])))#3}$.\nWatch out: use unrounded $EX$, $EY$ if you can; the difference is small."
           },
           "traps": [
             {
@@ -662,7 +662,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$DX = {=(sum(c(1,9,25)*(j[1:3] + j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))^2)#4}$, $DY = {=(sum(j[1:3]) + 4*sum(j[4:6]) - (sum(j[1:3]) + 2*sum(j[4:6]))^2)#4}$, $\\rho = \\frac{{=((sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6])))#4}}{\\sqrt{{=(sum(c(1,9,25)*(j[1:3] + j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))^2)#4} \\cdot {=(sum(j[1:3]) + 4*sum(j[4:6]) - (sum(j[1:3]) + 2*sum(j[4:6]))^2)#4}}} = {=((sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6])))/sqrt((sum(c(1,9,25)*(j[1:3] + j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))^2)*(sum(j[1:3]) + 4*sum(j[4:6]) - (sum(j[1:3]) + 2*sum(j[4:6]))^2))#3}$."
+            "en": "What's asked: the correlation coefficient $\\rho_{XY}$.\nFormula: $\\rho = \\frac{\\mathrm{cov}(X, Y)}{\\sqrt{DX\\,DY}}$, with $DX = EX^2 - (EX)^2$, $DY = EY^2 - (EY)^2$.\nNumbers: $DX = {=(sum(c(1,9,25)*(j[1:3] + j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))^2)#4}$, $DY = {=(sum(j[1:3]) + 4*sum(j[4:6]) - (sum(j[1:3]) + 2*sum(j[4:6]))^2)#4}$; $\\rho = \\frac{{=((sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6])))#4}}{\\sqrt{{=(sum(c(1,9,25)*(j[1:3] + j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))^2)#4} \\cdot {=(sum(j[1:3]) + 4*sum(j[4:6]) - (sum(j[1:3]) + 2*sum(j[4:6]))^2)#4}}}$.\nAnswer: ${=((sum(c(1,3,5)*j[1:3]) + 2*sum(c(1,3,5)*j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))*(sum(j[1:3]) + 2*sum(j[4:6])))/sqrt((sum(c(1,9,25)*(j[1:3] + j[4:6])) - sum(c(1,3,5)*(j[1:3] + j[4:6]))^2)*(sum(j[1:3]) + 4*sum(j[4:6]) - (sum(j[1:3]) + 2*sum(j[4:6]))^2))#3}$.\nWatch out: divide by the product of the standard deviations (the square root), and check $|\\rho| \\le 1$."
           },
           "traps": [
             {
@@ -713,7 +713,7 @@
         }
       ],
       "explanation": {
-        "en": "Marginals: add the columns for $X$, the rows for $Y$. $E(XY) = \\sum x y\\,p(x, y)$ over all cells, $\\mathrm{cov} = E(XY) - EX\\,EY$, $\\rho = \\frac{\\mathrm{cov}}{\\sqrt{DX\\,DY}}$."
+        "en": "Setting: a joint table: $X \\in \\{1, 3, 5\\}$, $Y \\in \\{1, 2\\}$.\nPlan: marginals: add the columns for $X$, the rows for $Y$. $E(XY) = \\sum xy\\,p(x, y)$ over all six cells, $\\mathrm{cov} = E(XY) - EX\\,EY$, $\\rho = \\frac{\\mathrm{cov}}{\\sqrt{DX\\,DY}}$."
       }
     },
     {
@@ -733,7 +733,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$2 \\cdot {=lam} = {=2*lam}$."
+            "en": "What's asked: $E(X + Y)$.\nFormula: $E(X + Y) = EX + EY$.\nNumbers: ${=lam} + {=lam}$.\nAnswer: ${=2*lam}$."
           }
         },
         {
@@ -747,7 +747,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$DX + DY = 2 \\cdot {=lam} = {=2*lam}$ (for Poisson the variance equals the mean)."
+            "en": "What's asked: $D(X + Y)$.\nFormula: independent: $D(X + Y) = DX + DY$, and $DX = \\lambda$ for Poisson.\nNumbers: ${=lam} + {=lam}$.\nAnswer: ${=2*lam}$.\nWatch out: for Poisson the variance equals the mean."
           }
         },
         {
@@ -761,7 +761,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "Independent: $EX \\cdot EY = {=lam}^2 = {=lam^2}$."
+            "en": "What's asked: $E(XY)$.\nFormula: independent: $E(XY) = EX \\cdot EY$.\nNumbers: ${=lam} \\cdot {=lam}$.\nAnswer: ${=lam^2}$."
           }
         },
         {
@@ -775,7 +775,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$D(XY) = E(X^2Y^2) - (EXY)^2 = EX^2\\,EY^2 - (EX\\,EY)^2$, with $EX^2 = \\lambda + \\lambda^2 = {=lam + lam^2}$: ${=lam + lam^2}^2 - {=lam}^4 = {=(lam + lam^2)^2 - lam^4}$."
+            "en": "What's asked: $D(XY)$.\nFormula: $D(XY) = E(X^2Y^2) - (E(XY))^2 = EX^2\\,EY^2 - (EX\\,EY)^2$ (independence), with $EX^2 = DX + (EX)^2 = \\lambda + \\lambda^2$.\nNumbers: $EX^2 = {=lam} + {=lam^2} = {=lam + lam^2}$; ${=lam + lam^2}^2 - ({=lam^2})^2$.\nAnswer: ${=(lam + lam^2)^2 - lam^4}$.\nWatch out: the variance of a product is not the product of the variances."
           },
           "traps": [
             {
@@ -794,7 +794,7 @@
         }
       },
       "explanation": {
-        "en": "For $P(\\lambda)$: $EX = DX = \\lambda$. Independence gives $D(X + Y) = DX + DY$ and $E(XY) = EX\\,EY$."
+        "en": "Setting: $X$, $Y$ independent, both $P({=lam})$.\nPlan: for a Poisson variable $EX = DX = \\lambda$. Independence gives $D(X + Y) = DX + DY$ and $E(XY) = EX\\,EY$."
       }
     },
     {
@@ -829,7 +829,7 @@
           },
           "correct": false,
           "why": {
-            "en": "Zero covariance only rules out a **linear** relation: $Y = X^2$ with symmetric $X$ has $\\mathrm{cov} = 0$ but is dependent."
+            "en": "Zero covariance only rules out a linear relation: $Y = X^2$ with symmetric $X$ has $\\mathrm{cov} = 0$ but is dependent."
           }
         },
         {
@@ -852,7 +852,7 @@
         }
       ],
       "explanation": {
-        "en": "Linearity of $E$ always holds; variances add only without correlation. Independence implies zero covariance, but not the other way round. $|\\rho| \\le 1$ by the Cauchy–Schwarz inequality."
+        "en": "What's asked: which statements hold for all random variables.\nFormula: $E$ is always linear; $D(X + Y) = DX + DY + 2\\,\\mathrm{cov}(X, Y)$; independence ⇒ $\\mathrm{cov} = 0$ (not the converse); $|\\rho| \\le 1$ (Cauchy–Schwarz).\nAnswer: linearity of $E$, \"independent ⇒ uncorrelated\" and $|\\rho| \\le 1$.\nWatch out: zero covariance only rules out a linear relation."
       }
     },
     {
@@ -863,7 +863,7 @@
       "points": 1,
       "answer": false,
       "explanation": {
-        "en": "False: $D(X - Y) = DX + (-1)^2DY = DX + DY$. A difference varies **more**, not less."
+        "en": "What's asked: whether $D(X - Y) = DX - DY$ for independent variables.\nFormula: $D(X - Y) = DX + (-1)^2DY = DX + DY$.\nAnswer: false.\nWatch out: a difference varies more, not less: two independent sources of spread add up."
       }
     },
     {
@@ -911,7 +911,7 @@
         }
       ],
       "explanation": {
-        "en": "$|\\rho| = 1$ exactly when $Y$ is a linear function of $X$ (with probability 1); the sign of $\\rho$ is the sign of the slope."
+        "en": "What's asked: what $\\rho_{XY} = -1$ means.\nFormula: $|\\rho| = 1$ exactly when $Y = aX + b$ with probability 1; the sign of $\\rho$ is the sign of $a$.\nAnswer: $Y$ is a decreasing linear function of $X$.\nWatch out: $\\rho$ measures how close the relation is to a line, not how steep it is."
       }
     },
     {
@@ -952,7 +952,7 @@
         }
       ],
       "explanation": {
-        "en": "$\\mathrm{cov}(X + Y, X - Y) = \\mathrm{cov}(X, X) - \\mathrm{cov}(X, Y) + \\mathrm{cov}(Y, X) - \\mathrm{cov}(Y, Y) = DX - DY = 0$ (same distribution). For dice: $P\\{U = 2\\} = \\frac{1}{36}$ and $P\\{V = 1\\} = \\frac{5}{36}$, but $U = 2$ forces $V = 0$, so $P\\{U = 2, V = 1\\} = 0 \\ne \\frac{1}{36} \\cdot \\frac{5}{36}$: uncorrelated but dependent."
+        "en": "What's asked: show $\\mathrm{cov}(U, V) = 0$ for $U = X + Y$, $V = X - Y$, and that $U$, $V$ can still be dependent.\nSteps: 1) Covariance is bilinear: $\\mathrm{cov}(X + Y, X - Y) = \\mathrm{cov}(X, X) - \\mathrm{cov}(X, Y) + \\mathrm{cov}(Y, X) - \\mathrm{cov}(Y, Y) = DX - DY$. 2) $X$ and $Y$ have the same distribution, so $DX = DY$ and the covariance is 0. 3) Dice example: $P\\{U = 2\\} = \\frac{1}{36}$ and $P\\{V = 1\\} = \\frac{5}{36}$, but $U = 2$ forces $X = Y = 1$, so $V = 0$: $P\\{U = 2, V = 1\\} = 0 \\ne \\frac{1}{36} \\cdot \\frac{5}{36}$.\nAnswer: uncorrelated, but dependent.\nWatch out: one pair of values where $P(\\cdot,\\cdot) \\ne P(\\cdot)P(\\cdot)$ is enough to show dependence."
       }
     }
   ]

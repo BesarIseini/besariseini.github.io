@@ -1,0 +1,661 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol2-2013-12",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 2, December 2013"
+  },
+  "description": {
+    "en": "The second ВиС colloquium of 2013 (groups 1 and 2) and the theory test of 23.12.2013: a joint table, the CLT, $F$ and $t$ tests, χ² fits, order statistics, a Student variable. Task 3 (a rectangle's area) is left out: its density is misprinted on the paper."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (15) The law of $(X, Y)$ is in the table. Find **(a)** $EX$ and $DX$; **(b)** $P\\{X + Y \\le -1 \\mid Y < 7\\}$."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>−2</th><th>−1</th><th>2</th><th>3</th></tr><tr><th>−5</th><td>0.08</td><td>0.05</td><td>0.05</td><td>0.01</td></tr><tr><th>5</th><td>0.1</td><td>0.1</td><td>0.15</td><td>0.05</td></tr><tr><th>10</th><td>0.2</td><td>0.02</td><td>0.1</td><td>0.09</td></tr></table>"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "$EX =$"
+          },
+          "answer": 0.12,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$DX =$"
+          },
+          "answer": 4.2256,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.322,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.19,
+              "note": {
+                "en": "Divide by $P\\{Y < 7\\} = 0.59$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X$: $-2 \\to 0.38$, $-1 \\to 0.17$, $2 \\to 0.30$, $3 \\to 0.15$; $EX = 0.12$, $EX^2 = 4.24$, $DX = 4.2256$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$Y < 7$: rows $-5$ and $5$ (total 0.59). $X + Y \\le -1$ there: only row $-5$ with $X \\le 4$ — all of it: $0.08 + 0.05 + 0.05 + 0.01 = 0.19$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P=\\frac{0.19}{0.59}\\approx0.3220"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** moments and a conditional probability from a table.\n\n**Answer:** 0.12, 4.2256, 0.3220."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (20) Messages are processed one after another; each transfer takes an exponential time with mean 0.125 min. How many messages can be sent within 15 minutes with probability $\\frac12$?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$n =$"
+          },
+          "answer": 120.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$S_n$ has mean $0.125n$; by the CLT $P\\{S_n \\le 15\\} \\approx \\Phi\\Big(\\frac{15 - 0.125n}{0.125\\sqrt n}\\Big) = \\frac12$ ⇔ $15 - 0.125n = 0$ ⇔ $n = 120$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "CLT set-up"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "$\\Phi(z) = \\frac12 \\Rightarrow z = 0$"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a CLT question with probability one half.\n\n**Answer:** 120."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (25) Production times of a chip with process 1: 53, 119, 104, 137, 119, 117, 104, 73, 53, 69, 119. With process 2, 11 measurements have mean 56 and variance 640.3. The times are normal. At 5%, is there a significant difference between the mean times? (Test the variances first; $F_{10,10;0.05} = 2.98$.)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$F_0 =$"
+          },
+          "answer": 1.3715,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$t_0 =$"
+          },
+          "answer": 3.4896,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x_1 = 97$, $s_1^2 = 878.2$. $F_0 = \\frac{878.2}{640.3} = 1.372 < 2.98$: equal variances."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Pooled $t_0 = 3.490$ > $t_{0.025}(20) = 2.086$: the means differ significantly."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$F$ test"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "$t$ test"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** an $F$ test then a pooled $t$ test.\n\n**Answer:** $t_0 = 3.49$: significant."
+      },
+      "r": {
+        "starter": "x <- c(53, 119, 104, 137, 119, 117, 104, 73, 53, 69, 119)\nmean(x); var(x)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (20) Daily milk consumption (litres) of 100 four-member families: [0, 0.5): 35, [0.5, 1): 35, [1, 1.5): 18, [1.5, 2]: 12. Test at $\\alpha = 0.05$ that the consumption has density $p(x) = 1 - \\frac x2$ on $[0, 2]$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 7.52,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$F(x) = x - \\frac{x^2}4$: class probabilities $0.4375, 0.3125, 0.1875, 0.0625$; expected $43.75, 31.25, 18.75, 6.25$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = 7.52 < \\chi^2_{0.05}(3) = 7.815$: the density isn't rejected (narrowly)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Class probabilities"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² goodness-of-fit test.\n\n**Answer:** $\\chi^2_0 = 7.52$: not rejected."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**1 (group 2)** (15) The law of $(X, Y)$: $Y = -2$: $0.07, 0.06, 0.12, 0.01$; $Y = 1$: $0.1, 0.1, 0.08, 0.05$; $Y = 5$: $0.2, 0.02, 0.09, 0.1$ for $X = -3, -2, -1, 4$. Find $EY$, $DY$ and $P\\{X + Y > -2 \\mid Y \\le 1\\}$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$EY =$"
+          },
+          "answer": 1.86,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$DY =$"
+          },
+          "answer": 8.1604,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.4068,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$Y$: $0.26, 0.33, 0.41$; $EY = 1.86$, $DY = 8.1604$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$Y \\le 1$: total 0.59; $X + Y > -2$: row $-2$ with $X = 4$ (0.01), row 1 with $X \\ge -2$ ($0.1 + 0.08 + 0.05$): 0.24. $P \\approx 0.4068$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$EY$, $DY$"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "Conditional"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** moments and a conditional probability.\n\n**Answer:** 1.86, 8.1604, 0.4068."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2 (group 2)** (20) Installing a program takes an exponential time with mean 0.2 (minutes). How many independent installations can be done within 10 minutes with probability at least $\\frac12$?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$n =$"
+          },
+          "answer": 50.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{S_n \\le 10\\} \\ge \\frac12$ ⇔ $10 - 0.2n \\ge 0$ ⇔ $n \\le 50$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "CLT"
+          },
+          "points": 20
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a CLT question with probability one half.\n\n**Answer:** 50."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4 (group 2)** (25) Decoding times with one algorithm: 53, 24, 39, 36, 39, 33, 53, 24, 16, 39; with another, 10 measurements have mean 29.3 and variance 122.8. At 5%, do the mean times differ? ($F_{9,9;0.05} = 3.18$.)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$t_0 =$"
+          },
+          "answer": 1.2186,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x = 35.6$, $s^2 = 144.49$; $F_0 = 1.177 < 3.18$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$t_0 = 1.219$, $|t_0| < 2.101$: no significant difference."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$F$ test"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "$t$ test and conclusion"
+          },
+          "points": 15
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the same test with other data.\n\n**Answer:** $t_0 = 1.22$: not significant."
+      },
+      "r": {
+        "starter": "x <- c(53, 24, 39, 36, 39, 33, 53, 24, 16, 39)\nmean(x); var(x)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5 (group 2)** (20) Reading-room loan times (hours) of a sample of books: <0.5: 5, [0.5, 1): 14, [1, 1.5): 22, >1.5: 34. Test at $\\alpha = 0.01$ that the time has density $p(x) = \\frac x2$ on $[0, 2]$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0$ (first two classes merged) ="
+          },
+          "answer": 0.1345,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$F(x) = \\frac{x^2}4$: probabilities $0.0625, 0.1875, 0.3125, 0.4375$; $n = 75$: expected $4.69, 14.06, 23.44, 32.81$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The first expected count is below 5, so merge the first two classes: expected $18.75, 23.44, 32.81$; $\\chi^2_0 = 0.134 < \\chi^2_{0.01}(2) = 9.21$: not rejected."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(Without merging: $\\chi^2_0 = 0.152$ with 3 df — the same conclusion.)"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Probabilities"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** χ² with merged classes.\n\n**Answer:** not rejected."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Theory 1–2** Define the expectation of a discrete random variable and give four of its properties."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = \\sum_kx_kp_k$ (absolutely convergent)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$E(c) = c$; $E(cX) = cEX$; $E(X + Y) = EX + EY$; independent: $E(XY) = EX\\,EY$; $X \\ge 0 \\Rightarrow EX \\ge 0$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Definition"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Properties"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** expectation."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**Theory 3** $X_1, X_2, X_3$ have density $2x$ on $(0, 1)$; $Y_1 < Y_2 < Y_3$ is the ordered sample. Find $E(Y_3)$."
+      },
+      "points": 4,
+      "answer": 0.8571,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** the mean of the maximum.\n\n**Steps:** $F(x) = x^2$, so $F_{Y_3}(y) = y^6$ and $p_{Y_3}(y) = 6y^5$ on $(0, 1)$; $EY_3 = \\int_0^16y^6dy$.\n\n**Answer:** $\\frac67$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**Theory 5** $T = \\frac{X + Y}{\\sqrt{Z^2 + W^2}}$, where $X, Y, Z, W$ are independent $N(0, \\sigma^2)$. Then $T$ has the distribution …"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** building a Student variable.\n\n**Answer:** $t(2)$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$t(2)$"
+          },
+          "correct": true,
+          "why": {
+            "en": "$\\frac{X + Y}{\\sigma\\sqrt2} \\sim N(0, 1)$ and $\\frac{Z^2 + W^2}{\\sigma^2} \\sim \\chi^2(2)$, so $T = \\frac{N(0,1)}{\\sqrt{\\chi^2(2)/2}}$."
+          }
+        },
+        {
+          "text": {
+            "en": "$N(0, 1)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The denominator is random."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\sqrt2\\,t(2)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "The $\\sqrt2$ cancels: $\\frac{\\sigma\\sqrt2\\,N}{\\sigma\\sqrt{2\\chi^2/2}}$."
+          }
+        },
+        {
+          "text": {
+            "en": "$F(1, 2)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $T^2$."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Theory 7** $X$ has mean $\\mu$ and variance $\\sigma^2$; two independent samples of sizes $n_1$, $n_2$ have means $\\bar X_1$, $\\bar X_2$. Show that $\\bar X = a\\bar X_1 + (1 - a)\\bar X_2$, $0 < a < 1$, is an unbiased estimator of $\\mu$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$E\\bar X = aE\\bar X_1 + (1 - a)E\\bar X_2 = a\\mu + (1 - a)\\mu = \\mu$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Proof"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** unbiasedness of a weighted mean."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**Theory 9** A sample $(X_1, X_2, X_3)$ from $N(\\mu, \\sigma^2)$, $\\sigma$ known. $H_0: \\mu = 0$ is rejected against $\\mu > 0$ iff $X_1 + X_2 + X_3 > 20\\sqrt3$. For which $\\sigma$ is the significance level 0.03?"
+      },
+      "points": 4,
+      "answer": 10.6338,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.05
+      },
+      "explanation": {
+        "en": "**What's asked:** $\\sigma$ from a significance level.\n\n**Steps:** under $H_0$, $X_1 + X_2 + X_3 \\sim N(0, 3\\sigma^2)$: $\\alpha = P\\{Z > \\frac{20\\sqrt3}{\\sigma\\sqrt3}\\} = 1 - \\Phi(\\frac{20}\\sigma) = 0.03$ ⇒ $\\frac{20}\\sigma = 1.881$.\n\n**Answer:** $\\sigma \\approx 10.63$."
+      }
+    }
+  ]
+}

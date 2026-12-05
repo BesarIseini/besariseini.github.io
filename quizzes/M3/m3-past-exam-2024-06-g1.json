@@ -1,0 +1,682 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2024-06-g1",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 11.06.2024 · Group I"
+  },
+  "description": {
+    "en": "The exam of 11.06.2024 (ВиС) with the official solutions: definitions, a shell game with total probability, exponential waiting times, a random vector, the CLT, intervals, tests and a χ² independence test. Task 2 (a graph) is left out."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1** (3) A map $P: \\mathcal F \\to \\mathbb R$ on a σ-algebra is a probability if …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the definition of probability.\n\n**Answer:** non-negative, normalised, countably additive."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$P(A) \\ge 0$, $P(\\Omega) = 1$, and $P(\\sum A_i) = \\sum P(A_i)$ for pairwise disjoint $A_i$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Kolmogorov's axioms."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(A) = |A| / |\\Omega|$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Classical definition, a special case."
+          }
+        },
+        {
+          "text": {
+            "en": "$P(\\emptyset) = 0$ and $P(\\Omega) = 1$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Additivity is missing."
+          }
+        },
+        {
+          "text": {
+            "en": "$P$ is increasing"
+          },
+          "correct": false,
+          "why": {
+            "en": "A consequence, not the definition."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (5+10) Petar, Martin and Lena play with 2 red, 2 blue, 2 green and 4 white shells; each picks one without looking (3 at once). Petar wins if a red one is among them, Martin if a blue one, Lena if a green one (several can win).\n\n**(a)** Find the probability that at least one of them doesn't win.\n\n**(b)** Then Martin eats one shell at random (unknown which) and they play again. Vlado throws a die: 1 → he sends Petar away, 2 → Martin, 3 → Lena, 4 → two chosen at random, 5 or 6 → all three. Find the probability that Martin wins and is still sent away."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.9333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P(B)$, Martin wins"
+          },
+          "answer": 0.5333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.3259,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) All win iff the three shells are red, blue, green: $\\frac{2\\cdot2\\cdot2}{\\binom{10}{3}} = 1/15$; so $1 - 1/15 = 14/15$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) Hypotheses: the colour of the eaten shell (proportional to the counts). Martin wins = at least one blue among 3 of the remaining $9$: $1 - \\frac{\\binom{\\text{non-blue}}{3}}{\\binom{9}{3}}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$P(B) = 8/15 \\approx 0.5333$; $P(C) = \\frac16 + \\frac16\\cdot\\frac23 + \\frac26 = \\frac{11}{18}$ (Martin sent away); the die is independent of the game: $P(BC) = 44/135 \\approx 0.3259$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Complement and counting"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) Hypotheses and $P(B)$"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b) $P(C)$ and independence"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a complement count, then a total probability combined with an independent die.\n\n**Answer:** (a) $14/15$; (b) $44/135 \\approx 0.3259$.\n\n**Watch out:** with a 4, Martin is among the two chosen with probability $\\frac23$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (2+4) Requests arrive at FINKI at 3 per hour on average; $X$ (hours) is the exponential time between two requests. **(a)** Find $EX$. **(b)** Find the probability that at most 5 minutes pass."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $EX$ in minutes"
+          },
+          "answer": 20.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.2212,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 1.0,
+              "note": {
+                "en": "Convert minutes to hours first: 5 min = 1/12 h."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X \\sim E(3)$: $EX = \\frac13$ h $= 20$ min."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X\\le1/12\\}=1-e^{-3\\cdot1/12}=1-e^{-1/4}\\approx0.2212"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the mean and a probability of an exponential waiting time.\n\n**Answer:** 20 min; $0.2212$.\n\n**Watch out:** units: λ is per hour."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (6+3+3+3) A box has 5 balls numbered 1–5. Two are drawn at once and returned; this is done twice. $X$ = number of drawn balls with 1, $Y$ = with 2.\n\n**(a)** Find the law of $(X, Y)$. **(b)** The marginal of $X$. **(c)** $P\\{X + Y \\le 2\\}$. **(d)** $P\\{X \\le 2 \\mid Y \\ge 1\\}$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 1, Y = 1\\} =$"
+          },
+          "answer": 0.24,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{X = 0\\} =$"
+          },
+          "answer": 0.36,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.87,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d)"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "One draw: both 1 and 2 with $1/10$, only 1 with $3/10$, only 2 with $3/10$, neither with $3/10$; two independent draws:"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>X \\ Y</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>9/100</td><td>9/50</td><td>9/100</td></tr><tr><th>1</th><td>9/50</td><td>6/25</td><td>3/50</td></tr><tr><th>2</th><td>9/100</td><td>3/50</td><td>1/100</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $87/100$. (d) $X \\le 2$ always, so the conditional probability is 1 (the official solution gives $P\\{Y \\ge 1\\}$ = $\\frac{16}{25}$ instead)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) One draw"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) The table"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of how many 1s and 2s were drawn in two draws of a pair.\n\n**Idea:** classify one draw of a pair by whether it contains 1 and/or 2; two draws are independent.\n\n**Answer:** $P\\{X = 1, Y = 1\\} = 6/25$; (c) $87/100$; (d) 1.\n\n**Watch out:** (d): an event that always happens has conditional probability 1."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**6** (10) Petar draws 100 points in the plane. Martin erases each point with probability 0.5, independently. Petar then draws segments between the remaining points. Find the probability that he draws more than 1000 segments. (Hint: $n$ points give $\\binom n2$ segments; $n^2 - n = (n - \\frac12)^2 - \\frac14$.)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.8303,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.003
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$n \\sim B(100, 0.5)$ remaining points, $\\approx N(50, 25)$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\tfrac{n^2-n}{2}>1000\\iff n>\\tfrac12+\\sqrt{2000.25}\\approx45.22"
+        },
+        {
+          "type": "math",
+          "tex": "P\\approx1-\\Phi\\Big(\\frac{45.22-50}{5.000}\\Big)=1-\\Phi(-0.96)\\approx0.8303"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Bernoulli variables and the number of points"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Solving the inequality for $n$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "CLT"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a CLT probability for a quadratic function of a binomial count.\n\n**Idea:** turn the condition on segments into a condition on $n$ first.\n\n**Answer:** $\\approx 0.8303$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**7a** (3) For the same sample you compute a 95% and a 90% confidence interval. Which is more precise (narrower)?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** confidence level versus width.\n\n**Answer:** the lower confidence level.\n\n**Watch out:** more confidence = wider interval."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the 90% one"
+          },
+          "correct": true,
+          "why": {
+            "en": "Lower confidence → smaller $z_{\\alpha/2}$ → narrower."
+          }
+        },
+        {
+          "text": {
+            "en": "the 95% one"
+          },
+          "correct": false,
+          "why": {
+            "en": "Higher confidence needs a wider interval."
+          }
+        },
+        {
+          "text": {
+            "en": "both are equally precise"
+          },
+          "correct": false,
+          "why": {
+            "en": "The critical value differs."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**7b** (3) At a fixed confidence level, the precision of the interval decreases by …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** sample size versus width.\n\n**Answer:** smaller $n$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "decreasing the sample size"
+          },
+          "correct": true,
+          "why": {
+            "en": "The width is proportional to $1/\\sqrt n$."
+          }
+        },
+        {
+          "text": {
+            "en": "increasing the sample size"
+          },
+          "correct": false,
+          "why": {
+            "en": "The opposite effect."
+          }
+        },
+        {
+          "text": {
+            "en": "changing the sample mean"
+          },
+          "correct": false,
+          "why": {
+            "en": "The centre moves, not the width."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**8** (5) $X$ takes $-1, 0, 1$ with probabilities $\\frac{p}{2}$, $\\frac{p}{3}$, $1 - \\frac56p$. Find the method-of-moments estimator of $p$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "for $\\bar x = 0.2$: $\\hat p =$"
+          },
+          "answer": 0.6,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = -\\frac{p}{2} + 1 - \\frac56p = 1 - 4/3p = \\bar X$, so $\\hat p = \\frac{1 - \\bar X}{4/3} = 3/4(1 - \\bar X)$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$EX$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "The estimator"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a method-of-moments estimator.\n\n**Answer:** $\\hat p = 3/4(1 - \\bar X)$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9** (6+6) Before an overhaul, 10 products had mean length 70 mm and variance 5.7; after it, 15 products had mean 80 and variance 9.6.\n\n**(a)** At level 0.05, did the variance increase significantly? **(b)** Assuming equal variances, at level 0.05, did the mean length change?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $F_0 =$"
+          },
+          "answer": 0.5938,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) critical value $f_{0.95}$"
+          },
+          "answer": 0.3305,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $t_0 =$"
+          },
+          "answer": -8.6205,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.03
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $H_a: \\sigma_X^2 < \\sigma_Y^2$, $F_0 = \\frac{5.7}{9.6} \\approx 0.594$; $C = (0, \\frac{1}{f_{0.05;14,9}}) = (0, 0.331)$: not rejected."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "s_p^2=\\frac{9\\cdot5.7+14\\cdot9.6}{23}\\approx8.074,\\quad t_0=\\frac{70-80}{s_p\\sqrt{1/10+1/15}}\\approx-8.621"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $|t_0| > t_{0.025,23} = 2.069$: rejected, the mean changed."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Hypotheses and $F_0$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(a) Critical domain and decision"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Pooled variance and $t_0$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Decision"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a one-sided $F$-test, then a pooled two-sided $t$-test.\n\n**Answer:** $F_0 \\approx 0.594$, not rejected; $t_0 \\approx -8.62$, rejected.\n\n**Watch out:** the lower $F$ critical value is the reciprocal with the degrees of freedom swapped."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**10** (11) Men: below-average income 14, average 48, above 20; women: 16, 55, 6. At level 5%, test whether income level depends on sex."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 7.9982,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.2
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "degrees of freedom"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\chi^2_0=n\\Big(\\sum\\frac{n_{ij}^2}{n_{i\\cdot}n_{\\cdot j}}-1\\Big)\\approx7.998"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_{0.05,2} = 5.99$: dependent ($H_0$ rejected)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses and marginals"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Critical domain and decision"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² independence test.\n\n**Answer:** $\\chi^2_0 \\approx 8.00$: dependent."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**11** (3) Pairs $(X, Y)$: (10, -5), (8, -4), (6, -3), …, (−10, 5) — every $Y = -\\frac X2$. Without computing, the correlation coefficient is …"
+      },
+      "points": 3,
+      "answer": -1,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**What's asked:** the correlation of exactly linear data.\n\n**Answer:** $-1$: all points on a decreasing line."
+      }
+    }
+  ]
+}

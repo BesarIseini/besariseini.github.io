@@ -1,0 +1,597 @@
+{
+  "key": "c-38a7510c35f8",
+  "date": "2026-12-02",
+  "math": false,
+  "timed": false,
+  "title": {
+    "en": "Collections and comparators: theory"
+  },
+  "topicId": "collections-comparators-np",
+  "category": "Lecture",
+  "courseId": "NP",
+  "duration": 1500,
+  "markdown": true,
+  "revision": 1,
+  "languages": [
+    "en"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "`Comparable` defines the natural order inside the class (`compareTo`); a `Comparator` is a separate object (`compare`)"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "`Comparable` sorts ascending, `Comparator` sorts descending"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "`Comparator` only works with numbers"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "There is no difference"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What is the difference between `Comparable` and `Comparator`?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "short_text",
+      "points": 1,
+      "answers": {
+        "en": [
+          "[fig, pear, apple]"
+        ]
+      },
+      "content": [
+        {
+          "code": "Set<String> s = new TreeSet<>(Comparator.comparing(String::length));\ns.addAll(List.of(\"pear\", \"fig\", \"kiwi\", \"apple\", \"plum\"));\nSystem.out.println(s);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "mistakes": 0,
+      "question": {
+        "en": "What does this code print?"
+      }
+    },
+    {
+      "type": "numeric",
+      "answer": 2,
+      "points": 1,
+      "content": [
+        {
+          "code": "Set<Point> ps = new HashSet<>();\nps.add(new Point(1, 2));\nps.add(new Point(1, 2));\nSystem.out.println(ps.size());",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "`Point` does not override `equals` and `hashCode`. What does this code print?"
+      },
+      "tolerance": {
+        "type": "strict"
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "List<Car> cars = new ArrayList<>(List.of(\n        new Car(\"A\", 100, 50), new Car(\"B\", 100, 70),\n        new Car(\"C\", 90, 80), new Car(\"D\", 120, 60)));  // model, price, power\ncars.sort(Comparator.comparing(Car::getPrice).thenComparing(Car::getPower).reversed());\nSystem.out.println(cars);  // toString prints the model",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "[D, B, A, C]"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "[C, A, B, D]"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "[D, A, B, C]"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "[C, B, A, D]"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "List<Car> cars = new ArrayList<>(List.of(\n        new Car(\"A\", 100, 50), new Car(\"B\", 100, 70),\n        new Car(\"C\", 90, 80), new Car(\"D\", 120, 60)));  // model, price, power\ncars.sort(Comparator.comparing(Car::getPrice, Comparator.reverseOrder()).thenComparing(Car::getPower));\nSystem.out.println(cars);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "[D, A, B, C]"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "[D, B, A, C]"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "[C, A, B, D]"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "[C, B, A, D]"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "short_text",
+      "points": 1,
+      "answers": {
+        "en": [
+          "[a, b, ab, bb, ccc]"
+        ]
+      },
+      "content": [
+        {
+          "code": "List<String> w = new ArrayList<>(List.of(\"bb\", \"a\", \"ccc\", \"ab\", \"b\"));\nw.sort(Comparator.comparing(String::length).thenComparing(Comparator.naturalOrder()));\nSystem.out.println(w);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "mistakes": 0,
+      "question": {
+        "en": "What does this code print?"
+      }
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "The comparator `(a, b) -> a - b` can give a wrong order for very large or very small integers because of overflow; `Integer.compare(a, b)` is safe."
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "Set<String> s = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);\ns.addAll(List.of(\"Java\", \"java\", \"JAVA\", \"Kotlin\"));\nSystem.out.println(s);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "[Java, Kotlin]"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "[JAVA, Java, Kotlin, java]"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "[java, Kotlin]"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "[Java, java, JAVA, Kotlin]"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "If `compareTo` returns 0 for two different books, a `TreeSet` of books keeps only one of them."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "A `HashSet` uses `equals` and `hashCode` to find duplicates"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "A `TreeSet` needs elements that are `Comparable`, or a `Comparator` in its constructor"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "A `LinkedHashSet` keeps the insertion order"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "A `HashSet` keeps the insertion order"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "`Collections.sort` changes the order of equal elements"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "Which statements are true?"
+      }
+    },
+    {
+      "type": "code_completion",
+      "blanks": [
+        {
+          "type": "string",
+          "answer": "Comparable",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "compareTo",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "select",
+          "answer": "compare",
+          "choices": [
+            "compare",
+            "compareTo",
+            "equals",
+            "max"
+          ],
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "reversed",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        }
+      ],
+      "points": 4,
+      "language": "java",
+      "question": {
+        "en": "Complete the class so that books are sorted by title, then by price, and the comparator sorts by price from the most expensive."
+      },
+      "template": "class Book implements [[0]]<Book> {\n    String title;\n    double price;\n\n    public int compareTo(Book o) {\n        int c = title.[[1]](o.title);\n        if (c != 0) return c;\n        return Double.[[2]](price, o.price);\n    }\n}\n\nComparator<Book> byPriceDesc = Comparator.comparing(Book::getPrice).[[3]]();"
+    },
+    {
+      "type": "numeric",
+      "answer": 9,
+      "points": 1,
+      "content": [
+        {
+          "code": "List<Integer> nums = new ArrayList<>(List.of(5, 3, 9, 1, 7));\nSystem.out.println(nums.stream().sorted().limit(3).mapToInt(Integer::intValue).sum());",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "tolerance": {
+        "type": "strict"
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "blanks": [
+        {
+          "type": "select",
+          "answer": {
+            "en": "O(log n)"
+          },
+          "choices": [
+            {
+              "en": "O(1)"
+            },
+            {
+              "en": "O(log n)"
+            },
+            {
+              "en": "O(n)"
+            }
+          ],
+          "textAfter": {
+            "en": "time."
+          },
+          "textBefore": {
+            "en": "`add` and `contains` on a `TreeSet` with n elements take"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "O(1)"
+          },
+          "choices": [
+            {
+              "en": "O(1)"
+            },
+            {
+              "en": "O(log n)"
+            },
+            {
+              "en": "O(n)"
+            }
+          ],
+          "textAfter": {
+            "en": "time."
+          },
+          "textBefore": {
+            "en": "On a `HashSet` they take on average"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "null"
+          },
+          "choices": [
+            {
+              "en": "null"
+            },
+            {
+              "en": "an empty string"
+            },
+            {
+              "en": "-1"
+            }
+          ],
+          "textAfter": {
+            "en": "at the end of the input."
+          },
+          "textBefore": {
+            "en": "`BufferedReader.readLine()` returns"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 3,
+      "question": {
+        "en": "Complete the sentences."
+      }
+    },
+    {
+      "type": "ordering",
+      "items": [
+        {
+          "en": "Sort the list with a Comparator"
+        },
+        {
+          "en": "Print with a PrintWriter and call flush()"
+        },
+        {
+          "en": "Create a BufferedReader on the InputStream"
+        },
+        {
+          "en": "Parse each line into an object and add it to a list"
+        },
+        {
+          "en": "Read lines until readLine() returns null"
+        }
+      ],
+      "layout": "verticalNumbered",
+      "points": 3,
+      "question": {
+        "en": "Put the steps in order: read records from an `InputStream` and print them sorted."
+      },
+      "correctOrder": [
+        {
+          "en": "Create a BufferedReader on the InputStream"
+        },
+        {
+          "en": "Read lines until readLine() returns null"
+        },
+        {
+          "en": "Parse each line into an object and add it to a list"
+        },
+        {
+          "en": "Sort the list with a Comparator"
+        },
+        {
+          "en": "Print with a PrintWriter and call flush()"
+        }
+      ]
+    },
+    {
+      "bank": [
+        {
+          "en": "sorts by the natural order"
+        },
+        {
+          "en": "sorts with the given comparator"
+        },
+        {
+          "en": "returns the largest element by the comparator"
+        },
+        {
+          "en": "the reverse of the natural order"
+        },
+        {
+          "en": "sorts and removes duplicates"
+        }
+      ],
+      "type": "matching",
+      "slots": [
+        {
+          "answer": {
+            "en": "sorts by the natural order"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "Collections.sort(list)"
+          }
+        },
+        {
+          "answer": {
+            "en": "sorts with the given comparator"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "list.sort(cmp)"
+          }
+        },
+        {
+          "answer": {
+            "en": "returns the largest element by the comparator"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "Collections.max(list, cmp)"
+          }
+        },
+        {
+          "answer": {
+            "en": "the reverse of the natural order"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "Comparator.reverseOrder()"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 4,
+      "question": {
+        "en": "Match each call with what it does."
+      }
+    },
+    {
+      "type": "group",
+      "content": [
+        {
+          "code": "List<Car> cars = new ArrayList<>(List.of(\n        new Car(\"A\", 100, 50), new Car(\"B\", 100, 70),\n        new Car(\"C\", 90, 80), new Car(\"D\", 120, 60)));  // model, price, power\ncars.removeIf(c -> c.getPower() < 60);\ncars.sort(Comparator.comparing(Car::getPower).reversed());",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "Answer the questions about this code."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "answer": 3,
+          "points": 1,
+          "question": {
+            "en": "What is `cars.size()`?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "short_text",
+          "points": 1,
+          "answers": {
+            "en": [
+              "C"
+            ]
+          },
+          "mistakes": 0,
+          "question": {
+            "en": "Which model is first in the list?"
+          }
+        },
+        {
+          "type": "true_false",
+          "answer": true,
+          "points": 1,
+          "question": {
+            "en": "`cars.get(2)` is car `D`."
+          }
+        }
+      ]
+    }
+  ],
+  "description": {
+    "en": "`Comparable` vs `Comparator`, comparator chains and `reversed()`, sets and duplicates, sorting, reading input and printing output."
+  },
+  "formatVersion": 1,
+  "defaultLanguage": "en",
+  "shuffleQuestions": true
+}

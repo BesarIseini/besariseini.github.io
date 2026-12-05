@@ -41,37 +41,61 @@
             "mk": "Авторизација",
             "en": "Authorization"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The cookie identifies a logged-in user.",
+            "mk": "Колачето го идентификува најавениот корисник."
+          }
         },
         {
           "text": {
             "mk": "Чување состојба на корисничка сесија",
             "en": "Keeping user session state"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The classic use: a shopping cart, a session.",
+            "mk": "Класичната употреба: кошничка, сесија."
+          }
         },
         {
           "text": {
             "mk": "Препораки врз основа на претходни пребарувања",
             "en": "Recommendations based on earlier searches"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The server links your visits through the cookie.",
+            "mk": "Серверот ги поврзува твоите посети преку колачето."
+          }
         },
         {
           "text": {
             "mk": "Јавно објавување информации за корисниците",
             "en": "Publishing information about users"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Cookies identify users to one site; they don't publish anything (privacy concerns are about tracking).",
+            "mk": "Колачињата го идентификуваат корисникот кај еден сајт; не објавуваат ништо (загриженоста е за следењето)."
+          }
         },
         {
           "text": {
             "mk": "Автоматско воспоставување TCP конекција",
             "en": "Automatically setting up a TCP connection"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "TCP is set up by the transport layer, regardless of cookies.",
+            "mk": "TCP го воспоставува транспортниот слој, без врска со колачињата."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what cookies are used for.\nHTTP is stateless; a cookie is an ID the server sets and the browser sends back with every request. With it the server can recognise you: stay logged in (authorisation), keep a shopping cart or session state, and recommend things based on what you did before.\nAnswer: authorisation, session state, recommendations.\nWatch out: cookies are about state at the application level; they have nothing to do with setting up TCP connections.",
+        "mk": "Што се бара: за што се користат колачињата (cookies).\nHTTP е без состојба; колачето е идентификатор што серверот го поставува, а прелистувачот го враќа со секое барање. Со него серверот те препознава: останување најавен (авторизација), кошничка или состојба на сесијата, и препораки според претходното однесување.\nОдговор: авторизација, состојба на сесија, препораки.\nВнимавај: колачињата се за состојба на апликациско ниво; немаат врска со воспоставување TCP врски."
+      }
     },
     {
       "type": "single_choice",
@@ -83,21 +107,41 @@
       "options": [
         {
           "text": "CNAME",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Alias → canonical name.",
+            "mk": "Алијас → канонично име."
+          }
         },
         {
           "text": "A",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A maps a name to an IP address.",
+            "mk": "A мапира име во IP адреса."
+          }
         },
         {
           "text": "NS",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "NS maps a domain to its name server.",
+            "mk": "NS мапира домен во неговиот сервер за имиња."
+          }
         },
         {
           "text": "MX",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "MX maps a domain to its mail server.",
+            "mk": "MX мапира домен во неговиот mail сервер."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the record type for aliases.\nDNS resource records are (name, value, type): A = host name → IP; NS = domain → its authoritative name server; CNAME = alias → canonical name; MX = domain → its mail server.\nAnswer: CNAME.\nWatch out: an alias like www.ibm.com points (CNAME) to the real name, which then has an A record.",
+        "mk": "Што се бара: типот на запис за алијаси.\nDNS записите се (име, вредност, тип): A = име на хост → IP; NS = домен → неговиот авторитативен сервер; CNAME = алијас → канонично име; MX = домен → неговиот mail сервер.\nОдговор: CNAME.\nВнимавај: алијас како www.ibm.com покажува (CNAME) кон вистинското име, кое потоа има A запис."
+      }
     },
     {
       "type": "multiple_choice",
@@ -112,37 +156,61 @@
             "mk": "Чува состојба помеѓу сесии",
             "en": "Keeps state between sessions"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "POP3 is stateless between sessions; IMAP keeps state.",
+            "mk": "POP3 е без состојба меѓу сесиите; IMAP чува состојба."
+          }
         },
         {
           "text": {
             "mk": "Има режим каде пораката не може повторно да се прочита ако се смени клиентот",
             "en": "Has a mode where a message can't be read again from another client"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Download and delete.",
+            "mk": "Преземи и избриши."
+          }
         },
         {
           "text": {
             "mk": "Нуди авторизација",
             "en": "Offers authorization"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The authorisation phase comes first.",
+            "mk": "Прво е фазата на авторизација."
+          }
         },
         {
           "text": {
             "mk": "Овозможува вчитување пораки од мејл сервер",
             "en": "Lets you download messages from a mail server"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "That's its purpose.",
+            "mk": "Тоа му е целта."
+          }
         },
         {
           "text": {
             "mk": "Мапира ID на порака во име на папка",
             "en": "Maps a message ID to a folder name"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Folders on the server are IMAP.",
+            "mk": "Папки на серверот се IMAP."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what POP3 does.\nPOP3 downloads messages from the mail server after authorisation (user/password). In \"download and delete\" mode the message is removed from the server, so another client can't read it again. POP3 keeps no state between sessions and has no folders on the server.\nAnswer: the download-and-delete mode, authorisation, downloading messages.\nWatch out: folders on the server and state between sessions are IMAP.",
+        "mk": "Што се бара: што прави POP3.\nPOP3 ги презема пораките од mail серверот по авторизација (корисник/лозинка). Во режимот „преземи и избриши“ пораката се брише од серверот, па друг клиент не може повторно да ја прочита. POP3 не чува состојба меѓу сесиите и нема папки на серверот.\nОдговор: режимот преземи-и-избриши, авторизација, преземање пораки.\nВнимавај: папките на серверот и состојбата меѓу сесиите се IMAP."
+      }
     },
     {
       "type": "single_choice",
@@ -157,16 +225,28 @@
             "mk": "Одговор (response)",
             "en": "Response"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Status line: version, code, phrase.",
+            "mk": "Статусна линија: верзија, код, фраза."
+          }
         },
         {
           "text": {
             "mk": "Барање (request)",
             "en": "Request"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A request line starts with a method (GET, POST…).",
+            "mk": "Линијата на барањето почнува со метод (GET, POST…)."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: request or response.\nA response starts with a status line: version, status code, phrase (HTTP/1.1 200 OK). A request starts with method, URL, version (GET /index.html HTTP/1.1).\nAnswer: a response.\nWatch out: the status code is the giveaway.",
+        "mk": "Што се бара: барање или одговор.\nОдговорот почнува со статусна линија: верзија, статусен код, фраза (HTTP/1.1 200 OK). Барањето почнува со метод, URL, верзија (GET /index.html HTTP/1.1).\nОдговор: одговор.\nВнимавај: статусниот код е знакот."
+      }
     },
     {
       "type": "single_choice",
@@ -181,16 +261,28 @@
             "mk": "Барање (request)",
             "en": "Request"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Method, URL, version.",
+            "mk": "Метод, URL, верзија."
+          }
         },
         {
           "text": {
             "mk": "Одговор (response)",
             "en": "Response"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A response would start with HTTP/1.1 and a status code.",
+            "mk": "Одговорот би почнал со HTTP/1.1 и статусен код."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: request or response.\nMethod + URL + version is a request line: the client asks for /index.html.\nAnswer: a request.\nWatch out: responses begin with the version, then a status code.",
+        "mk": "Што се бара: барање или одговор.\nМетод + URL + верзија е линија на барање: клиентот бара /index.html.\nОдговор: барање.\nВнимавај: одговорите почнуваат со верзијата, па статусен код."
+      }
     },
     {
       "type": "multiple_choice",
@@ -205,58 +297,94 @@
             "mk": "Користи предефинирана порта 25",
             "en": "It uses the predefined port 25"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Port 25.",
+            "mk": "Порта 25."
+          }
         },
         {
           "text": {
             "mk": "Мејл серверот извршува и SMTP клиент и SMTP сервер",
             "en": "A mail server runs both an SMTP client and an SMTP server"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "It receives (server) and forwards (client).",
+            "mk": "Прима (сервер) и препраќа (клиент)."
+          }
         },
         {
           "text": {
             "mk": "Има ограничување за енкодирање на пораките (7-битен ASCII)",
             "en": "It restricts message encoding (7-bit ASCII)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "7-bit ASCII.",
+            "mk": "7-битен ASCII."
+          }
         },
         {
           "text": {
             "mk": "Сите објекти од пораката меѓу два сервери одат преку една TCP конекција",
             "en": "All objects of a message between two servers go over one TCP connection"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "A persistent connection between the servers.",
+            "mk": "Перзистентна врска меѓу серверите."
+          }
         },
         {
           "text": {
             "mk": "Корисничкиот агент ја праќа пораката директно до серверот на примачот",
             "en": "The user agent sends the message directly to the recipient's server"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It goes to the sender's own server first.",
+            "mk": "Прво оди до серверот на испраќачот."
+          }
         },
         {
           "text": {
             "mk": "Пораката се отфрла при првиот неуспешен обид",
             "en": "The message is discarded after the first failed attempt"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The sending server retries (it waits in the queue).",
+            "mk": "Серверот што праќа пробува повторно (пораката чека во редица)."
+          }
         },
         {
           "text": {
             "mk": "Протоколот е pull-based",
             "en": "The protocol is pull-based"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "SMTP pushes.",
+            "mk": "SMTP турка (push)."
+          }
         },
         {
           "text": {
             "mk": "Клиентите го користат за читање пошта",
             "en": "Clients use it to read mail"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Reading is IMAP / POP3 / HTTP.",
+            "mk": "Читањето е IMAP / POP3 / HTTP."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the true statements about SMTP.\nSMTP uses TCP port 25. A mail server is an SMTP server when receiving and an SMTP client when sending onward. Messages must be 7-bit ASCII (binary data gets encoded). Between two servers it uses one persistent connection for all objects.\nFalse: the user agent hands the message to its own mail server (not the recipient's); a failed delivery is retried, not discarded; SMTP is push; reading mail uses IMAP/POP3/HTTP.\nWatch out: SMTP pushes mail towards the recipient; reading it is a separate (pull) protocol.",
+        "mk": "Што се бара: точните тврдења за SMTP.\nSMTP користи TCP порта 25. Mail серверот е SMTP сервер кога прима и SMTP клиент кога препраќа понатаму. Пораките мора да се 7-битни ASCII (бинарните се кодираат). Меѓу два сервера користи една перзистентна врска за сите објекти.\nНеточни: корисничкиот агент ја предава пораката на својот mail сервер (не на серверот на примачот); неуспешната испорака се повторува, не се фрла; SMTP е push; читањето користи IMAP/POP3/HTTP.\nВнимавај: SMTP ја турка поштата кон примачот; читањето е посебен (pull) протокол."
+      }
     },
     {
       "type": "matching",
@@ -297,7 +425,11 @@
         "mamet.mk",
         "dns.provajder.mk"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: which DNS server stores each record.\nWhere records live: the authoritative server holds the records of its own domain (A, MX, CNAME); the TLD server holds the NS record pointing to the authoritative server and that server's A record (\"glue\"); the root server knows the TLD servers; a local server only keeps answers it has cached.\nmail.kmib.mk's A and kmib.mk's MX belong to the kmib.mk domain → dns.kmib.mk. The NS for kmib.mk and dns.kmib.mk's A (glue) → the TLD mamet.mk. ispiti.mk belongs to none of these, so only the local server (dns.provajder.mk) can have it, cached.\nWatch out: the TLD must know the authoritative server's IP too, or nobody could reach it.",
+        "mk": "Што се бара: кој DNS сервер го чува секој запис.\nКаде се чуваат записите: авторитативниот сервер ги чува записите на својот домен (A, MX, CNAME); TLD серверот го чува NS записот кон авторитативниот сервер и A записот на тој сервер („glue“); root серверот ги знае TLD серверите; локалниот сервер чува само одговори што ги кешира.\nA записот за mail.kmib.mk и MX за kmib.mk припаѓаат на доменот kmib.mk → dns.kmib.mk. NS за kmib.mk и A за dns.kmib.mk (glue) → TLD mamet.mk. ispiti.mk не припаѓа на ниеден од нив, па може да го има само локалниот (dns.provajder.mk), кеширан.\nВнимавај: TLD мора да ја знае и IP адресата на авторитативниот сервер, инаку никој не би можел да стигне до него."
+      }
     },
     {
       "type": "multiple_choice",
@@ -312,30 +444,50 @@
             "mk": "SMTP серверот на domen2 ја става пораката во сандачето на korisnikB",
             "en": "The SMTP server of domen2 puts the message in korisnikB's mailbox"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Delivery into the mailbox.",
+            "mk": "Испорака во сандачето."
+          }
         },
         {
           "text": {
             "mk": "SMTP клиентот на domen1 ја праќа пораката до SMTP серверот на domen2",
             "en": "The SMTP client of domen1 sends the message to the SMTP server of domen2"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Server-to-server SMTP.",
+            "mk": "SMTP од сервер до сервер."
+          }
         },
         {
           "text": {
             "mk": "Корисничкиот агент на A ја праќа пораката директно до серверот на domen2",
             "en": "A's user agent sends the message directly to domen2's server"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The user agent talks to its own server.",
+            "mk": "Корисничкиот агент зборува со својот сервер."
+          }
         },
         {
           "text": {
             "mk": "korisnikB ја чита пораката преку SMTP",
             "en": "korisnikB reads the message over SMTP"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Reading uses IMAP / POP3 / HTTP.",
+            "mk": "Читањето користи IMAP / POP3 / HTTP."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the path of an e-mail.\nA's user agent → (SMTP) → domen1's mail server; its SMTP client → (SMTP) → domen2's SMTP server, which puts the message in B's mailbox. B reads it with IMAP, POP3 or HTTP.\nAnswer: domen2's server puts it in the mailbox; domen1's SMTP client sends it to domen2's SMTP server.\nWatch out: the user agent never talks to the recipient's server directly.",
+        "mk": "Што се бара: патот на е-пораката.\nКорисничкиот агент на A → (SMTP) → mail серверот на domen1; неговиот SMTP клиент → (SMTP) → SMTP серверот на domen2, кој ја става пораката во поштенското сандаче на B. B ја чита со IMAP, POP3 или HTTP.\nОдговор: серверот на domen2 ја става во сандачето; SMTP клиентот на domen1 ја праќа до SMTP серверот на domen2.\nВнимавај: корисничкиот агент никогаш не зборува директно со серверот на примачот."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -397,7 +549,11 @@
           "mistakes": 0
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: read the records.\nDNS resource records are (name, value, type): A = host name → IP; NS = domain → its authoritative name server; CNAME = alias → canonical name; MX = domain → its mail server.\nMX (kmib.edu.mk, k.kmib.edu.mk): the mail server is k.kmib.edu.mk; its A record gives 88.89.91.93. NS (kmib.edu.mk, l.kmib.edu.mk): the authoritative DNS is l.kmib.edu.mk, but there is no A record for l, so its IP can't be determined (\"/\"). A (kmib.edu.mk, 88.89.91.94) is the domain's own IP.\nWatch out: only give an IP that a record actually states.",
+        "mk": "Што се бара: читање на записите.\nDNS записите се (име, вредност, тип): A = име на хост → IP; NS = домен → неговиот авторитативен сервер; CNAME = алијас → канонично име; MX = домен → неговиот mail сервер.\nMX (kmib.edu.mk, k.kmib.edu.mk): mail серверот е k.kmib.edu.mk; неговиот A запис дава 88.89.91.93. NS (kmib.edu.mk, l.kmib.edu.mk): авторитативниот DNS е l.kmib.edu.mk, но нема A запис за l, па неговата IP не може да се одреди („/“). A (kmib.edu.mk, 88.89.91.94) е IP на самиот домен.\nВнимавај: давај само IP што навистина ја кажува некој запис."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -461,7 +617,11 @@
           ]
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the records that delegate finki.ukim.mk to its name server.\nThe parent zone needs (finki.ukim.mk, adns.finki.ukim.mk, NS) to say who is authoritative, and (adns.finki.ukim.mk, 1.1.2.2, A) so that server can be reached.\nWatch out: the NS record's name is the domain; the A record's name is the server.",
+        "mk": "Што се бара: записите што го делегираат finki.ukim.mk на неговиот сервер за имиња.\nРодителската зона бара (finki.ukim.mk, adns.finki.ukim.mk, NS) за да каже кој е авторитативен, и (adns.finki.ukim.mk, 1.1.2.2, A) за да може да се стигне до тој сервер.\nВнимавај: името на NS записот е доменот; името на A записот е серверот."
+      }
     },
     {
       "type": "multiple_choice",
@@ -476,44 +636,72 @@
             "mk": "Превод од име во IP адреса",
             "en": "Translating names to IP addresses"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Its main job.",
+            "mk": "Неговата главна задача."
+          }
         },
         {
           "text": {
             "mk": "Алијаси за домаќини (канонично име)",
             "en": "Host aliasing (canonical names)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "CNAME records.",
+            "mk": "CNAME записи."
+          }
         },
         {
           "text": {
             "mk": "Алијаси за мејл сервери",
             "en": "Mail server aliasing"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "MX records.",
+            "mk": "MX записи."
+          }
         },
         {
           "text": {
             "mk": "Распределба на оптоварувањето",
             "en": "Load distribution"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "It rotates the addresses of replicated servers.",
+            "mk": "Ги ротира адресите на реплицираните сервери."
+          }
         },
         {
           "text": {
             "mk": "Надежен транспорт",
             "en": "Reliable transport"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's TCP's job.",
+            "mk": "Тоа е задача на TCP."
+          }
         },
         {
           "text": {
             "mk": "Превод од IP адреса во порта",
             "en": "Translating IP addresses to ports"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Ports are chosen by applications (well-known numbers), not DNS.",
+            "mk": "Портите ги избираат апликациите (познати броеви), не DNS."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: DNS's services.\nDNS translates host names to IP addresses, provides host aliasing (CNAME) and mail-server aliasing (MX), and spreads load by rotating the IP addresses of replicated servers.\nAnswer: translation, host aliasing, mail-server aliasing, load distribution.\nWatch out: DNS runs over UDP and provides no transport itself; ports aren't looked up in DNS.",
+        "mk": "Што се бара: услугите на DNS.\nDNS ги преведува имињата на хостовите во IP адреси, овозможува алијаси за хостови (CNAME) и за mail сервери (MX), и го распределува оптоварувањето со ротирање на IP адресите на реплицирани сервери.\nОдговор: превод, алијаси за хостови, алијаси за mail сервери, распределба на оптоварување.\nВнимавај: DNS работи врз UDP и самиот не нуди пренос; портите не се бараат во DNS."
+      }
     },
     {
       "type": "matching",
@@ -569,7 +757,11 @@
           "en": "Client-server"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: which architecture has more of each property.\nP2P: all participants are equal (each is client and server), and losing one peer hardly matters. Client-server: powerful, always-on servers cost more to set up and run, but one central place is easier to secure and control.\nWatch out: a central server is also a single point of failure.",
+        "mk": "Што се бара: која архитектура има повеќе од секое својство.\nP2P: сите учесници се еднакви (секој е клиент и сервер), а губењето еден peer речиси не влијае. Клиент-сервер: моќните, секогаш вклучени сервери чинат повеќе, но едно централно место е полесно за обезбедување и контрола.\nВнимавај: централниот сервер е и единечна точка на откажување."
+      }
     },
     {
       "type": "matching",
@@ -657,7 +849,11 @@
           "en": "receiving"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the parts of the e-mail system.\nA mail server has mailboxes for incoming messages of its users and a queue of outgoing messages waiting to be sent. SMTP runs between mail servers; the side that sends is the SMTP client, the side that receives is the SMTP server.\nWatch out: the same mail server plays both SMTP roles at different times.",
+        "mk": "Што се бара: деловите на системот за е-пошта.\nMail серверот има сандачиња за дојдовните пораки на корисниците и редица на појдовни пораки што чекаат да се пратат. SMTP работи меѓу mail сервери; страната што праќа е SMTP клиент, страната што прима е SMTP сервер.\nВнимавај: истиот mail сервер ги игра двете SMTP улоги во различно време."
+      }
     },
     {
       "type": "multiple_choice",
@@ -669,24 +865,44 @@
       "options": [
         {
           "text": "NS",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Delegation.",
+            "mk": "Делегирање."
+          }
         },
         {
           "text": {
             "mk": "A (за авторитативниот name сервер)",
             "en": "A (for the authoritative name server)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The glue address.",
+            "mk": "Адресата „glue“."
+          }
         },
         {
           "text": "MX",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only if the domain has mail, and in its own server.",
+            "mk": "Само ако доменот има пошта, и во неговиот сервер."
+          }
         },
         {
           "text": "CNAME",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Aliases are optional, in the domain's own server.",
+            "mk": "Алијасите се опционални, во серверот на доменот."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what the registrar adds to the TLD server for a new domain.\nAn NS record (domain → its authoritative name server) and an A record (that name server → its IP), so queries can be sent there.\nAnswer: NS and A.\nWatch out: MX and CNAME records go into the domain's own authoritative server, later and only if needed.",
+        "mk": "Што се бара: што додава регистраторот во TLD серверот за нов домен.\nNS запис (домен → неговиот авторитативен сервер) и A запис (тој сервер → неговата IP), за да можат прашањата да се пратат таму.\nОдговор: NS и A.\nВнимавај: MX и CNAME одат во самиот авторитативен сервер на доменот, подоцна и само ако се потребни."
+      }
     },
     {
       "type": "multiple_choice",
@@ -701,37 +917,61 @@
             "mk": "DNS е хиерархиска дистрибуирана база на податоци",
             "en": "DNS is a hierarchical, distributed database"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "No single central server.",
+            "mk": "Нема еден централен сервер."
+          }
         },
         {
           "text": {
             "mk": "Root серверите упатуваат кон TLD серверите (.com, .org, .mk…)",
             "en": "Root servers point to TLD servers (.com, .org, .mk…)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Root → TLD.",
+            "mk": "Root → TLD."
+          }
         },
         {
           "text": {
             "mk": "TLD серверите упатуваат кон авторитативните сервери",
             "en": "TLD servers point to authoritative servers"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "TLD → authoritative.",
+            "mk": "TLD → авторитативен."
+          }
         },
         {
           "text": {
             "mk": "Локалниот DNS сервер е на врвот на хиерархијата",
             "en": "The local DNS server is at the top of the hierarchy"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The root servers are at the top; the local server sits outside the hierarchy.",
+            "mk": "Root серверите се на врвот; локалниот е надвор од хиерархијата."
+          }
         },
         {
           "text": {
             "mk": "Локалниот DNS ги кешира одговорите (TTL)",
             "en": "The local DNS caches answers (TTL)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Answers are cached for their TTL.",
+            "mk": "Одговорите се кешираат колку TTL."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: how DNS is organised.\nDNS is a hierarchical, distributed database: root servers know the TLD servers (.com, .org, .mk…), TLD servers know the authoritative servers of their domains. The local DNS server isn't part of the hierarchy at all: it queries it for its clients and caches the answers for their TTL.\nWatch out: \"local\" is closest to you, not at the top.",
+        "mk": "Што се бара: како е организиран DNS.\nDNS е хиерархиска, дистрибуирана база: root серверите ги знаат TLD серверите (.com, .org, .mk…), TLD серверите ги знаат авторитативните сервери на своите домени. Локалниот DNS сервер воопшто не е дел од хиерархијата: ја прашува за своите клиенти и ги кешира одговорите колку што трае TTL.\nВнимавај: „локален“ е најблиску до тебе, не на врвот."
+      }
     },
     {
       "type": "single_choice",
@@ -746,23 +986,39 @@
             "mk": "Процесот што чека да биде контактиран",
             "en": "The process that waits to be contacted"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "It waits.",
+            "mk": "Чека."
+          }
         },
         {
           "text": {
             "mk": "Процесот што ја започнува комуникацијата",
             "en": "The process that starts the communication"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the client.",
+            "mk": "Тоа е клиентот."
+          }
         },
         {
           "text": {
             "mk": "Процесот со поголема IP адреса",
             "en": "The process with the higher IP address"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Addresses don't decide roles.",
+            "mk": "Адресите не ги одредуваат улогите."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: client vs server process.\nIn a session, the process that initiates the contact is the client; the one that waits to be contacted is the server. In P2P a peer can be either, depending on the session.\nAnswer: the process that waits to be contacted.\nWatch out: the role depends on who starts, not on the machine or the address.",
+        "mk": "Што се бара: клиентски наспроти серверски процес.\nВо сесијата, процесот што го иницира контактот е клиент; оној што чека да биде контактиран е сервер. Кај P2P peer може да биде и едното и другото, зависно од сесијата.\nОдговор: процесот што чека да биде контактиран.\nВнимавај: улогата зависи од тоа кој почнува, не од машината или адресата."
+      }
     },
     {
       "type": "multiple_choice",
@@ -777,30 +1033,50 @@
             "mk": "BitTorrent е соработка на peers, а HTTP е клиент-сервер",
             "en": "BitTorrent is cooperation between peers, HTTP is client-server"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The architectural difference.",
+            "mk": "Архитектурната разлика."
+          }
         },
         {
           "text": {
             "mk": "BitTorrent користи повеќе паралелни врски, а прелистувачот еден TCP сокет по објект",
             "en": "BitTorrent uses many parallel connections, a browser one TCP socket per object"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Chunks from many peers at once.",
+            "mk": "Делови од многу peer-ови одеднаш."
+          }
         },
         {
           "text": {
             "mk": "BitTorrent користи UDP за датотеките, а HTTP TCP",
             "en": "BitTorrent uses UDP for files and HTTP uses TCP"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "BitTorrent transfers over TCP too.",
+            "mk": "И BitTorrent пренесува преку TCP."
+          }
         },
         {
           "text": {
             "mk": "HTTP е P2P протокол",
             "en": "HTTP is a P2P protocol"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "HTTP is client-server.",
+            "mk": "HTTP е клиент-сервер."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: how BitTorrent differs from HTTP.\nBitTorrent: peers cooperate, each downloads chunks from many peers in parallel and uploads to others. HTTP: a client fetches objects from a server, one TCP socket per object (or reused).\nAnswer: cooperation of peers vs client-server; many parallel connections vs one socket per object.\nWatch out: BitTorrent transfers chunks over TCP, not UDP.",
+        "mk": "Што се бара: по што се разликува BitTorrent од HTTP.\nBitTorrent: peer-овите соработуваат, секој презема делови од многу peer-ови паралелно и праќа на други. HTTP: клиент презема објекти од сервер, по еден TCP сокет за објект (или повторно искористен).\nОдговор: соработка на peer-ови наспроти клиент-сервер; многу паралелни врски наспроти еден сокет по објект.\nВнимавај: BitTorrent ги пренесува деловите преку TCP, не UDP."
+      }
     },
     {
       "type": "single_choice",
@@ -815,27 +1091,47 @@
             "mk": "Систем од дистрибуирани бази на податоци",
             "en": "A system of distributed databases"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Distributed and hierarchical.",
+            "mk": "Дистрибуиран и хиерархиски."
+          }
         },
         {
           "text": {
             "mk": "Еден централен сервер",
             "en": "A single central server"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It would be a single point of failure.",
+            "mk": "Би бил единечна точка на откажување."
+          }
         },
         {
           "text": {
             "mk": "Секој прелистувач",
             "en": "Each browser"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Browsers only ask.",
+            "mk": "Прелистувачите само прашуваат."
+          }
         },
         {
           "text": "ISO",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "ISO doesn't run DNS.",
+            "mk": "ISO не го води DNS."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: how DNS is kept.\nNo single server could handle the load or be safe from failure: DNS is spread over many servers (root, TLD, authoritative), each responsible for its part.\nAnswer: a system of distributed databases.\nWatch out: a central DNS would be a single point of failure and a bottleneck.",
+        "mk": "Што се бара: како се одржува DNS.\nНиеден сервер не би можел да го издржи оптоварувањето или да биде безбеден од откажување: DNS е распределен на многу сервери (root, TLD, авторитативни), секој одговорен за својот дел.\nОдговор: систем од дистрибуирани бази.\nВнимавај: централен DNS би бил единечна точка на откажување и тесно грло."
+      }
     },
     {
       "type": "single_choice",
@@ -847,20 +1143,36 @@
       "options": [
         {
           "text": "TCP",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Reliable, ordered bytes.",
+            "mk": "Сигурни бајти, по ред."
+          }
         },
         {
           "text": "UDP",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Unreliable: files would arrive damaged.",
+            "mk": "Несигурен: датотеките би стигнале оштетени."
+          }
         },
         {
           "text": {
             "mk": "Двата",
             "en": "Both"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only TCP.",
+            "mk": "Само TCP."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: FTP's transport.\nFile transfer needs every byte to arrive correctly and in order: FTP uses TCP (a control connection on port 21 and data connections).\nAnswer: TCP.\nWatch out: losing bytes of a file isn't acceptable, so UDP is out.",
+        "mk": "Што се бара: транспортот на FTP.\nПреносот на датотеки бара секој бајт да стигне точно и по ред: FTP користи TCP (контролна врска на порта 21 и врски за податоци).\nОдговор: TCP.\nВнимавај: губење бајти од датотека не е прифатливо, па UDP отпаѓа."
+      }
     },
     {
       "type": "single_choice",
@@ -875,23 +1187,39 @@
             "mk": "И клиентски и серверски процеси",
             "en": "Both client and server processes"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Peers are both.",
+            "mk": "Peer-овите се и двете."
+          }
         },
         {
           "text": {
             "mk": "Само клиентски процеси",
             "en": "Only client processes"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Then nobody would serve.",
+            "mk": "Тогаш никој не би служел."
+          }
         },
         {
           "text": {
             "mk": "Само серверски процеси",
             "en": "Only server processes"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Then nobody would ask.",
+            "mk": "Тогаш никој не би прашувал."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the processes of a P2P application.\nEach peer both requests data from others (client process) and serves data to others (server process).\nAnswer: both client and server processes.\nWatch out: in each single session one peer is the client and the other the server.",
+        "mk": "Што се бара: процесите на P2P апликација.\nСекој peer бара податоци од други (клиентски процес) и им дава податоци на други (серверски процес).\nОдговор: и клиентски и серверски процеси.\nВнимавај: во секоја поединечна сесија едниот peer е клиент, а другиот сервер."
+      }
     },
     {
       "type": "matching",
@@ -948,7 +1276,11 @@
           "en": "Network"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: the layer of telnet, SSL, HTTP and FTP.\nAll four are implemented in applications. telnet, HTTP and FTP are application protocols; SSL/TLS is a library the application uses to encrypt its data before handing it to TCP, so the course places it in the application layer.\nWatch out: SSL sits just above TCP; it's not part of the transport layer itself.",
+        "mk": "Што се бара: слојот на telnet, SSL, HTTP и FTP.\nСите четири се имплементирани во апликациите. telnet, HTTP и FTP се апликациски протоколи; SSL/TLS е библиотека што апликацијата ја користи за да ги шифрира податоците пред да ги даде на TCP, па курсот го става во апликацискиот слој.\nВнимавај: SSL е веднаш над TCP; не е дел од самиот транспортен слој."
+      }
     },
     {
       "type": "multiple_choice",
@@ -963,58 +1295,94 @@
             "mk": "Користи доверлив пренос преку TCP",
             "en": "It uses reliable transfer over TCP"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "TCP underneath.",
+            "mk": "TCP под него."
+          }
         },
         {
           "text": {
             "mk": "Со POST клиентот праќа податоци во телото на барањето",
             "en": "With POST the client sends data in the request body"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The form data goes in the body.",
+            "mk": "Податоците од формата одат во телото."
+          }
         },
         {
           "text": {
             "mk": "Одговорот може да содржи само заглавје, без тело",
             "en": "A response may contain only headers, without a body"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "E.g. 304 or HEAD.",
+            "mk": "На пр. 304 или HEAD."
+          }
         },
         {
           "text": {
             "mk": "Барањето и одговорот имаат различен формат",
             "en": "Requests and responses have different formats"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Request line vs status line.",
+            "mk": "Линија на барање наспроти статусна линија."
+          }
         },
         {
           "text": {
             "mk": "Секој објект од страницата има посебна URL адреса",
             "en": "Every object of the page has its own URL"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Each object is addressed separately.",
+            "mk": "Секој објект се адресира посебно."
+          }
         },
         {
           "text": {
             "mk": "Протоколот е push-based",
             "en": "The protocol is push-based"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The client pulls.",
+            "mk": "Клиентот влече (pull)."
+          }
         },
         {
           "text": {
             "mk": "Кодот 200 означува грешка",
             "en": "Code 200 means an error"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "200 means OK.",
+            "mk": "200 значи OK."
+          }
         },
         {
           "text": {
             "mk": "Серверот чува состојба за клиентите",
             "en": "The server keeps state about clients"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "HTTP is stateless.",
+            "mk": "HTTP е без состојба."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the true statements about HTTP.\nHTTP runs over TCP (reliable); POST sends data in the body; a response can be headers only (e.g. 304 Not Modified, or a HEAD request); requests and responses have different formats (request line vs status line); each object has its own URL.\nFalse: HTTP is pull (the client asks); 200 means success; the server keeps no state (that's why cookies exist).\nWatch out: \"stateless\" is a defining property of HTTP.",
+        "mk": "Што се бара: точните тврдења за HTTP.\nHTTP работи врз TCP (сигурен); POST праќа податоци во телото; одговорот може да има само заглавја (на пр. 304 Not Modified или HEAD барање); барањата и одговорите имаат различен формат (линија на барање наспроти статусна линија); секој објект има свој URL.\nНеточни: HTTP е pull (клиентот бара); 200 значи успех; серверот не чува состојба (затоа постојат колачињата).\nВнимавај: „без состојба“ е дефинирачко својство на HTTP."
+      }
     },
     {
       "type": "multiple_choice",
@@ -1029,44 +1397,72 @@
             "mk": "Овозможува папки на серверот, видливи од различни уреди",
             "en": "It allows folders on the server, visible from different devices"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Folders live on the server.",
+            "mk": "Папките се на серверот."
+          }
         },
         {
           "text": {
             "mk": "Може да се прочита само дел од пораката (пр. наслов)",
             "en": "Just part of a message can be read (e.g. the subject)"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Partial fetch, e.g. only the headers.",
+            "mk": "Делумно преземање, на пр. само заглавјата."
+          }
         },
         {
           "text": {
             "mk": "Чува состојба помеѓу сесии",
             "en": "It keeps state between sessions"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Folders and flags persist.",
+            "mk": "Папките и ознаките остануваат."
+          }
         },
         {
           "text": {
             "mk": "Се користи за испраќање пораки",
             "en": "It is used to send messages"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Sending is SMTP.",
+            "mk": "Праќањето е SMTP."
+          }
         },
         {
           "text": {
             "mk": "Протоколот е push-based",
             "en": "The protocol is push-based"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The client pulls messages.",
+            "mk": "Клиентот ги влече пораките."
+          }
         },
         {
           "text": {
             "mk": "Едноставен е",
             "en": "It is simple"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's richer and more complex than POP3.",
+            "mk": "Побогат е и посложен од POP3."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the true statements about IMAP.\nIMAP keeps all messages and folders on the server, so every device sees the same state; it keeps state between sessions (folders, read flags) and can fetch parts of a message (just the headers).\nFalse: sending is SMTP; IMAP is pull; it's more complex than POP3.\nWatch out: IMAP vs POP3: state and folders on the server vs simple download.",
+        "mk": "Што се бара: точните тврдења за IMAP.\nIMAP ги чува сите пораки и папки на серверот, па секој уред ја гледа истата состојба; чува состојба меѓу сесиите (папки, ознаки „прочитано“) и може да презема делови од порака (само заглавјата).\nНеточни: праќањето е SMTP; IMAP е pull; посложен е од POP3.\nВнимавај: IMAP наспроти POP3: состојба и папки на серверот наспроти едноставно преземање."
+      }
     },
     {
       "type": "fill_in_the_blanks",
@@ -1128,7 +1524,11 @@
           "mistakes": 0
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: read the records.\nDNS resource records are (name, value, type): A = host name → IP; NS = domain → its authoritative name server; CNAME = alias → canonical name; MX = domain → its mail server.\nThe domain's alias points to b.kmib.edu.mk (CNAME), the canonical name of the web server. There's no MX record, so the mail server can't be determined (\"/\"). NS: the authoritative DNS is a.kmib.edu.mk, and its A record gives 88.89.91.95. The A record of kmib.edu.mk itself is 88.89.91.97.\nWatch out: without an MX record nothing tells you the mail server.",
+        "mk": "Што се бара: читање на записите.\nDNS записите се (име, вредност, тип): A = име на хост → IP; NS = домен → неговиот авторитативен сервер; CNAME = алијас → канонично име; MX = домен → неговиот mail сервер.\nАлијасот на доменот покажува кон b.kmib.edu.mk (CNAME), каноничното име на веб серверот. Нема MX запис, па mail серверот не може да се одреди („/“). NS: авторитативниот DNS е a.kmib.edu.mk, а неговиот A запис дава 88.89.91.95. A записот на самиот kmib.edu.mk е 88.89.91.97.\nВнимавај: без MX запис ништо не го кажува mail серверот."
+      }
     },
     {
       "type": "multiple_choice",
@@ -1143,30 +1543,50 @@
             "mk": "Повеќе објекти бараат повеќе TCP врски",
             "en": "Several objects need several TCP connections"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One connection per object.",
+            "mk": "Една врска по објект."
+          }
         },
         {
           "text": {
             "mk": "Низ една конекција оди најмногу еден објект",
             "en": "At most one object goes over a connection"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "At most one.",
+            "mk": "Најмногу еден."
+          }
         },
         {
           "text": {
             "mk": "Конекцијата се затвора по одговорот",
             "en": "The connection is closed after the response"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Closed after the response.",
+            "mk": "Се затвора по одговорот."
+          }
         },
         {
           "text": {
             "mk": "Сите објекти одат низ една врска",
             "en": "All objects go over one connection"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's persistent HTTP.",
+            "mk": "Тоа е перзистентен HTTP."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: properties of non-persistent HTTP.\nNon-persistent: a TCP connection carries at most one object and is closed after the response, so a page with several objects needs several connections (2 RTT each).\nWatch out: all objects over one connection is persistent HTTP.",
+        "mk": "Што се бара: својствата на неперзистентен HTTP.\nНеперзистентен: TCP врската носи најмногу еден објект и се затвора по одговорот, па страница со повеќе објекти бара повеќе врски (по 2 RTT).\nВнимавај: сите објекти преку една врска е перзистентен HTTP."
+      }
     },
     {
       "type": "numeric",
@@ -1178,7 +1598,27 @@
       "answer": 5,
       "tolerance": {
         "type": "strict"
-      }
+      },
+      "explanation": {
+        "en": "What's asked: RTTs for HTML + 3 images, persistent, no pipelining.\n1 RTT to set up TCP, 1 RTT for the HTML, then 1 RTT per image over the same connection: 1 + 1 + 3.\nAnswer: 5 RTT.\nWatch out: non-persistent would be 2 + 3 · 2 = 8.",
+        "mk": "Што се бара: RTT-а за HTML + 3 слики, перзистентен, без pipelining.\n1 RTT за TCP, 1 RTT за HTML, па по 1 RTT за секоја слика преку истата врска: 1 + 1 + 3.\nОдговор: 5 RTT.\nВнимавај: неперзистентен би бил 2 + 3 · 2 = 8."
+      },
+      "traps": [
+        {
+          "answer": 8,
+          "note": {
+            "en": "That's non-persistent; persistent reuses the connection: 1 RTT per image.",
+            "mk": "Тоа е неперзистентен; перзистентниот ја користи истата врска: 1 RTT по слика."
+          }
+        },
+        {
+          "answer": 4,
+          "note": {
+            "en": "Don't forget the TCP handshake (1 RTT).",
+            "mk": "Не заборавај го воспоставувањето на TCP (1 RTT)."
+          }
+        }
+      ]
     },
     {
       "type": "multiple_choice",
@@ -1193,30 +1633,50 @@
             "mk": "Мапирање име/IP за домаќините во својата мрежа",
             "en": "Name/IP mapping for hosts in its own network"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Its own network's names.",
+            "mk": "Имињата на својата мрежа."
+          }
         },
         {
           "text": {
             "mk": "Ги препраќа барањата до други DNS сервери",
             "en": "Forwards queries to other DNS servers"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "It asks root, TLD and authoritative servers on behalf of its clients.",
+            "mk": "Ги прашува root, TLD и авторитативните сервери во име на клиентите."
+          }
         },
         {
           "text": {
             "mk": "Е авторитативен за сите домени",
             "en": "It is authoritative for every domain"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only for its own names.",
+            "mk": "Само за своите имиња."
+          }
         },
         {
           "text": {
             "mk": "Ги чува root записите за цел свет",
             "en": "Stores the root records for the whole world"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Root data is held by the root servers.",
+            "mk": "Root податоците ги чуваат root серверите."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the local DNS server's role.\nIt answers its own network's hosts (and knows its local names), and for anything else it queries the hierarchy on their behalf (recursively), caching the answers.\nWatch out: it's authoritative only for its own names, and it only knows the root servers' addresses, not the world's records.",
+        "mk": "Што се бара: улогата на локалниот DNS сервер.\nИм одговара на хостовите од својата мрежа (и ги знае локалните имиња), а за сè друго ја прашува хиерархијата во нивно име (рекурзивно), кеширајќи ги одговорите.\nВнимавај: авторитативен е само за своите имиња и ги знае само адресите на root серверите, не записите на целиот свет."
+      }
     },
     {
       "type": "single_choice",
@@ -1228,21 +1688,41 @@
       "options": [
         {
           "text": "NS",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Domain → name server.",
+            "mk": "Домен → сервер за имиња."
+          }
         },
         {
           "text": "A",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Name → IP.",
+            "mk": "Име → IP."
+          }
         },
         {
           "text": "MX",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Domain → mail server.",
+            "mk": "Домен → mail сервер."
+          }
         },
         {
           "text": "CNAME",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Alias → canonical name.",
+            "mk": "Алијас → канонично име."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the record type that names a domain's name server.\nDNS resource records are (name, value, type): A = host name → IP; NS = domain → its authoritative name server; CNAME = alias → canonical name; MX = domain → its mail server.\nAnswer: NS.\nWatch out: the NS gives the server's name; an A record is needed for its IP.",
+        "mk": "Што се бара: типот на запис што го именува серверот на доменот.\nDNS записите се (име, вредност, тип): A = име на хост → IP; NS = домен → неговиот авторитативен сервер; CNAME = алијас → канонично име; MX = домен → неговиот mail сервер.\nОдговор: NS.\nВнимавај: NS го дава името на серверот; за неговата IP е потребен A запис."
+      }
     },
     {
       "type": "single_choice",
@@ -1257,23 +1737,39 @@
             "mk": "Авторитативен сервер",
             "en": "Authoritative server"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The domain's own server.",
+            "mk": "Серверот на самиот домен."
+          }
         },
         {
           "text": {
             "mk": "Root сервер",
             "en": "Root server"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The root only knows the TLD servers.",
+            "mk": "Root ги знае само TLD серверите."
+          }
         },
         {
           "text": {
             "mk": "Локален DNS сервер",
             "en": "Local DNS server"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only as a cached copy.",
+            "mk": "Само како кеширана копија."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: who stores the A record of a host in finki's domain.\nA host's A record belongs to the zone of its domain, so the authoritative server for that domain stores it.\nAnswer: the authoritative server.\nWatch out: a TLD may also hold this as glue when that host is the domain's name server, and a local server may have it cached; the record's home is the authoritative server.",
+        "mk": "Што се бара: кој го чува A записот на хост во доменот на finki.\nA записот на хост припаѓа на зоната на неговиот домен, па го чува авторитативниот сервер за тој домен.\nОдговор: авторитативниот сервер.\nВнимавај: TLD може да го има и како glue кога тој хост е сервер за имиња на доменот, а локалниот може да го има кеширан; домот на записот е авторитативниот сервер."
+      }
     },
     {
       "type": "single_choice",
@@ -1288,30 +1784,50 @@
             "mk": "Според IP адресата и портата на испраќачот (клиентот)",
             "en": "By the sender's (client's) IP address and port"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Client IP + port.",
+            "mk": "IP + порта на клиентот."
+          }
         },
         {
           "text": {
             "mk": "Само според портата 80",
             "en": "Only by port 80"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Port 80 is shared by all clients.",
+            "mk": "Порта 80 ја делат сите клиенти."
+          }
         },
         {
           "text": {
             "mk": "Според MAC адресата",
             "en": "By the MAC address"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "MAC addresses change at every hop.",
+            "mk": "MAC адресите се менуваат на секој скок."
+          }
         },
         {
           "text": {
             "mk": "Според URL-то",
             "en": "By the URL"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Many clients request the same URL.",
+            "mk": "Многу клиенти бараат ист URL."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: how a server separates sessions.\nA TCP connection is identified by source IP, source port, destination IP and destination port. All clients use port 80 on the server; their own IP address and port tell the connections apart.\nAnswer: by the client's IP address and port.\nWatch out: port 80 is the same for everyone; MAC addresses don't survive past the first router.",
+        "mk": "Што се бара: како серверот ги разликува сесиите.\nTCP врската се идентификува со изворна IP, изворна порта, одредишна IP и одредишна порта. Сите клиенти користат порта 80 на серверот; нивната IP адреса и порта ги разликуваат врските.\nОдговор: според IP адресата и портата на клиентот.\nВнимавај: порта 80 е иста за сите; MAC адресите не стигнуваат подалеку од првиот рутер."
+      }
     },
     {
       "type": "single_choice",
@@ -1323,21 +1839,41 @@
       "options": [
         {
           "text": "POST",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Data in the body.",
+            "mk": "Податоци во телото."
+          }
         },
         {
           "text": "GET",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "GET puts data in the URL, not the body.",
+            "mk": "GET ги става податоците во URL, не во телото."
+          }
         },
         {
           "text": "HEAD",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "HEAD asks only for headers.",
+            "mk": "HEAD бара само заглавја."
+          }
         },
         {
           "text": "DELETE",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "DELETE removes an object.",
+            "mk": "DELETE брише објект."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the method forms use.\nPOST sends the form's data in the body of the request.\nAnswer: POST.\nWatch out: a form can also use GET, which puts the data in the URL (?name=value); POST is the usual choice for sending data.",
+        "mk": "Што се бара: методот што го користат формите.\nPOST ги праќа податоците од формата во телото на барањето.\nОдговор: POST.\nВнимавај: формата може да користи и GET, кој ги става податоците во URL (?име=вредност); POST е вообичаениот избор за праќање податоци."
+      }
     },
     {
       "type": "single_choice",
@@ -1352,23 +1888,39 @@
             "mk": "HTTP порака од серверот до клиентот",
             "en": "An HTTP message from the server to the client"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "A response.",
+            "mk": "Одговор."
+          }
         },
         {
           "text": {
             "mk": "HTTP порака од клиентот до серверот",
             "en": "An HTTP message from the client to the server"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "A request would start with a method.",
+            "mk": "Барањето би почнало со метод."
+          }
         },
         {
           "text": {
             "mk": "DNS одговор",
             "en": "A DNS response"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "DNS messages aren't text like this.",
+            "mk": "DNS пораките не се вакви текстуални."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what this block is.\nIt starts with a status line (version, 200, OK) followed by response headers (Date, Server, Content-Length): an HTTP response, sent by the server to the client.\nAnswer: from the server to the client.\nWatch out: Server and Content-Length describe the response.",
+        "mk": "Што се бара: што е овој блок.\nПочнува со статусна линија (верзија, 200, OK) и заглавја на одговор (Date, Server, Content-Length): HTTP одговор, што серверот го праќа до клиентот.\nОдговор: од серверот до клиентот.\nВнимавај: Server и Content-Length го опишуваат одговорот."
+      }
     },
     {
       "type": "multiple_choice",
@@ -1380,25 +1932,49 @@
       "options": [
         {
           "text": ".net",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Generic TLD.",
+            "mk": "Генерички TLD."
+          }
         },
         {
           "text": ".edu",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Generic TLD.",
+            "mk": "Генерички TLD."
+          }
         },
         {
           "text": ".com",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Generic TLD.",
+            "mk": "Генерички TLD."
+          }
         },
         {
           "text": ".org",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Generic TLD.",
+            "mk": "Генерички TLD."
+          }
         },
         {
           "text": "finki.ukim.mk",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Its TLD is .mk.",
+            "mk": "Неговиот TLD е .mk."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: top-level domains.\nTLDs are the last label of a name: generic ones like .com, .org, .net, .edu and country codes like .mk.\nAnswer: .net, .edu, .com, .org.\nWatch out: finki.ukim.mk is a domain under .mk, not a TLD.",
+        "mk": "Што се бара: домени од највисоко ниво.\nTLD се последната ознака на името: генерички како .com, .org, .net, .edu и национални како .mk.\nОдговор: .net, .edu, .com, .org.\nВнимавај: finki.ukim.mk е домен под .mk, не TLD."
+      }
     },
     {
       "type": "single_choice",
@@ -1410,13 +1986,25 @@
       "options": [
         {
           "text": "SMTP",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "1982.",
+            "mk": "1982."
+          }
         },
         {
           "text": "HTTP",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Around 1990.",
+            "mk": "Околу 1990."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: SMTP or HTTP first.\nSMTP dates from 1982 (RFC 821); HTTP from around 1990 (the Web). That's also why SMTP still requires 7-bit ASCII.\nAnswer: SMTP.\nWatch out: e-mail predates the Web by about a decade.",
+        "mk": "Што се бара: SMTP или HTTP прв.\nSMTP е од 1982 (RFC 821); HTTP од околу 1990 (Веб). Затоа SMTP сè уште бара 7-битен ASCII.\nОдговор: SMTP.\nВнимавај: е-поштата е постара од Вебот околу една деценија."
+      }
     },
     {
       "type": "multiple_choice",
@@ -1431,51 +2019,83 @@
             "mk": "Серверот не чува податоци за претходната комуникација",
             "en": "The server keeps nothing about earlier communication"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Stateless.",
+            "mk": "Без состојба."
+          }
         },
         {
           "text": {
             "mk": "Ако бараната URL не постои, се враќа 404",
             "en": "If the requested URL doesn't exist, 404 is returned"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "404 Not Found.",
+            "mk": "404 Not Found."
+          }
         },
         {
           "text": {
             "mk": "Протоколот е pull-based",
             "en": "The protocol is pull-based"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The client pulls.",
+            "mk": "Клиентот влече."
+          }
         },
         {
           "text": {
             "mk": "Барањето и одговорот имаат различен формат",
             "en": "Requests and responses have different formats"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Request line vs status line.",
+            "mk": "Линија на барање наспроти статусна линија."
+          }
         },
         {
           "text": {
             "mk": "Одговорот секогаш содржи тело",
             "en": "The response always has a body"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "E.g. 304 Not Modified has no body.",
+            "mk": "На пр. 304 Not Modified нема тело."
+          }
         },
         {
           "text": {
             "mk": "GET праќа податоци во телото на барањето",
             "en": "GET sends data in the request body"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "GET's data is in the URL.",
+            "mk": "Податоците на GET се во URL."
+          }
         },
         {
           "text": {
             "mk": "Користи UDP",
             "en": "It uses UDP"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "HTTP uses TCP.",
+            "mk": "HTTP користи TCP."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the true statements about HTTP.\nHTTP is stateless (the server remembers nothing), a missing object gives 404 Not Found, it's pull (the client asks), and requests and responses have different formats.\nFalse: responses may have no body (304, HEAD); GET carries data in the URL, not the body; HTTP runs over TCP.\nWatch out: 404 is a client-side error code (4xx).",
+        "mk": "Што се бара: точните тврдења за HTTP.\nHTTP е без состојба (серверот не памети ништо), непостоечки објект дава 404 Not Found, тој е pull (клиентот бара), а барањата и одговорите имаат различен формат.\nНеточни: одговорите можат да немаат тело (304, HEAD); GET ги носи податоците во URL, не во телото; HTTP работи врз TCP.\nВнимавај: 404 е код за грешка од страна на клиентот (4xx)."
+      }
     },
     {
       "type": "single_choice",
@@ -1490,30 +2110,50 @@
             "mk": "Барањето е успешно, објектот е во пораката",
             "en": "The request succeeded and the object is in the message"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Success, object included.",
+            "mk": "Успех, објектот е вклучен."
+          }
         },
         {
           "text": {
             "mk": "Објектот не е пронајден",
             "en": "The object was not found"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's 404.",
+            "mk": "Тоа е 404."
+          }
         },
         {
           "text": {
             "mk": "Кешираната копија е валидна",
             "en": "The cached copy is still valid"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's 304.",
+            "mk": "Тоа е 304."
+          }
         },
         {
           "text": {
             "mk": "Барањето не е разбрано",
             "en": "The request was not understood"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's 400.",
+            "mk": "Тоа е 400."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the meaning of 200.\n200 OK: the request succeeded and the requested object is in the body of this response.\nWatch out: 404 = not found, 304 = not modified (the cached copy is valid), 400 = bad request.",
+        "mk": "Што се бара: значењето на 200.\n200 OK: барањето успеа и бараниот објект е во телото на овој одговор.\nВнимавај: 404 = не е пронајден, 304 = не е изменет (кешираната копија важи), 400 = лошо барање."
+      }
     },
     {
       "type": "matching",
@@ -1554,7 +2194,11 @@
         "dns.tlde.edu",
         "root.company.com"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: where each record is stored.\nWhere records live: the authoritative server holds the records of its own domain (A, MX, CNAME); the TLD server holds the NS record pointing to the authoritative server and that server's A record (\"glue\"); the root server knows the TLD servers; a local server only keeps answers it has cached.\nThe MX, CNAME and mail.uni.edu A records belong to uni.edu → dns.uni.edu. The A record of the authoritative server dns.uni.edu is glue in the TLD → dns.tlde.edu. The A record of the TLD server dns.tlde.edu is held by the root → root.company.com.\nWatch out: each level stores the address of the server one level down.",
+        "mk": "Што се бара: каде се чува секој запис.\nКаде се чуваат записите: авторитативниот сервер ги чува записите на својот домен (A, MX, CNAME); TLD серверот го чува NS записот кон авторитативниот сервер и A записот на тој сервер („glue“); root серверот ги знае TLD серверите; локалниот сервер чува само одговори што ги кешира.\nMX, CNAME и A записот за mail.uni.edu припаѓаат на uni.edu → dns.uni.edu. A записот на авторитативниот dns.uni.edu е glue во TLD → dns.tlde.edu. A записот на TLD серверот dns.tlde.edu го чува root → root.company.com.\nВнимавај: секое ниво ја чува адресата на серверот едно ниво подолу."
+      }
     },
     {
       "type": "matching",
@@ -1594,7 +2238,11 @@
         "pull",
         "push"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: push vs pull protocols.\nPull: the receiver asks for the data (HTTP, IMAP, POP3, DNS queries). Push: the sender sends without being asked (SMTP pushes mail to the next server).\nWatch out: e-mail uses both: pushed with SMTP, pulled with IMAP or POP3.",
+        "mk": "Што се бара: push наспроти pull протоколи.\nPull: примачот ги бара податоците (HTTP, IMAP, POP3, DNS прашања). Push: испраќачот праќа без да биде прашан (SMTP ја турка поштата до следниот сервер).\nВнимавај: е-поштата ги користи двата: се турка со SMTP, се влече со IMAP или POP3."
+      }
     },
     {
       "type": "single_choice",
@@ -1609,30 +2257,50 @@
             "mk": "Протокол за P2P споделување датотеки",
             "en": "A protocol for P2P file sharing"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "A P2P protocol.",
+            "mk": "P2P протокол."
+          }
         },
         {
           "text": {
             "mk": "Апликација за споделување големи датотеки",
             "en": "An application for sharing big files"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Applications implement it; BitTorrent is the protocol.",
+            "mk": "Апликациите го имплементираат; BitTorrent е протоколот."
+          }
         },
         {
           "text": {
             "mk": "Протокол за споделување со клиент-сервер архитектура",
             "en": "A client-server file-sharing protocol"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's P2P.",
+            "mk": "P2P е."
+          }
         },
         {
           "text": {
             "mk": "Мрежа на домаќини",
             "en": "A network of hosts"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Those are the peers, not the protocol.",
+            "mk": "Тоа се peer-овите, не протоколот."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what BitTorrent is.\nBitTorrent is a protocol: peers in a torrent exchange chunks of a file with each other, coordinated by a tracker.\nAnswer: a protocol for P2P file sharing.\nWatch out: the programs (clients) implement the protocol.",
+        "mk": "Што се бара: што е BitTorrent.\nBitTorrent е протокол: peer-овите во торент си разменуваат делови од датотека, координирани од tracker.\nОдговор: протокол за P2P споделување датотеки.\nВнимавај: програмите (клиентите) го имплементираат протоколот."
+      }
     },
     {
       "type": "multiple_choice",
@@ -1647,30 +2315,50 @@
             "mk": "Повеќе копии од истата датотека се праќаат преку излезниот линк",
             "en": "Many copies of the same file go over the outgoing link"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The same file is sent again for every user.",
+            "mk": "Истата датотека се праќа повторно за секој корисник."
+          }
         },
         {
           "text": {
             "mk": "Единствена точка на пад",
             "en": "A single point of failure"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One failure stops everything.",
+            "mk": "Едно откажување запира сè."
+          }
         },
         {
           "text": {
             "mk": "Многу едноставно и скалабилно решение",
             "en": "A very simple and scalable solution"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Simple, but it doesn't scale.",
+            "mk": "Едноставно, но не се скалира."
+          }
         },
         {
           "text": {
             "mk": "Мала веројатност за загушување",
             "en": "A low chance of congestion"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Congestion is likely, not unlikely.",
+            "mk": "Загушувањето е веројатно, не неверојатно."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the problems of one huge server.\nEvery user gets their copy over the same outgoing link (the same file sent many times), and if the server fails everyone is cut off (single point of failure). It doesn't scale, and congestion is likely.\nAnswer: many copies over the outgoing link; a single point of failure.\nWatch out: this is why content is spread over CDNs.",
+        "mk": "Што се бара: проблемите на еден огромен сервер.\nСекој корисник ја добива својата копија преку истата излезна врска (истата датотека пратена многу пати), а ако серверот откаже, сите се отсечени (единечна точка на откажување). Не се скалира, и загушувањето е веројатно.\nОдговор: многу копии преку излезната врска; единечна точка на откажување.\nВнимавај: затоа содржината се распределува преку CDN мрежи."
+      }
     }
   ]
 }

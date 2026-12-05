@@ -1,0 +1,382 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol1-2006",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1, 2006 · Group II"
+  },
+  "description": {
+    "en": "A first ВиС colloquium from 2006 (photo): sample spaces, combinations, total probability with a table, Bayes, de Moivre–Laplace. Solutions computed here."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (20) A shooter fires three times; hits and misses are recorded. Describe $\\Omega$ and the events $A$: the first shot is a hit; $B$: all three shots give the same result; $C$: the target is missed exactly twice. How many elementary events are in $\\Omega$, $A$, $B$, $C$?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$|\\Omega| =$"
+          },
+          "answer": 8.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$|A| =$"
+          },
+          "answer": 4.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$|B| =$"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 1.0,
+              "note": {
+                "en": "\"The same result\" can be three hits **or** three misses."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "$|C| =$"
+          },
+          "answer": 3.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\Omega = \\{hhh, hhm, hmh, hmm, mhh, mhm, mmh, mmm\\}$ ($h$ hit, $m$ miss)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$A = \\{hhh, hhm, hmh, hmm\\}$; $B = \\{hhh, mmm\\}$; $C = \\{hmm, mhm, mmh\\}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$\\Omega$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "$A$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "$B$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "$C$"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a sample space and three events.\n\n**Answer:** 8, 4, 2, 3."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (20) 5 of 25 workers smoke; three workers are chosen at random. Find the probability that **(a)** none of the chosen smokes; **(b)** at least one of them smokes."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.4957,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.5043,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "P(a)=\\frac{\\binom{20}3}{\\binom{25}3}=\\frac{1140}{2300}=\\frac{57}{115}\\approx0.4957,\\qquad P(b)=1-P(a)\\approx0.5043"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Classical probability with combinations"
+          },
+          "points": 12
+        },
+        {
+          "text": {
+            "en": "(b) Complement"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** probabilities of choosing no / at least one smoker.\n\n**Formula:** hypergeometric counting.\n\n**Answer:** 0.4957 and 0.5043.\n\n**Watch out:** the Macedonian text says \"ниеден од избраните не е пушач\" — a double negative meaning *none smokes*."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (20) Five boxes of jelly sweets ($B_1, \\dots, B_5$) contain the numbers in the table. A sweet is taken from a randomly chosen box. Find **(a)** $P(L \\mid B_3)$; **(b)** $P(S)$."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Flavour</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>B5</th></tr><tr><th>S strawberry</th><td>5</td><td>7</td><td>3</td><td>3</td><td>6</td></tr><tr><th>C cherry</th><td>4</td><td>4</td><td>6</td><td>3</td><td>4</td></tr><tr><th>O orange</th><td>6</td><td>9</td><td>6</td><td>8</td><td>8</td></tr><tr><th>L apple</th><td>5</td><td>5</td><td>8</td><td>8</td><td>5</td></tr><tr><th>E lemon</th><td>10</td><td>8</td><td>5</td><td>6</td><td>5</td></tr><tr><th>total</th><td>30</td><td>33</td><td>28</td><td>28</td><td>28</td></tr></table>"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P(L \\mid B_3) =$"
+          },
+          "answer": 0.2857,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P(S) =$"
+          },
+          "answer": 0.1615,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Box 3 has 8 apple sweets of 28: $\\frac{8}{28} = \\frac27$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(S)=\\frac15\\Big(\\frac5{30}+\\frac7{33}+\\frac3{28}+\\frac3{28}+\\frac6{28}\\Big)=\\frac{373}{2310}\\approx0.1615"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b) Total probability over the boxes"
+          },
+          "points": 12
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a conditional probability and total probability.\n\n**Answer:** $\\frac27$ and $0.1615$.\n\n**Watch out:** the boxes have different totals, so don't add the strawberry counts over 147."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (20) One of three identical pumps is chosen at random and the bicycle tyres are pumped with it (so it worked). Pump 1 fails with probability 0.25, pump 2 with 0.15, pump 3 with 0.95. Which pump was most probably used?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P(\\text{pump 2} \\mid \\text{worked}) =$"
+          },
+          "answer": 0.5152,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$A$: the pump worked. $P(A) = \\frac13(0.75 + 0.85 + 0.05) = 0.55$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(H_i\\mid A)=\\frac{0.75}{1.65},\\ \\frac{0.85}{1.65},\\ \\frac{0.05}{1.65}=0.4545,\\ 0.5152,\\ 0.0303"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The second pump is the most probable."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses and $P(A \\mid H_i)$ = 1 − failure"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Total probability"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "Bayes and conclusion"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the most probable hypothesis after an observation.\n\n**Answer:** pump 2 ($0.515$).\n\n**Watch out:** use the probabilities of **working** (1 − failure)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (20) 30% of the cars from a factory are defective; 1000 cars are chosen. **(a)** Find the probability that at least 340 are defective. **(b)** Complete: the probability that at most ___ cars are defective is 0.9515."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.0029,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0015
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 324.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 1
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X \\sim B(1000, 0.3)$, $np = 300$, $\\sqrt{npq} = \\sqrt{210} \\approx 14.49$ (de Moivre–Laplace)."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X\\ge340\\}\\approx1-\\Phi\\Big(\\frac{40}{14.49}\\Big)=1-\\Phi(2.76)\\approx0.0029"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $\\Phi(z) = 0.9515$ ⇒ $z \\approx 1.66$; $k = 300 + 1.66 \\cdot 14.49 \\approx 324$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Normal approximation set up"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 7
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the integral de Moivre–Laplace theorem both ways.\n\n**Answer:** (a) $0.0029$; (b) 324."
+      }
+    }
+  ]
+}

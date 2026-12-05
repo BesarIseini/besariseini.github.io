@@ -327,7 +327,7 @@
             "columns": 4
           },
           "explanation": {
-            "en": "Rows $Y = 0..3$, columns $X = 1, 2, 3$: the column $X = 1$ is / (it can't happen); each cell is $P\\{X = x\\} \\cdot P\\{Y = y \\mid X = x\\}$, and the sums give the marginals."
+            "en": "**What's asked:** the joint table.\n\n**Steps:** rows $Y = 0, \\dots, 3$, columns $X = 1, 2, 3$. Column $X = 1$: / (not a value of $X$). Every other cell: $P\\{X = x\\} \\cdot \\binom{x}{y}p^y(1-p)^{x-y}$. Row and column sums give the marginals; the total is 1.\n\n**Watch out:** / marks a value that isn't possible at all; 0 marks a possible pair that can't happen together ($X = 2$, $Y = 3$)."
           }
         },
         {
@@ -342,7 +342,7 @@
             "value": 0.0006
           },
           "explanation": {
-            "en": "Total probability over $X$: ${=P2#4} \\cdot \\binom21 p(1 - p) + {=1 - P2#4} \\cdot \\binom31 p(1-p)^2 = {=py[2]#4}$ (the row sum of $Y = 1$)."
+            "en": "**What's asked:** $P\\{Y = 1\\}$.\n\n**Formula:** total probability over $X$: $P\\{Y = 1\\} = \\sum_x P\\{X = x\\}P\\{Y = 1 \\mid X = x\\}$.\n\n**Numbers:** ${=P2#4} \\cdot \\binom21 p(1 - p) + {=1 - P2#4} \\cdot \\binom31 p(1-p)^2$.\n\n**Answer:** ${=py[2]#4}$ (the row sum of $Y = 1$).\n\n**Watch out:** the number of throws isn't fixed: weight both cases."
           },
           "traps": [
             {
@@ -410,7 +410,7 @@
             "columns": 3
           },
           "explanation": {
-            "en": "Divide the row $Y = 1$ by $P\\{Y = 1\\} = {=py[2]#4}$: $P\\{X = 2 \\mid Y = 1\\} = {=pxy[5]/py[2]#4}$, $P\\{X = 3 \\mid Y = 1\\} = {=pxy[6]/py[2]#4}$; $X = 1$ stays /."
+            "en": "**What's asked:** the distribution of $X$ given $Y = 1$.\n\n**Formula:** $P\\{X = x \\mid Y = 1\\} = \\frac{P\\{X = x, Y = 1\\}}{P\\{Y = 1\\}}$.\n\n**Numbers:** divide the row $Y = 1$ by ${=py[2]#4}$: $P\\{X = 2 \\mid Y = 1\\} = {=pxy[5]/py[2]#4}$, $P\\{X = 3 \\mid Y = 1\\} = {=pxy[6]/py[2]#4}$.\n\n**Answer:** the two values above (they add up to 1); $X = 1$ stays /."
           }
         }
       ],
@@ -440,7 +440,7 @@
         "y0": "1"
       },
       "explanation": {
-        "en": "$X = 2$ when the two tickets match: $P\\{X = 2\\} = \\frac{\\binom{{=n1}}{2} + \\binom{{=n2}}{2}}{\\binom{{=n1 + n2}}{2}} = {=P2#4}$, otherwise $X = 3$ ($P = {=1 - P2#4}$); $X = 1$ is impossible (/). Given $X = x$, $Y$ counts successes in $x$ throws with $p = {=q#4}$: $P\\{X = x, Y = y\\} = P\\{X = x\\}\\binom{x}{y}p^y(1-p)^{x-y}$. For $x = 2$, $Y = 3$ is impossible (0, but 3 is a value of $Y$)."
+        "en": "**Setting:** $X$ = the number of throws (2 if the two tickets match, 3 otherwise); $Y$ = successes in those throws, $p = {=q#4}$ each.\n\n**Plan:** $P\\{X = 2\\} = \\frac{\\binom{{=n1}}{2} + \\binom{{=n2}}{2}}{\\binom{{=n1 + n2}}{2}} = {=P2#4}$, $P\\{X = 3\\} = {=1 - P2#4}$, and $X = 1$ is impossible (/). Given $X = x$, $Y \\sim B(x, p)$, so $P\\{X = x, Y = y\\} = P\\{X = x\\}\\binom{x}{y}p^y(1-p)^{x-y}$. For $x = 2$, $Y = 3$ is impossible: 0 (3 is still a value of $Y$)."
       }
     },
     {
@@ -814,7 +814,7 @@
             "columns": 5
           },
           "explanation": {
-            "en": "Each cell: first ticket $i$ (probability $n_i/N$), then $j$ from the remaining $N - 1$ tickets, one fewer if $j = i$."
+            "en": "**What's asked:** the joint table.\n\n**Steps:** each cell: first ticket $i$ (probability $\\frac{n_i}{{=N}}$), then $j$ from the remaining ${=N - 1}$ tickets, one fewer of them if $j = i$. Add the row and column sums.\n\n**Watch out:** on the diagonal ($i = j$) the second factor is $\\frac{n_i - 1}{N - 1}$."
           }
         },
         {
@@ -888,7 +888,7 @@
             "columns": 4
           },
           "explanation": {
-            "en": "Row $Y = {=y0}$ divided by $P\\{Y = {=y0}\\} = {=sum(py*(ys == y0))#4}$; values not in $R_X$ stay /."
+            "en": "**What's asked:** the distribution of $X$ given $Y = {=y0}$.\n\n**Numbers:** divide the row $Y = {=y0}$ by $P\\{Y = {=y0}\\} = {=sum(py*(ys == y0))#4}$.\n\n**Answer:** the scaled row (it adds up to 1); values not in $R_X$ stay /."
           }
         },
         {
@@ -903,7 +903,7 @@
             "value": 0.0006
           },
           "explanation": {
-            "en": "Add the cells with $x > y$: ${=sum(w*(xv > yv))#4}$."
+            "en": "**What's asked:** $P\\{X > Y\\}$.\n\n**Steps:** add the cells with $x > y$.\n\n**Answer:** ${=sum(w*(xv > yv))#4}$.\n\n**Watch out:** strictly greater: the diagonal doesn't count."
           },
           "traps": [
             {
@@ -935,7 +935,7 @@
         "sum(px > 0) >= 2"
       ],
       "explanation": {
-        "en": "Without replacement: $P\\{X = i, Y = j\\} = \\frac{n_i}{N} \\cdot \\frac{n_j - [i = j]}{N - 1}$ with $N = {=N}$. Numbers without tickets get /. Then the marginals, the conditional law (a row divided by its sum) and $P\\{X > Y\\}$ (cells above the diagonal)."
+        "en": "**Setting:** two tickets drawn one after the other without replacement, $N = {=N}$ tickets in all.\n\n**Plan:** $P\\{X = i, Y = j\\} = \\frac{n_i}{N} \\cdot \\frac{n_j - [i = j]}{N - 1}$: after drawing an $i$, one ticket $i$ fewer is left. Numbers without tickets get /. Then the marginals, the conditional law (a row divided by its sum) and $P\\{X > Y\\}$ (cells with $x > y$)."
       }
     }
   ],

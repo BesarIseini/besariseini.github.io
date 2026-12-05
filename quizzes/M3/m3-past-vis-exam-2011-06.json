@@ -1,0 +1,327 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-exam-2011-06",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 01.06.2011 (and June 2011, paper 2)"
+  },
+  "description": {
+    "en": "The ВиС exam of 01.06.2011 (photo) and the two tasks of the second June 2011 paper that don't repeat June 2009: channels and Bayes, geometric probability, moment estimators, intervals."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** A number is generated from $B(100, 0.6)$. If it is greater than 65 the message goes through channel 1, otherwise through channel 2; the output is 1 if the message is transmitted correctly, 0 otherwise. Channel 1 errs with probability 0.65, channel 2 with 0.4. **(a)** Probability that the message goes through channel 1? **(b)** That it is transmitted correctly? **(c)** Given that it was correct, the probability that the number was greater than 65? **(d)** The experiment is repeated until output 1; the expected number of experiments?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.1303,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.025
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.5674,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.008
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.0804,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.017
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d)"
+          },
+          "answer": 1.7624,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.025
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $P\\{X > 65\\}$: exactly $0.1303$; by de Moivre–Laplace $1 - \\Phi(\\frac{65 - 60}{\\sqrt{24}}) \\approx 0.154$ (with continuity correction 0.131)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $P(C) = 0.35P_1 + 0.6(1 - P_1) \\approx 0.5674$. (c) Bayes: $\\frac{0.35P_1}{P(C)} \\approx 0.0804$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(d) Experiments until the first success: geometric with $p = P(C)$, mean $\\frac1{P(C)} \\approx 1.762$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** total probability, Bayes and a geometric mean.\n\n**Answer:** 0.130, 0.567, 0.080, 1.76 (exact binomial; normal approx. also accepted)."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**2** A square is inscribed in a circle of radius $r$; a point is chosen at random in the circle. Find the probability that it lies outside the square."
+      },
+      "points": 20,
+      "answer": 0.3634,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** geometric probability.\n\n**Answer:** $1 - \\frac2\\pi \\approx 0.3634$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** The sample $X_1 = 0.4$, $X_2 = 0.7$, $X_3 = 0.9$ comes from the density $\\theta x^{\\theta - 1}$ on $(0, 1)$. Estimate $\\theta$ by the method of moments."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat\\theta =$"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = \\frac{\\theta}{\\theta + 1} = \\bar x = \\frac23$ ⇒ $\\hat\\theta = \\frac{\\bar x}{1 - \\bar x} = 2$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$EX$"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Solving"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a moment estimator.\n\n**Answer:** 2."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** Written-exam points of 10 students: 90, 90, 80, 90, 92, 88, 92, 54, 70, 54; the theory part has mean 78.1 and variance 198.69. The standard deviations are assumed equal. Is there a significant difference between the means at 0.05?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$t_0 =$"
+          },
+          "answer": 0.2889,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x = 80$, $s^2 = 233.78$; pooled $t_0 = 0.289$, $|t_0| < 2.101$: no significant difference."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 12
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 8
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a pooled $t$ test (the same data as the 2009 third colloquium).\n\n**Answer:** $t_0 = 0.29$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**June 2011 (2) · 3** (20) A sample of 10 from the density $\\frac12\\big(\\frac1\\theta e^{-x/\\theta} + \\frac1{10}e^{-x/10}\\big)$, $x > 0$, has sum 150. Estimate $\\theta$ by the method of moments."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat\\theta =$"
+          },
+          "answer": 20.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$EX = \\frac12(\\theta + 10) = \\bar x = 15$ ⇒ $\\hat\\theta = 20$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$EX$ of the mixture"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Solving"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a moment estimator for a mixture.\n\n**Answer:** 20."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**June 2011 (2) · 4** (20) Resistances are about normal with sd 0.2 Ω; 52 resistors have mean 0.62 Ω. Find a 95% confidence interval for the mean."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "lower"
+          },
+          "answer": 0.5656,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "upper"
+          },
+          "answer": 0.6744,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "0.62\\pm1.96\\cdot\\frac{0.2}{\\sqrt{52}}=(0.5656,\\ 0.6744)"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Interval"
+          },
+          "points": 20
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a $z$ interval.\n\n**Answer:** (0.566, 0.674)."
+      }
+    }
+  ]
+}

@@ -24,21 +24,36 @@
       "options": [
         {
           "text": "finds the correct solution for some type of problems",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True in a sense (greedy is optimal for some problems), but the key stresses that greedy is fast."
+          }
         },
         {
           "text": "finds the fastest solution for some type of problems",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The course's answer: quick, and good for certain problems."
+          }
         },
         {
           "text": "always finds the correct solution for any type of problem",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Greedy can miss the optimum: coins 1, 3, 4 for the sum 6 give 4 + 1 + 1 instead of 3 + 3."
+          }
         },
         {
           "text": "finds the fastest solution for any type of problem",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only for some types of problems."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what greedy algorithms are known for.\nA greedy algorithm makes the locally best choice at each step and never goes back. That makes it fast, and for some kinds of problems (change with \"nice\" coins, Huffman coding, shortest-job-first) the result is also optimal.\nAnswer (the course's key): it finds the fastest solution for some type of problems.\nWatch out: \"for any type of problem\" is wrong in both directions: greedy is not always correct (coins 1, 3, 4 for 6) and not always applicable."
+      }
     },
     {
       "type": "single_choice",
@@ -47,21 +62,36 @@
       "options": [
         {
           "text": "It checks every possible case",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: that's the definition."
+          }
         },
         {
           "text": "It can take a lot of time and memory",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: the number of cases can explode (2ⁿ, n!)."
+          }
         },
         {
           "text": "It's the most complex technique for solving problems",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "False: it's the simplest."
+          }
         },
         {
           "text": "It always finds a result if one exists",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "True: it tries everything, so it can't miss an existing result."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a false statement about brute force.\nBrute force simply tries every possibility: it's the simplest technique to think of and to write, though often the slowest.\nAnswer: \"it's the most complex technique\" is false.\nWatch out: simple to write, expensive to run."
+      }
     },
     {
       "type": "single_choice",
@@ -70,21 +100,36 @@
       "options": [
         {
           "text": "No, backtracking checks more cases",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It checks fewer cases, because of pruning."
+          }
         },
         {
           "text": "They are always equally efficient",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Pruning makes backtracking do less work."
+          }
         },
         {
           "text": "Yes",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Fewer cases thanks to pruning."
+          }
         },
         {
           "text": "No",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It is more efficient."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: backtracking vs brute force.\nBacktracking builds a solution step by step and abandons a partial solution as soon as it can't lead to a valid one (pruning), so whole subtrees of cases are never checked.\nAnswer: yes.\nWatch out: in the worst case it can still be exponential; it's better, not always fast."
+      }
     },
     {
       "type": "single_choice",
@@ -93,21 +138,36 @@
       "options": [
         {
           "text": "6",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Count again: 0.4 and 0.3 start new bins, but 0.1 joins 0.7."
+          }
         },
         {
           "text": "5",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "[0.2, 0.5], [0.4], [0.7, 0.1], [0.3], [0.8]."
+          }
         },
         {
           "text": "4",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's what first fit gets: next fit never returns to old bins."
+          }
         },
         {
           "text": "3",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The total is 3.0, so 3 bins would have to be completely full."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the number of bins (size 1) with next fit.\nNext fit keeps only the current bin open: if the item fits, add it; if not, close the bin and open a new one.\n0.2 + 0.5 = 0.7 | 0.4 doesn't fit → bin 2: 0.4 | 0.7 doesn't fit → bin 3: 0.7, + 0.1 = 0.8 | 0.3 doesn't fit → bin 4: 0.3 | 0.8 doesn't fit → bin 5: 0.8.\nAnswer: 5 bins.\nWatch out: next fit never goes back to an earlier bin (first fit would put 0.3 in bin 2 and use 4 bins)."
+      }
     },
     {
       "type": "single_choice",
@@ -116,21 +176,36 @@
       "options": [
         {
           "text": "O(n^2) in the best case, O(n^3) in the general case",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Too slow: no step needs n³."
+          }
         },
         {
           "text": "O(n) in every case",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's next fit, which only looks at the current bin."
+          }
         },
         {
           "text": "O(n log n) in the best case, O(n^2) in the general case",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "n items, each placed in up to n (or log n with a tree) steps."
+          }
         },
         {
           "text": "O(log n) in the best case, O(n) in the general case",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Every item must be placed, so at least n steps."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: how long first fit takes.\nFor each of the n items, first fit scans the bins from the first until one has room: up to n bins, so O(n²) in general. With a balanced search tree over the bins' free space, each item takes O(log n): O(n log n).\nAnswer: O(n log n) at best, O(n²) in general.\nWatch out: next fit is O(n) because it only looks at one bin."
+      }
     },
     {
       "type": "single_choice",
@@ -139,21 +214,36 @@
       "options": [
         {
           "text": "4",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "25 + 10 + 5 is three coins."
+          }
         },
         {
           "text": "3",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Greedy: 25, 10, 5."
+          }
         },
         {
           "text": "2",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the optimum (20 + 20); greedy starts with 25 and misses it."
+          }
         },
         {
           "text": "5",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Greedy stops at 3 coins."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the greedy change for 40.\nTake the largest coin not above the remainder: 25 (15 left), 10 (5 left), 5 (0 left).\nAnswer: 3 coins (25 + 10 + 5).\nWatch out: the optimum is 2 coins (20 + 20); greedy isn't optimal for these denominations."
+      }
     },
     {
       "type": "single_choice",
@@ -162,21 +252,36 @@
       "options": [
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "n² entries, each needing n multiplications."
+          }
         },
         {
           "text": "O(n log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No sorting or halving."
+          }
         },
         {
           "text": "O(n^3)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Three nested loops."
+          }
         },
         {
           "text": "O(2^n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing exponential."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the cost of multiplying two n × n matrices.\nEach of the n² entries of the result is a sum of n products (row times column): n² · n = n³.\nAnswer: O(n³) (the standard algorithm).\nWatch out: n² is only the size of the result; Strassen-type algorithms are faster but not the standard one."
+      }
     },
     {
       "type": "single_choice",
@@ -185,21 +290,36 @@
       "options": [
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing is halved."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Far more: the calls branch twice."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the iterative / memoised version."
+          }
         },
         {
           "text": "O(2^n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Two calls per call, no remembering."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the cost of naive recursive Fibonacci.\nfib(n) calls fib(n − 1) and fib(n − 2), and nothing is remembered: T(n) = T(n − 1) + T(n − 2) + c. The call tree roughly doubles at each level, so the time grows exponentially (about 1.618ⁿ, bounded by 2ⁿ).\nAnswer: O(2ⁿ).\nWatch out: the same values (fib(n − 2), fib(n − 3), …) are computed over and over; remembering them (DP) gives O(n)."
+      }
     },
     {
       "type": "single_choice",
@@ -208,21 +328,36 @@
       "options": [
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The loop runs n times."
+          }
         },
         {
           "text": "O(n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One loop, constant work per step."
+          }
         },
         {
           "text": "O(2^n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the naive recursion."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No nested loops."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the cost of iterative Fibonacci.\nKeep the last two values and loop from 2 to n: each step does one addition and shifts the pair.\nAnswer: O(n).\nWatch out: the recursive version is exponential only because it recomputes the same values."
+      }
     },
     {
       "type": "single_choice",
@@ -231,21 +366,36 @@
       "options": [
         {
           "text": "a combination of greedy algorithms and brute force",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "DP is neither greedy nor brute force."
+          }
         },
         {
           "text": "halving the input data set",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's divide and conquer."
+          }
         },
         {
           "text": "remembering computed results and generating a space of results",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Remember and reuse."
+          }
         },
         {
           "text": "recursion and fast mathematical calculations",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Recursion may be used, but remembering is the key idea."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the core idea of dynamic programming.\nSplit the problem into overlapping subproblems, solve each once, store the result (a table of results) and reuse it.\nAnswer: remembering computed results and building up a space of results.\nWatch out: halving the input is divide and conquer."
+      }
     },
     {
       "type": "single_choice",
@@ -254,21 +404,36 @@
       "options": [
         {
           "text": "Memory complexity increases, but time complexity decreases",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Store results (memory) to skip recomputation (time)."
+          }
         },
         {
           "text": "Time complexity increases, but memory complexity decreases",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's the other way round."
+          }
         },
         {
           "text": "Both memory and time complexity decrease",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The table costs memory."
+          }
         },
         {
           "text": "Both memory and time complexity increase",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Time goes down: that's the point."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the trade-off of memoisation.\nTop-down DP stores every subproblem's result (more memory) so that no subproblem is computed twice (less time).\nAnswer: memory up, time down.\nWatch out: memory for speed is the classic DP trade."
+      }
     },
     {
       "type": "single_choice",
@@ -277,21 +442,36 @@
       "options": [
         {
           "text": "Greedy algorithms",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Taking the next larger element can block a longer subsequence."
+          }
         },
         {
           "text": "Dynamic programming",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Subproblems L[i] reuse each other."
+          }
         },
         {
           "text": "Backtracking techniques",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Backtracking explores too many subsequences."
+          }
         },
         {
           "text": "Brute force",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "2ⁿ subsequences."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: an efficient technique for the longest increasing subsequence.\nL[i] = the longest increasing subsequence ending at a[i] = 1 + max L[j] over j < i with a[j] < a[i]. Each L[i] reuses earlier ones: O(n²) (O(n log n) with a refinement).\nAnswer: dynamic programming.\nWatch out: brute force tries all 2ⁿ subsequences; greedy can choose an early element that blocks a longer sequence."
+      }
     },
     {
       "type": "single_choice",
@@ -300,21 +480,36 @@
       "options": [
         {
           "text": "When a locally best choice always leads to the optimal solution",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's when greedy is enough."
+          }
         },
         {
           "text": "When the input is already sorted",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Sorted input suggests binary search, not DP."
+          }
         },
         {
           "text": "When the subproblems are independent and never repeat",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Then there's nothing to remember: divide and conquer."
+          }
         },
         {
           "text": "When the subproblems overlap (repeat), so their results are remembered",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Overlap + remembering."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: when DP pays off.\nWhen the same subproblems come up many times (overlapping subproblems): computing each once and storing it saves the repeated work.\nAnswer: when subproblems overlap, so results are remembered.\nWatch out: independent subproblems that never repeat are divide and conquer's case."
+      }
     },
     {
       "type": "single_choice",
@@ -323,21 +518,36 @@
       "options": [
         {
           "text": "When the problem is solved with binary search",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Binary search is a model use of the technique."
+          }
         },
         {
           "text": "When the input can be split in half",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Splitting in half is what it's good at."
+          }
         },
         {
           "text": "When the subproblems are independent",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Independent subproblems are the ideal case."
+          }
         },
         {
           "text": "When the subproblems overlap (aren't independent), e.g. recursive Fibonacci numbers, where the same calculations are repeated",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Overlapping subproblems repeat work."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: when divide and conquer wastes work.\nDivide and conquer solves each subproblem separately. If the subproblems overlap, the same work repeats: recursive Fibonacci computes fib(n − 2) twice, fib(n − 3) three times, and so on.\nAnswer: when the subproblems overlap.\nWatch out: that's exactly where DP takes over."
+      }
     },
     {
       "type": "single_choice",
@@ -346,21 +556,36 @@
       "options": [
         {
           "text": "When only one locally best choice has to be made at each step",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's greedy."
+          }
         },
         {
           "text": "When the subproblems overlap and repeat many times",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's DP's case."
+          }
         },
         {
           "text": "When the problem can be split into independent (disjoint) subproblems that aren't computed more than once (e.g. binary search)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Independent, disjoint subproblems."
+          }
         },
         {
           "text": "When every possible case has to be checked",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's brute force."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the ideal case for divide and conquer.\nThe problem splits into independent, disjoint subproblems, each solved once, and the results combine (binary search, merge sort).\nAnswer: independent subproblems that aren't computed more than once.\nWatch out: overlapping subproblems call for DP."
+      }
     },
     {
       "type": "single_choice",
@@ -369,21 +594,36 @@
       "options": [
         {
           "text": "Backtracking",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing is undone or retried."
+          }
         },
         {
           "text": "Dynamic programming",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No overlapping subproblems are stored."
+          }
         },
         {
           "text": "Divide and conquer",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Split, sort the halves, merge."
+          }
         },
         {
           "text": "Greedy algorithm",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No locally best choice is made."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: merge sort's technique.\nDivide the array in two halves, sort each recursively (conquer), merge the two sorted halves (combine).\nAnswer: divide and conquer.\nWatch out: the halves are independent; nothing is recomputed."
+      }
     },
     {
       "type": "single_choice",
@@ -392,21 +632,36 @@
       "options": [
         {
           "text": "O(1)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Every element must be looked at."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": true,
+          "why": {
+            "en": "2T(n/2) + 1 = Θ(n)."
+          }
         },
         {
           "text": "O(log2 n)",
-          "correct": true
+          "correct": false,
+          "why": {
+            "en": "That's the depth of the recursion, not the work: both halves are processed."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing quadratic happens."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the cost of finding the maximum with divide and conquer.\nSplit in halves, find the maximum of each, return the larger: T(n) = 2·T(n/2) + 1. The recursion tree has about 2n − 1 calls, each O(1): T(n) = Θ(n).\nAnswer: O(n).\nWatch out: log₂ n is only the depth of the recursion; any method must look at all n elements, because the maximum could be any of them."
+      }
     },
     {
       "type": "single_choice",
@@ -415,21 +670,36 @@
       "options": [
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Far too few: the subsets are what's counted."
+          }
         },
         {
           "text": "O(n^3)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Polynomial is what DP gets for small capacities, not brute force."
+          }
         },
         {
           "text": "O(2^n)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "2ⁿ subsets."
+          }
         },
         {
           "text": "O(n!)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's permutations; a knapsack is a subset."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: brute force for the 0/1 knapsack.\nEach of the n items is either in or out: 2ⁿ subsets, each checked for weight and value.\nAnswer: O(2ⁿ).\nWatch out: n! would be trying all orders; the order of items in a knapsack doesn't matter."
+      }
     },
     {
       "type": "single_choice",
@@ -438,21 +708,36 @@
       "options": [
         {
           "text": "Splitting",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Not the term used."
+          }
         },
         {
           "text": "Mixing",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Not the term used."
+          }
         },
         {
           "text": "Converting",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Not the term used."
+          }
         },
         {
           "text": "Pruning (prune the tree)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Cut off branches of the tree."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the name for skipping parts of the solution space.\nThe solution space is a tree of partial solutions; cutting off a branch that can't lead to a (better) solution is called pruning.\nAnswer: pruning.\nWatch out: pruning is what makes backtracking and branch and bound faster than brute force."
+      }
     },
     {
       "type": "single_choice",
@@ -461,21 +746,36 @@
       "options": [
         {
           "text": "6",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Greedy 4 + 1 + 1, but 3 + 3 uses 2 coins."
+          }
         },
         {
           "text": "20",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Five 4s: optimal."
+          }
         },
         {
           "text": "5",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "4 + 1: optimal."
+          }
         },
         {
           "text": "12",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Three 4s: optimal."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: a sum where greedy (largest coin first) isn't optimal.\n6: greedy 4 + 1 + 1 (3 coins), optimal 3 + 3 (2 coins).\n20: 4 · 5 (5 coins), optimal. 5: 4 + 1 (2), optimal. 12: 4 · 3 (3), optimal.\nAnswer: 6.\nWatch out: one counterexample is enough to show greedy isn't optimal for these coins."
+      }
     },
     {
       "type": "single_choice",
@@ -484,21 +784,36 @@
       "options": [
         {
           "text": "O(2^n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Packing isn't exhaustive search."
+          }
         },
         {
           "text": "O(n^2)",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "n items × up to n bins."
+          }
         },
         {
           "text": "O(n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only next fit is linear."
+          }
         },
         {
           "text": "O(log n)",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Every item must be placed."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the cost of best fit bin packing.\nFor each of the n items, best fit looks through the open bins for the one with the least room left that still fits: up to n bins per item, O(n²).\nAnswer: O(n²).\nWatch out: with a balanced tree of bins by free space it drops to O(n log n)."
+      }
     },
     {
       "type": "single_choice",
@@ -507,21 +822,36 @@
       "options": [
         {
           "text": "48",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No way of filling the 7 kg gives 48; taking the best ratios first gives 54."
+          }
         },
         {
           "text": "44",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's (2,24) + (4,20) with 1 kg left over (or (2,24) + 5/7 of (7,28)); after (2,24) the best ratio is (10,60) at 6 per kg."
+          }
         },
         {
           "text": "28",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "(7,28) alone has the worst ratio."
+          }
         },
         {
           "text": "54",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "24 + half of 60."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the best value with divisible items, capacity 7.\nGreedy by value per kilogram is optimal here: (2,24) → 12, (10,60) → 6, (4,20) → 5, (7,28) → 4.\nTake (2,24) whole: 24, capacity 5 left. Take 5/10 of (10,60): 30. Full.\nAnswer: 24 + 30 = 54.\nWatch out: sort by value/weight, not by value: the most valuable item (60) has a worse ratio than (2,24)."
+      }
     },
     {
       "type": "single_choice",
@@ -530,21 +860,36 @@
       "options": [
         {
           "text": "48",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's (7,28) + (4,20), 11 kg."
+          }
         },
         {
           "text": "74",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "(10,50) + (2,24)."
+          }
         },
         {
           "text": "52",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No combination gives exactly 52 within 13 kg."
+          }
         },
         {
           "text": "72",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's (7,28) + (4,20) + (2,24), what greedy by ratio picks; 74 is better."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the best value with whole items, capacity 13.\nTry the combinations that fit: (10,50) + (2,24) = 12 kg, 74. (7,28) + (4,20) + (2,24) = 13 kg, 72. (10,50) alone 50; (7,28) + (4,20) = 48. Nothing with 10 kg and 7 kg fits together.\nAnswer: 74.\nWatch out: greedy by ratio ((2,24) → 12, (4,20) → 5, (10,50) → 5, (7,28) → 4) takes (2,24), (4,20), then (7,28): 72, not optimal. 0/1 knapsack needs DP."
+      }
     },
     {
       "type": "single_choice",
@@ -553,21 +898,36 @@
       "options": [
         {
           "text": "220",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "20 + 30 litres, 100 + 120."
+          }
         },
         {
           "text": "200",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No combination gives 200."
+          }
         },
         {
           "text": "215",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "15 + 35 = 50 litres gives 215, less than 220."
+          }
         },
         {
           "text": "190",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "15 + 20 litres: 190, with 15 litres to spare."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the best value in 50 litres, items not divisible.\nPairs that fit: 15 + 20 = 35 → 190; 15 + 30 = 45 → 210; 15 + 35 = 50 → 215; 20 + 30 = 50 → 220. Any three items exceed 50 (15 + 20 + 30 = 65).\nAnswer: 220 (20 L + 30 L).\nWatch out: the two most valuable items (120 + 125) take 65 litres and don't fit."
+      }
     },
     {
       "type": "single_choice",
@@ -576,13 +936,22 @@
       "options": [
         {
           "text": "No",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Greedy can remove more than necessary."
+          }
         },
         {
           "text": "Yes",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's a knapsack-type problem, where greedy isn't optimal."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: whether greedy deletion is optimal.\nChoosing which songs to keep within a size limit (keeping as much as possible) is a knapsack-type problem; deleting greedily (say the largest first) can delete more than needed.\nAnswer: no.\nWatch out: if the goal is the largest number of songs, greedy by smallest size works (next question)."
+      }
     },
     {
       "type": "single_choice",
@@ -591,13 +960,22 @@
       "options": [
         {
           "text": "No",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Smallest first is provably optimal for the count."
+          }
         },
         {
           "text": "Yes",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Sort by size, take the smallest first."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: maximising the count of songs.\nSort by size and add the smallest songs first while they fit. Swapping any chosen song for an unchosen one can't add a song, so this is optimal.\nAnswer: yes.\nWatch out: maximising the total size used (not the count) is a different, harder problem."
+      }
     },
     {
       "type": "single_choice",
@@ -606,13 +984,22 @@
       "options": [
         {
           "text": "No",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "A wrong answer is unacceptable there."
+          }
         },
         {
           "text": "Yes",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Greedy may give a wrong answer."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: whether greedy suits a critical decision.\nGreedy commits to the locally best choice and never reconsiders it, so it can return a wrong (non-optimal) answer. For a diagnosis or a safety-critical measurement you need the correct answer, not a fast guess.\nAnswer: no.\nWatch out: greedy is fine where a good-enough answer is acceptable or where it's proven optimal."
+      }
     },
     {
       "type": "single_choice",
@@ -621,21 +1008,36 @@
       "options": [
         {
           "text": "J1, J2, J3, J4",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The given order: average 28."
+          }
         },
         {
           "text": "J3, J2, J4, J1",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Shortest first: average 21.25."
+          }
         },
         {
           "text": "J1, J4, J2, J3",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Longest first: worst average."
+          }
         },
         {
           "text": "J4, J3, J2, J1",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "11 before 5 and 9 isn't shortest first."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the order with the smallest average completion time.\nShortest job first: 5 (J3), 9 (J2), 11 (J4), 16 (J1). Completion times 5, 14, 25, 41; average 85 / 4 = 21.25.\nAnswer: J3, J2, J4, J1.\nWatch out: the order given (J1, J2, J3, J4) averages 28."
+      }
     },
     {
       "type": "single_choice",
@@ -644,21 +1046,36 @@
       "options": [
         {
           "text": "21.25",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the shortest-first order."
+          }
         },
         {
           "text": "25",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Recompute: 112 / 4 = 28."
+          }
         },
         {
           "text": "28",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "16 + 25 + 30 + 41 = 112, / 4 = 28."
+          }
         },
         {
           "text": "41",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's when the last one finishes, not the average."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the average completion time in the given order.\nCompletion times: J1 at 16, J2 at 16 + 9 = 25, J3 at 25 + 5 = 30, J4 at 30 + 11 = 41. Average (16 + 25 + 30 + 41) / 4 = 112 / 4.\nAnswer: 28.\nWatch out: average the completion times, not the execution times (41 / 4)."
+      }
     },
     {
       "type": "single_choice",
@@ -667,21 +1084,36 @@
       "options": [
         {
           "text": "The first process's time is added to every process's completion time (n times), the second's n−1 times, and so on, so the smallest times should get the biggest multipliers",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The weighted sum argument."
+          }
         },
         {
           "text": "The longest process should go first so it isn't starved",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That increases the average."
+          }
         },
         {
           "text": "Short processes finish faster, so the processor is free sooner for the long ones",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The processor is busy for the same total time in any order."
+          }
         },
         {
           "text": "The order doesn't matter, the average is always the same",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The total stays the same; the average of completion times doesn't."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: why shortest job first is optimal.\nCompletion times add up as n·t₁ + (n − 1)·t₂ + … + 1·tₙ: the first job delays everyone. Putting the smallest times in front gives them the largest multipliers, so the sum (and the average) is smallest.\nAnswer: the first time counts n times, the second n − 1 times, …\nWatch out: starvation is a fairness concern, not what minimises the average."
+      }
     },
     {
       "type": "single_choice",
@@ -690,21 +1122,36 @@
       "options": [
         {
           "text": "Brute force",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It doesn't try all trees."
+          }
         },
         {
           "text": "Greedy",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Always merge the two rarest."
+          }
         },
         {
           "text": "Dynamic programming",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No table of subproblems."
+          }
         },
         {
           "text": "Backtracking",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing is undone."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the technique behind Huffman coding.\nRepeatedly merge the two least frequent symbols (or subtrees) into one: a locally best choice at each step, never undone. It's provably optimal.\nAnswer: greedy.\nWatch out: Huffman is one of the cases where greedy is guaranteed optimal."
+      }
     },
     {
       "type": "single_choice",
@@ -713,21 +1160,36 @@
       "options": [
         {
           "text": "Every symbol gets a code of the same length",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's fixed-length coding."
+          }
         },
         {
           "text": "Frequent symbols get shorter codes, rare symbols longer codes",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Short codes for frequent symbols."
+          }
         },
         {
           "text": "Rare symbols get shorter codes",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The other way round."
+          }
         },
         {
           "text": "Symbols are sorted alphabetically before encoding",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Alphabetical order plays no role."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what makes Huffman codes short.\nFrequent symbols get short codes and rare ones long codes, so the total encoded length is minimal.\nAnswer: frequent symbols get shorter codes.\nWatch out: same-length codes are fixed-length coding (like ASCII)."
+      }
     },
     {
       "type": "single_choice",
@@ -736,21 +1198,36 @@
       "options": [
         {
           "text": "Every code has the same length",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Huffman codes have different lengths."
+          }
         },
         {
           "text": "The decoder knows the number of symbols in advance",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Knowing the count doesn't tell you where codes end."
+          }
         },
         {
           "text": "No code is the start (prefix) of another code, because every symbol sits in a leaf of the coding tree",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Prefix-free: no code starts another."
+          }
         },
         {
           "text": "The codes are separated by a special symbol",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "There's no separator symbol."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: why Huffman codes need no separators.\nEvery symbol is a leaf of the coding tree, and a code is the path to its leaf. No leaf lies on the path to another, so no code is a prefix of another code: reading bits from the root, you know exactly when a code ends.\nAnswer: it's a prefix code.\nWatch out: the codes have different lengths; the prefix property is what makes that work."
+      }
     },
     {
       "type": "single_choice",
@@ -759,21 +1236,36 @@
       "options": [
         {
           "text": "3 and 3",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Greedy uses more than 3 here."
+          }
         },
         {
           "text": "4 and 3",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Greedy: 10, 10, 1, 1, 1 is 5."
+          }
         },
         {
           "text": "5 and 3",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "10 + 10 + 1 + 1 + 1 vs 10 + 8 + 5."
+          }
         },
         {
           "text": "5 and 4",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The optimum is 3 (10 + 8 + 5)."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: greedy vs optimal change for 23.\nGreedy: 10 (13 left), 10 (3 left), 1, 1, 1: 5 coins.\nOptimal: 10 + 8 + 5 = 23: 3 coins.\nAnswer: 5 and 3.\nWatch out: DP over all sums 0…23 finds the optimum."
+      }
     },
     {
       "type": "single_choice",
@@ -782,21 +1274,36 @@
       "options": [
         {
           "text": "The largest coin not greater than i",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the greedy rule."
+          }
         },
         {
           "text": "The number of coins of value i",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Not what's stored."
+          }
         },
         {
           "text": "The number of ways to pay the amount i",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the counting version of the problem."
+          }
         },
         {
           "text": "The minimum number of coins needed to pay the amount i",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Minimum coins for amount i."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the meaning of the DP table.\nsum[i] = the minimum number of coins for the amount i: sum[0] = 0, sum[i] = 1 + min over coins c ≤ i of sum[i − c]. The answer is sum[23].\nAnswer: the minimum number of coins for i.\nWatch out: \"the number of ways\" is a different DP (counting), with + instead of min."
+      }
     }
   ]
 }

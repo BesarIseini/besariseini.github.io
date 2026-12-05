@@ -112,7 +112,7 @@
         "starter": "library(stats4)\nn <- {=n}\nx <- c({=x})\n"
       },
       "explanation": {
-        "en": "Each sample is $B({=n}, p)$. `nll(p) = -sum(log(dbinom(x, size = n, prob = p)))`, then `mle(nll, start = 0.5, lower = 0.001, upper = 0.999)` (bounds keep $p$ a probability). The result matches the closed form $\\hat p = \\bar x / {=n} = {=mean(x)/n#4}$."
+        "en": "What's asked: $\\hat p$ for samples $B({=n}, p)$ with R's mle.\nSteps: \n(1) nll(p) = -sum(log(dbinom(x, size = n, prob = p))).\n(2) mle(nll, start = 0.5, lower = 0.001, upper = 0.999); the bounds keep $p$ a probability.\nAnswer: the closed form $\\hat p = \\frac{\\bar x}{{=n}} = {=mean(x)/n#4}$.\nWatch out: $\\bar x$ is per sample; divide by ${=n}$."
       }
     },
     {
@@ -193,7 +193,7 @@
         "starter": "library(stats4)\nx <- c({=x})\n"
       },
       "explanation": {
-        "en": "`nll(l) = -sum(log(dexp(x, rate = l)))`, `mle(nll, start = 1, lower = 0.0001)` (a rate must stay positive). The closed form is $\\hat\\lambda = 1/\\bar x = {=1/mean(x)#4}$."
+        "en": "What's asked: $\\hat\\lambda$ for exponential waiting times with R's mle.\nSteps: \n(1) nll(l) = -sum(log(dexp(x, rate = l))).\n(2) mle(nll, start = 1, lower = 0.0001); a rate must stay positive.\nAnswer: the closed form $\\hat\\lambda = \\frac{1}{\\bar x} = {=1/mean(x)#4}$.\nWatch out: $\\bar x$ is the mean time $\\frac1\\lambda$."
       }
     },
     {
@@ -275,7 +275,7 @@
         "starter": "library(stats4)\nx <- c({=x})\n"
       },
       "explanation": {
-        "en": "`nll(l) = -sum(log(dpois(x, lambda = l)))`, `mle(nll, start = 1, lower = 0.0001)`. The closed form is $\\hat\\lambda = \\bar x = {=mean(x)#4}$."
+        "en": "What's asked: $\\hat\\lambda$ for Poisson call counts with R's mle.\nSteps: \n(1) nll(l) = -sum(log(dpois(x, lambda = l))).\n(2) mle(nll, start = 1, lower = 0.0001).\nAnswer: the closed form $\\hat\\lambda = \\bar x = {=mean(x)#4}$.\nWatch out: the estimate is the mean, not the sample variance."
       }
     }
   ]

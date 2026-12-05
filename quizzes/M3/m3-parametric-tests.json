@@ -44,7 +44,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\alpha = P\\{X \\ge {=k}\\} = 1 - P\\{X \\le {=k - 1}\\}$ for $B({=n}, 0.5)$ $= {=1 - pbinom(k - 1, n, 0.5)#3}$."
+            "en": "What's asked: $\\alpha$, the type I error: rejecting a true H₀.\nFormula: $\\alpha = P\\{X \\ge {=k}\\} = 1 - P\\{X \\le {=k - 1}\\}$ for $B({=n}, 0.5)$.\nAnswer: ${=1 - pbinom(k - 1, n, 0.5)#3}$.\nWatch out: \"at least {=k}\" includes {=k}, so subtract $P\\{X \\le {=k - 1}\\}$."
           },
           "traps": [
             {
@@ -56,7 +56,7 @@
             {
               "answer": "=pbinom(k - 1, n, 0.5)",
               "note": {
-                "en": "That's the probability of **not** rejecting under H₀ ($1 - \\alpha$)."
+                "en": "That's the probability of not rejecting under H₀ ($1 - \\alpha$)."
               }
             }
           ]
@@ -73,7 +73,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$\\beta$: H₀ is false (the student knows, $p = {=p1}$) but isn't rejected: $P\\{X \\le {=k - 1}\\}$ for $B({=n}, {=p1})$ $= {=pbinom(k - 1, n, p1)#3}$."
+            "en": "What's asked: $\\beta$, the type II error: H₀ is false (the student knows, $p = {=p1}$) but isn't rejected.\nFormula: $\\beta = P\\{X \\le {=k - 1}\\}$ for $B({=n}, {=p1})$.\nAnswer: ${=pbinom(k - 1, n, p1)#3}$.\nWatch out: $\\beta$ is computed under Hₐ, with $p = {=p1}$."
           },
           "traps": [
             {
@@ -102,7 +102,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$1 - \\beta = P\\{X \\ge {=k}\\}$ for $B({=n}, {=p1})$ $= {=1 - pbinom(k - 1, n, p1)#3}$: how often a student who knows passes the rule."
+            "en": "What's asked: the power $1 - \\beta$.\nFormula: $1 - \\beta = P\\{X \\ge {=k}\\}$ for $B({=n}, {=p1})$.\nAnswer: ${=1 - pbinom(k - 1, n, p1)#3}$: how often a student who knows passes the rule."
           },
           "traps": [
             {
@@ -129,7 +129,7 @@
         }
       },
       "explanation": {
-        "en": "Let $X$ be the number of correct answers. Under H₀ (guessing) $X \\sim B({=n}, 0.5)$; for a student who knows, $X \\sim B({=n}, {=p1})$. H₀ is rejected when $X \\ge {=k}$.\n\n- $\\alpha = P\\{\\text{reject} \\mid H_0\\} = P\\{X \\ge {=k} \\mid p = 0.5\\}$\n- $\\beta = P\\{\\text{don't reject} \\mid H_a\\} = P\\{X \\le {=k - 1} \\mid p = {=p1}\\}$\n- power $= 1 - \\beta$"
+        "en": "Setting: $X$ = correct answers out of ${=n}$. H₀ (guessing): $X \\sim B({=n}, 0.5)$; Hₐ (knows): $X \\sim B({=n}, {=p1})$. H₀ is rejected when $X \\ge {=k}$.\nPlan: $\\alpha = P\\{\\text{reject} \\mid H_0\\} = P\\{X \\ge {=k} \\mid p = 0.5\\}$; $\\beta = P\\{\\text{don't reject} \\mid H_a\\} = P\\{X \\le {=k - 1} \\mid p = {=p1}\\}$; power $= 1 - \\beta$."
       }
     },
     {
@@ -178,7 +178,7 @@
         }
       ],
       "explanation": {
-        "en": "What we want to **show** goes into Hₐ; H₀ is the old state with equality. \"Shortened\" is one-sided: $\\mu < 5$."
+        "en": "What's asked: the hypotheses for \"the new counter shortened the mean time of 5 minutes\".\nIdea: what we want to show goes into Hₐ; H₀ is the old state, with equality.\nAnswer: H₀: $\\mu = 5$, Hₐ: $\\mu < 5$.\nWatch out: \"shortened\" is one direction only, so the test is one-sided."
       }
     },
     {
@@ -227,7 +227,7 @@
         }
       ],
       "explanation": {
-        "en": "\"Deviates\" means too long **or** too short, so the alternative is two-sided: $\\mu \\ne 80$."
+        "en": "What's asked: the alternative for \"the bars deviate from 80\".\nAnswer: Hₐ: $\\mu \\ne 80$ (two-sided).\nWatch out: deviating means too long or too short; the equality always stays in H₀."
       }
     },
     {
@@ -276,7 +276,7 @@
         }
       ],
       "explanation": {
-        "en": "$\\sigma$ unknown and a normal feature: replace $\\sigma$ by $S$ and use Student's $t$ with $n - 1 = 11$ degrees of freedom."
+        "en": "What's asked: the statistic for H₀: $\\mu = \\mu_0$ with $\\sigma$ unknown, normal feature, $n = 12$.\nFormula: $T = \\frac{\\bar X - \\mu_0}{S}\\sqrt n \\sim t_{n-1}$.\nAnswer: Student's $t$ with $n - 1 = 11$ degrees of freedom.\nWatch out: replacing $\\sigma$ by $S$ costs one degree of freedom; $Z$ needs a known $\\sigma$."
       }
     },
     {
@@ -325,7 +325,7 @@
         }
       ],
       "explanation": {
-        "en": "With equal variances, $S_p^2 = \\frac{(n-1)S_X^2 + (m-1)S_Y^2}{n + m - 2}$ pools both samples, and $T = \\frac{\\bar X - \\bar Y}{S_p\\sqrt{1/n + 1/m}} \\sim t_{n+m-2}$: each sample loses one degree of freedom for its mean."
+        "en": "What's asked: the statistic for comparing two means with unknown but equal variances.\nFormula: $S_p^2 = \\frac{(n-1)S_X^2 + (m-1)S_Y^2}{n + m - 2}$, $T = \\frac{\\bar X - \\bar Y}{S_p\\sqrt{1/n + 1/m}} \\sim t_{n+m-2}$.\nAnswer: pooled $t$ with $n + m - 2$ degrees of freedom.\nWatch out: each sample loses one degree of freedom for its own mean."
       }
     },
     {
@@ -374,7 +374,7 @@
         }
       ],
       "explanation": {
-        "en": "For a large sample the CLT makes $\\bar X$ approximately normal, and $S$ is close to $\\sigma$, so $Z_0 = \\frac{\\bar X - \\mu_0}{S}\\sqrt n \\approx N(0, 1)$ whatever the distribution."
+        "en": "What's asked: the statistic for a mean with $n = 80$ from an unknown distribution.\nIdea: for a large sample the CLT makes $\\bar X$ approximately normal, and $S$ is close to $\\sigma$.\nFormula: $Z_0 = \\frac{\\bar X - \\mu_0}{S}\\sqrt n \\approx N(0, 1)$.\nAnswer: the large-sample $Z$ test, whatever the distribution."
       }
     },
     {
@@ -395,7 +395,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$\\bar x = \\frac{{=sum(x)#1}}{{=length(x)}} = {=mean(x)#3}$."
+            "en": "What's asked: $\\bar x$.\nNumbers: $\\frac{{=sum(x)#1}}{{=length(x)}}$.\nAnswer: ${=mean(x)#3}$."
           }
         },
         {
@@ -410,7 +410,7 @@
             "value": 0.01
           },
           "explanation": {
-            "en": "$z_0 = \\frac{{=mean(x)#3} - {=m0}}{{=s}} \\cdot \\sqrt{{=length(x)}} = {=(mean(x) - m0)/s*sqrt(length(x))#3}$."
+            "en": "What's asked: $z_0$.\nFormula: $z_0 = \\frac{\\bar x - \\mu_0}{\\sigma}\\sqrt n$.\nNumbers: $\\frac{{=mean(x)#3} - {=m0}}{{=s}} \\cdot \\sqrt{{=length(x)}}$.\nAnswer: ${=(mean(x) - m0)/s*sqrt(length(x))#3}$.\nWatch out: the factor $\\sqrt n$, the order $\\bar x - \\mu_0$, and $\\sigma$ (not $\\sigma^2$)."
           },
           "traps": [
             {
@@ -445,7 +445,7 @@
             "value": 0.01
           },
           "explanation": {
-            "en": "One-sided: all of $\\alpha = {=a}$ in the lower tail, so the boundary is $-z_{{=a}}$ with $z_{{=a}} = {=qnorm(1 - a)#3}$."
+            "en": "What's asked: the critical value $z_\\alpha$.\nFormula: one-sided: all of $\\alpha = {=a}$ in the lower tail, so the domain is $(-\\infty, -z_\\alpha)$.\nAnswer: $z_{{=a}} = {=qnorm(1 - a)#3}$.\nWatch out: $z_{\\alpha/2}$ is for two-sided tests; the question asks for the positive $z_\\alpha$."
           },
           "traps": [
             {
@@ -474,7 +474,7 @@
             "value": 0.003
           },
           "explanation": {
-            "en": "For Hₐ: $\\mu < \\mu_0$ the p-value is the lower tail: $\\Phi({=(mean(x) - m0)/s*sqrt(length(x))#3}) = {=pnorm((mean(x) - m0)/s*sqrt(length(x)))#3}$."
+            "en": "What's asked: the p-value.\nFormula: for Hₐ: $\\mu < \\mu_0$ the p-value is the lower tail $\\Phi(z_0)$.\nAnswer: $\\Phi({=(mean(x) - m0)/s*sqrt(length(x))#3}) = {=pnorm((mean(x) - m0)/s*sqrt(length(x)))#3}$.\nWatch out: the tail follows the direction of Hₐ."
           },
           "traps": [
             {
@@ -502,7 +502,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$z_0 = {=(mean(x) - m0)/s*sqrt(length(x))#3}$ {?(mean(x) - m0)/s*sqrt(length(x)) < -qnorm(1 - a)|is below|is not below} $-z_\\alpha = -{=qnorm(1 - a)#3}$, so the answer is ${=ifelse((mean(x) - m0)/s*sqrt(length(x)) < -qnorm(1 - a), 1, 0)}$."
+            "en": "What's asked: the decision (1 = reject H₀).\nSteps: reject when $z_0 < -z_\\alpha$: $z_0 = {=(mean(x) - m0)/s*sqrt(length(x))#3}$ {?(mean(x) - m0)/s*sqrt(length(x)) < -qnorm(1 - a)|is below|is not below} $-z_\\alpha = -{=qnorm(1 - a)#3}$.\nAnswer: ${=ifelse((mean(x) - m0)/s*sqrt(length(x)) < -qnorm(1 - a), 1, 0)}$.\nWatch out: the same decision comes from comparing the p-value with $\\alpha$."
           },
           "traps": [
             {
@@ -544,7 +544,7 @@
         "x": "round(rnorm(6, m0 + d, s), 1)"
       },
       "explanation": {
-        "en": "1. H₀: $\\mu = {=m0}$, Hₐ: $\\mu < {=m0}$ (less than prescribed).\n2. $\\sigma = {=s}$ is known: $Z_0 = \\frac{\\bar X - \\mu_0}{\\sigma}\\sqrt n \\sim N(0, 1)$.\n3. Critical domain $(-\\infty, -z_{{=a}}) = (-\\infty, -{=qnorm(1 - a)#3})$.\n4. $\\bar x = {=mean(x)#3}$, $z_0 = \\frac{{=mean(x)#3} - {=m0}}{{=s}}\\sqrt{{=length(x)}} = {=(mean(x) - m0)/s*sqrt(length(x))#3}$.\n5. {?(mean(x) - m0)/s*sqrt(length(x)) < -qnorm(1 - a)|$z_0$ is in the critical domain: H₀ is rejected, there is less than prescribed.|$z_0$ is not in the critical domain: H₀ is not rejected; the data don't show less than prescribed.}"
+        "en": "What's asked: whether the bottles contain less than ${=m0}$ ($\\sigma = {=s}$ known, $\\alpha = {=a}$).\nIdea: the five steps: (1) H₀ and Hₐ, (2) the statistic and its distribution under H₀, (3) the critical domain, (4) the value from the data, (5) the decision.\nSteps: \n(1) H₀: $\\mu = {=m0}$, Hₐ: $\\mu < {=m0}$.\n(2) $\\sigma$ known: $Z_0 = \\frac{\\bar X - \\mu_0}{\\sigma}\\sqrt n \\sim N(0, 1)$.\n(3) critical domain $(-\\infty, -z_{{=a}}) = (-\\infty, -{=qnorm(1 - a)#3})$.\n(4) $\\bar x = {=mean(x)#3}$, $z_0 = \\frac{{=mean(x)#3} - {=m0}}{{=s}}\\sqrt{{=length(x)}} = {=(mean(x) - m0)/s*sqrt(length(x))#3}$.\n(5) {?(mean(x) - m0)/s*sqrt(length(x)) < -qnorm(1 - a)|$z_0$ is in the critical domain: H₀ is rejected, there is less than prescribed.|$z_0$ is not in the critical domain: H₀ is not rejected; the data don't show less than prescribed.}"
       }
     },
     {
@@ -565,7 +565,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$\\bar x = \\frac{{=sum(x)}}{{=length(x)}} = {=mean(x)#3}$."
+            "en": "What's asked: $\\bar x$.\nNumbers: $\\frac{{=sum(x)}}{{=length(x)}}$.\nAnswer: ${=mean(x)#3}$."
           }
         },
         {
@@ -580,7 +580,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$s = \\sqrt{\\frac{1}{n-1}\\sum (x_i - \\bar x)^2} = {=sd(x)#3}$ (R: `sd(x)`)."
+            "en": "What's asked: $s$.\nFormula: $s = \\sqrt{\\frac{1}{n-1}\\sum(x_i - \\bar x)^2}$ (R: sd(x)).\nAnswer: ${=sd(x)#3}$.\nWatch out: divide by $n - 1 = {=length(x) - 1}$, and take the square root."
           },
           "traps": [
             {
@@ -609,7 +609,7 @@
             "value": 0.01
           },
           "explanation": {
-            "en": "$t_0 = \\frac{{=mean(x)#3} - {=m0}}{{=sd(x)#3}}\\sqrt{{=length(x)}} = {=(mean(x) - m0)/sd(x)*sqrt(length(x))#3}$."
+            "en": "What's asked: $t_0$.\nFormula: $t_0 = \\frac{\\bar x - \\mu_0}{s}\\sqrt n$.\nNumbers: $\\frac{{=mean(x)#3} - {=m0}}{{=sd(x)#3}}\\sqrt{{=length(x)}}$.\nAnswer: ${=(mean(x) - m0)/sd(x)*sqrt(length(x))#3}$.\nWatch out: divide by $s$, not $s^2$, and don't forget $\\sqrt n$."
           },
           "traps": [
             {
@@ -638,7 +638,7 @@
             "value": 0.005
           },
           "explanation": {
-            "en": "Two-sided: $\\alpha/2 = {=a/2}$ in each tail, ${=length(x) - 1}$ degrees of freedom: ${=qt(1 - a/2, length(x) - 1)#3}$."
+            "en": "What's asked: the critical value $t_{\\alpha/2,\\,n-1}$.\nFormula: two-sided: $\\frac\\alpha2 = {=a/2}$ in each tail, $n - 1 = {=length(x) - 1}$ degrees of freedom.\nAnswer: ${=qt(1 - a/2, length(x) - 1)#3}$.\nWatch out: $t$, not $z$: $\\sigma$ is unknown and the sample is small."
           },
           "traps": [
             {
@@ -673,7 +673,7 @@
             "value": 0.003
           },
           "explanation": {
-            "en": "Two-sided: $p = 2P\\{T > |t_0|\\} = 2(1 - F_{t_{{=length(x) - 1}}}({=abs((mean(x) - m0)/sd(x)*sqrt(length(x)))#3})) = {=2*(1 - pt(abs((mean(x) - m0)/sd(x)*sqrt(length(x))), length(x) - 1))#3}$."
+            "en": "What's asked: the p-value.\nFormula: two-sided: $p = 2P\\{T > |t_0|\\}$.\nNumbers: $2(1 - F_{t_{{=length(x) - 1}}}({=abs((mean(x) - m0)/sd(x)*sqrt(length(x)))#3}))$.\nAnswer: ${=2*(1 - pt(abs((mean(x) - m0)/sd(x)*sqrt(length(x))), length(x) - 1))#3}$.\nWatch out: one tail is only half of it."
           },
           "traps": [
             {
@@ -695,7 +695,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$|t_0| = {=abs((mean(x) - m0)/sd(x)*sqrt(length(x)))#3}$ {?abs((mean(x) - m0)/sd(x)*sqrt(length(x))) > qt(1 - a/2, length(x) - 1)|is above|is not above} ${=qt(1 - a/2, length(x) - 1)#3}$ (and the p-value {?abs((mean(x) - m0)/sd(x)*sqrt(length(x))) > qt(1 - a/2, length(x) - 1)|is below|is not below} $\\alpha$)."
+            "en": "What's asked: the decision (1 = reject H₀).\nSteps: $|t_0| = {=abs((mean(x) - m0)/sd(x)*sqrt(length(x)))#3}$ {?abs((mean(x) - m0)/sd(x)*sqrt(length(x))) > qt(1 - a/2, length(x) - 1)|is above|is not above} ${=qt(1 - a/2, length(x) - 1)#3}$ (and the p-value {?abs((mean(x) - m0)/sd(x)*sqrt(length(x))) > qt(1 - a/2, length(x) - 1)|is below|is not below} $\\alpha$).\nAnswer: ${=ifelse(abs((mean(x) - m0)/sd(x)*sqrt(length(x))) > qt(1 - a/2, length(x) - 1), 1, 0)}$."
           },
           "traps": [
             {
@@ -751,7 +751,7 @@
         }
       ],
       "explanation": {
-        "en": "1. H₀: $\\mu = {=m0}$, Hₐ: $\\mu \\ne {=m0}$ (deviates: two-sided).\n2. $\\sigma$ unknown, normal: $T_0 = \\frac{\\bar X - \\mu_0}{S}\\sqrt n \\sim t_{{=length(x) - 1}}$.\n3. Reject when $|t_0| > t_{\\alpha/2,\\,{=length(x) - 1}} = {=qt(1 - a/2, length(x) - 1)#3}$.\n4. $\\bar x = {=mean(x)#3}$, $s = {=sd(x)#3}$, $t_0 = {=(mean(x) - m0)/sd(x)*sqrt(length(x))#3}$.\n5. {?abs((mean(x) - m0)/sd(x)*sqrt(length(x))) > qt(1 - a/2, length(x) - 1)|The absolute value of $t_0$ is above the critical value: H₀ is rejected, the production deviates.|The absolute value of $t_0$ is below the critical value: H₀ is not rejected.}"
+        "en": "What's asked: whether the bar lengths deviate from ${=m0}$ ($\\sigma$ unknown, $\\alpha = {=a}$).\nIdea: the five steps: (1) H₀ and Hₐ, (2) the statistic and its distribution under H₀, (3) the critical domain, (4) the value from the data, (5) the decision.\nSteps: \n(1) H₀: $\\mu = {=m0}$, Hₐ: $\\mu \\ne {=m0}$ (two-sided).\n(2) $\\sigma$ unknown, normal: $T_0 = \\frac{\\bar X - \\mu_0}{S}\\sqrt n \\sim t_{{=length(x) - 1}}$.\n(3) reject when $|t_0| > t_{\\alpha/2,\\,{=length(x) - 1}} = {=qt(1 - a/2, length(x) - 1)#3}$.\n(4) $\\bar x = {=mean(x)#3}$, $s = {=sd(x)#3}$, $t_0 = {=(mean(x) - m0)/sd(x)*sqrt(length(x))#3}$.\n(5) {?abs((mean(x) - m0)/sd(x)*sqrt(length(x))) > qt(1 - a/2, length(x) - 1)|the absolute value of $t_0$ is above the critical value: H₀ is rejected, the production deviates.|the absolute value of $t_0$ is below the critical value: H₀ is not rejected.}"
       }
     },
     {
@@ -772,7 +772,7 @@
             "value": 0.01
           },
           "explanation": {
-            "en": "$z_0 = \\frac{{=xb} - {=m0}}{{=s}} \\cdot \\sqrt{{=n}} = {=(xb - m0)/s*sqrt(n)#3}$."
+            "en": "What's asked: $z_0$.\nFormula: $z_0 = \\frac{\\bar x - \\mu_0}{s}\\sqrt n$.\nNumbers: $\\frac{{=xb} - {=m0}}{{=s}} \\cdot \\sqrt{{=n}}$.\nAnswer: ${=(xb - m0)/s*sqrt(n)#3}$.\nWatch out: $\\sqrt n$, and the standard deviation (not its square)."
           },
           "traps": [
             {
@@ -801,7 +801,7 @@
             "value": 0.003
           },
           "explanation": {
-            "en": "Hₐ: $\\mu > \\mu_0$ is the upper tail: $1 - \\Phi({=(xb - m0)/s*sqrt(n)#3}) = {=1 - pnorm((xb - m0)/s*sqrt(n))#3}$."
+            "en": "What's asked: the p-value.\nFormula: Hₐ: $\\mu > \\mu_0$ is the upper tail: $1 - \\Phi(z_0)$.\nAnswer: $1 - \\Phi({=(xb - m0)/s*sqrt(n)#3}) = {=1 - pnorm((xb - m0)/s*sqrt(n))#3}$."
           },
           "traps": [
             {
@@ -823,7 +823,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "p-value ${=1 - pnorm((xb - m0)/s*sqrt(n))#3}$ {?1 - pnorm((xb - m0)/s*sqrt(n)) < 0.05|< 0.05: reject (1).|≥ 0.05: don't reject (0).}"
+            "en": "What's asked: the decision (1 = reject H₀).\nSteps: reject when the p-value is below $\\alpha = 0.05$: ${=1 - pnorm((xb - m0)/s*sqrt(n))#3}$ {?1 - pnorm((xb - m0)/s*sqrt(n)) < 0.05|< 0.05|≥ 0.05}.\nAnswer: ${=ifelse(1 - pnorm((xb - m0)/s*sqrt(n)) < 0.05, 1, 0)}$."
           },
           "traps": [
             {
@@ -867,7 +867,7 @@
         "xb": "m0 + d"
       },
       "explanation": {
-        "en": "H₀: $\\mu = {=m0}$, Hₐ: $\\mu > {=m0}$ (more honey). $n = {=n}$ is large, so $Z_0 = \\frac{\\bar X - \\mu_0}{S}\\sqrt n \\approx N(0, 1)$ even without normality. $z_0 = \\frac{{=xb} - {=m0}}{{=s}}\\sqrt{{=n}} = {=(xb - m0)/s*sqrt(n)#3}$, p-value $1 - \\Phi(z_0) = {=1 - pnorm((xb - m0)/s*sqrt(n))#3}$: {?1 - pnorm((xb - m0)/s*sqrt(n)) < 0.05|below 0.05, so H₀ is rejected: more honey is added.|not below 0.05, so H₀ is not rejected.}"
+        "en": "Setting: H₀: $\\mu = {=m0}$, Hₐ: $\\mu > {=m0}$ (more honey); $n = {=n}$, $\\bar x = {=xb}$, $s = {=s}$.\nPlan: $n$ is large, so $Z_0 = \\frac{\\bar X - \\mu_0}{S}\\sqrt n \\approx N(0, 1)$ even without normality. $z_0 = {=(xb - m0)/s*sqrt(n)#3}$, p-value $1 - \\Phi(z_0) = {=1 - pnorm((xb - m0)/s*sqrt(n))#3}$: {?1 - pnorm((xb - m0)/s*sqrt(n)) < 0.05|below 0.05, so H₀ is rejected: more honey is added.|not below 0.05, so H₀ is not rejected.}"
       }
     },
     {
@@ -888,7 +888,7 @@
             "value": 0.01
           },
           "explanation": {
-            "en": "$\\chi^2_0 = \\frac{{=n - 1} \\cdot {=s^2#4}}{{=s0^2#4}} = {=(n - 1)*s^2/s0^2#3}$."
+            "en": "What's asked: $\\chi^2_0$.\nFormula: $\\chi^2_0 = \\frac{(n-1)s^2}{\\sigma_0^2}$.\nNumbers: $\\frac{{=n - 1} \\cdot {=s^2#4}}{{=s0^2#4}}$.\nAnswer: ${=(n - 1)*s^2/s0^2#3}$.\nWatch out: variances (squared), and $n - 1$, not $n$."
           },
           "traps": [
             {
@@ -917,7 +917,7 @@
             "value": 0.005
           },
           "explanation": {
-            "en": "\"Increased\" is one-sided upward: $\\chi^2_{{=a},{=n - 1}} = {=qchisq(1 - a, n - 1)#3}$ (table: row ${=n - 1}$, column ${=a}$)."
+            "en": "What's asked: the critical value $\\chi^2_{\\alpha,\\,n-1}$.\nFormula: \"increased\" is one-sided upward: the whole $\\alpha$ in the upper tail.\nNumbers: $\\chi^2$ table: row ${=n - 1}$, column ${=a}$.\nAnswer: ${=qchisq(1 - a, n - 1)#3}$."
           },
           "traps": [
             {
@@ -951,7 +951,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "${=(n - 1)*s^2/s0^2#3}$ {?(n - 1)*s^2/s0^2 > qchisq(1 - a, n - 1)|>|≤} ${=qchisq(1 - a, n - 1)#3}$."
+            "en": "What's asked: the decision (1 = reject H₀).\nSteps: ${=(n - 1)*s^2/s0^2#3}$ {?(n - 1)*s^2/s0^2 > qchisq(1 - a, n - 1)|>|≤} ${=qchisq(1 - a, n - 1)#3}$.\nAnswer: ${=ifelse((n - 1)*s^2/s0^2 > qchisq(1 - a, n - 1), 1, 0)}$."
           },
           "traps": [
             {
@@ -993,7 +993,7 @@
         "s": "round(s0*r, 2)"
       },
       "explanation": {
-        "en": "1. H₀: $\\sigma = {=s0}$, Hₐ: $\\sigma > {=s0}$.\n2. $\\chi^2_0 = \\frac{(n-1)S^2}{\\sigma_0^2} \\sim \\chi^2_{{=n - 1}}$ under H₀.\n3. Reject for large values: $\\chi^2_0 > \\chi^2_{{=a},{=n - 1}} = {=qchisq(1 - a, n - 1)#3}$.\n4. $\\chi^2_0 = \\frac{{=n - 1} \\cdot {=s}^2}{{=s0}^2} = {=(n - 1)*s^2/s0^2#3}$.\n5. {?(n - 1)*s^2/s0^2 > qchisq(1 - a, n - 1)|Above the critical value: H₀ is rejected, the spread has increased.|Below the critical value: H₀ is not rejected.}"
+        "en": "What's asked: whether the standard deviation increased from ${=s0}$ ($n = {=n}$, $s = {=s}$, $\\alpha = {=a}$).\nIdea: the five steps: (1) H₀ and Hₐ, (2) the statistic and its distribution under H₀, (3) the critical domain, (4) the value from the data, (5) the decision.\nSteps: \n(1) H₀: $\\sigma = {=s0}$, Hₐ: $\\sigma > {=s0}$.\n(2) $\\chi^2_0 = \\frac{(n-1)S^2}{\\sigma_0^2} \\sim \\chi^2_{{=n - 1}}$ under H₀.\n(3) reject for large values: $\\chi^2_0 > \\chi^2_{{=a},{=n - 1}} = {=qchisq(1 - a, n - 1)#3}$.\n(4) $\\chi^2_0 = \\frac{{=n - 1} \\cdot {=s}^2}{{=s0}^2} = {=(n - 1)*s^2/s0^2#3}$.\n(5) {?(n - 1)*s^2/s0^2 > qchisq(1 - a, n - 1)|above the critical value: H₀ is rejected, the spread has increased.|below the critical value: H₀ is not rejected.}"
       }
     },
     {
@@ -1014,7 +1014,7 @@
             "value": 0.005
           },
           "explanation": {
-            "en": "$f_0 = \\frac{{=v1}}{{=v2}} = {=v1/v2#3}$ (the given numbers are already variances)."
+            "en": "What's asked: $f_0$.\nFormula: $f_0 = \\frac{s_A^2}{s_B^2}$.\nNumbers: $\\frac{{=v1}}{{=v2}}$.\nAnswer: ${=v1/v2#3}$.\nWatch out: the given numbers are already variances; A on top."
           },
           "traps": [
             {
@@ -1043,7 +1043,7 @@
             "value": 0.01
           },
           "explanation": {
-            "en": "$\\alpha/2 = {=a/2}$ to the right, degrees of freedom $({=n - 1}, {=m - 1})$ (numerator first): ${=qf(1 - a/2, n - 1, m - 1)#3}$."
+            "en": "What's asked: the upper critical value $f_{\\alpha/2}$.\nFormula: $\\frac\\alpha2 = {=a/2}$ to the right; degrees of freedom $({=n - 1}, {=m - 1})$, numerator first.\nAnswer: ${=qf(1 - a/2, n - 1, m - 1)#3}$."
           },
           "traps": [
             {
@@ -1072,7 +1072,7 @@
             "value": 0.01
           },
           "explanation": {
-            "en": "$f_{1-\\alpha/2;\\,{=n - 1},{=m - 1}} = \\frac{1}{f_{\\alpha/2;\\,{=m - 1},{=n - 1}}} = \\frac{1}{{=qf(1 - a/2, m - 1, n - 1)#3}} = {=qf(a/2, n - 1, m - 1)#3}$."
+            "en": "What's asked: the lower critical value $f_{1-\\alpha/2}$.\nFormula: $f_{1-\\alpha/2;\\,n-1,m-1} = \\frac{1}{f_{\\alpha/2;\\,m-1,n-1}}$.\nNumbers: $\\frac{1}{{=qf(1 - a/2, m - 1, n - 1)#3}}$.\nAnswer: ${=qf(a/2, n - 1, m - 1)#3}$.\nWatch out: swap the degrees of freedom in the reciprocal."
           },
           "traps": [
             {
@@ -1100,7 +1100,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "${=qf(a/2, n - 1, m - 1)#3} < {=v1/v2#3} < {=qf(1 - a/2, n - 1, m - 1)#3}$ {?ifelse(v1/v2 > qf(1 - a/2, n - 1, m - 1), 1, ifelse(v1/v2 < qf(a/2, n - 1, m - 1), 1, 0)) == 1|does not hold, so reject (1).|holds, so don't reject (0).}"
+            "en": "What's asked: the decision (1 = reject H₀).\nSteps: ${=qf(a/2, n - 1, m - 1)#3} < {=v1/v2#3} < {=qf(1 - a/2, n - 1, m - 1)#3}$ {?ifelse(v1/v2 > qf(1 - a/2, n - 1, m - 1), 1, ifelse(v1/v2 < qf(a/2, n - 1, m - 1), 1, 0)) == 1|does not hold, so reject.|holds, so don't reject.}\nAnswer: ${=ifelse(v1/v2 > qf(1 - a/2, n - 1, m - 1), 1, ifelse(v1/v2 < qf(a/2, n - 1, m - 1), 1, 0))}$."
           },
           "traps": [
             {
@@ -1143,7 +1143,7 @@
         }
       },
       "explanation": {
-        "en": "H₀: $\\sigma_A^2 = \\sigma_B^2$ against $\\ne$. $F_0 = S_A^2 / S_B^2 \\sim F_{{=n - 1},{=m - 1}}$ under H₀. Two-sided: reject when $f_0$ is below $f_{1-\\alpha/2}$ or above $f_{\\alpha/2}$. $f_0 = {=v1/v2#3}$; the bounds are ${=qf(a/2, n - 1, m - 1)#3}$ and ${=qf(1 - a/2, n - 1, m - 1)#3}$, so {?ifelse(v1/v2 > qf(1 - a/2, n - 1, m - 1), 1, ifelse(v1/v2 < qf(a/2, n - 1, m - 1), 1, 0)) == 1|H₀ is rejected: the variances differ.|H₀ is not rejected.}"
+        "en": "Setting: H₀: $\\sigma_A^2 = \\sigma_B^2$ against $\\ne$; $F_0 = \\frac{S_A^2}{S_B^2} \\sim F_{{=n - 1},{=m - 1}}$ under H₀.\nPlan: two-sided: reject when $f_0$ is below $f_{1-\\alpha/2}$ or above $f_{\\alpha/2}$. $f_0 = {=v1/v2#3}$; the bounds are ${=qf(a/2, n - 1, m - 1)#3}$ and ${=qf(1 - a/2, n - 1, m - 1)#3}$, so {?ifelse(v1/v2 > qf(1 - a/2, n - 1, m - 1), 1, ifelse(v1/v2 < qf(a/2, n - 1, m - 1), 1, 0)) == 1|H₀ is rejected: the variances differ.|H₀ is not rejected.}"
       }
     },
     {
@@ -1164,7 +1164,7 @@
             "value": 0.005
           },
           "explanation": {
-            "en": "$s_p = \\sqrt{\\frac{({=n} - 1){=s1}^2 + ({=m} - 1){=s2}^2}{{=n} + {=m} - 2}} = {=sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))#3}$: each variance weighted by its degrees of freedom."
+            "en": "What's asked: the pooled $s_p$.\nFormula: $s_p = \\sqrt{\\frac{(n-1)s_1^2 + (m-1)s_2^2}{n + m - 2}}$: each variance weighted by its degrees of freedom.\nNumbers: $\\sqrt{\\frac{({=n} - 1){=s1}^2 + ({=m} - 1){=s2}^2}{{=n} + {=m} - 2}}$.\nAnswer: ${=sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))#3}$.\nWatch out: not a plain average (the sizes differ), and take the square root."
           },
           "traps": [
             {
@@ -1193,7 +1193,7 @@
             "value": 0.01
           },
           "explanation": {
-            "en": "$t_0 = \\frac{{=x1} - {=x2}}{{=sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))#3}\\sqrt{1/{=n} + 1/{=m}}} = {=(x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m))#3}$."
+            "en": "What's asked: $t_0$.\nFormula: $t_0 = \\frac{\\bar x_1 - \\bar x_2}{s_p\\sqrt{1/n + 1/m}}$.\nNumbers: $\\frac{{=x1} - {=x2}}{{=sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))#3}\\sqrt{1/{=n} + 1/{=m}}}$.\nAnswer: ${=(x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m))#3}$."
           },
           "traps": [
             {
@@ -1222,7 +1222,7 @@
             "value": 0.005
           },
           "explanation": {
-            "en": "One-sided, ${=n + m - 2}$ degrees of freedom: $t_{0.05,\\,{=n + m - 2}} = {=qt(0.95, n + m - 2)#3}$."
+            "en": "What's asked: the critical value $t_{\\alpha,\\,n+m-2}$.\nFormula: one-sided, $n + m - 2 = {=n + m - 2}$ degrees of freedom.\nAnswer: $t_{0.05,\\,{=n + m - 2}} = {=qt(0.95, n + m - 2)#3}$."
           },
           "traps": [
             {
@@ -1250,7 +1250,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$t_0 = {=(x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m))#3}$ {?(x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m)) < -qt(0.95, n + m - 2)|<|≥} $-{=qt(0.95, n + m - 2)#3}$."
+            "en": "What's asked: the decision (1 = reject H₀).\nSteps: $t_0 = {=(x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m))#3}$ {?(x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m)) < -qt(0.95, n + m - 2)|<|≥} $-{=qt(0.95, n + m - 2)#3}$.\nAnswer: ${=ifelse((x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m)) < -qt(0.95, n + m - 2), 1, 0)}$."
           },
           "traps": [
             {
@@ -1298,7 +1298,7 @@
         }
       },
       "explanation": {
-        "en": "H₀: $\\mu_1 = \\mu_2$, Hₐ: $\\mu_1 < \\mu_2$ (the burner shortens the life). Equal variances: pool them, $s_p = {=sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))#3}$, $t_0 = \\frac{\\bar x_1 - \\bar x_2}{s_p\\sqrt{1/n + 1/m}} = {=(x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m))#3}$ with ${=n + m - 2}$ degrees of freedom; reject when $t_0 < -t_{0.05} = -{=qt(0.95, n + m - 2)#3}$: {?(x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m)) < -qt(0.95, n + m - 2)|rejected, the burner shortens the battery life.|not rejected.}"
+        "en": "Setting: H₀: $\\mu_1 = \\mu_2$, Hₐ: $\\mu_1 < \\mu_2$ (the burner shortens the life); equal variances.\nPlan: pool the variances, $s_p = {=sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))#3}$; $t_0 = \\frac{\\bar x_1 - \\bar x_2}{s_p\\sqrt{1/n + 1/m}} = {=(x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m))#3}$ with ${=n + m - 2}$ degrees of freedom; reject when $t_0 < -t_{0.05} = -{=qt(0.95, n + m - 2)#3}$: {?(x1 - x2)/(sqrt(((n - 1)*s1^2 + (m - 1)*s2^2)/(n + m - 2))*sqrt(1/n + 1/m)) < -qt(0.95, n + m - 2)|rejected, the burner shortens the battery life.|not rejected.}"
       }
     },
     {
@@ -1319,7 +1319,7 @@
             "value": 0.01
           },
           "explanation": {
-            "en": "$z_0 = \\frac{{=x1} - {=x2}}{\\sqrt{{=s1}^2/{=n} + {=s2}^2/{=m}}} = {=(x1 - x2)/sqrt(s1^2/n + s2^2/m)#3}$."
+            "en": "What's asked: $z_0$.\nFormula: $z_0 = \\frac{\\bar x - \\bar y}{\\sqrt{s_X^2/n + s_Y^2/m}}$.\nNumbers: $\\frac{{=x1} - {=x2}}{\\sqrt{{=s1}^2/{=n} + {=s2}^2/{=m}}}$.\nAnswer: ${=(x1 - x2)/sqrt(s1^2/n + s2^2/m)#3}$.\nWatch out: each variance divided by its own sample size."
           },
           "traps": [
             {
@@ -1348,7 +1348,7 @@
             "value": 0.003
           },
           "explanation": {
-            "en": "Hₐ: $\\mu_A < \\mu_B$ is the lower tail: $\\Phi({=(x1 - x2)/sqrt(s1^2/n + s2^2/m)#3}) = {=pnorm((x1 - x2)/sqrt(s1^2/n + s2^2/m))#3}$."
+            "en": "What's asked: the p-value.\nFormula: Hₐ: $\\mu_A < \\mu_B$ is the lower tail: $\\Phi(z_0)$.\nAnswer: $\\Phi({=(x1 - x2)/sqrt(s1^2/n + s2^2/m)#3}) = {=pnorm((x1 - x2)/sqrt(s1^2/n + s2^2/m))#3}$."
           },
           "traps": [
             {
@@ -1370,7 +1370,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$z_0 = {=(x1 - x2)/sqrt(s1^2/n + s2^2/m)#3}$ {?(x1 - x2)/sqrt(s1^2/n + s2^2/m) < -qnorm(0.95)|<|≥} $-1.645$."
+            "en": "What's asked: the decision (1 = reject H₀).\nSteps: reject when $z_0 < -z_{0.05} = -1.645$: $z_0 = {=(x1 - x2)/sqrt(s1^2/n + s2^2/m)#3}$ {?(x1 - x2)/sqrt(s1^2/n + s2^2/m) < -qnorm(0.95)|<|≥} $-1.645$.\nAnswer: ${=ifelse((x1 - x2)/sqrt(s1^2/n + s2^2/m) < -qnorm(0.95), 1, 0)}$."
           },
           "traps": [
             {
@@ -1423,7 +1423,7 @@
         }
       },
       "explanation": {
-        "en": "H₀: $\\mu_A = \\mu_B$, Hₐ: $\\mu_A < \\mu_B$ (A is faster: shorter times). Large samples: $Z_0 = \\frac{\\bar X - \\bar Y}{\\sqrt{S_X^2/n + S_Y^2/m}} \\approx N(0, 1)$, with no assumption about equal variances. $z_0 = {=(x1 - x2)/sqrt(s1^2/n + s2^2/m)#3}$, p-value $\\Phi(z_0) = {=pnorm((x1 - x2)/sqrt(s1^2/n + s2^2/m))#3}$: {?(x1 - x2)/sqrt(s1^2/n + s2^2/m) < -qnorm(0.95)|H₀ is rejected, A is faster.|H₀ is not rejected.}"
+        "en": "Setting: H₀: $\\mu_A = \\mu_B$, Hₐ: $\\mu_A < \\mu_B$ (A is faster: shorter times); large samples.\nPlan: $Z_0 = \\frac{\\bar X - \\bar Y}{\\sqrt{S_X^2/n + S_Y^2/m}} \\approx N(0, 1)$, with no assumption about equal variances. $z_0 = {=(x1 - x2)/sqrt(s1^2/n + s2^2/m)#3}$, p-value $\\Phi(z_0) = {=pnorm((x1 - x2)/sqrt(s1^2/n + s2^2/m))#3}$: {?(x1 - x2)/sqrt(s1^2/n + s2^2/m) < -qnorm(0.95)|H₀ is rejected, A is faster.|H₀ is not rejected.}"
       }
     },
     {
@@ -1444,7 +1444,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$2(1 - \\Phi(|z_0|)) = 2(1 - \\Phi({=abs(z)})) = {=2*(1 - pnorm(abs(z)))#3}$."
+            "en": "What's asked: the p-value for Hₐ: $\\mu \\ne \\mu_0$.\nFormula: $2(1 - \\Phi(|z_0|))$.\nNumbers: $2(1 - \\Phi({=abs(z)}))$.\nAnswer: ${=2*(1 - pnorm(abs(z)))#3}$.\nWatch out: use $|z_0|$, otherwise a negative $z_0$ gives more than 1."
           },
           "traps": [
             {
@@ -1473,7 +1473,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "Upper tail: $1 - \\Phi({=z}) = {=1 - pnorm(z)#3}$."
+            "en": "What's asked: the p-value for Hₐ: $\\mu > \\mu_0$.\nFormula: upper tail: $1 - \\Phi(z_0)$.\nAnswer: $1 - \\Phi({=z}) = {=1 - pnorm(z)#3}$."
           },
           "traps": [
             {
@@ -1496,7 +1496,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "Lower tail: $\\Phi({=z}) = {=pnorm(z)#3}$."
+            "en": "What's asked: the p-value for Hₐ: $\\mu < \\mu_0$.\nFormula: lower tail: $\\Phi(z_0)$.\nAnswer: $\\Phi({=z}) = {=pnorm(z)#3}$."
           },
           "traps": [
             {
@@ -1520,7 +1520,7 @@
         }
       },
       "explanation": {
-        "en": "The p-value is the probability, under H₀, of a result at least as extreme **in the direction of Hₐ**: upper tail for $>$, lower tail for $<$, both tails for $\\ne$."
+        "en": "Setting: a z-test gave $z_0 = {=z}$; the p-value depends on Hₐ.\nPlan: the p-value is the probability under H₀ of a result at least as extreme in the direction of Hₐ: upper tail for $>$, lower tail for $<$, both tails for $\\ne$."
       }
     },
     {
@@ -1531,7 +1531,7 @@
       "points": 1,
       "answer": false,
       "explanation": {
-        "en": "False. Not rejecting only means the data aren't strong enough evidence against H₀. The probability of this error ($\\beta$) is usually unknown and can be large, so we say \"H₀ is not rejected\", not \"H₀ is true\"."
+        "en": "What's asked: whether not rejecting H₀ proves H₀.\nAnswer: false: it only means the data aren't strong enough evidence against H₀.\nWatch out: the probability of this error ($\\beta$) is usually unknown and can be large, so we say \"H₀ is not rejected\", not \"H₀ is true\"."
       }
     },
     {
@@ -1542,7 +1542,7 @@
       "points": 1,
       "answer": true,
       "explanation": {
-        "en": "True: two-sided splits $\\alpha$ into two tails of $0.025$, and $\\Phi(1.96) = 0.975$."
+        "en": "What's asked: whether the two-sided critical value at $\\alpha = 0.05$ is 1.96.\nSteps: two-sided splits $\\alpha$ into two tails of 0.025, and $\\Phi(1.96) = 0.975$.\nAnswer: true."
       }
     },
     {
@@ -1553,7 +1553,7 @@
       "points": 1,
       "answer": false,
       "explanation": {
-        "en": "False: $\\chi^2$ is never negative and not symmetric. The lower value is $\\chi^2_{1-\\alpha/2,\\,n-1}$ (with $\\alpha/2$ to its left), read from its own column of the table."
+        "en": "What's asked: whether the lower two-sided χ² critical value is minus the upper one.\nAnswer: false: $\\chi^2$ is never negative and not symmetric. The lower value is $\\chi^2_{1-\\alpha/2,\\,n-1}$, read from its own column of the table."
       }
     },
     {
@@ -1597,12 +1597,12 @@
           },
           "correct": false,
           "why": {
-            "en": "The p-value is computed **assuming** H₀; it isn't the probability that H₀ is true."
+            "en": "The p-value is computed assuming H₀; it isn't the probability that H₀ is true."
           }
         }
       ],
       "explanation": {
-        "en": "Reject H₀ exactly when the p-value is below $\\alpha$: $0.034 < 0.05$ but $0.034 > 0.01$."
+        "en": "What's asked: at which levels a p-value of 0.034 rejects H₀.\nFormula: reject exactly when the p-value is below $\\alpha$.\nSteps: $0.034 < 0.05$: reject; $0.034 > 0.01$: don't reject.\nAnswer: rejected at 0.05, not at 0.01.\nWatch out: the p-value is computed assuming H₀; it isn't the probability that H₀ is true."
       }
     },
     {
@@ -1753,7 +1753,7 @@
         }
       },
       "explanation": {
-        "en": "1. H₀: $\\mu = {=m0}$, Hₐ: $\\mu > {=m0}$ (higher).\n2. $\\sigma$ unknown, normal: $T = \\frac{\\bar X - \\mu_0}{S}\\sqrt n \\sim t_{{=n - 1}}$.\n3. Critical domain $(t_{{=a},{=n - 1}}, \\infty) = ({=qt(1 - a, n - 1)#3}, \\infty)$.\n4. $t_0 = \\frac{{=xb} - {=m0}}{{=s}}\\sqrt{{=n}} = {=(xb - m0)/s*sqrt(n)#3}$.\n5. {?(xb - m0)/s*sqrt(n) > qt(1 - a, n - 1)|$t_0$ is in the critical domain: H₀ is rejected, the consumption is higher than predicted.|$t_0$ is not in the critical domain: H₀ is not rejected; the data don't show higher consumption.}"
+        "en": "What's asked: whether the fuel consumption is higher than ${=m0}$ ($n = {=n}$, $\\bar x = {=xb}$, $s = {=s}$, $\\alpha = {=a}$).\nIdea: the five steps: (1) H₀ and Hₐ, (2) the statistic and its distribution under H₀, (3) the critical domain, (4) the value from the data, (5) the decision.\nSteps: \n(1) H₀: $\\mu = {=m0}$, Hₐ: $\\mu > {=m0}$.\n(2) $\\sigma$ unknown, normal: $T = \\frac{\\bar X - \\mu_0}{S}\\sqrt n \\sim t_{{=n - 1}}$.\n(3) critical domain $(t_{{=a},{=n - 1}}, \\infty) = ({=qt(1 - a, n - 1)#3}, \\infty)$.\n(4) $t_0 = \\frac{{=xb} - {=m0}}{{=s}}\\sqrt{{=n}} = {=(xb - m0)/s*sqrt(n)#3}$.\n(5) {?(xb - m0)/s*sqrt(n) > qt(1 - a, n - 1)|$t_0$ is in the critical domain: H₀ is rejected, the consumption is higher than predicted.|$t_0$ is not in the critical domain: H₀ is not rejected; the data don't show higher consumption.}\nWatch out: one-sided: $t_\\alpha$, not $t_{\\alpha/2}$; $n - 1$ degrees of freedom."
       }
     }
   ]

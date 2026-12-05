@@ -1,0 +1,819 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2024-09-g1",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 04.09.2024 · Group I"
+  },
+  "description": {
+    "en": "The exam of 04.09.2024 (ВиС) with the official solutions: short theory items, classical probability, Bayes, discrete and uniform laws, a random vector from coin tosses, the CLT, likelihoods, intervals and tests, and a χ² fit."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**1** (1) $A$ **implies** $C$ if …"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** a definition.\n\n**Answer:** $A \\subseteq C$."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "whenever $A$ occurs, $C$ occurs too"
+          },
+          "correct": true,
+          "why": {
+            "en": "$A \\subseteq C$."
+          }
+        },
+        {
+          "text": {
+            "en": "whenever $C$ occurs, $A$ occurs"
+          },
+          "correct": false,
+          "why": {
+            "en": "Backwards."
+          }
+        },
+        {
+          "text": {
+            "en": "they can't occur together"
+          },
+          "correct": false,
+          "why": {
+            "en": "Disjoint."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**2** (2) 2 boys and 2 girls sit at random on 4 consecutive seats in a row. What is the probability that the 2 girls sit in the middle?"
+      },
+      "points": 2,
+      "answer": 0.1667,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** a classical probability with arrangements.\n\n**Formula:** $\\frac{\\text{favourable}}{\\text{all}}$ arrangements.\n\n**Numbers:** $\\frac{2!\\,2!}{4!}$.\n\n**Answer:** $1/6$.\n\n**Watch out:** the girls permute among the middle seats and the boys among the end seats."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**3** (1+2) Balls numbered 2 to 16; one is drawn. $A$: odd; $B$: prime. Are $A$ and $B$ independent?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** an independence check by counting.\n\n**Formula:** independent ⇔ $P(AB) = P(A)P(B)$.\n\n**Answer:** not independent."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "no"
+          },
+          "correct": true,
+          "why": {
+            "en": "$P(A)P(B) = 7/15\\cdot2/5 = 14/75 \\ne 1/3 = P(AB)$."
+          }
+        },
+        {
+          "text": {
+            "en": "yes"
+          },
+          "correct": false,
+          "why": {
+            "en": "Check $P(AB) = P(A)P(B)$ with the counts."
+          }
+        },
+        {
+          "text": {
+            "en": "can't be decided"
+          },
+          "correct": false,
+          "why": {
+            "en": "All probabilities can be counted."
+          }
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**4a** (0.5) A box has 6 white and 5 black balls; a ball is drawn 5 times. Is this a Bernoulli scheme if: drawn ball not returned?"
+      },
+      "points": 0.5,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** whether the draws are independent with a constant probability.\n\n**Answer:** no: the composition (and so the probability) changes.\n\n**Watch out:** what matters is whether the box is the same before every draw."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**4b** (0.5) A box has 6 white and 5 black balls; a ball is drawn 5 times. Is this a Bernoulli scheme if: drawn ball returned?"
+      },
+      "points": 0.5,
+      "answer": true,
+      "explanation": {
+        "en": "**What's asked:** whether the draws are independent with a constant probability.\n\n**Answer:** yes: the composition stays the same.\n\n**Watch out:** what matters is whether the box is the same before every draw."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**4c** (0.5) A box has 6 white and 5 black balls; a ball is drawn 5 times. Is this a Bernoulli scheme if: not returned, but a ball of the same colour is added?"
+      },
+      "points": 0.5,
+      "answer": true,
+      "explanation": {
+        "en": "**What's asked:** whether the draws are independent with a constant probability.\n\n**Answer:** yes: the composition stays the same.\n\n**Watch out:** what matters is whether the box is the same before every draw."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "**4d** (0.5) A box has 6 white and 5 black balls; a ball is drawn 5 times. Is this a Bernoulli scheme if: returned, plus one more ball of the same colour?"
+      },
+      "points": 0.5,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** whether the draws are independent with a constant probability.\n\n**Answer:** no: the composition (and so the probability) changes.\n\n**Watch out:** what matters is whether the box is the same before every draw."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (7+5) An insurer covers 4000 doctors, 8000 teachers and 12000 businessmen; each claims for a serious injury with probability 0.01, 0.03 and 0.02. (a) Find the probability that a random insured person claims. (b) Someone claimed; find the probability that it's a teacher."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.0217,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.4615,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P(H_i) = \\frac16, \\frac13, \\frac12$. (a) $P(A) = 0.0217$. (b) Bayes: $0.4615$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(a) Total probability"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b) Bayes"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** total probability and Bayes with group sizes.\n\n**Answer:** (a) $0.0217$; (b) $0.4615$."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**6a** (1) A discrete $X$ has distribution function $F(x) = 0$ for $x \\le -2$, 0.2 for $-2 < x \\le 1$, 0.3 for $1 < x \\le 4$, 0.6 for $4 < x \\le 8$, 1 for $x > 8$. Find $P\\{X = 1\\}$."
+      },
+      "points": 1,
+      "answer": 0.1,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** $P\\{X = 1\\}$ from $F$.\n\n**Formula:** the jump of $F$ at $x_i$ is $P\\{X = x_i\\}$; $P\\{a \\le X < b\\} = F(b) - F(a)$.\n\n**Answer:** $0.1$.\n\n**Watch out:** a point that isn't a jump has probability 0."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**6b** (1) A discrete $X$ has distribution function $F(x) = 0$ for $x \\le -2$, 0.2 for $-2 < x \\le 1$, 0.3 for $1 < x \\le 4$, 0.6 for $4 < x \\le 8$, 1 for $x > 8$. Find $P\\{X = 3\\}$."
+      },
+      "points": 1,
+      "answer": 0.0,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** $P\\{X = 3\\}$ from $F$.\n\n**Formula:** the jump of $F$ at $x_i$ is $P\\{X = x_i\\}$; $P\\{a \\le X < b\\} = F(b) - F(a)$.\n\n**Answer:** $0$.\n\n**Watch out:** a point that isn't a jump has probability 0."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**6c** (1) A discrete $X$ has distribution function $F(x) = 0$ for $x \\le -2$, 0.2 for $-2 < x \\le 1$, 0.3 for $1 < x \\le 4$, 0.6 for $4 < x \\le 8$, 1 for $x > 8$. Find $P\\{1 \\le X < 7\\}$."
+      },
+      "points": 1,
+      "answer": 0.4,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.001
+      },
+      "explanation": {
+        "en": "**What's asked:** $P\\{1 \\le X < 7\\}$ from $F$.\n\n**Formula:** the jump of $F$ at $x_i$ is $P\\{X = x_i\\}$; $P\\{a \\le X < b\\} = F(b) - F(a)$.\n\n**Answer:** $0.4$.\n\n**Watch out:** a point that isn't a jump has probability 0."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**7** Stick lengths (cm) are uniform on (6, 10). **(a)** (3) Find the probability that a stick is shorter than 8 cm. **(b)** (3) Sticks are drawn with replacement until 3 sticks shorter than 8 cm are drawn; $X$ = number of draws. Find the distribution of $X$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{X = 5\\} =$"
+          },
+          "answer": 0.1875,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $\\frac{8 - 6}{4} = \\frac12$. (b) $X \\sim NB(3, \\frac12)$: $P\\{X = n\\} = \\binom{n-1}{2}(\\frac12)^n$, $n = 3, 4, \\dots$; e.g. $P\\{X = 5\\} = \\frac{6}{32}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a uniform probability and a negative binomial law.\n\n**Answer:** $\\frac12$; $NB(3, \\frac12)$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**8** (6+4+3+2+1) A fair coin is tossed three times. $X$ = number of tails in the first two tosses, $Y$ = total number of heads. **(c)** the conditional law of $Y$ given $X = 1$; **(d)** $EY$ and $DY$. Also: **(a)** the law of $(X, Y)$, **(b)** the marginals, **(e)** are they independent?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 1, Y = 1\\} =$"
+          },
+          "answer": 0.25,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $P\\{Y = 2 \\mid X = 1\\} =$"
+          },
+          "answer": 0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $EY =$"
+          },
+          "answer": 1.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $DY =$"
+          },
+          "answer": 0.75,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "8 equally likely sequences:"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>0</td><td>0</td><td>1/8</td></tr><tr><th>1</th><td>0</td><td>1/4</td><td>1/8</td></tr><tr><th>2</th><td>1/8</td><td>1/4</td><td>0</td></tr><tr><th>3</th><td>1/8</td><td>0</td><td>0</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(e) A zero cell with positive marginals: not independent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(e)"
+          },
+          "points": 1
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a joint law from three coin tosses.\n\n**Answer:** see the table.\n\n**Watch out:** list all 8 sequences and classify each."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9** $X_1, \\dots, X_{100}$ are i.i.d. with mean 2 and variance 1. **(a)** (1+1) $E\\bar X$ and $D\\bar X$. **(b)** (3) The approximate distribution of $\\bar X$. **(c)** (5) $P\\{\\bar X < 1.8\\}$. **(d)** (1+0.5+1+0.5) If the $X_i$ were standard normal, what would be the distributions of $X_1^2$ and $X_1^2 + \\dots + X_{100}^2$?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $D\\bar X =$"
+          },
+          "answer": 0.01,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.0228,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) degrees of freedom of the sum"
+          },
+          "answer": 100.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $E\\bar X = 2$, $D\\bar X = \\frac1{100}$. (b) $\\approx N(2, \\frac1{100})$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{\\bar X<1.8\\}\\approx\\Phi\\Big(\\frac{1.8-2}{1/10}\\Big)=\\Phi(-2.0)\\approx0.02275"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(d) $X_1^2 \\sim \\chi^2_1$, the sum $\\sim \\chi^2_{100}$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** moments of a mean, the CLT, and χ² from squared normals.\n\n**Answer:** $D\\bar X = \\frac{1}{100}$; $P \\approx 0.0228$; $\\chi^2_1$, $\\chi^2_{100}$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**10** (2+2) $X$ is gamma with $\\alpha = 3$: $p(x) = \\frac{x^2}{2\\beta^3}e^{-x/\\beta}$, $x > 0$. For the sample 1, 1, 2, 3, 5 the likelihood is …, and the MLE makes it …"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** a likelihood for a gamma sample.\n\n**Answer:** $L = \\frac{225}{8}\\beta^{-15}e^{-12/\\beta}$, maximised."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$\\frac{225}{8\\beta^{15}}e^{-12/\\beta}$; maximal"
+          },
+          "correct": true,
+          "why": {
+            "en": "$\\prod x_i^2 = 900$, $2^5 = 32$; $\\sum x_i = 12$."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\frac{225}{8\\beta^{15}}e^{-12/\\beta}$; minimal"
+          },
+          "correct": false,
+          "why": {
+            "en": "Maximum likelihood maximises."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\frac{900}{\\beta^{15}}e^{-12/\\beta}$; maximal"
+          },
+          "correct": false,
+          "why": {
+            "en": "The factor $\\frac{1}{2^5}$ is missing."
+          }
+        },
+        {
+          "text": {
+            "en": "$\\frac{225}{8\\beta^{3}}e^{-12/\\beta}$; maximal"
+          },
+          "correct": false,
+          "why": {
+            "en": "Each factor has $\\beta^3$: $\\beta^{15}$ in total."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**11** (2) A normal salary with known σ; from the same sample a 80% interval $(a, b)$ and a 97% interval $(c, d)$ are computed. Then …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** confidence level versus width.\n\n**Answer:** the higher-confidence interval contains the other."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "$(a, b) \\subset (c, d)$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Same centre; higher confidence → wider."
+          }
+        },
+        {
+          "text": {
+            "en": "$(c, d) \\subset (a, b)$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Backwards."
+          }
+        },
+        {
+          "text": {
+            "en": "they are disjoint"
+          },
+          "correct": false,
+          "why": {
+            "en": "Same centre."
+          }
+        },
+        {
+          "text": {
+            "en": "nothing can be said"
+          },
+          "correct": false,
+          "why": {
+            "en": "Same centre and known widths."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**12** (2) A test has level 0.025 and power 95%. The probability of a type II error is …"
+      },
+      "points": 2,
+      "answer": 0.05,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0001
+      },
+      "explanation": {
+        "en": "**What's asked:** $\\beta$ from the power.\n\n**Formula:** power $= 1 - \\beta$.\n\n**Answer:** 0.05 (and type I is 0.025)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**13** Points per game are normal with unknown mean θ. 10 games: mean 65, standard deviation 25.\n\n**(a)** (5) Find a 95% confidence interval for θ. **(b)** (2) What does a 95% confidence interval mean? **(c)** (5) At level 0.05, test θ = 69 against θ < 69."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) lower bound"
+          },
+          "answer": 47.1161,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) upper bound"
+          },
+          "answer": 82.8839,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $t_0 =$"
+          },
+          "answer": -0.506,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\bar x\\pm t_{0.025,9}\\frac{s}{\\sqrt n}=65\\pm2.262\\cdot\\frac{25}{\\sqrt{10}}=(47.116,\\ 82.884)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) In many repeated samples, about 95% of the intervals built this way contain θ."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $t_0 = \\frac{65 - 69}{25}\\sqrt{10} \\approx -0.506$; $C = (-\\infty, -1.833)$: not rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a $t$-interval, its meaning, and a left-sided $t$-test.\n\n**Answer:** $(47.12, 82.88)$; $t_0 \\approx -0.506$, not rejected.\n\n**Watch out:** small sample, unknown σ: use $t_{n-1}$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**14** (10) A snack factory should pack 50% peanuts, 20% hazelnuts, 15% almonds and 15% pistachios; 1000 packs: 621, 175, 114, 90. At level 0.05, does the observed distribution match?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0 =$"
+          },
+          "answer": 65.047,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "degrees of freedom"
+          },
+          "answer": 3.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\chi^2_0=\\sum\\frac{(N_k-np_k)^2}{np_k}\\approx65.047>\\chi^2_{0.05,3}=7.81"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is rejected."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Critical domain and decision"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a χ² fit with given proportions.\n\n**Answer:** $\\chi^2_0 \\approx 65.05$: doesn't match."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "**15** (2) Least squares minimises the sum of squares of …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** what least squares minimises.\n\n**Answer:** vertical residuals.\n\n**Watch out:** on the paper this was a choice between two pictures."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the vertical distances from the points to the line"
+          },
+          "correct": true,
+          "why": {
+            "en": "Residuals $y_i - \\hat y_i$."
+          }
+        },
+        {
+          "text": {
+            "en": "the perpendicular distances"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's orthogonal regression."
+          }
+        },
+        {
+          "text": {
+            "en": "the horizontal distances"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's regressing $x$ on $y$."
+          }
+        }
+      ]
+    }
+  ]
+}

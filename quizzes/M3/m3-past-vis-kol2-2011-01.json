@@ -1,0 +1,553 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-kol2-2011-01",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 2, 12.01.2011"
+  },
+  "description": {
+    "en": "The second ВиС colloquium of 12.01.2011 (photos): the theory questions and the tasks — CLT, exponential sums, moments by the MGF, MLE, a small-sample interval and test."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**Q1** Prove the memorylessness of the exponential distribution: if $X \\sim \\mathcal E(\\theta)$ is a waiting time, then $P\\{X > x + t \\mid X > x\\} = P\\{X > t\\}$ for $x, t > 0$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X > s\\} = e^{-\\theta s}$. Since $\\{X > x + t\\} \\subseteq \\{X > x\\}$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X>x+t\\mid X>x\\}=\\frac{e^{-\\theta(x+t)}}{e^{-\\theta x}}=e^{-\\theta t}=P\\{X>t\\}"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Survival function"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Conditional probability"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** memorylessness."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Q2** Define the moment generating function. For $Z \\sim N(\\mu, \\sigma^2)$ it is $\\psi(t) = e^{\\mu t + \\sigma^2t^2/2}$. $X_i \\sim N(\\mu_i, \\sigma_i^2)$, $i = 1, 2$, are independent and $a$, $b$ real. Find the distribution of $Y = aX_1 + bX_2$."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\psi_X(t) = Ee^{tX}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\psi_Y(t) = \\psi_{X_1}(at)\\psi_{X_2}(bt) = e^{(a\\mu_1 + b\\mu_2)t + (a^2\\sigma_1^2 + b^2\\sigma_2^2)t^2/2}$, so $Y \\sim N(a\\mu_1 + b\\mu_2,\\ a^2\\sigma_1^2 + b^2\\sigma_2^2)$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Definition"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Product of MGFs"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Recognising the normal MGF"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a linear combination of independent normals."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Q3** $(X_1, \\dots, X_n)$ is a sample with mean $\\mu$ and variance $\\sigma^2$. **(a)** Find $E\\bar X_n$ and $D\\bar X_n$. **(b)** What can you say about the distribution of $\\bar X_n$?"
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$E\\bar X_n = \\mu$, $D\\bar X_n = \\frac{\\sigma^2}n$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "For large $n$, $\\bar X_n \\approx N(\\mu, \\frac{\\sigma^2}n)$ (CLT); exactly normal if the feature is normal."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the sample mean."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Q4** $\\hat\\theta$ estimates $\\theta$ from a sample. **(a)** When is it unbiased, and when consistent? **(b)** What does a 95% confidence interval for $\\theta$ mean?"
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Unbiased: $E\\hat\\theta = \\theta$. Consistent: $\\hat\\theta \\xrightarrow{P} \\theta$ as $n \\to \\infty$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "A random interval $(\\hat\\theta_1, \\hat\\theta_2)$ with $P\\{\\hat\\theta_1 < \\theta < \\hat\\theta_2\\} = 0.95$: in the long run 95% of such intervals contain $\\theta$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** properties of estimators and confidence intervals."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "**Q5** A survey should estimate the proportion of Skopje citizens who want a tram, with 95% confidence and precision 4%. How large must the sample be?"
+      },
+      "points": 5,
+      "answer": 601.0,
+      "tolerance": {
+        "type": "absolute",
+        "value": 1
+      },
+      "explanation": {
+        "en": "**What's asked:** a sample size for a proportion.\n\n**Formula:** $n \\ge \\frac{z^2p(1-p)}{\\varepsilon^2}$ with the worst case $p = \\frac12$.\n\n**Numbers:** $\\frac{1.96^2 \\cdot 0.25}{0.04^2} = 600.25$.\n\n**Answer:** 601.\n\n**Watch out:** round **up**."
+      },
+      "traps": [
+        {
+          "answer": 600.0,
+          "note": {
+            "en": "600.25 must be rounded up."
+          }
+        }
+      ]
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**Q6** Define type I and type II errors. With $\\alpha$ = P(type I) and $\\beta$ = P(type II), fill in the probabilities of the four outcomes."
+      },
+      "answers": [],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Type I: rejecting $H_0$ when it's true. Type II: not rejecting $H_0$ when $H_1$ is true."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Test \\ Reality</th><th>H<sub>0</sub> true</th><th>H<sub>1</sub> true</th></tr><tr><th>H<sub>0</sub> not rejected</th><td>1 − α</td><td>β (type II)</td></tr><tr><th>H<sub>0</sub> rejected</th><td>α (type I)</td><td>1 − β (power)</td></tr></table>"
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Definitions"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Table"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** error types."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** Upgrading a package installs 82 files one after another; each takes 15 s on average with variance 16 s². Find the probability that the upgrade finishes within 20 minutes."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.2038,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$ES = 82 \\cdot 15 = 1230$ s, $DS = 82 \\cdot 16 = 1312$, $\\sqrt{DS} \\approx 36.22$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{S\\le1200\\}\\approx\\Phi\\Big(\\frac{-30}{36.22}\\Big)\\approx0.2038"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Mean and variance of the sum"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "CLT"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a CLT probability.\n\n**Answer:** $0.2038$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** Downloading a document takes on average 25 s, exponentially. Find the expected time and the variance for downloading 3 documents one after another."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$E =$"
+          },
+          "answer": 75.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$D =$"
+          },
+          "answer": 1875.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Each: mean 25, variance $25^2 = 625$; three independent: $E = 75$ s, $D = 1875$ s²."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Mean"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Variance"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** sums of exponentials.\n\n**Answer:** 75 and 1875.\n\n**Watch out:** the variance of an exponential is the mean squared."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** $X$ on $(0, 2)$ has density $p(x) = \\frac x2$. Find $EX$ and $DX$ with the moment generating function."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$EX =$"
+          },
+          "answer": 1.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$DX =$"
+          },
+          "answer": 0.2222,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$M(t) = \\int_0^2\\frac x2e^{tx}dx$; $EX = M'(0) = \\int_0^2\\frac{x^2}2dx = \\frac43$, $EX^2 = M''(0) = \\int_0^2\\frac{x^3}2dx = 2$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$DX = 2 - \\frac{16}9 = \\frac29$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "MGF"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Moments"
+          },
+          "points": 6
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** moments via the MGF.\n\n**Answer:** $\\frac43$ and $\\frac29$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** The sample 0.48, 0.11, 0.95, 0.81, 0.11, 0.13 comes from an exponential distribution. Find the maximum-likelihood estimate of its parameter."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat\\lambda =$"
+          },
+          "answer": 2.3166,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.4317,
+              "note": {
+                "en": "That's the estimate of the **mean** $\\frac1\\lambda$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$L = \\lambda^ne^{-\\lambda\\sum x_i}$; $\\frac{d\\ln L}{d\\lambda} = \\frac n\\lambda - \\sum x_i = 0$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\hat\\lambda = \\frac1{\\bar x} = \\frac{6}{2.59} \\approx 2.317$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Likelihood"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Maximisation"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Value"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the exponential MLE.\n\n**Answer:** $2.317$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** Starting salaries of computer engineers are normal with unknown parameters; three engineers earn 300, 500, 700 €. **(a)** Find a 90% confidence interval for the mean. **(b)** Can we conclude at 10% that the mean differs from 800 €?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) lower"
+          },
+          "answer": 162.8291,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "upper"
+          },
+          "answer": 837.1709,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.5
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $t_0 =$"
+          },
+          "answer": -2.5981,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x = 500$, $s = 200$, $t_{0.05}(2) = 2.920$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "500\\pm2.920\\cdot\\frac{200}{\\sqrt3}=(162.83,\\ 837.17)"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $t_0 = \\frac{500 - 800}{200/\\sqrt3} = -2.598$, $|t_0| < 2.920$: not rejected (800 lies inside the interval)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a small-sample $t$ interval and test.\n\n**Answer:** $(162.8, 837.2)$; not significant."
+      }
+    }
+  ]
+}

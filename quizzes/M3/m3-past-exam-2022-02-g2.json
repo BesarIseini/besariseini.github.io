@@ -1,0 +1,448 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2022-02-g2",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 09.02.2022 · Group 2"
+  },
+  "description": {
+    "en": "The exam of 09.02.2022 (ВиС) with the official solutions: Bayes with two tests, a random vector, a two-sided $z$-test and a method-of-moments estimator with a χ² fit."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (25) A professor tests students' projects twice; a project goes to the second test only if it passes the first. Given the state of the main module, the tests are passed independently. If the main module works, the project passes each test with probability 1; otherwise with probability $1/5$. The main module works with probability $1/4$.\n\n**(a)** (15) A random project passed the first test. What is the probability that its main module works?\n\n**(b)** (10) A random project passed the first test. What is the probability that it also passes the second?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.625,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.7,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.4,
+              "note": {
+                "en": "That's $P(A_1)$; the two tests are independent only **given** the module's state, so use $P(A_1A_2)/P(A_1)$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_1$: the module works ($1/4$), $H_2$: it doesn't ($3/4$). $P(A_i \\mid H_1) = 1$, $P(A_i \\mid H_2) = 1/5$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A_1)=1/4+3/4\\cdot1/5=2/5,\\qquad P(H_1\\mid A_1)=\\frac{1/4}{2/5}=5/8"
+        },
+        {
+          "type": "math",
+          "tex": "P(A_1A_2)=1/4\\cdot1+3/4\\cdot\\left(1/5\\right)^2=7/25,\\qquad P(A_2\\mid A_1)=\\frac{7/25}{2/5}=7/10"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Events and hypotheses with probabilities"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) $P(A_1)$"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(a) Bayes"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) $P(A_1A_2)$ by conditional independence"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b) The ratio"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a Bayes probability and a conditional probability of passing the second test.\n\n**Idea:** the tests are independent given the module's state, not unconditionally.\n\n**Answer:** (a) $5/8 \\approx 0.625$; (b) $7/10 = 0.700$.\n\n**Watch out:** $P(A_2 \\mid A_1) \\ne P(A_2)$: passing the first test is evidence that the module works."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (25) A player draws a ball from a box with equally many even- and odd-numbered balls. With an even number he shoots twice, with an odd one once; he hits with probability $1/3$ each time, and gets 3 points per hit. $X$ = number of shots, $Y$ = points.\n\n**(a)** (12) Find the law of $(X, Y)$; explain $P\\{X = 2, Y = 3\\}$. **(b)** (4) The marginal of $Y$. **(c)** (4) $F(1.75, 2.25)$. **(d)** (5) $P\\{X > 1 \\mid Y \\le 3\\}$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 2, Y = 3\\} =$"
+          },
+          "answer": 0.2222,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{Y = 0\\} =$"
+          },
+          "answer": 0.5556,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $F(1.75, 2.25) =$"
+          },
+          "answer": 0.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d)"
+          },
+          "answer": 0.4706,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$P\\{X = 1\\} = P\\{X = 2\\} = \\frac12$; given $X = i$ the number of hits is $B(i, 1/3)$ and $Y = 3 \\cdot$ hits."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X=2,Y=3\\}=\\binom21\\cdot1/3\\cdot2/3\\cdot\\tfrac12=2/9"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>1</th><th>2</th></tr><tr><th>0</th><td>1/3</td><td>2/9</td></tr><tr><th>3</th><td>1/6</td><td>2/9</td></tr><tr><th>6</th><td>0</td><td>1/18</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $Y$: $0$: $5/9$, $3$: $7/18$, $6$: $1/18$. (c) $F(1.75, 2.25) = P\\{X < 1.75, Y < 2.25\\} = 1/3$. (d) $8/17$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The law of $X$ and binomial hits"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) The explained cell"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) The table"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of shots and points.\n\n**Idea:** $X$ is a fair coin (even/odd ball); hits given $X$ are binomial; points = hits × 3.\n\n**Answer:** $P\\{X = 2, Y = 3\\} = 2/9$; $F(1.75, 2.25) = 1/3$; (d) $8/17$.\n\n**Watch out:** $Y$ counts points, not hits: its values are $0, 3, 6$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (20) A fries producer's pack should weigh 750 g on average; the weight is normal with standard deviation 5.5 g. Five packs weigh 775, 760, 745, 738, 735. At level 5%, can we conclude that the mean weight changed?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\bar x =$"
+          },
+          "answer": 750.6,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 0.2439,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\mu = 750$, $H_a: \\mu \\ne 750$; known $\\sigma$: $Z_0 = \\frac{\\bar X - \\mu_0}{\\sigma}\\sqrt n \\sim N(0, 1)$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\bar x=750.6,\\quad z_0=\\frac{750.6-750}{5.5}\\sqrt5\\approx0.24"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Two-sided: $C = (-\\infty, -1.96) \\cup (1.96, \\infty)$; $z_0 \\notin C$: $H_0$ is not rejected, no change."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Mean"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "Critical domain"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a two-sided $z$-test with known $\\sigma$ and a small sample.\n\n**Answer:** $z_0 \\approx 0.24$, $|z_0| < 1.96$: no change.\n\n**Watch out:** \"changed\" is two-sided: use $z_{0.025} = 1.96$; normal data with known $\\sigma$ allow $z$ even for $n = 5$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (30) $X$ takes the values 0, 1, 2 with probabilities $\\frac{2p}{3}$, $\\frac p3$ and $1 - p$. (The statement is reconstructed from the official solution.)\n\n**(a)** (10) Find the method-of-moments estimator of $p$.\n\n**(b)** (20) A sample of 52: the value 0 appeared 16 times, 1 19 times, 2 17 times. At level 0.05, test whether the data come from this distribution."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b) $\\bar x =$"
+          },
+          "answer": 1.0192,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $\\hat p =$"
+          },
+          "answer": 0.5885,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $\\chi^2_0 =$"
+          },
+          "answer": 9.4458,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.03
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) degrees of freedom"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $EX = \\frac p3 + 2(1 - p) = \\frac{6 - 5p}{3} = \\bar X$, so $\\hat p = \\frac{3(2 - \\bar X)}{5}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $\\bar x = 1.0192$, $\\hat p = 0.5885$; probabilities $0.3923, 0.1962, 0.4115$; expected counts $20.40, 10.20, 21.40$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0\\approx9.446,\\quad 3-1-1=1\\text{ degree of freedom},\\ \\chi^2_{0.05,1}=3.84"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 > 3.84$: $H_0$ is rejected, the data don't come from this distribution."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) $EX$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) The estimator"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b) Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) $\\bar x$ and $\\hat p$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Class probabilities"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Statistic"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) Critical domain"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Conclusion"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a method-of-moments estimator and a χ² fit with one estimated parameter.\n\n**Answer:** $\\hat p = \\frac{3(2 - \\bar X)}{5} \\approx 0.588$; $\\chi^2_0 \\approx 9.45 > 3.84$: rejected.\n\n**Watch out:** 3 classes − 1 − 1 estimated parameter = 1 degree of freedom."
+      }
+    }
+  ]
+}

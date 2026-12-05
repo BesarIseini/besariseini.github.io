@@ -1,0 +1,719 @@
+{
+  "key": "c-b5ade1310205",
+  "date": "2026-11-26",
+  "math": false,
+  "timed": false,
+  "title": {
+    "en": "java.time: theory"
+  },
+  "topicId": "java-time-np",
+  "category": "Lecture",
+  "courseId": "NP",
+  "duration": 1500,
+  "revision": 1,
+  "languages": [
+    "en"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "LocalDate"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "LocalDateTime"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "Instant"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "ZonedDateTime"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "Which class represents a date without a time and without a time zone, such as a birthday?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "multiple_choice",
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "LocalDate, LocalTime and LocalDateTime objects are immutable"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "Duration is a time-based amount (seconds and nanoseconds), e.g. 2 hours 15 minutes"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "Period is a date-based amount of years, months and days"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "LocalDateTime stores a time zone"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "d.plusDays(1) changes the date stored in d"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "Which statements are true?"
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "LocalDate d = LocalDate.of(2026, 1, 31);\nd.plusDays(1);\nSystem.out.println(d);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "2026-01-31"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "2026-02-01"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "2026-02-31"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It throws an exception"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "System.out.println(LocalDate.of(2026, 1, 31).plusMonths(1));",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "2026-02-28"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "2026-03-03"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "2026-03-02"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It throws DateTimeException"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "LocalDate d = LocalDate.of(2024, 1, 31);\nSystem.out.println(d.plusMonths(1).plusMonths(1) + \" \" + d.plusMonths(2));",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "2024-03-29 2024-03-31"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "2024-03-31 2024-03-31"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "2024-03-29 2024-03-29"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "2024-03-02 2024-03-31"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "numeric",
+      "answer": 36,
+      "points": 1,
+      "content": [
+        {
+          "code": "System.out.println(ChronoUnit.DAYS.between(\n        LocalDate.of(2026, 11, 26), LocalDate.of(2027, 1, 1)));",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "tolerance": {
+        "type": "strict"
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "System.out.println(Period.between(LocalDate.of(2000, 5, 20), LocalDate.of(2026, 11, 26)));",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "P26Y6M6D"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "P26Y6M"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "P9686D"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "P26Y5M37D"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "numeric",
+      "answer": 23,
+      "points": 1,
+      "content": [
+        {
+          "code": "System.out.println(Period.between(\n        LocalDate.of(2026, 1, 15), LocalDate.of(2026, 3, 10)).getDays());",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "tolerance": {
+        "type": "strict"
+      }
+    },
+    {
+      "bank": [
+        {
+          "en": "day of the month"
+        },
+        {
+          "en": "month"
+        },
+        {
+          "en": "minute"
+        },
+        {
+          "en": "hour of the day (0-23)"
+        },
+        {
+          "en": "hour on a 12-hour clock (1-12)"
+        },
+        {
+          "en": "second"
+        },
+        {
+          "en": "day of the year"
+        }
+      ],
+      "type": "matching",
+      "slots": [
+        {
+          "answer": {
+            "en": "day of the month"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "dd"
+          }
+        },
+        {
+          "answer": {
+            "en": "month"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "MM"
+          }
+        },
+        {
+          "answer": {
+            "en": "minute"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "mm"
+          }
+        },
+        {
+          "answer": {
+            "en": "hour of the day (0-23)"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "HH"
+          }
+        },
+        {
+          "answer": {
+            "en": "hour on a 12-hour clock (1-12)"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "textBefore": {
+            "en": "hh"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 5,
+      "question": {
+        "en": "Match each DateTimeFormatter pattern letter group with its meaning."
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "DateTimeFormatter f = DateTimeFormatter.ofPattern(\"dd.MM.uuuu\")\n        .withResolverStyle(ResolverStyle.STRICT);\nSystem.out.println(LocalDate.parse(\"31.11.2026\", f));",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "It throws DateTimeParseException"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "It prints 2026-11-30"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It prints 2026-12-01"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It prints null"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What happens when this code runs?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "With the default resolver style, LocalDate.parse(\"31.11.2026\", DateTimeFormatter.ofPattern(\"dd.MM.yyyy\")) returns 2026-11-30."
+      }
+    },
+    {
+      "type": "true_false",
+      "answer": true,
+      "points": 1,
+      "question": {
+        "en": "With ResolverStyle.STRICT, the pattern \"dd.MM.yyyy\" (with yyyy instead of uuuu) cannot parse even a valid date like 26.11.2026."
+      }
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "content": [
+        {
+          "code": "System.out.println(Duration.between(LocalTime.of(22, 0), LocalTime.of(6, 0)));",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "PT-16H"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "PT8H"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "PT16H"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It throws an exception"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does this code print?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "single_choice",
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It throws DateTimeException"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "It returns 2026-02-28"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It returns 2026-03-01"
+          },
+          "correct": false
+        },
+        {
+          "text": {
+            "en": "It returns null"
+          },
+          "correct": false
+        }
+      ],
+      "question": {
+        "en": "What does LocalDate.of(2026, 2, 29) do?"
+      },
+      "negativePoints": 0.25
+    },
+    {
+      "type": "code_completion",
+      "blanks": [
+        {
+          "type": "string",
+          "answer": "ofPattern",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "string",
+          "answer": "parse",
+          "mistakes": 0,
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "select",
+          "answer": "plus",
+          "choices": [
+            "plus",
+            "with",
+            "minus",
+            "add"
+          ],
+          "textAfter": "",
+          "textBefore": ""
+        },
+        {
+          "type": "select",
+          "answer": "getDayOfWeek",
+          "choices": [
+            "getDayOfWeek",
+            "getDayOfMonth",
+            "getDayOfYear"
+          ],
+          "textAfter": "",
+          "textBefore": ""
+        }
+      ],
+      "points": 4,
+      "language": "java",
+      "question": {
+        "en": "Complete the code so that it prints 26.11.2026 15:35 THURSDAY."
+      },
+      "template": "DateTimeFormatter f = DateTimeFormatter.[[0]](\"dd.MM.yyyy HH:mm\");\nLocalDateTime t = LocalDateTime.[[1]](\"26.11.2026 14:05\", f);\nLocalDateTime end = t.[[2]](Duration.ofMinutes(90));\nSystem.out.println(end.format(f) + \" \" + end.[[3]]());"
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "blanks": [
+        {
+          "type": "string",
+          "answer": {
+            "en": "Duration"
+          },
+          "mistakes": 1,
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "An amount like 2 hours and 15 minutes is stored in a"
+          }
+        },
+        {
+          "type": "string",
+          "answer": {
+            "en": "Period"
+          },
+          "mistakes": 1,
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "An amount like 1 year and 2 months is stored in a"
+          }
+        },
+        {
+          "type": "select",
+          "answer": {
+            "en": "false"
+          },
+          "choices": [
+            {
+              "en": "false"
+            },
+            {
+              "en": "true"
+            }
+          ],
+          "textAfter": {
+            "en": "."
+          },
+          "textBefore": {
+            "en": "If d1 equals d2, then d1.isBefore(d2) and d1.isAfter(d2) both return"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "points": 3,
+      "question": {
+        "en": "Complete the sentences."
+      }
+    },
+    {
+      "type": "ordering",
+      "items": [
+        {
+          "en": "Call toMinutes()"
+        },
+        {
+          "en": "Parse both texts with LocalTime.parse(text, f)"
+        },
+        {
+          "en": "Create f = DateTimeFormatter.ofPattern(\"HH:mm\")"
+        },
+        {
+          "en": "Compute Duration.between(start, end)"
+        }
+      ],
+      "layout": "verticalNumbered",
+      "points": 2,
+      "question": {
+        "en": "Put the steps in order: compute how many minutes pass between the times 08:15 and 17:40, given as text."
+      },
+      "correctOrder": [
+        {
+          "en": "Create f = DateTimeFormatter.ofPattern(\"HH:mm\")"
+        },
+        {
+          "en": "Parse both texts with LocalTime.parse(text, f)"
+        },
+        {
+          "en": "Compute Duration.between(start, end)"
+        },
+        {
+          "en": "Call toMinutes()"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "content": [
+        {
+          "code": "Duration d = Duration.ofMinutes(135);",
+          "type": "code",
+          "language": "java"
+        }
+      ],
+      "question": {
+        "en": "Answer the questions about this Duration."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "answer": 2,
+          "points": 1,
+          "question": {
+            "en": "What does d.toHours() return?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "answer": 15,
+          "points": 1,
+          "question": {
+            "en": "What does d.toMinutesPart() return?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "answer": 135,
+          "points": 1,
+          "question": {
+            "en": "What does d.toMinutes() return?"
+          },
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "short_text",
+          "points": 1,
+          "answers": {
+            "en": [
+              "PT2H15M"
+            ]
+          },
+          "mistakes": 0,
+          "question": {
+            "en": "What does System.out.println(d) print?"
+          }
+        }
+      ]
+    }
+  ],
+  "description": {
+    "en": "LocalDate, LocalTime, LocalDateTime, Duration and Period, formatting and strict parsing, and common pitfalls such as immutability and month ends."
+  },
+  "formatVersion": 1,
+  "defaultLanguage": "en",
+  "shuffleQuestions": true
+}

@@ -1,0 +1,414 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2022-06-g2",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 15.06.2022 · Group 2"
+  },
+  "description": {
+    "en": "The exam of 15.06.2022 (ВиС) with the official solutions: total probability with a uniform time, a random vector from random moves, tests comparing online and in-person students, and a moment estimator with a χ² fit."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** (25) A competitor first runs a 5 km race, finishing at a time uniform between 21 and 36 minutes, then shoots at a target: 5 times if he finished in under 25 minutes, 4 times between 25 and 31 minutes, and 2 times after more than 31 minutes. He hits with probability $\\frac13$ each time, independently.\n\n**(a)** (15) Find the probability that he hits the target exactly twice.\n\n**(b)** (10) He hit exactly twice. What is the probability he finished in under 25 minutes?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.2433,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.3608,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.2667,
+              "note": {
+                "en": "That's the prior $P(H_1)$; condition on two hits with Bayes."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X \\sim U(21, 36)$: $P(H_1) = 4/15$, $P(H_2) = 2/5$, $P(H_3) = 1/3$ (length ratios). Two hits in $k$ shots: $\\binom k2(\\frac13)^2(\\frac23)^{k-2}$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(B\\mid H_1)=80/243,\\ P(B\\mid H_2)=8/27,\\ P(B\\mid H_3)=1/9"
+        },
+        {
+          "type": "math",
+          "tex": "P(B)=887/3645\\approx0.2433,\\qquad P(H_1\\mid B)=\\frac{P(H_1)P(B\\mid H_1)}{P(B)}\\approx0.3608"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses from the uniform time"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Binomial conditional probabilities"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "(a) Total probability"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) Bayes"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the probability of exactly two hits, and Bayes for a fast finish.\n\n**Idea:** hypotheses = time interval (uniform → length ratios); hits given the number of shots are binomial.\n\n**Answer:** (a) $0.2433$; (b) $0.3608$.\n\n**Watch out:** $P(B \\mid H_3) = (\\frac13)^2$: both of the 2 shots must hit."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** (25) A particle starts at a point with $x$-coordinate 3. In each of two steps it independently moves one unit left with probability $1/3$, one unit up with probability $1/4$, or stays with probability $5/12$. $X$ = number of moves to the left, $Y$ = the $x$-coordinate after the two steps. (The statement is reconstructed from the official solution.)\n\n**(a)** Find the law of $(X, Y)$ and explain why $P\\{X = 2, Y = 2\\} = 0$. **(b)** The marginal of $Y$. **(c)** $P\\{X \\le 1 \\mid Y < 3\\}$. **(d)** The law of $Z = X + Y$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 1, Y = 2\\} =$"
+          },
+          "answer": 0.4444,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{Y = 3\\} =$"
+          },
+          "answer": 0.4444,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.8,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $P\\{Z = 3\\} =$"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Only left moves change $x$: $Y = 3 - X$. So the table has nonzero cells only on $Y = 3 - X$:"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>0</th><th>1</th><th>2</th></tr><tr><th>1</th><td>0</td><td>0</td><td>1/9</td></tr><tr><th>2</th><td>0</td><td>4/9</td><td>0</td></tr><tr><th>3</th><td>4/9</td><td>0</td><td>0</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) Two left moves give $x = 1$, never $2$. (b) $Y$: $1$: $1/9$, $2$: $4/9$, $3$: $4/9$. (c) $4/5$. (d) $Z = X + Y = 3$ always."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Elementary outcomes"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) The table with the explanation"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of the number of left moves and the final $x$-coordinate.\n\n**Idea:** $Y = 3 - X$ exactly, so the law of $(X, Y)$ is the law of $X \\sim B(2, 1/3)$ placed on a line.\n\n**Answer:** $P\\{X = 1, Y = 2\\} = 4/9$; (c) $4/5$; $Z \\equiv 3$.\n\n**Watch out:** up and stay moves both leave $x$ unchanged."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** (25) Task-part points in a January session: 50 students who followed classes online had mean 71.25 and variance 3; 41 who attended in person had mean 51.75 and variance 2.65. Points are normal.\n\n**(a)** (10) At level 0.05, test equality of the variances. **(b)** (15) At level 0.05, test whether the online students scored more on average (use the result of (a))."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $f_0 =$"
+          },
+          "answer": 1.1321,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) pooled $s_p =$"
+          },
+          "answer": 1.686,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $z_0 =$"
+          },
+          "answer": 54.8941,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.3
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $f_0 = \\frac{3}{2.65} \\approx 1.13$; two-sided bounds $f_{0.975;49,40} \\approx 0.53$ and $f_{0.025;49,40} \\approx 1.88$: not rejected, equal variances."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "s_p^2=\\frac{49\\cdot3+40\\cdot2.65}{89}\\approx2.84,\\quad z_0=\\frac{71.25-51.75}{s_p\\sqrt{1/50+1/41}}\\approx54.9"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $H_a: \\mu_X > \\mu_Y$, critical domain $(1.65, \\infty)$: rejected — online students scored more."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Hypotheses and $f_0$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(a) Critical values and decision"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(b) Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Pooled variance and $z_0$"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b) Critical domain and conclusion"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** an $F$-test for variances, then a pooled one-sided test for means.\n\n**Answer:** $f_0 \\approx 1.13$ (equal variances); $z_0 \\approx 54.9$: online students scored more.\n\n**Watch out:** pool with weights $n - 1$ and $m - 1$; large samples allow $z$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (25) $X$ takes 0, 2, 3 with probabilities $\\frac{3p}{7}$, $\\frac{4p}{7}$, $1 - p$.\n\n**(a)** (10) Find the method-of-moments estimator of $p$.\n\n**(b)** (15) Observations: 0 appeared 20 times, 2 23 times, 3 25 times. At level 5%, test whether they come from this distribution."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b) $\\bar x =$"
+          },
+          "answer": 1.7794,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $\\hat p =$"
+          },
+          "answer": 0.6572,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $\\chi^2_0 =$"
+          },
+          "answer": 0.4126,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $EX = \\frac{8p}{7} + 3(1 - p) = \\frac{21 - 13p}{7} = \\bar X$, so $\\hat p = \\frac{21 - 7\\bar X}{13}$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $\\bar x \\approx 1.779$, $\\hat p \\approx 0.657$; probabilities $0.282, 0.376, 0.343$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0\\approx0.413<\\chi^2_{0.05,1}=3.84"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0$ is not rejected: the data fit."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$EX$"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(a) The estimator"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b) Sample mean"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Table and statistic"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b) Critical domain and conclusion"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a moment estimator and a χ² fit.\n\n**Answer:** $\\hat p \\approx 0.657$; $\\chi^2_0 \\approx 0.41 < 3.84$: fits.\n\n**Watch out:** 3 − 1 − 1 = 1 degree of freedom."
+      }
+    }
+  ]
+}

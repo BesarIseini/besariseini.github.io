@@ -1,0 +1,425 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-exam-2021-08",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, 24.08.2021"
+  },
+  "description": {
+    "en": "The September-session exam of 24.08.2021 (ВиС) with the official solutions: Bayes with a two-headed coin, a random walk as a random vector, the normal approximation, an MLE and a $z$-test. Task 6 is left out (its text is only an image)."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 9000,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** Marko has 10 coins in his pocket: 9 fair ones and one with two heads.\n\n**(a)** (3) He takes one coin. What is the probability it is the two-headed one?\n\n**(b)** (12) He tosses the coin he took and gets heads. What is the probability he took the two-headed coin?\n\n**(c)** (5) He tosses it again and gets tails. What is the probability it is one of the 9 fair coins?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.1,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.1818,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.1,
+              "note": {
+                "en": "That's before the toss; heads makes the two-headed coin more likely (Bayes)."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(a) $\\frac{1}{10}$. (b) $H_1$: fair ($\\frac{9}{10}$), $H_2$: two heads ($\\frac{1}{10}$); $A$: heads, $P(A \\mid H_1) = \\frac12$, $P(A \\mid H_2) = 1$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(A)=\\tfrac{9}{10}\\cdot\\tfrac12+\\tfrac{1}{10}\\cdot1=\\tfrac{11}{20},\\qquad P(H_2\\mid A)=\\frac{1/10}{11/20}=\\frac{2}{11}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) Tails is impossible with the two-headed coin, so the probability is 1."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Hypotheses and total probability"
+          },
+          "points": 7
+        },
+        {
+          "text": {
+            "en": "(b) Bayes"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a Bayes update after heads, and the effect of a tails.\n\n**Answer:** (a) $\\frac{1}{10}$; (b) $\\frac{2}{11}$; (c) 1.\n\n**Watch out:** (c) needs no computation: tails rules out the two-headed coin."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** A particle starts at $(1, 1)$. Each step it moves one unit right with probability $\\frac13$, one unit down with probability $\\frac12$, or stays with probability $\\frac16$, independently. $(X, Y)$ is its position after 2 steps.\n\n**(a)** (10) Find the law of $(X, Y)$. **(b)** (5) The conditional law of $Y$ given $X \\le 2$. **(c)** (3) $\\mathrm{cov}(X, Y)$. **(d)** (7) The law of $Z = X + Y$."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $P\\{X = 2, Y = 0\\} =$"
+          },
+          "answer": 0.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{Y = 0 \\mid X \\le 2\\} =$"
+          },
+          "answer": 0.5625,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) $\\mathrm{cov}(X, Y) =$"
+          },
+          "answer": 0.3333,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(d) $P\\{Z = 2\\} =$"
+          },
+          "answer": 0.3611,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Two steps: (down, down) → $(1, -1)$: $\\frac14$; (stay, stay) → $(1, 1)$: $\\frac{1}{36}$; (right, right) → $(3, 1)$: $\\frac19$; right + stay → $(2, 1)$: $\\frac19$; down + stay → $(1, 0)$: $\\frac16$; right + down → $(2, 0)$: $\\frac13$ (the mixed cases happen in 2 orders)."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>1</th><th>2</th><th>3</th></tr><tr><th>−1</th><td>1/4</td><td>0</td><td>0</td></tr><tr><th>0</th><td>1/6</td><td>1/3</td><td>0</td></tr><tr><th>1</th><td>1/36</td><td>1/9</td><td>1/9</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $P\\{X \\le 2\\} = \\frac89$; $Y \\mid X \\le 2$: $-1, 0, 1$ with $9/32, 9/16, 5/32$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $EX = \\frac53$, $EY = 0$, $EXY = \\frac13$, so $\\mathrm{cov} = \\frac13$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(d) $Z$: $0, 1, 2, 3, 4$ with $\\frac14, \\frac16, \\frac{13}{36}, \\frac19, \\frac19$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) The outcomes with their probabilities"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(a) The table"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 7
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the joint law of the position after two random steps, and quantities from it.\n\n**Idea:** list the 9 ordered pairs of moves; mixed moves happen in two orders.\n\n**Answer:** $P\\{X = 2, Y = 0\\} = \\frac13$; $P\\{Y = 0 \\mid X \\le 2\\} = 9/16$; cov $= \\frac13$; $P\\{Z = 2\\} = \\frac{13}{36}$.\n\n**Watch out:** multiply mixed outcomes by 2 (order)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** A student answers a survey positively with probability 0.5. Find the probability that at least 15 of 90 surveyed students answer positively."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X = \\sum_{i=1}^{90} X_i \\sim B(90, 0.5)$, $EX = 45$, $DX = 22.5$. De Moivre–Laplace / CLT:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{X\\ge15\\}\\approx1-\\Phi\\Big(\\frac{15-45}{\\sqrt{22.5}}\\Big)=1-\\Phi(-6.33)\\approx1"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Variables and distribution"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "CLT / de Moivre–Laplace"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Result"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a normal approximation of a binomial tail.\n\n**Answer:** $\\approx 1$.\n\n**Watch out:** 15 is far below the mean 45 ($6.3\\sigma$)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** Students' weights in North Macedonia are normal with unknown mean and standard deviation. A sample of 10 (kg): 55, 48, 62, 58, 65, 70, 52, 57, 59, 63. Find the maximum likelihood estimator of the mean weight, and the estimate from this sample."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat\\mu =$"
+          },
+          "answer": 58.9,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "\\ln L=-\\frac n2\\ln(2\\pi)-\\frac n2\\ln\\sigma^2-\\frac{1}{2\\sigma^2}\\sum(x_i-\\mu)^2,\\quad \\frac{\\partial\\ln L}{\\partial\\mu}=\\frac{\\sum(x_i-\\mu)}{\\sigma^2}=0\\ \\Rightarrow\\ \\hat\\mu=\\bar X"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "From the sample: $\\hat\\mu = 58.9$ kg."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Likelihood"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "Log-likelihood"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Derivative and the estimator"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "The estimate"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the MLE of a normal mean.\n\n**Answer:** $\\hat\\mu = \\bar X$; here 58.9."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**5** (15) The average salary in March was 28 000 denars. In June, 100 employees had an average of 30 000; the standard deviation is known to be 2 500. At level 0.05, can we conclude the June average is higher?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$z_0 =$"
+          },
+          "answer": 8.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\mu = 28\\,000$, $H_a: \\mu > 28\\,000$ (the official solution misprints 30 000 in $H_a$)."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "z_0=\\frac{30\\,000-28\\,000}{2\\,500/\\sqrt{100}}=8"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Critical domain $(1.65, \\infty)$: $H_0$ is rejected; the June average is higher."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Statistic"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Critical domain"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Decision"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a right-sided $z$-test.\n\n**Answer:** $z_0 = 8 > 1.65$: higher.\n\n**Watch out:** the null value goes in both hypotheses: $\\mu = 28\\,000$ vs $\\mu > 28\\,000$."
+      }
+    }
+  ]
+}

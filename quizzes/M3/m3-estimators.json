@@ -44,7 +44,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$\\bar x = \\frac{1}{7}\\sum x_i = \\frac{{=sum(x)}}{7} = {=mean(x)#3}$."
+            "en": "What's asked: $\\bar x$.\nFormula: $\\bar x = \\frac1n\\sum x_i$.\nNumbers: $\\frac{{=sum(x)}}{7}$.\nAnswer: ${=mean(x)#3}$."
           }
         },
         {
@@ -59,7 +59,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$EX = 1/\\lambda$; setting $\\frac{1}{\\hat\\lambda} = \\bar x$ gives $\\hat\\lambda = \\frac{1}{\\bar x} = \\frac{1}{{=mean(x)#3}} = {=1/mean(x)#3}$."
+            "en": "What's asked: $\\hat\\lambda$ by the method of moments.\nFormula: $EX = \\frac1\\lambda$; set $\\frac{1}{\\hat\\lambda} = \\bar x$.\nNumbers: $\\hat\\lambda = \\frac{1}{{=mean(x)#3}}$.\nAnswer: ${=1/mean(x)#3}$.\nWatch out: $\\bar x$ estimates the mean time $\\frac1\\lambda$; $\\lambda$ is its reciprocal."
           },
           "traps": [
             {
@@ -82,7 +82,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$L = \\lambda^n e^{-\\lambda\\sum x_i}$, $\\ell = n\\ln\\lambda - \\lambda\\sum x_i$, $\\ell' = \\frac{n}{\\lambda} - \\sum x_i = 0$, so $\\hat\\lambda = \\frac{n}{\\sum x_i} = \\frac{7}{{=sum(x)}} = {=length(x)/sum(x)#3}$, the same as the method of moments."
+            "en": "What's asked: $\\hat\\lambda$ by maximum likelihood.\nNumbers: $\\frac{7}{{=sum(x)}}$.\nSteps: \n(1) $L = \\lambda^n e^{-\\lambda\\sum x_i}$, so $\\ell = n\\ln\\lambda - \\lambda\\sum x_i$.\n(2) $\\ell' = \\frac{n}{\\lambda} - \\sum x_i = 0 \\Rightarrow \\hat\\lambda = \\frac{n}{\\sum x_i}$.\nAnswer: ${=length(x)/sum(x)#3}$, the same as the method of moments."
           },
           "traps": [
             {
@@ -108,7 +108,7 @@
         "min(x) > 0"
       ],
       "explanation": {
-        "en": "Method of moments: set the theoretical $EX$ equal to the sample mean $\\bar x$ and solve for the parameter. Maximum likelihood: write $L = \\prod p(x_i)$, take $\\ell = \\ln L$, and solve $\\ell'(\\theta) = 0$. For the exponential distribution both give $\\hat\\lambda = 1/\\bar x$."
+        "en": "Setting: 7 exponential times between crashes; estimate $\\lambda$.\nPlan: method of moments: set the theoretical $EX$ equal to the sample mean $\\bar x$ and solve for the parameter. maximum likelihood: write $L = \\prod p(x_i)$, take $\\ell = \\ln L$, and solve $\\ell'(\\theta) = 0$. For the exponential distribution both give $\\hat\\lambda = \\frac{1}{\\bar x}$."
       }
     },
     {
@@ -129,7 +129,7 @@
             "value": 0.001
           },
           "explanation": {
-            "en": "$\\hat\\lambda = \\bar x = \\frac{{=sum(x)}}{{=length(x)}} = {=mean(x)}$."
+            "en": "What's asked: $\\hat\\lambda$.\nFormula: $\\hat\\lambda = \\bar x$.\nNumbers: $\\frac{{=sum(x)}}{{=length(x)}}$.\nAnswer: ${=mean(x)}$."
           }
         },
         {
@@ -144,7 +144,7 @@
             "value": 0.0015
           },
           "explanation": {
-            "en": "$P\\{X = 0\\} = e^{-\\lambda}$; with the estimate: $e^{-{=mean(x)}} = {=exp(-mean(x))#3}$. (Maximum likelihood estimates carry over to functions of the parameter.)"
+            "en": "What's asked: the estimated $P\\{X = 0\\}$.\nFormula: $P\\{X = 0\\} = \\frac{\\lambda^0}{0!}e^{-\\lambda} = e^{-\\lambda}$; plug in $\\hat\\lambda$ (maximum likelihood estimates carry over to functions of the parameter).\nNumbers: $e^{-{=mean(x)}}$.\nAnswer: ${=exp(-mean(x))#3}$.\nWatch out: $X = 0$, not $X \\ge 1$ or $X = 1$."
           },
           "traps": [
             {
@@ -173,7 +173,7 @@
         "x": "rpois(10, lam)"
       },
       "explanation": {
-        "en": "For the Poisson distribution $EX = \\lambda$, so the method of moments gives $\\hat\\lambda = \\bar x$; the likelihood $L \\propto \\lambda^{\\sum x_i} e^{-n\\lambda}$ gives the same: $\\ell' = \\frac{\\sum x_i}{\\lambda} - n = 0$."
+        "en": "Setting: daily call counts from $P(\\lambda)$.\nPlan: $EX = \\lambda$, so the method of moments gives $\\hat\\lambda = \\bar x$; the likelihood $L \\propto \\lambda^{\\sum x_i}e^{-n\\lambda}$ gives the same, since $\\ell' = \\frac{\\sum x_i}{\\lambda} - n = 0$."
       }
     },
     {
@@ -194,7 +194,7 @@
             "value": 0.001
           },
           "explanation": {
-            "en": "$\\bar x = \\frac{{=sum(x)}}{{=length(x)}} = {=mean(x)}$."
+            "en": "What's asked: $\\bar x$.\nNumbers: $\\frac{{=sum(x)}}{{=length(x)}}$.\nAnswer: ${=mean(x)}$."
           }
         },
         {
@@ -209,13 +209,13 @@
             "value": 0.001
           },
           "explanation": {
-            "en": "$\\hat p = \\frac{\\bar x}{{=m}} = \\frac{{=mean(x)}}{{=m}} = {=mean(x)/m#3}$, i.e. ${=sum(x)}$ defective out of ${=length(x)*m}$ chips."
+            "en": "What's asked: $\\hat p$.\nFormula: $\\hat p = \\frac{\\bar x}{{=m}}$.\nNumbers: $\\frac{{=mean(x)}}{{=m}}$, i.e. ${=sum(x)}$ defective out of ${=length(x)*m}$ chips.\nAnswer: ${=mean(x)/m#3}$.\nWatch out: $\\bar x$ is per box; divide by the chips in a box."
           },
           "traps": [
             {
               "answer": "=mean(x)",
               "note": {
-                "en": "That's defective chips per **box**; divide by the ${=m}$ chips in a box."
+                "en": "That's defective chips per box; divide by the ${=m}$ chips in a box."
               }
             },
             {
@@ -248,7 +248,7 @@
         "sum(x) > 0"
       ],
       "explanation": {
-        "en": "Each box is $B({=m}, p)$ with $EX = {=m}p$. Setting ${=m}\\hat p = \\bar x$ gives $\\hat p = \\bar x / {=m}$ (maximum likelihood gives the same: all defective chips over all chips)."
+        "en": "Setting: ${=length(x)}$ boxes of ${=m}$ chips; $x_i$ = defective chips in box $i$, $X_i \\sim B({=m}, p)$.\nPlan: $EX = {=m}p$; setting ${=m}\\hat p = \\bar x$ gives $\\hat p = \\frac{\\bar x}{{=m}}$ (maximum likelihood gives the same: all defective chips over all chips)."
       }
     },
     {
@@ -269,7 +269,7 @@
             "value": 0.001
           },
           "explanation": {
-            "en": "$\\bar x = {=mean(x)}$, and $\\frac{1}{\\hat p} = \\bar x$ gives $\\hat p = \\frac{1}{{=mean(x)}} = {=1/mean(x)#3}$."
+            "en": "What's asked: $\\hat p$ by the method of moments.\nFormula: $\\frac{1}{\\hat p} = \\bar x$.\nNumbers: $\\bar x = {=mean(x)}$, $\\hat p = \\frac{1}{{=mean(x)}}$.\nAnswer: ${=1/mean(x)#3}$.\nWatch out: $X$ counts the failing run too, so $EX = \\frac1p$, not $\\frac{1-p}{p}$."
           },
           "traps": [
             {
@@ -292,7 +292,7 @@
             "value": 0.001
           },
           "explanation": {
-            "en": "$L = p^n (1-p)^{\\sum x_i - n}$, $\\ell' = \\frac{n}{p} - \\frac{\\sum x_i - n}{1 - p} = 0$, so $\\hat p = \\frac{n}{\\sum x_i} = \\frac{{=length(x)}}{{=sum(x)}} = {=length(x)/sum(x)#3}$."
+            "en": "What's asked: $\\hat p$ by maximum likelihood.\nNumbers: $\\frac{{=length(x)}}{{=sum(x)}}$.\nSteps: \n(1) $L = p^n(1 - p)^{\\sum x_i - n}$.\n(2) $\\ell' = \\frac{n}{p} - \\frac{\\sum x_i - n}{1 - p} = 0 \\Rightarrow \\hat p = \\frac{n}{\\sum x_i}$.\nAnswer: ${=length(x)/sum(x)#3}$.\nWatch out: no $n - 1$ appears."
           },
           "traps": [
             {
@@ -315,7 +315,7 @@
         "x": "rgeom(5, p0) + 1"
       },
       "explanation": {
-        "en": "Here $X$ counts runs including the failing one, so $EX = 1/p$. Method of moments: set the theoretical $EX$ equal to the sample mean $\\bar x$ and solve for the parameter. Maximum likelihood: write $L = \\prod p(x_i)$, take $\\ell = \\ln L$, and solve $\\ell'(\\theta) = 0$. Both give $\\hat p = 1/\\bar x$."
+        "en": "Setting: $X$ = number of runs up to and including the first error (geometric, $EX = \\frac1p$).\nPlan: method of moments: set the theoretical $EX$ equal to the sample mean $\\bar x$ and solve for the parameter. maximum likelihood: write $L = \\prod p(x_i)$, take $\\ell = \\ln L$, and solve $\\ell'(\\theta) = 0$. Both give $\\hat p = \\frac{1}{\\bar x}$."
       }
     },
     {
@@ -336,7 +336,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$\\hat\\mu = \\bar x = \\frac{{=sum(x)}}{7} = {=mean(x)#3}$."
+            "en": "What's asked: $\\hat\\mu$.\nFormula: $\\hat\\mu = \\bar x$.\nNumbers: $\\frac{{=sum(x)}}{7}$.\nAnswer: ${=mean(x)#3}$."
           }
         },
         {
@@ -351,7 +351,7 @@
             "value": 0.01
           },
           "explanation": {
-            "en": "$\\hat\\sigma^2 = \\frac17 \\sum (x_i - \\bar x)^2 = \\frac{{=sum((x - mean(x))^2)#3}}{7} = {=mean((x - mean(x))^2)#3}$."
+            "en": "What's asked: $\\hat\\sigma^2$ by the method of moments.\nFormula: $\\hat\\sigma^2 = \\frac1n\\sum(x_i - \\bar x)^2$.\nNumbers: $\\frac{{=sum((x - mean(x))^2)#3}}{7}$.\nAnswer: ${=mean((x - mean(x))^2)#3}$.\nWatch out: divide by $n = 7$, not $n - 1$; and it's a variance, not a standard deviation."
           },
           "traps": [
             {
@@ -380,7 +380,7 @@
             "value": 0.01
           },
           "explanation": {
-            "en": "$s^2 = \\frac16 \\sum (x_i - \\bar x)^2 = \\frac{{=sum((x - mean(x))^2)#3}}{6} = {=var(x)#3}$ (R: `var(x)`)."
+            "en": "What's asked: $s^2$.\nFormula: $s^2 = \\frac{1}{n-1}\\sum(x_i - \\bar x)^2$ (R: var(x)).\nNumbers: $\\frac{{=sum((x - mean(x))^2)#3}}{6}$.\nAnswer: ${=var(x)#3}$.\nWatch out: divide by $n - 1 = 6$."
           },
           "traps": [
             {
@@ -402,7 +402,7 @@
         "x": "round(rnorm(7, 174, 5))"
       },
       "explanation": {
-        "en": "For the normal distribution both the method of moments and maximum likelihood give $\\hat\\mu = \\bar x$ and $\\hat\\sigma^2 = \\frac1n\\sum (x_i - \\bar x)^2$ (biased). The unbiased sample variance $s^2$ divides by $n - 1$."
+        "en": "Setting: 7 heights from $N(\\mu, \\sigma^2)$.\nPlan: both methods give $\\hat\\mu = \\bar x$ and $\\hat\\sigma^2 = \\frac1n\\sum(x_i - \\bar x)^2$ (biased). The unbiased sample variance $s^2$ divides by $n - 1$."
       }
     },
     {
@@ -423,7 +423,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$\\bar x = \\frac{{=k} \\cdot {=a} + {=n - k} \\cdot {=b}}{{=n}} = {=(k*a + (n - k)*b)/n#3}$."
+            "en": "What's asked: $\\bar x$.\nNumbers: $\\frac{{=k} \\cdot {=a} + {=n - k} \\cdot {=b}}{{=n}}$.\nAnswer: ${=(k*a + (n - k)*b)/n#3}$."
           }
         },
         {
@@ -438,7 +438,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$EX = {=a}\\theta + {=b}(1 - \\theta) = {=b} - {=b - a}\\theta$. Setting it equal to $\\bar x$: $\\hat\\theta = \\frac{{=b} - \\bar x}{{=b - a}} = {=(b - (k*a + (n - k)*b)/n)/(b - a)#3}$."
+            "en": "What's asked: $\\hat\\theta$ by the method of moments.\nFormula: $EX = {=a}\\theta + {=b}(1 - \\theta) = {=b} - {=b - a}\\theta$; set it equal to $\\bar x$.\nNumbers: $\\hat\\theta = \\frac{{=b} - \\bar x}{{=b - a}}$.\nAnswer: ${=(b - (k*a + (n - k)*b)/n)/(b - a)#3}$.\nWatch out: $\\theta$ belongs to the value ${=a}$."
           },
           "traps": [
             {
@@ -461,7 +461,7 @@
             "value": 0.002
           },
           "explanation": {
-            "en": "$\\ell = {=k}\\ln\\theta + {=n - k}\\ln(1 - \\theta)$, $\\ell' = \\frac{{=k}}{\\theta} - \\frac{{=n - k}}{1 - \\theta} = 0$ gives $\\hat\\theta = \\frac{{=k}}{{=n}} = {=k/n#3}$."
+            "en": "What's asked: $\\hat\\theta$ by maximum likelihood.\nSteps: $\\ell = {=k}\\ln\\theta + {=n - k}\\ln(1 - \\theta)$, $\\ell' = \\frac{{=k}}{\\theta} - \\frac{{=n - k}}{1 - \\theta} = 0$.\nAnswer: $\\hat\\theta = \\frac{{=k}}{{=n}} = {=k/n#3}$.\nWatch out: the share of ${=b}$s is $1 - \\hat\\theta$."
           },
           "traps": [
             {
@@ -501,7 +501,7 @@
         "k < n"
       ],
       "explanation": {
-        "en": "Both methods give the same estimate here: the share of ${=a}$s in the sample, $\\hat\\theta = {=k}/{=n}$."
+        "en": "Setting: $X = {=a}$ with probability $\\theta$, ${=b}$ otherwise; the sample has ${=k}$ values ${=a}$ out of ${=n}$.\nPlan: both methods give the share of ${=a}$s: $\\hat\\theta = \\frac{{=k}}{{=n}}$."
       }
     },
     {
@@ -522,7 +522,7 @@
             "value": 0.005
           },
           "explanation": {
-            "en": "$\\frac{\\theta}{\\theta + 1} = \\bar x$ gives $\\theta = \\frac{\\bar x}{1 - \\bar x}$; with $\\bar x = {=mean(x)#4}$: $\\hat\\theta = {=mean(x)/(1 - mean(x))#3}$."
+            "en": "What's asked: $\\hat\\theta$ by the method of moments.\nFormula: $\\frac{\\theta}{\\theta + 1} = \\bar x \\Rightarrow \\theta = \\frac{\\bar x}{1 - \\bar x}$.\nNumbers: $\\bar x = {=mean(x)#4}$.\nAnswer: ${=mean(x)/(1 - mean(x))#3}$.\nWatch out: from $\\theta = \\bar x(\\theta + 1)$; don't flip it."
           },
           "traps": [
             {
@@ -545,7 +545,7 @@
             "value": 0.005
           },
           "explanation": {
-            "en": "$L = \\theta^n \\prod x_i^{\\theta - 1}$, $\\ell = n\\ln\\theta + (\\theta - 1)\\sum\\ln x_i$, $\\ell' = \\frac{n}{\\theta} + \\sum \\ln x_i = 0$, so $\\hat\\theta = -\\frac{n}{\\sum\\ln x_i} = -\\frac{3}{{=sum(log(x))#4}} = {=-length(x)/sum(log(x))#3}$."
+            "en": "What's asked: $\\hat\\theta$ by maximum likelihood.\nNumbers: $-\\frac{3}{{=sum(log(x))#4}}$.\nSteps: \n(1) $L = \\theta^n\\prod x_i^{\\theta - 1}$, $\\ell = n\\ln\\theta + (\\theta - 1)\\sum\\ln x_i$.\n(2) $\\ell' = \\frac{n}{\\theta} + \\sum\\ln x_i = 0 \\Rightarrow \\hat\\theta = -\\frac{n}{\\sum\\ln x_i}$.\nAnswer: ${=-length(x)/sum(log(x))#3}$.\nWatch out: $\\ln x_i < 0$ on $(0, 1)$, so the minus sign makes it positive."
           },
           "traps": [
             {
@@ -584,7 +584,7 @@
         }
       },
       "explanation": {
-        "en": "Method of moments: set the theoretical $EX$ equal to the sample mean $\\bar x$ and solve for the parameter. Maximum likelihood: write $L = \\prod p(x_i)$, take $\\ell = \\ln L$, and solve $\\ell'(\\theta) = 0$."
+        "en": "Setting: density $\\theta x^{\\theta - 1}$ on $(0, 1)$; $EX = \\frac{\\theta}{\\theta + 1}$.\nPlan: method of moments: set the theoretical $EX$ equal to the sample mean $\\bar x$ and solve for the parameter. maximum likelihood: write $L = \\prod p(x_i)$, take $\\ell = \\ln L$, and solve $\\ell'(\\theta) = 0$."
       }
     },
     {
@@ -622,7 +622,7 @@
         "a1 + a2 - a3 != 0"
       ],
       "explanation": {
-        "en": "$EY = c({=a1} + {=a2} - {=a3})\\,EX = c \\cdot {=a1 + a2 - a3} \\cdot {=k}\\theta$. Unbiased means $EY = \\theta$, so $c = \\frac{1}{{=(a1 + a2 - a3)*k}} = {=1/((a1 + a2 - a3)*k)#3}$."
+        "en": "What's asked: the constant $c$ making $Y = c({=a1}X_1 + {=a2}X_2 - {=a3}X_3)$ unbiased for $\\theta$, with $EX = {=k}\\theta$.\nFormula: unbiased means $EY = \\theta$; $EY = c({=a1} + {=a2} - {=a3})EX$.\nNumbers: $c \\cdot {=a1 + a2 - a3} \\cdot {=k}\\theta = \\theta$.\nAnswer: $c = \\frac{1}{{=(a1 + a2 - a3)*k}} = {=1/((a1 + a2 - a3)*k)#3}$.\nWatch out: the minus sign on $X_3$, and the factor ${=k}$ in $EX$."
       },
       "traps": [
         {
@@ -700,7 +700,7 @@
         }
       ],
       "explanation": {
-        "en": "$E\\bar X = \\mu$ always. $S^2$ (dividing by $n-1$) is unbiased, $M_2$ (dividing by $n$) has $EM_2 = \\frac{n-1}{n}\\sigma^2$. Unbiased plus a vanishing variance gives consistency (Chebyshev). The two methods often agree, but not always (for $U(0, b)$: $2\\bar X$ versus $\\max X_i$)."
+        "en": "What's asked: which statements about estimators are true.\nSteps: $E\\bar X = \\mu$ always. $S^2$ (divided by $n - 1$) is unbiased; $M_2$ (divided by $n$) has $EM_2 = \\frac{n-1}{n}\\sigma^2$. Unbiased plus a variance going to 0 gives consistency (Chebyshev).\nWatch out: the two methods often agree, but not always (for $U(0, b)$: $2\\bar X$ versus $\\max X_i$)."
       }
     },
     {
@@ -749,7 +749,7 @@
         }
       ],
       "explanation": {
-        "en": "$\\ln$ is strictly increasing, so $\\ln L$ and $L$ are largest at the same $\\theta$. The logarithm turns the product $\\prod p(x_i;\\theta)$ into a sum, which is much easier to differentiate."
+        "en": "What's asked: why maximise $\\ln L$ instead of $L$.\nAnswer: $\\ln$ is strictly increasing, so $\\ln L$ and $L$ peak at the same $\\theta$; and the logarithm turns the product $\\prod p(x_i;\\theta)$ into a sum, which is much easier to differentiate.\nWatch out: only the position of the maximum matters, not its height."
       }
     },
     {
@@ -798,7 +798,7 @@
         }
       ],
       "explanation": {
-        "en": "$\\ell = n\\ln\\lambda - \\lambda\\sum X_i$, $\\ell' = \\frac{n}{\\lambda} - \\sum X_i = 0$, so $\\hat\\lambda = \\frac{n}{\\sum X_i} = \\frac{1}{\\bar X}$."
+        "en": "What's asked: the maximum likelihood estimator of $\\lambda$ (exponential).\nSteps: $\\ell = n\\ln\\lambda - \\lambda\\sum X_i$, $\\ell' = \\frac{n}{\\lambda} - \\sum X_i = 0$.\nAnswer: $\\hat\\lambda = \\frac{n}{\\sum X_i} = \\frac{1}{\\bar X}$.\nWatch out: $\\bar X$ itself estimates the mean $\\frac1\\lambda$."
       }
     },
     {
@@ -892,7 +892,7 @@
         "min(x) > 0"
       ],
       "explanation": {
-        "en": "$L = \\prod \\frac{x_i}{\\theta^2} e^{-x_i/\\theta} = \\frac{\\prod x_i}{\\theta^{2n}} e^{-\\sum x_i / \\theta}$, $\\ell = \\sum\\ln x_i - 2n\\ln\\theta - \\frac{\\sum x_i}{\\theta}$, $\\ell' = -\\frac{2n}{\\theta} + \\frac{\\sum x_i}{\\theta^2} = 0$, so $\\hat\\theta = \\frac{\\sum x_i}{2n} = \\frac{\\bar X}{2}$. Here $\\bar x = {=mean(x)#3}$, so $\\hat\\theta = {=mean(x)/2#3}$. Unbiased: $E\\hat\\theta = \\frac{EX}{2} = \\frac{2\\theta}{2} = \\theta$."
+        "en": "What's asked: the maximum likelihood estimate of $\\theta$ for density $\\frac{x}{\\theta^2}e^{-x/\\theta}$, and whether it is unbiased.\nSteps: \n(1) $L = \\frac{\\prod x_i}{\\theta^{2n}}e^{-\\sum x_i/\\theta}$, $\\ell = \\sum\\ln x_i - 2n\\ln\\theta - \\frac{\\sum x_i}{\\theta}$.\n(2) $\\ell' = -\\frac{2n}{\\theta} + \\frac{\\sum x_i}{\\theta^2} = 0 \\Rightarrow \\hat\\theta = \\frac{\\sum x_i}{2n} = \\frac{\\bar X}{2}$.\n(3) $\\bar x = {=mean(x)#3}$, so $\\hat\\theta = {=mean(x)/2#3}$.\n(4) unbiased: $E\\hat\\theta = \\frac{EX}{2} = \\frac{2\\theta}{2} = \\theta$.\nWatch out: $\\bar x$ estimates $EX = 2\\theta$, so halve it."
       }
     },
     {
@@ -978,7 +978,7 @@
         "x": "round(runif(5, 0, b0), 1)"
       },
       "explanation": {
-        "en": "$EX = \\frac{b}{2}$, and $\\frac{\\hat b}{2} = \\bar X$ gives $\\hat b = 2\\bar X$. Here $\\bar x = {=mean(x)#3}$, so $\\hat b = {=2*mean(x)#3}$. Unbiased: $E\\hat b = 2EX = b$. (Maximum likelihood would give $\\max x_i$ instead.)"
+        "en": "What's asked: $\\hat b$ for $U(0, b)$ by the method of moments, and whether it is unbiased.\nFormula: $EX = \\frac b2$; set $\\frac{\\hat b}{2} = \\bar X$, so $\\hat b = 2\\bar X$.\nNumbers: $\\bar x = {=mean(x)#3}$.\nAnswer: $\\hat b = {=2*mean(x)#3}$; unbiased, since $E\\hat b = 2EX = b$.\nWatch out: maximum likelihood would give $\\max x_i$ instead; the question asks for moments."
       }
     },
     {
@@ -1095,7 +1095,7 @@
         }
       },
       "explanation": {
-        "en": "(a) $EX = 0 \\cdot \\frac{3p}{7} + 2 \\cdot \\frac{4p}{7} + 3(1 - p) = 3 - \\frac{13p}{7}$. With $n = {=sum(f)}$ and $\\bar x = \\frac{2 \\cdot {=f[2]} + 3 \\cdot {=f[3]}}{{=sum(f)}} = {=(2*f[2] + 3*f[3])/sum(f)#4}$: $\\hat p = \\frac{21 - 7\\bar x}{13} = {=(21 - 7*(2*f[2] + 3*f[3])/sum(f))/13#4}$. (b) $L = \\left(\\frac{3p}{7}\\right)^{{=f[1]}}\\left(\\frac{4p}{7}\\right)^{{=f[2]}}(1 - p)^{{=f[3]}} \\propto p^{{=f[1] + f[2]}}(1-p)^{{=f[3]}}$, so $\\hat p = \\frac{{=f[1] + f[2]}}{{=sum(f)}} = {=(f[1] + f[2])/sum(f)#4}$."
+        "en": "What's asked: $\\hat p$ by (a) the method of moments and (b) maximum likelihood, for values 0, 2, 3 with probabilities $\\frac{3p}{7}, \\frac{4p}{7}, 1 - p$.\nSteps: \n(a) $EX = 0 \\cdot \\frac{3p}{7} + 2 \\cdot \\frac{4p}{7} + 3(1 - p) = 3 - \\frac{13p}{7}$. With $n = {=sum(f)}$, $\\bar x = \\frac{2 \\cdot {=f[2]} + 3 \\cdot {=f[3]}}{{=sum(f)}} = {=(2*f[2] + 3*f[3])/sum(f)#4}$, so $\\hat p = \\frac{21 - 7\\bar x}{13} = {=(21 - 7*(2*f[2] + 3*f[3])/sum(f))/13#4}$.\n(b) $L = \\left(\\frac{3p}{7}\\right)^{{=f[1]}}\\left(\\frac{4p}{7}\\right)^{{=f[2]}}(1 - p)^{{=f[3]}} \\propto p^{{=f[1] + f[2]}}(1 - p)^{{=f[3]}}$, so $\\hat p = \\frac{{=f[1] + f[2]}}{{=sum(f)}} = {=(f[1] + f[2])/sum(f)#4}$.\nWatch out: in (b) both 0 and 2 carry a factor $p$, so their counts add in the exponent."
       }
     }
   ]

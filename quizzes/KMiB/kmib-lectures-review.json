@@ -64,7 +64,11 @@
         "HTTP/2",
         "HTTP/3"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: what each HTTP version added.\nHTTP/1.1 made connections persistent by default. HTTP/2 splits responses into frames and interleaves them over one TCP connection, so one big object doesn't hold up the small ones. HTTP/3 runs over QUIC, which runs over UDP, so a loss in one stream doesn't stall the others.\nWatch out: HTTP/2 still suffers head-of-line blocking at the TCP level; that's what HTTP/3 fixes.",
+        "mk": "Што се бара: што додала секоја верзија на HTTP.\nHTTP/1.1 ги направи врските перзистентни по дифолт. HTTP/2 ги дели одговорите на рамки и ги испреплетува преку една TCP врска, па еден голем објект не ги задржува малите. HTTP/3 работи врз QUIC, кој работи врз UDP, па загуба во еден тек не ги запира другите.\nВнимавај: HTTP/2 сè уште има блокирање на TCP ниво; тоа го решава HTTP/3."
+      }
     },
     {
       "type": "true_false",
@@ -73,7 +77,11 @@
         "en": "With HTTP/3, a loss in one QUIC stream doesn't have to block delivery of another, independent stream."
       },
       "points": 1,
-      "answer": true
+      "answer": true,
+      "explanation": {
+        "en": "What's asked: whether QUIC streams are independent.\nQUIC (over UDP) delivers each stream separately; a lost packet only delays the stream it belonged to. Over TCP one lost segment blocks everything behind it.\nAnswer: true.\nWatch out: that's the head-of-line blocking HTTP/3 avoids.",
+        "mk": "Што се бара: дали QUIC тековите се независни.\nQUIC (врз UDP) го испорачува секој тек посебно; изгубен пакет го одложува само текот на кој му припаѓа. Преку TCP еден изгубен сегмент блокира сè зад него.\nОдговор: точно.\nВнимавај: тоа е блокирањето head-of-line што HTTP/3 го избегнува."
+      }
     },
     {
       "type": "single_choice",
@@ -88,30 +96,50 @@
             "mk": "Ја приспособува битската рата на видеото дел по дел, според пропусната моќ",
             "en": "Adapts the video bitrate chunk by chunk to the available throughput"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Adaptive bitrate per chunk.",
+            "mk": "Прилагодлива брзина по дел."
+          }
         },
         {
           "text": {
             "mk": "Шифрира видео",
             "en": "Encrypts video"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Encryption isn't its job.",
+            "mk": "Шифрирањето не е негова задача."
+          }
         },
         {
           "text": {
             "mk": "Го компресира HTML-от",
             "en": "Compresses the HTML"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's about video, not HTML.",
+            "mk": "Тоа е за видео, не за HTML."
+          }
         },
         {
           "text": {
             "mk": "Пронаоѓа IP адреси",
             "en": "Finds IP addresses"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's DNS.",
+            "mk": "Тоа е DNS."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what DASH (Dynamic Adaptive Streaming over HTTP) does.\nThe video is cut into chunks, each encoded at several bitrates. The client measures its throughput and asks for each next chunk at the highest bitrate it can sustain.\nAnswer: adapts the bitrate chunk by chunk.\nWatch out: the client decides, using a manifest file that lists the versions.",
+        "mk": "Што се бара: што прави DASH (Dynamic Adaptive Streaming over HTTP).\nВидеото се сече на делови, секој кодиран со неколку брзини. Клиентот ја мери својата пропусна моќ и го бара секој следен дел со најголемата брзина што може да ја издржи.\nОдговор: ја прилагодува брзината дел по дел.\nВнимавај: одлучува клиентот, користејќи manifest датотека со верзиите."
+      }
     },
     {
       "type": "single_choice",
@@ -126,30 +154,50 @@
             "mk": "Мрежа што поставува копии од содржината поблиску до корисниците",
             "en": "A network that places copies of content closer to users"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Copies close to users.",
+            "mk": "Копии близу до корисниците."
+          }
         },
         {
           "text": {
             "mk": "DNS сервер за .com домени",
             "en": "A DNS server for .com domains"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "TLD servers serve .com.",
+            "mk": "TLD серверите служат за .com."
+          }
         },
         {
           "text": {
             "mk": "Протокол за е-пошта",
             "en": "An e-mail protocol"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No, e-mail uses SMTP, IMAP, POP3.",
+            "mk": "Не, е-поштата користи SMTP, IMAP, POP3."
+          }
         },
         {
           "text": {
             "mk": "Тип на кабел",
             "en": "A kind of cable"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It's a network of servers, not a medium.",
+            "mk": "Мрежа од сервери е, не медиум."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what a CDN is.\nA content distribution network stores copies of content on servers spread around the world and directs each user to a nearby one: less delay, less load on the origin.\nAnswer: a network that places copies of content closer to users.\nWatch out: DNS is often used to send users to the nearest CDN server.",
+        "mk": "Што се бара: што е CDN.\nМрежа за дистрибуција на содржина чува копии од содржината на сервери ширум светот и го праќа секој корисник до најблискиот: помало доцнење, помало оптоварување на изворот.\nОдговор: мрежа што става копии од содржината поблиску до корисниците.\nВнимавај: DNS често се користи за да ги прати корисниците до најблискиот CDN сервер."
+      }
     },
     {
       "type": "single_choice",
@@ -164,30 +212,50 @@
             "mk": "Кешираната копија е сè уште валидна; телото не се праќа",
             "en": "The cached copy is still valid; no body is sent"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Use your cached copy.",
+            "mk": "Користи ја кешираната копија."
+          }
         },
         {
           "text": {
             "mk": "Објектот е преместен засекогаш",
             "en": "The object moved permanently"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's 301 Moved Permanently.",
+            "mk": "Тоа е 301 Moved Permanently."
+          }
         },
         {
           "text": {
             "mk": "Барањето не е разбрано",
             "en": "The request was not understood"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's 400.",
+            "mk": "Тоа е 400."
+          }
         },
         {
           "text": {
             "mk": "Објектот не е пронајден",
             "en": "The object was not found"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's 404.",
+            "mk": "Тоа е 404."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the meaning of 304.\nThe client sent a conditional GET (If-Modified-Since); the object hasn't changed, so the server answers 304 with no body and the client uses its cached copy.\nAnswer: the cached copy is still valid, no body.\nWatch out: that saves the transfer of the object.",
+        "mk": "Што се бара: значењето на 304.\nКлиентот пратил условен GET (If-Modified-Since); објектот не е променет, па серверот одговара 304 без тело, а клиентот ја користи кешираната копија.\nОдговор: кешираната копија сè уште важи, без тело.\nВнимавај: така се штеди преносот на објектот."
+      }
     },
     {
       "type": "single_choice",
@@ -199,21 +267,41 @@
       "options": [
         {
           "text": "If-Modified-Since",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "The condition.",
+            "mk": "Условот."
+          }
         },
         {
           "text": "Set-Cookie",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That sets a cookie.",
+            "mk": "Тоа поставува колаче."
+          }
         },
         {
           "text": "Content-Length",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The size of the body.",
+            "mk": "Големината на телото."
+          }
         },
         {
           "text": "Host",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "The server's name, required in HTTP/1.1.",
+            "mk": "Името на серверот, задолжително во HTTP/1.1."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the header of a conditional GET.\nIf-Modified-Since: <date of the cached copy>. The server sends the object only if it changed after that date, otherwise 304.\nAnswer: If-Modified-Since.\nWatch out: the date comes from the Last-Modified header of the earlier response.",
+        "mk": "Што се бара: заглавјето на условен GET.\nIf-Modified-Since: <датум на кешираната копија>. Серверот го праќа објектот само ако е променет по тој датум, инаку 304.\nОдговор: If-Modified-Since.\nВнимавај: датумот доаѓа од заглавјето Last-Modified на претходниот одговор."
+      }
     },
     {
       "type": "matching",
@@ -254,7 +342,11 @@
         "POST",
         "PUT"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: what each HTTP method does.\nGET retrieves a resource; HEAD asks for the same response but only its headers (no body); POST submits data (a form) in the request body.\nWatch out: PUT (uploading a resource to a URL) is left over.",
+        "mk": "Што се бара: што прави секој HTTP метод.\nGET презема ресурс; HEAD го бара истиот одговор, но само заглавјата (без тело); POST праќа податоци (форма) во телото на барањето.\nВнимавај: PUT (поставување ресурс на URL) останува вишок."
+      }
     },
     {
       "type": "matching",
@@ -294,7 +386,11 @@
         "Spoofing",
         "DoS"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: three basic attacks.\nSniffing: reading packets that pass by (e.g. on shared Wi-Fi). Spoofing: sending packets with a fake source address or identity. DoS: flooding or crashing a service so it's unavailable.\nWatch out: DDoS is DoS from many machines at once.",
+        "mk": "Што се бара: три основни напади.\nSniffing: читање пакети што минуваат (на пр. на споделен Wi-Fi). Spoofing: праќање пакети со лажна изворна адреса или идентитет. DoS: преплавување или рушење на услуга за да стане недостапна.\nВнимавај: DDoS е DoS од многу машини одеднаш."
+      }
     },
     {
       "type": "single_choice",
@@ -309,30 +405,50 @@
             "mk": "RTT до секој скок (рутер) на патеката",
             "en": "The RTT to each hop (router) on the path"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Hop by hop RTT.",
+            "mk": "RTT скок по скок."
+          }
         },
         {
           "text": {
             "mk": "Време за пренос на цела датотека",
             "en": "The time to transfer a whole file"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "No file is transferred.",
+            "mk": "Не се пренесува датотека."
+          }
         },
         {
           "text": {
             "mk": "Пропусна моќ на линкот",
             "en": "The link throughput"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "It doesn't measure bandwidth.",
+            "mk": "Не мери опсег."
+          }
         },
         {
           "text": {
             "mk": "Број на корисници",
             "en": "The number of users"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Nothing about users.",
+            "mk": "Ништо за корисници."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: what traceroute shows.\nIt sends packets with TTL = 1, 2, 3, …; each router where the TTL runs out sends back a message, so you learn every hop on the path and the RTT to it.\nAnswer: the RTT to each hop.\nWatch out: it measures delays, not throughput.",
+        "mk": "Што се бара: што покажува traceroute.\nПраќа пакети со TTL = 1, 2, 3, …; секој рутер каде TTL истекува враќа порака, па се дознава секој скок на патеката и RTT до него.\nОдговор: RTT до секој скок.\nВнимавај: мери доцнења, не пропусна моќ."
+      }
     },
     {
       "type": "matching",
@@ -393,7 +509,11 @@
           "en": "A timer and retransmission on timeout (lossy channel)"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: what each rdt version adds.\nrdt 2.0 (bit errors): checksum, ACK/NAK, retransmission. rdt 2.1: a corrupted ACK/NAK can cause a duplicate, so a 0/1 sequence bit spots it. rdt 2.2: no NAK, a duplicate ACK of the previous packet does the job. rdt 3.0 (losses): a timer, retransmission on timeout.\nWatch out: each version fixes the problem the previous one couldn't handle.",
+        "mk": "Што се бара: што додава секоја rdt верзија.\nrdt 2.0 (грешки во битови): checksum, ACK/NAK, повторно праќање. rdt 2.1: оштетен ACK/NAK може да предизвика дупликат, па 0/1 реден бит го открива. rdt 2.2: без NAK, дупликат ACK на претходниот пакет ја врши работата. rdt 3.0 (загуби): тајмер, повторно праќање по timeout.\nВнимавај: секоја верзија го решава проблемот што претходната не можела."
+      }
     },
     {
       "type": "multiple_choice",
@@ -408,30 +528,50 @@
             "mk": "GBN користи кумулативни ACK",
             "en": "GBN uses cumulative ACKs"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "ACK n = everything up to n.",
+            "mk": "ACK n = сè до n."
+          }
         },
         {
           "text": {
             "mk": "SR ги баферира пакетите што стигнале вон редослед",
             "en": "SR buffers packets that arrive out of order"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "That's what lets SR resend only the lost one.",
+            "mk": "Тоа му овозможува на SR да го прати повторно само изгубениот."
+          }
         },
         {
           "text": {
             "mk": "По timeout, GBN ги препраќа сите пратени, непотврдени пакети",
             "en": "On a timeout, GBN resends all sent, unacknowledged packets"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Go back N.",
+            "mk": "Врати се N."
+          }
         },
         {
           "text": {
             "mk": "SR има еден тајмер за целиот прозорец",
             "en": "SR has one timer for the whole window"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "SR has a timer per packet.",
+            "mk": "SR има тајмер за секој пакет."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: GBN vs SR facts.\nGBN uses cumulative ACKs and, on a timeout, resends every sent but unacknowledged packet. SR buffers out-of-order packets and has a timer for each packet.\nWatch out: one timer for the whole window is GBN, not SR.",
+        "mk": "Што се бара: факти за GBN и SR.\nGBN користи кумулативни ACK и, по timeout, го праќа повторно секој пратен а непотврден пакет. SR ги чува пакетите вон редослед и има тајмер за секој пакет.\nВнимавај: еден тајмер за целиот прозорец е GBN, не SR."
+      }
     },
     {
       "type": "single_choice",
@@ -446,23 +586,39 @@
             "mk": "Трошат по еден секвентен број",
             "en": "Each use up one sequence number"
           },
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "One each.",
+            "mk": "По еден."
+          }
         },
         {
           "text": {
             "mk": "Не трошат секвентни броеви",
             "en": "Use no sequence numbers"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Then the ACK of a SYN would be x, not x + 1.",
+            "mk": "Тогаш ACK на SYN би бил x, не x + 1."
+          }
         },
         {
           "text": {
             "mk": "Трошат по 20 секвентни броеви",
             "en": "Use 20 sequence numbers each"
           },
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "20 is the header length in bytes, not sequence numbers.",
+            "mk": "20 е должината на заглавјето во бајти, не редни броеви."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: whether SYN and FIN use sequence numbers.\nEach of them counts as one byte: after SYN with seq = x, the next data byte is x + 1 (that's why the SYNACK has ack = x + 1).\nAnswer: each uses one sequence number.\nWatch out: a pure ACK without data uses none.",
+        "mk": "Што се бара: дали SYN и FIN користат редни броеви.\nСекој од нив се брои како еден бајт: по SYN со seq = x, следниот бајт податоци е x + 1 (затоа SYNACK има ack = x + 1).\nОдговор: секој користи еден реден број.\nВнимавај: чист ACK без податоци не користи ниеден."
+      }
     },
     {
       "type": "true_false",
@@ -471,7 +627,11 @@
         "en": "In TCP, ACK = 5 means “the next byte I expect is 5”, while in GBN exercises ACK 5 means “received up to packet 5”."
       },
       "points": 1,
-      "answer": true
+      "answer": true,
+      "explanation": {
+        "en": "What's asked: the two meanings of an ACK number.\nTCP: ACK = the number of the next byte expected (\"I have everything up to 4\"). In textbook GBN exercises packets are numbered and ACK n means \"received everything up to and including packet n\".\nAnswer: true.\nWatch out: read each exercise's convention.",
+        "mk": "Што се бара: двете значења на ACK број.\nTCP: ACK = бројот на следниот очекуван бајт („ги имам сите до 4“). Во GBN задачите пакетите се нумерирани, а ACK n значи „примено сè до и вклучувајќи го пакетот n“.\nОдговор: точно.\nВнимавај: чита ја конвенцијата на секоја задача."
+      }
     },
     {
       "type": "single_choice",
@@ -483,21 +643,41 @@
       "options": [
         {
           "text": "600",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "500 + 100.",
+            "mk": "500 + 100."
+          }
         },
         {
           "text": "501",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Only for a 1-byte segment.",
+            "mk": "Само за сегмент од 1 бајт."
+          }
         },
         {
           "text": "500",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That would ask for the same segment again.",
+            "mk": "Тоа би го барало истиот сегмент повторно."
+          }
         },
         {
           "text": "100",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's the length.",
+            "mk": "Тоа е должината."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the ACK of a 100-byte segment at Seq 500.\nThe segment holds bytes 500–599; the next byte expected is 600.\nAnswer: 600.\nWatch out: ACK = Seq + length, not Seq + 1 (that's only for one byte or SYN).",
+        "mk": "Што се бара: ACK на сегмент од 100 бајти со Seq 500.\nСегментот ги содржи бајтите 500–599; следниот очекуван бајт е 600.\nОдговор: 600.\nВнимавај: ACK = Seq + должина, не Seq + 1 (тоа е само за еден бајт или SYN)."
+      }
     },
     {
       "type": "single_choice",
@@ -509,21 +689,41 @@
       "options": [
         {
           "text": "M > W",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "GBN's condition.",
+            "mk": "Условот на GBN."
+          }
         },
         {
           "text": "M ≥ 2W",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "That's Selective Repeat.",
+            "mk": "Тоа е Selective Repeat."
+          }
         },
         {
           "text": "M = W",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Then an old and a new packet would share numbers.",
+            "mk": "Тогаш стар и нов пакет би имале исти броеви."
+          }
         },
         {
           "text": "M < W",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Impossible: numbers would repeat inside the window.",
+            "mk": "Невозможно: броевите би се повторувале во прозорецот."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: GBN's sequence-number condition.\nWith W packets outstanding, the receiver must be able to tell a new packet from a resent old one: there must be more sequence numbers than the window, M > W (M ≥ W + 1).\nAnswer: M > W.\nWatch out: Selective Repeat needs M ≥ 2W, because the receiver's window can be a whole window ahead.",
+        "mk": "Што се бара: условот за редни броеви кај GBN.\nСо W непотврдени пакети, примачот мора да разликува нов пакет од повторно пратен стар: мора да има повеќе редни броеви од прозорецот, M > W (M ≥ W + 1).\nОдговор: M > W.\nВнимавај: Selective Repeat бара M ≥ 2W, бидејќи прозорецот на примачот може да биде цел прозорец понапред."
+      }
     },
     {
       "type": "single_choice",
@@ -535,21 +735,41 @@
       "options": [
         {
           "text": "MX",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "Mail exchanger.",
+            "mk": "Mail exchanger."
+          }
         },
         {
           "text": "A",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "IPv4 address.",
+            "mk": "IPv4 адреса."
+          }
         },
         {
           "text": "NS",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Name server.",
+            "mk": "Сервер за имиња."
+          }
         },
         {
           "text": "AAAA",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "IPv6 address.",
+            "mk": "IPv6 адреса."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the mail-server record.\nMX: (domain, name of its mail server, MX). The mail server's IP then comes from its A record.\nAnswer: MX.\nWatch out: AAAA is an IPv6 address.",
+        "mk": "Што се бара: записот за mail сервер.\nMX: (домен, име на неговиот mail сервер, MX). IP на mail серверот потоа доаѓа од неговиот A запис.\nОдговор: MX.\nВнимавај: AAAA е IPv6 адреса."
+      }
     },
     {
       "type": "single_choice",
@@ -561,21 +781,41 @@
       "options": [
         {
           "text": "53",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "DNS.",
+            "mk": "DNS."
+          }
         },
         {
           "text": "80",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "HTTP.",
+            "mk": "HTTP."
+          }
         },
         {
           "text": "25",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "SMTP.",
+            "mk": "SMTP."
+          }
         },
         {
           "text": "110",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "POP3.",
+            "mk": "POP3."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: DNS's port.\nDNS uses port 53 (normally over UDP; TCP for large responses and zone transfers).\nAnswer: 53.\nWatch out: 80 HTTP, 25 SMTP, 110 POP3.",
+        "mk": "Што се бара: портата на DNS.\nDNS користи порта 53 (обично преку UDP; TCP за големи одговори и пренос на зони).\nОдговор: 53.\nВнимавај: 80 HTTP, 25 SMTP, 110 POP3."
+      }
     },
     {
       "type": "matching",
@@ -613,7 +853,11 @@
         "443",
         "22"
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: well-known ports.\nHTTP 80, SMTP 25, DNS 53, HTTPS 443.\nWatch out: 22 (SSH) is left over.",
+        "mk": "Што се бара: познати порти.\nHTTP 80, SMTP 25, DNS 53, HTTPS 443.\nВнимавај: 22 (SSH) останува вишок."
+      }
     },
     {
       "type": "single_choice",
@@ -625,21 +869,41 @@
       "options": [
         {
           "text": "AAAA",
-          "correct": true
+          "correct": true,
+          "why": {
+            "en": "IPv6.",
+            "mk": "IPv6."
+          }
         },
         {
           "text": "A",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "IPv4.",
+            "mk": "IPv4."
+          }
         },
         {
           "text": "CNAME",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Alias.",
+            "mk": "Алијас."
+          }
         },
         {
           "text": "PTR",
-          "correct": false
+          "correct": false,
+          "why": {
+            "en": "Reverse lookup.",
+            "mk": "Обратно пребарување."
+          }
         }
-      ]
+      ],
+      "explanation": {
+        "en": "What's asked: the IPv6 record.\nAAAA maps a name to an IPv6 address (four A's: 128 bits, four times IPv4's 32).\nAnswer: AAAA.\nWatch out: PTR does the reverse lookup (IP → name).",
+        "mk": "Што се бара: записот за IPv6.\nAAAA мапира име во IPv6 адреса (четири A: 128 бита, четирипати повеќе од 32-те на IPv4).\nОдговор: AAAA.\nВнимавај: PTR прави обратно пребарување (IP → име)."
+      }
     },
     {
       "type": "matching",
@@ -691,7 +955,11 @@
           "en": "Devices share the radio resources"
         }
       ],
-      "layout": "ordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "What's asked: what each access network shares.\nDSL: every subscriber has a dedicated phone line to the central office (DSLAM). Cable (HFC): the homes of a neighbourhood share one coax segment. Wi-Fi and 4G/5G: all devices share the radio channel.\nWatch out: dedicated vs shared is the main contrast between DSL and cable.",
+        "mk": "Што се бара: што дели секоја пристапна мрежа.\nDSL: секој претплатник има своја телефонска линија до централата (DSLAM). Кабловска (HFC): домовите од едно соседство делат еден коаксијален сегмент. Wi-Fi и 4G/5G: сите уреди го делат радио каналот.\nВнимавај: посебна наспроти споделена е главната разлика меѓу DSL и кабловска."
+      }
     }
   ]
 }

@@ -1,0 +1,474 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-kol2-2022",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 2, 2022"
+  },
+  "description": {
+    "en": "The second colloquium of 2022 (ВиС) with the official solutions: maximum likelihood with a χ² fit, a test and interval for a variance, linear regression, and the CLT."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-04",
+  "duration": 7200,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**1** These 50 observations are believed to be a sample from $P\\{X = r\\} = (r - 1)p^2(1 - p)^{r-2}$, $r = 2, 3, \\dots$: $r$ = 2, 3, 4, 5 with frequencies 18, 17, 12, 3.\n\n**(a)** (15) Find the maximum likelihood estimate of $p$.\n\n**(b)** (20) At level 5%, test whether the data fit this distribution."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $\\hat p =$"
+          },
+          "answer": 0.6667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P\\{X \\ge 5\\}$ under $H_0$"
+          },
+          "answer": 0.1111,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $\\chi^2_0 =$"
+          },
+          "answer": 5.1475,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) degrees of freedom"
+          },
+          "answer": 2.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "L(p)=\\prod(x_i-1)\\,p^{2n}(1-p)^{\\sum(x_i-2)},\\quad \\frac{d\\ln L}{dp}=\\frac{2n}{p}-\\frac{\\sum x_i-2n}{1-p}=0\\ \\Rightarrow\\ \\hat p=\\frac{2n}{\\sum x_i}=\\frac{2}{\\bar X}"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x = 3$, so $\\hat p = \\frac23$. Probabilities: $P\\{X = 2\\} = \\frac49$, $P\\{X = 3\\} = \\frac{8}{27}$, $P\\{X = 4\\} = \\frac{4}{27}$, and the last class is $X \\ge 5$: $1 - \\frac{23}{27} = \\frac19$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0=\\sum\\frac{(N_k-np_k)^2}{np_k}\\approx5.15"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "4 classes, 1 estimated parameter: $4 - 1 - 1 = 2$ degrees of freedom, $\\chi^2_{0.05,2} = 5.99$. $\\chi^2_0 < 5.99$: $H_0$ is not rejected, the data fit."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Likelihood"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(a) Log-likelihood"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(a) Derivative and $\\hat p$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) Hypotheses"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) $\\hat p = \\frac23$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Class probabilities, last class $X \\ge 5$"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) The statistic"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b) Critical domain"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "(b) Conclusion"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the MLE of $p$ (negative binomial with $r = 2$) and a goodness-of-fit test.\n\n**Formula:** $\\hat p = \\frac{2}{\\bar X}$; $\\chi^2$ with $k - 1 - s$ degrees of freedom.\n\n**Answer:** $\\hat p = \\frac23$; $\\chi^2_0 \\approx 5.15 < 5.99$: the data fit.\n\n**Watch out:** the last class must cover all values $\\ge 5$, and the estimated $p$ costs a degree of freedom."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**2** Plastic plates are checked for thickness (mm). A variance above 2.25 mm² is a reason for concern. 10 plates: 226, 226, 227, 226, 225, 228, 225, 226, 229, 227.\n\n**(a)** (15) At level 5%, test whether there is a reason for concern.\n\n**(b)** (10) Find a 95% confidence interval for the variance."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$s^2 =$"
+          },
+          "answer": 1.6111,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) $\\chi^2_0 =$"
+          },
+          "answer": 6.4444,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 7.1605,
+              "note": {
+                "en": "Use $(n - 1)S^2$, i.e. $9 \\cdot 1.61$."
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "en": "(b) lower bound"
+          },
+          "answer": 0.7622,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) upper bound"
+          },
+          "answer": 5.3696,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\sigma^2 = 2.25$, $H_A: \\sigma^2 > 2.25$. $\\bar x = 226.5$, $s^2 = \\frac{14.5}{9} = 1.61$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\chi^2_0=\\frac{(n-1)s^2}{\\sigma_0^2}=\\frac{9\\cdot1.61}{2.25}=6.44"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Critical domain $(\\chi^2_{0.05,9}, \\infty) = (16.92, \\infty)$: $H_0$ is not rejected, no reason for concern."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\Big(\\frac{(n-1)s^2}{\\chi^2_{0.025,9}},\\ \\frac{(n-1)s^2}{\\chi^2_{0.975,9}}\\Big)=\\Big(\\frac{14.5}{19.02},\\ \\frac{14.5}{2.70}\\Big)\\approx(0.762,\\ 5.37)"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "$\\bar x$ and $s^2$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "$\\chi^2_0$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Critical domain"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "Decision"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b) The interval"
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a right-sided test for the variance and a confidence interval for it.\n\n**Formula:** $\\chi^2_0 = \\frac{(n-1)S^2}{\\sigma_0^2} \\sim \\chi^2_{n-1}$.\n\n**Answer:** $\\chi^2_0 = 6.44 < 16.92$: no concern; interval $(0.762, 5.37)$.\n\n**Watch out:** in the interval the larger table value goes in the lower bound."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**3** $X$ is a driver's age and $Y$ the percentage of fatal accidents at that age caused by speeding: $x$: 18, 27, 37, 47, 57, 67, 77; $y$: 36, 25, 20, 12, 10, 7, 5.\n\n**(a)** (7) Find the correlation coefficient and explain the strength of the linear relation. **(b)** (10) Find the regression line. **(c)** (3) Predict the percentage for 30-year-old drivers."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) $r =$"
+          },
+          "answer": -0.956,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) slope $\\beta_1 =$"
+          },
+          "answer": -0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.005
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) intercept $\\beta_0 =$"
+          },
+          "answer": 40.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.1
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) prediction"
+          },
+          "answer": 25.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.2
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x = 47.14$, $\\bar y = 16.43$, $SS_x = 2740.86$, $SS_y = 749.71$, $SS_{xy} = -1370.43$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "r=\\frac{SS_{xy}}{\\sqrt{SS_xSS_y}}\\approx-0.956"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Close to $-1$: a strong negative linear relation."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "\\beta_1=\\frac{SS_{xy}}{SS_x}\\approx-0.500,\\quad \\beta_0=\\bar y-\\beta_1\\bar x\\approx40.00,\\quad y=40.00-0.500x"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $y(30) \\approx 25.0$ (the official solution rounds to $y = 40 - 0.5x$ and gets 25)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) $SS_x$, $SS_y$, $SS_{xy}$"
+          },
+          "points": 6
+        },
+        {
+          "text": {
+            "en": "(a) $r$ and its meaning"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "(b) $\\beta_1$ and $\\beta_0$"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "(c) Prediction"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the correlation coefficient, the regression line and a prediction.\n\n**Formula:** $r = \\frac{SS_{xy}}{\\sqrt{SS_xSS_y}}$, $\\beta_1 = \\frac{SS_{xy}}{SS_x}$, $\\beta_0 = \\bar y - \\beta_1\\bar x$.\n\n**Answer:** $r \\approx -0.956$ (strong, negative); $y \\approx 40.0 -0.50x$; at 30: $\\approx 25.0$.\n\n**Watch out:** the slope is $SS_{xy}/SS_x$, not $SS_{xy}/SS_y$."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**4** (20) At a red light the waiting time until green is uniform on $(0, 48)$ seconds. Ana arrives at red 225 times in a year. What is the probability that her mean waiting time is more than 26 seconds?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$DX_i =$"
+          },
+          "answer": 192.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "probability"
+          },
+          "answer": 0.0152,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.002
+          },
+          "points": 0,
+          "traps": [
+            {
+              "answer": 0.9848,
+              "note": {
+                "en": "That's $P\\{\\bar X < 26\\}$; \"more than\" is $1 - \\Phi$."
+              }
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$X_i \\sim U(0, 48)$: $EX_i = 24$, $DX_i = \\frac{48^2}{12} = 192$. By the CLT $\\bar X \\approx N(24, \\frac{192}{225})$:"
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P\\{\\bar X>26\\}=1-\\Phi\\Big(\\frac{26-24}{\\sqrt{192/225}}\\Big)=1-\\Phi(2.17)\\approx0.015"
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "$EX_i$"
+          },
+          "points": 3
+        },
+        {
+          "text": {
+            "en": "$DX_i$"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "Standardising and the probability"
+          },
+          "points": 10
+        },
+        {
+          "text": {
+            "en": "Table value"
+          },
+          "points": 3
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the probability that the mean of 225 uniform waiting times exceeds 26.\n\n**Formula:** CLT for the mean; $DX = \\frac{(b - a)^2}{12}$ for $U(a, b)$.\n\n**Answer:** $\\approx 0.015$.\n\n**Watch out:** the time is continuous: a discrete uniform model got 0 points."
+      }
+    }
+  ]
+}

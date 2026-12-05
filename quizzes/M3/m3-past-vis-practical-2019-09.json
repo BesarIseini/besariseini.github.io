@@ -1,0 +1,371 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-vis-practical-2019-09",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Practical",
+  "title": {
+    "en": "Practical exam (R), September 2019 (groups I and II)"
+  },
+  "description": {
+    "en": "The practical ВиС exam of September 2019, both groups: Poisson counts, one-sided two-sample $t$ tests and χ² tests for 2×2 tables, with the data in R panels."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 5400,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**I·1** A post office gets letters and parcels independently every day. Letters per day in December (31 days): see the R panel. **(a)** (2) Describe the data and draw a histogram. **(b)** (2) Guess the distribution and estimate its parameter (method of moments 0.5). **(c)** (2) The expected number of letters on a December day, and the probability of fewer than 100 letters in a month."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat\\lambda$"
+          },
+          "answer": 14.2581,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c) probability"
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Counts of independent arrivals ⇒ Poisson; mean 14.258, variance 12.20 (close, as for Poisson). $\\hat\\lambda = \\bar x \\approx 14.258$ (MoM and MLE)."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $E = \\hat\\lambda \\approx 14.26$ letters; a month is $P(31\\hat\\lambda) \\approx P(442)$, so fewer than 100 letters has probability ≈ 0 (`ppois(99, 31*mean(x))`)."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a Poisson model for counts.\n\n**Watch out:** the question's 100 is far below the monthly mean (≈ 442), so the answer is practically 0."
+      },
+      "r": {
+        "starter": "x <- c(17, 16, 16, 12, 10, 14, 17, 11, 12, 15, 10, 12, 10, 14, 21, 9, 15, 17, 19, 12, 11, 11, 17, 14, 12, 13, 21, 22, 13, 17, 12)\nsummary(x); hist(x)\nlambda <- mean(x); lambda\nppois(99, 31 * lambda)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**I·2** (2) Blocked attack attempts per day over two weeks: see the R panel (`before`); after a firewall change, over 20 days: `after`. Has the mean decreased (0.05)? Assume normality and equal variances."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$t_0$ (before − after)"
+          },
+          "answer": 3.596,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$H_0: \\mu_b = \\mu_a$, $H_a: \\mu_b > \\mu_a$; $\\bar x_b = 50.0$, $\\bar x_a = 40.2$; pooled $t_0 = 3.596$ > $t_{0.05}(32) = 1.694$: rejected — the mean decreased."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Hypotheses"
+          },
+          "points": 0.5
+        },
+        {
+          "text": {
+            "en": "Test"
+          },
+          "points": 1
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 0.5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a one-sided two-sample $t$ test."
+      },
+      "r": {
+        "starter": "before <- c(56, 47, 49, 37, 38, 60, 50, 43, 43, 59, 50, 56, 54, 58)\nafter <- c(53, 21, 32, 49, 45, 38, 44, 33, 32, 43, 53, 46, 36, 48, 39, 35, 37, 36, 39, 45)\nt.test(before, after, alternative = \"greater\", var.equal = TRUE)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**I·3** (2) Problems on machines handled by two workers: A — 40 with a problem, 55 without; B — 70 and 60. Does the problem depend on the worker ($\\alpha = 0.05$)?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0$ (without correction)"
+          },
+          "answer": 3.028,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "with Yates (R default)"
+          },
+          "answer": 2.5764,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = 3.028$ (Yates 2.576) < 3.841: no dependence shown."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Test"
+          },
+          "points": 1.5
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 0.5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** χ² independence."
+      },
+      "r": {
+        "starter": "m <- matrix(c(40, 70, 55, 60), nrow = 2)\nchisq.test(m)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**II·1** A restaurant's pizza orders per day in March (31 days): see the R panel. Describe the data, estimate the parameter of a fitting distribution, give the expected daily number and the probability of fewer than 100 orders in a month. (The paper mixes \"sandwiches\" and \"pizzas\"; the data are pizzas.)"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\hat\\lambda$"
+          },
+          "answer": 20.3548,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Poisson; $\\hat\\lambda = \\bar x \\approx 20.355$ (variance 25.17). A month is about $P(631)$: fewer than 100 orders has probability ≈ 0."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Description"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Model and estimate"
+          },
+          "points": 2
+        },
+        {
+          "text": {
+            "en": "Probabilities"
+          },
+          "points": 2
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a Poisson model."
+      },
+      "r": {
+        "starter": "x <- c(16, 23, 17, 17, 28, 28, 16, 18, 15, 27, 26, 19, 17, 20, 28, 27, 16, 18, 19, 22, 26, 14, 17, 16, 26, 12, 12, 23, 20, 26, 22)\nsummary(x); hist(x)\nmean(x); var(x)\nppois(99, 31 * mean(x))\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**II·2** (2) Faulty hard disks per month for 14 months (`before`) and, after a change in production, for 18 months (`after`). Has the number decreased (0.05)? Normality and equal variances assumed."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$t_0$ (before − after)"
+          },
+          "answer": 2.631,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\bar x_b = 39.07$, $\\bar x_a = 31.44$; $t_0 = 2.631$ > $t_{0.05}(30) = 1.697$: rejected — fewer faulty disks."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Test"
+          },
+          "points": 1.5
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 0.5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a one-sided two-sample $t$ test."
+      },
+      "r": {
+        "starter": "before <- c(45, 36, 28, 27, 28, 50, 40, 33, 33, 49, 40, 46, 44, 48)\nafter <- c(42, 10, 21, 39, 35, 28, 34, 33, 43, 36, 26, 38, 29, 25, 27, 36, 29, 35)\nt.test(before, after, alternative = \"greater\", var.equal = TRUE)\n"
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**II·3** (2) Worker A — 70 with a problem, 55 without; worker B — 40 and 60. Dependence at $\\alpha = 0.05$?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$\\chi^2_0$ (without correction)"
+          },
+          "answer": 5.6917,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "with Yates (R default)"
+          },
+          "answer": 5.0694,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.02
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$\\chi^2_0 = 5.692$ (Yates 5.069) > 3.841: the problems depend on the worker."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "Test"
+          },
+          "points": 1.5
+        },
+        {
+          "text": {
+            "en": "Conclusion"
+          },
+          "points": 0.5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** χ² independence."
+      },
+      "r": {
+        "starter": "m <- matrix(c(70, 40, 55, 60), nrow = 2)\nchisq.test(m)\n"
+      }
+    }
+  ]
+}

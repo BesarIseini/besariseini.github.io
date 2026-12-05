@@ -1,0 +1,329 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m3-past-kol1-group-a-photos",
+  "revision": 1,
+  "courseId": "M3",
+  "topicId": "past-papers",
+  "category": "Midterm",
+  "title": {
+    "en": "Colloquium 1 tasks 7–10, Group A (photos)"
+  },
+  "description": {
+    "en": "Tasks 7–10 of a recent first colloquium, group A, photographed page by page (date unknown; tasks 1–6 and part 9(a) weren't photographed): frogs and a predator, solar panels, buses, a random search."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-05",
+  "duration": 5400,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 3",
+    "past papers",
+    "old accreditation"
+  ],
+  "questions": [
+    {
+      "type": "written",
+      "question": {
+        "en": "**7** A researcher watches a colony of 6 rare frogs; at night each frog croaks with probability 0.7 or stays silent, independently. Next morning he checks whether a predator bird appeared; its probability is proportional to the number of croaking frogs: if $k$ croaked, it is $\\frac{k}{21}$. **(a)** [8] Find the probability that the bird appears. **(b)** [7] The bird didn't appear; which is more probable: all frogs were silent, or at least one croaked?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a)"
+          },
+          "answer": 0.2,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b) $P(\\text{all silent} \\mid \\text{no bird}) =$"
+          },
+          "answer": 0.0009,
+          "tolerance": {
+            "type": "absolute",
+            "value": 5e-05
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "$K \\sim B(6, 0.7)$ croaking frogs. Total probability: $P(B) = \\sum_k P\\{K = k\\}\\frac k{21} = \\frac{EK}{21} = \\frac{4.2}{21} = 0.2$."
+          }
+        },
+        {
+          "type": "math",
+          "tex": "P(K=0\\mid\\bar B)=\\frac{0.3^6\\cdot1}{0.8}\\approx0.000911,\\qquad P(K\\ge1\\mid\\bar B)\\approx0.999089"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "At least one croaked is far more probable."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a) Total probability"
+          },
+          "points": 8
+        },
+        {
+          "text": {
+            "en": "(b) Bayes and comparison"
+          },
+          "points": 7
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** total probability with a binomial hypothesis.\n\n**Idea:** $\\sum_k P\\{K = k\\}k = EK$.\n\n**Answer:** 0.2; at least one croaked (0.99909)."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**8** **(a)** [5] A factory made 100 solar panels, 7 of them faulty, packed in sets of 10. Find the probability that all panels in a random set work, and compare it with the probability that none works. **(b)** [5] A small panel has 9 independent cells, each working with probability 0.95; the panel works if at least 7 cells work. Find the probability that a panel works."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(a) all work"
+          },
+          "answer": 0.4667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(a) none works"
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.9916,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "math",
+          "tex": "P(\\text{all work})=\\frac{\\binom{93}{10}}{\\binom{100}{10}}\\approx0.4667"
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "None can be faulty-only: there are only 7 faulty panels for 10 places, probability 0."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $P\\{B(9, 0.95) \\ge 7\\} \\approx 0.9916$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** hypergeometric and binomial probabilities.\n\n**Answer:** 0.4667, 0; 0.9916."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**9** Buses 4 and 24 arrive independently; the waiting times are exponential $\\mathcal E(1)$ and $\\mathcal E(2)$ (per hour: on average 1 bus 4 and 2 buses 24 an hour). (Part (a) isn't on the photos.) **(b)** [5] We have waited 5 minutes without bus 4. Find the probability that bus 4 comes in the next 10 minutes. **(c)** [5] Find the probability that no bus (4 or 24) comes in the next 15 minutes."
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "(b)"
+          },
+          "answer": 0.1535,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.4724,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) Memorylessness: the 5 minutes waited don't matter: $1 - e^{-1 \\cdot 10/60} \\approx 0.1535$."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(c) $P\\{T_4 > 0.25\\}P\\{T_{24} > 0.25\\} = e^{-0.25}e^{-0.5} = e^{-0.75} \\approx 0.4724$."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(b) Memorylessness"
+          },
+          "points": 5
+        },
+        {
+          "text": {
+            "en": "(c) Independence"
+          },
+          "points": 5
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** exponential waiting times.\n\n**Answer:** 0.1535 and 0.4724.\n\n**Watch out:** convert minutes to hours: the rates are per hour."
+      }
+    },
+    {
+      "type": "written",
+      "question": {
+        "en": "**10** You're on the ground floor of a building with four more floors; Dr Verojato's office is on one of them. You pick a floor at random with the lift and check; if it isn't there, you pick at random among the unvisited floors, until you find it. In the end you learn the office is on the 3rd floor. $X$ = number of floors visited (including the right one), $Y = 1$ if the 4th floor was visited, 0 otherwise. **(a)** [13] The law of $(X, Y)$. **(b)** [2+2] The marginals. **(c)** [4] $P\\{X \\le 2 \\mid Y = 1\\}$. **(d)** [4] Are $X$, $Y$ independent?"
+      },
+      "answers": [
+        {
+          "label": {
+            "en": "$P\\{X = 3, Y = 1\\} =$"
+          },
+          "answer": 0.1667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "$P\\{Y = 1\\} =$"
+          },
+          "answer": 0.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        },
+        {
+          "label": {
+            "en": "(c)"
+          },
+          "answer": 0.1667,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "points": 0
+        }
+      ],
+      "solution": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The visiting order is a random permutation of floors 1–4; $X$ = position of floor 3, uniform on $\\{1, 2, 3, 4\\}$."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Y \\ X</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>0</th><td>1/4</td><td>1/6</td><td>1/12</td><td>0</td></tr><tr><th>1</th><td>0</td><td>1/12</td><td>1/6</td><td>1/4</td></tr></table>"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(For $X = 2$ the floor before 3 is 4 with probability $\\frac13$; for $X = 3$ floor 4 is among the two earlier ones with probability $\\frac23$.)"
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "(b) $X$ uniform; $Y$: $\\frac12$, $\\frac12$. (c) $\\frac{1/12}{1/2} = \\frac16$. (d) $P\\{X = 1, Y = 1\\} = 0$: dependent."
+          }
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "(a)"
+          },
+          "points": 13
+        },
+        {
+          "text": {
+            "en": "(b)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(c)"
+          },
+          "points": 4
+        },
+        {
+          "text": {
+            "en": "(d)"
+          },
+          "points": 4
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a random search order.\n\n**Idea:** all orders of the four floors are equally likely.\n\n**Answer:** table; $\\frac16$; dependent."
+      }
+    }
+  ]
+}

@@ -47,7 +47,7 @@
         }
       },
       "explanation": {
-        "en": "Product rule: each question is an independent choice. ${=a}$ questions with 2 answers give $2^{{=a}}$, ${=b}$ with 5 give $5^{{=b}}$: $2^{{=a}} \\cdot 5^{{=b}} = {=2^a*5^b}$."
+        "en": "**What's asked:** the number of ways to fill in the whole survey.\n\n**Formula:** product rule: independent choices multiply. A question with $m$ possible answers contributes a factor $m$.\n\n**Numbers:** ${=a}$ questions with 2 answers give $2^{{=a}} = {=2^a}$; ${=b}$ questions with 5 answers give $5^{{=b}} = {=5^b}$.\n\n**Answer:** $2^{{=a}} \\cdot 5^{{=b}} = {=2^a*5^b}$.\n\n**Watch out:** every answer to one question combines with every answer to the others, so multiply, never add."
       },
       "traps": [
         {
@@ -81,7 +81,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "Each of the 3 places can be any of the ${=d}$ digits: ${=d}^3 = {=d^3}$ (variations with repetition)."
+            "en": "**What's asked:** three-digit numbers when digits may repeat.\n\n**Formula:** variations with repetition: $n^k$ (every place has all $n$ choices).\n\n**Numbers:** each of the 3 places can be any of the ${=d}$ digits: ${=d} \\cdot {=d} \\cdot {=d}$.\n\n**Answer:** ${=d}^3 = {=d^3}$.\n\n**Watch out:** order matters here (123 ≠ 321), so it's not a combination."
           },
           "traps": [
             {
@@ -109,7 +109,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "${=d}$ choices for the first place, ${=d - 1}$ for the second, ${=d - 2}$ for the third: $V_{{=d}}^3 = {=d*(d - 1)*(d - 2)}$."
+            "en": "**What's asked:** three-digit numbers with three different digits.\n\n**Formula:** variations without repetition: $V_n^k = n(n-1)\\cdots(n-k+1)$.\n\n**Numbers:** ${=d}$ choices for the first place, then ${=d - 1}$ (one digit is used), then ${=d - 2}$.\n\n**Answer:** $V_{{=d}}^3 = {=d} \\cdot {=d - 1} \\cdot {=d - 2} = {=d*(d - 1)*(d - 2)}$.\n\n**Watch out:** $\\binom{{=d}}{3}$ counts sets of digits; a number is an ordered arrangement, so it's $3! = 6$ times more."
           },
           "traps": [
             {
@@ -137,7 +137,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "Start with the last digit: it must be even, ${=floor(d/2)}$ choices (2, 4, …). Then ${=d - 1}$ for the first place and ${=d - 2}$ for the middle: ${=floor(d/2)} \\cdot {=d - 1} \\cdot {=d - 2} = {=floor(d/2)*(d - 1)*(d - 2)}$."
+            "en": "**What's asked:** three-digit numbers with different digits that are even.\n\n**Idea:** a restricted place is filled first. Even means the last digit is even.\n\n**Numbers:** last digit: one of the ${=floor(d/2)}$ even digits $2, 4, \\dots$; first place: any of the remaining ${=d - 1}$; middle: ${=d - 2}$ left.\n\n**Answer:** ${=floor(d/2)} \\cdot {=d - 1} \\cdot {=d - 2} = {=floor(d/2)*(d - 1)*(d - 2)}$.\n\n**Watch out:** don't just halve the previous answer: fix the restricted place first, then the others lose one choice each."
           },
           "traps": [
             {
@@ -162,7 +162,7 @@
         }
       },
       "explanation": {
-        "en": "Fill the three places one by one and multiply the number of choices for each (product rule)."
+        "en": "**Setting:** three places (hundreds, tens, units) are filled with the digits $1, \\dots, {=d}$.\n\n**Plan:** fill the places one by one and multiply the number of choices for each (product rule). Restrictions decide which place to fill first."
       }
     },
     {
@@ -182,7 +182,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "The roles differ, so order matters: ${=n} \\cdot {=n - 1} \\cdot {=n - 2} = {=n*(n - 1)*(n - 2)}$."
+            "en": "**What's asked:** ways to fill three different roles with three different people.\n\n**Formula:** variations without repetition, $V_n^3 = n(n-1)(n-2)$: the roles make the order matter.\n\n**Numbers:** ${=n}$ choices for president, ${=n - 1}$ for vice-president, ${=n - 2}$ for secretary.\n\n**Answer:** ${=n} \\cdot {=n - 1} \\cdot {=n - 2} = {=n*(n - 1)*(n - 2)}$.\n\n**Watch out:** A as president and B as secretary is a different outcome from the reverse, so it's not $\\binom{{=n}}{3}$."
           },
           "traps": [
             {
@@ -204,7 +204,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "A committee has no order: $\\binom{{=n}}{{=k}} = {=choose(n, k)}$."
+            "en": "**What's asked:** ways to choose a committee of ${=k}$ (no roles).\n\n**Formula:** combinations: $\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$, since a committee is a set.\n\n**Numbers:** $\\binom{{=n}}{{=k}} = \\frac{{=n}!}{{=k}!\\,{=n - k}!}$.\n\n**Answer:** ${=choose(n, k)}$.\n\n**Watch out:** ordered choices would count each committee ${=k}! = {=factorial(k)}$ times."
           },
           "traps": [
             {
@@ -226,7 +226,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "All committees minus those with both: with both in, choose the other ${=k - 2}$ from ${=n - 2}$. $\\binom{{=n}}{{=k}} - \\binom{{=n - 2}}{{=k - 2}} = {=choose(n, k) - choose(n - 2, k - 2)}$."
+            "en": "**What's asked:** committees of ${=k}$ that don't contain both of two particular members.\n\n**Idea:** complement: all committees minus the forbidden ones (those containing both).\n\n**Numbers:** all: $\\binom{{=n}}{{=k}} = {=choose(n, k)}$. With both in, the other ${=k - 2}$ come from the remaining ${=n - 2}$: $\\binom{{=n - 2}}{{=k - 2}} = {=choose(n - 2, k - 2)}$.\n\n**Answer:** ${=choose(n, k)} - {=choose(n - 2, k - 2)} = {=choose(n, k) - choose(n - 2, k - 2)}$.\n\n**Watch out:** committees with just one of the two are allowed; only both together are excluded."
           },
           "traps": [
             {
@@ -255,7 +255,7 @@
         }
       },
       "explanation": {
-        "en": "If the chosen people get different roles, order matters (variations); for a committee it doesn't (combinations)."
+        "en": "**Setting:** ${=n}$ people, from whom we choose a few.\n\n**Plan:** if the chosen people get different roles, order matters (variations); for a committee it doesn't (combinations)."
       }
     },
     {
@@ -275,7 +275,7 @@
         }
       },
       "explanation": {
-        "en": "Choose the ${=a}$ aces from the 4 aces and the other ${=3 - a}$ cards from the 48 non-aces: $\\binom{4}{{=a}}\\binom{48}{{=3 - a}} = {=choose(4, a)*choose(48, 3 - a)}$."
+        "en": "**What's asked:** 3-card hands with exactly ${=a}$ aces.\n\n**Idea:** split the deck into the 4 aces and the 48 other cards, and choose from each part separately (product rule).\n\n**Numbers:** aces: $\\binom{4}{{=a}} = {=choose(4, a)}$; the other ${=3 - a}$ cards from the 48 non-aces: $\\binom{48}{{=3 - a}} = {=choose(48, 3 - a)}$.\n\n**Answer:** ${=choose(4, a)} \\cdot {=choose(48, 3 - a)} = {=choose(4, a)*choose(48, 3 - a)}$.\n\n**Watch out:** the other cards must come from the 48 non-aces, otherwise a hand could have more than ${=a}$ aces."
       },
       "traps": [
         {
@@ -317,7 +317,7 @@
         }
       },
       "explanation": {
-        "en": "Permutations with repetition: ${=r + g + b}$ flags, of which ${=r}$, ${=g}$ and ${=b}$ are identical: $\\frac{{=r + g + b}!}{{=r}!\\,{=g}!\\,{=b}!} = {=factorial(r + g + b)/(factorial(r)*factorial(g)*factorial(b))}$."
+        "en": "**What's asked:** the number of different signals from ${=r + g + b}$ flags, some identical.\n\n**Formula:** permutations with repetition: $\\frac{n!}{n_1!\\,n_2!\\,n_3!}$.\n\n**Numbers:** $n = {=r + g + b}$ flags; ${=r}$ red, ${=g}$ green and ${=b}$ blue are identical among themselves.\n\n**Answer:** $\\frac{{=r + g + b}!}{{=r}!\\,{=g}!\\,{=b}!} = {=factorial(r + g + b)/(factorial(r)*factorial(g)*factorial(b))}$.\n\n**Watch out:** swapping two flags of the same colour gives the same signal, which is why we divide."
       },
       "traps": [
         {
@@ -345,7 +345,7 @@
         }
       },
       "explanation": {
-        "en": "Rotating everybody gives the same seating, so fix one person and arrange the others: $({=n} - 1)! = {=factorial(n - 1)}$."
+        "en": "**What's asked:** seatings of ${=n}$ people at a round table, where only neighbours matter.\n\n**Formula:** circular permutations: $(n - 1)!$.\n\n**Numbers:** the ${=n}!$ seatings in a row come in groups of ${=n}$ rotations that look the same at a round table; equivalently, fix one person's seat and arrange the other ${=n - 1}$.\n\n**Answer:** $({=n} - 1)! = {=factorial(n - 1)}$.\n\n**Watch out:** ${=n}!$ would treat rotations as different."
       },
       "traps": [
         {
@@ -373,7 +373,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "Arrange ${=k}$ stars and ${=n - 1}$ bars: $\\binom{{=k} + {=n} - 1}{{=k}} = \\binom{{=n + k - 1}}{{=k}} = {=choose(n + k - 1, k)}$."
+            "en": "**What's asked:** ways to share when a child may get nothing.\n\n**Formula:** combinations with repetition: $\\binom{n + k - 1}{k}$ (positions of the ${=k}$ stars among ${=n + k - 1}$ symbols).\n\n**Numbers:** ${=k}$ stars and ${=n - 1}$ bars in a row: ${=n + k - 1}$ positions, choose which ${=k}$ are stars.\n\n**Answer:** $\\binom{{=n + k - 1}}{{=k}} = {=choose(n + k - 1, k)}$.\n\n**Watch out:** ${=n}^{{=k}}$ would be for different candies (each picks a child)."
           },
           "traps": [
             {
@@ -401,7 +401,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "Put the ${=n - 1}$ bars into the ${=k - 1}$ gaps between the stars, at most one per gap: $\\binom{{=k - 1}}{{=n - 1}} = {=choose(k - 1, n - 1)}$. (Or give each child one candy first and share the remaining ${=k - n}$ freely.)"
+            "en": "**What's asked:** ways to share when every child gets at least one.\n\n**Idea:** the ${=n - 1}$ bars go into the ${=k - 1}$ gaps between the stars, at most one bar per gap, so no group is empty.\n\n**Numbers:** $\\binom{{=k - 1}}{{=n - 1}}$. (Or: give every child one candy, then share the remaining ${=k - n}$ freely: $\\binom{{=k - n} + {=n - 1}}{{=k - n}}$, the same number.)\n\n**Answer:** ${=choose(k - 1, n - 1)}$.\n\n**Watch out:** the formula from the previous part allows empty hands."
           },
           "traps": [
             {
@@ -424,7 +424,7 @@
         }
       },
       "explanation": {
-        "en": "Stars and bars: ${=k}$ identical stars split by ${=n - 1}$ bars into ${=n}$ groups."
+        "en": "**Setting:** ${=k}$ identical candies, ${=n}$ children; only how many each child gets matters.\n\n**Plan:** stars and bars: write the candies as ${=k}$ stars and separate the children with ${=n - 1}$ bars."
       }
     },
     {
@@ -458,7 +458,7 @@
         }
       },
       "explanation": {
-        "en": "Inclusion–exclusion: $|E \\cup R| = |E| + |R| - |E \\cap R| = {=E} + {=R} - {=B} = {=E + R - B}$, so neither: ${=N} - {=E + R - B} = {=N - (E + R - B)}$."
+        "en": "**What's asked:** employees who speak neither language.\n\n**Formula:** inclusion–exclusion: $|E \\cup R| = |E| + |R| - |E \\cap R|$, then the complement.\n\n**Numbers:** at least one language: ${=E} + {=R} - {=B} = {=E + R - B}$.\n\n**Answer:** neither: ${=N} - {=E + R - B} = {=N - (E + R - B)}$.\n\n**Watch out:** the ${=B}$ who speak both are counted in $|E|$ and in $|R|$, so subtract them once."
       },
       "traps": [
         {
@@ -493,7 +493,7 @@
         "g": "n*(n - 1)/2"
       },
       "explanation": {
-        "en": "Every pair plays once: $\\binom{n}{2} = \\frac{n(n-1)}{2} = {=g}$, so $n(n - 1) = {=2*g}$ and $n = {=n}$."
+        "en": "**What's asked:** the number of players, given the number of games.\n\n**Formula:** every pair plays once, so games = $\\binom{n}{2} = \\frac{n(n-1)}{2}$.\n\n**Numbers:** $\\frac{n(n-1)}{2} = {=g}$, so $n(n - 1) = {=2*g}$. Two consecutive numbers with that product: ${=n} \\cdot {=n - 1}$.\n\n**Answer:** $n = {=n}$.\n\n**Watch out:** ${=2*g}$ is $n(n-1)$, not $n$; solve the quadratic or look for consecutive factors."
       },
       "traps": [
         {
@@ -521,7 +521,7 @@
         }
       },
       "explanation": {
-        "en": "Complement: all passwords minus those without digits: $36^{{=L}} - 26^{{=L}} = {=36^L - 26^L}$."
+        "en": "**What's asked:** passwords of length ${=L}$ with at least one digit.\n\n**Idea:** \"at least one\" is easiest through the complement: all passwords minus those with no digit.\n\n**Numbers:** all: $36^{{=L}} = {=36^L}$ (26 letters + 10 digits per character). No digit: $26^{{=L}} = {=26^L}$.\n\n**Answer:** $36^{{=L}} - 26^{{=L}} = {=36^L - 26^L}$.\n\n**Watch out:** \"choose where the digit goes, then fill the rest\" counts passwords with two or more digits several times."
       },
       "traps": [
         {
@@ -584,7 +584,7 @@
         }
       ],
       "explanation": {
-        "en": "No order and no repetition: combinations, $\\binom{10}{4} = 210$."
+        "en": "**What's asked:** the formula for choosing 4 of 10 different books, unordered, without repetition.\n\n**Formula:** combinations: $\\binom{n}{k}$.\n\n**Numbers:** $\\binom{10}{4} = \\frac{10 \\cdot 9 \\cdot 8 \\cdot 7}{4!} = 210$.\n\n**Answer:** $\\binom{10}{4}$.\n\n**Watch out:** ask two questions: does order matter? can something repeat? Here both answers are no."
       }
     },
     {
@@ -633,7 +633,7 @@
         }
       ],
       "explanation": {
-        "en": "Stars and bars: 12 stars and $5 - 1 = 4$ bars, $\\binom{12 + 4}{4} = \\binom{16}{4} = 1820$."
+        "en": "**What's asked:** ways to put 12 identical balls into 5 boxes, empty boxes allowed.\n\n**Formula:** stars and bars: $\\binom{k + n - 1}{n - 1}$ for $k$ identical balls in $n$ boxes.\n\n**Numbers:** 12 stars and $5 - 1 = 4$ bars: 16 positions, choose the 4 bars: $\\binom{16}{4} = 1820$.\n\n**Answer:** $\\binom{16}{4}$.\n\n**Watch out:** identical balls: only how many land in each box matters, not which ball."
       }
     }
   ],

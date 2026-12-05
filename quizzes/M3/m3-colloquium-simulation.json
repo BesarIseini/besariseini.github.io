@@ -132,7 +132,7 @@
       },
       "r": {},
       "explanation": {
-        "en": "$X$ is hypergeometric: `x <- rhyper({=S}, m = {=M}, n = {=N - M}, k = {=k})` ({=M} infected, {=N - M} clean, {=k} checked). `hist(x)`; the statistical probability is `mean(x >= {=j})`, the theoretical one `1 - phyper({=j - 1}, {=M}, {=N - M}, {=k})` $= {=1 - phyper(j - 1, M, N - M, k)#4}$. Then `mean(x)`, `sd(x)`, `median(x)`."
+        "en": "What's asked: simulate the number of infected servers among ${=k}$ checked and estimate $P\\{X \\ge {=j}\\}$.\nIdea: checking without replacement: $X$ is hypergeometric ({=M} infected, {=N - M} clean, {=k} checked).\nSteps: \n(1) x <- rhyper({=S}, m = {=M}, n = {=N - M}, k = {=k}); hist(x).\n(2) statistical probability: mean(x >= {=j}).\n(3) theoretical: 1 - phyper({=j - 1}, {=M}, {=N - M}, {=k}) $= {=1 - phyper(j - 1, M, N - M, k)#4}$.\n(4) then mean(x), sd(x), median(x).\nWatch out: \"at least {=j}\" subtracts $P\\{X \\le {=j - 1}\\}$; not binomial."
       }
     },
     {
@@ -200,7 +200,7 @@
             {
               "answer": "=1 - exp(-c/mu)",
               "note": {
-                "en": "That's arriving **within** {=c} minutes."
+                "en": "That's arriving within {=c} minutes."
               }
             }
           ]
@@ -230,7 +230,7 @@
       },
       "r": {},
       "explanation": {
-        "en": "Times between random arrivals are exponential; mean ${=mu}$ means `rate = 1/{=mu}`: `x <- rexp({=S}, rate = 1/{=mu})`. The statistical probability is `mean(x >= {=c})`, the theoretical $P\\{X \\ge {=c}\\} = e^{-{=c}/{=mu}} = {=exp(-c/mu)#4}$."
+        "en": "What's asked: simulate times between arrivals (mean ${=mu}$) and estimate $P\\{X \\ge {=c}\\}$.\nIdea: times between random arrivals are exponential; mean ${=mu}$ means rate $\\frac{1}{{=mu}}$.\nSteps: \n(1) x <- rexp({=S}, rate = 1/{=mu}).\n(2) statistical probability: mean(x >= {=c}).\n(3) theoretical: $P\\{X \\ge {=c}\\} = e^{-{=c}/{=mu}} = {=exp(-c/mu)#4}$.\nWatch out: the rate is $1/{=mu}$, not ${=mu}$; \"at least\" is the tail $e^{-\\lambda c}$."
       }
     }
   ]
