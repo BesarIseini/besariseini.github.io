@@ -1,0 +1,1 @@
+import{c as e}from"./sync-BLI5J1zR.js";import{r as c,q as o,e as r}from"./Courses-D5ODKwT5.js";function a(s){return c(r(s.courseId),s,o.get(s.key))}const n=s=>a(s).access==="login",d=s=>!e()&&n(s);export{d as l};

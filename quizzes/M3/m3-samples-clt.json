@@ -43,7 +43,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$E\\bar X = \\frac1n \\sum EX_i = EX_i = {=a}$."
+            "en": "What's asked: $E\\bar X$.\nFormula: $E\\bar X = \\frac1n\\sum EX_i = EX_i$.\nAnswer: ${=a}$."
           }
         },
         {
@@ -58,7 +58,7 @@
             "value": 5e-06
           },
           "explanation": {
-            "en": "$D\\bar X = \\frac{1}{n^2} \\sum DX_i = \\frac{DX_i}{n} = \\frac{{=b}}{{=N}} = {=b/N#5}$."
+            "en": "What's asked: $D\\bar X$.\nFormula: $D\\bar X = \\frac{1}{n^2}\\sum DX_i = \\frac{DX_i}{n}$ (independence).\nNumbers: $\\frac{{=b}}{{=N}}$.\nAnswer: ${=b/N#5}$.\nWatch out: divide by $n$, not $n^2$; and it's the variance, not the standard deviation."
           },
           "traps": [
             {
@@ -93,7 +93,7 @@
             "value": 0.003
           },
           "explanation": {
-            "en": "Standardise with $\\sigma_{\\bar X} = \\sqrt{{=b}/{=N}} = {=sqrt(b/N)#4}$: $P \\approx \\Phi\\!\\left(\\frac{{=d2}}{{=sqrt(b/N)#4}}\\right) - \\Phi\\!\\left(\\frac{-{=d1}}{{=sqrt(b/N)#4}}\\right) = \\Phi({=d2/sqrt(b/N)#2}) - \\Phi(-{=d1/sqrt(b/N)#2}) = {=pnorm(d2/sqrt(b/N)) - pnorm(-d1/sqrt(b/N))#3}$."
+            "en": "What's asked: $P\\{{=a} - {=d1} < \\bar X < {=a} + {=d2}\\}$ by the CLT.\nFormula: $\\bar X \\approx N\\left({=a}, \\frac{{=b}}{{=N}}\\right)$; standardise with $\\sigma_{\\bar X} = \\sqrt{D\\bar X}$.\nNumbers: $\\sigma_{\\bar X} = \\sqrt{{=b}/{=N}} = {=sqrt(b/N)#4}$; $z$ values ${=d2/sqrt(b/N)#2}$ and $-{=d1/sqrt(b/N)#2}$.\nAnswer: $\\Phi({=d2/sqrt(b/N)#2}) - \\Phi(-{=d1/sqrt(b/N)#2}) = {=pnorm(d2/sqrt(b/N)) - pnorm(-d1/sqrt(b/N))#3}$.\nWatch out: standardise $\\bar X$ with $\\sqrt{DX_i/n}$, not $\\sqrt{DX_i}$."
           },
           "traps": [
             {
@@ -133,7 +133,7 @@
         "d2": "round(sqrt(b/N) * 2, 3)"
       },
       "explanation": {
-        "en": "$E\\bar X = EX_i$ and $D\\bar X = DX_i / n$: averaging keeps the centre and shrinks the variance $n$ times. By the CLT, $\\bar X \\approx N\\!\\left({=a}, \\frac{{=b}}{{=N}}\\right)$."
+        "en": "Setting: $\\bar X$ is the mean of ${=N}$ independent variables with $EX_i = {=a}$, $DX_i = {=b}$.\nPlan: $E\\bar X = EX_i$ and $D\\bar X = \\frac{DX_i}{n}$: averaging keeps the centre and shrinks the variance $n$ times. By the CLT, $\\bar X \\approx N\\left({=a}, \\frac{{=b}}{{=N}}\\right)$."
       }
     },
     {
@@ -249,7 +249,7 @@
             {
               "answer": "=1 - pnorm(z)",
               "note": {
-                "en": "That's the probability of running **out**. Enough sandwiches means $S \\le {=K}$: $\\Phi(z)$."
+                "en": "That's the probability of running out. Enough sandwiches means $S \\le {=K}$: $\\Phi(z)$."
               }
             }
           ]
@@ -298,7 +298,7 @@
         "z": "(K - n*ex)/sqrt(n*dx)"
       },
       "explanation": {
-        "en": "Let $X_i$ be the sandwiches guest $i$ eats: $EX_i = {=ex}$, $EX_i^2 = {=ex2}$, $DX_i = EX_i^2 - (EX_i)^2 = {=dx#4}$. The total $S = \\sum X_i$ has $ES = {=n} \\cdot {=ex} = {=n*ex}$ and $DS = {=n} \\cdot {=dx#4} = {=n*dx#3}$. There are enough sandwiches when $S \\le {=K}$: $z = \\frac{{=K} - {=n*ex}}{\\sqrt{{=n*dx#3}}} = {=z#2}$, so $P \\approx \\Phi({=z#2}) = {=pnorm(z)#3}$."
+        "en": "What's asked: the probability that ${=K}$ sandwiches are enough for ${=n}$ guests.\nIdea: $X_i$ = sandwiches guest $i$ eats; the total $S = \\sum X_i$ is approximately normal (CLT).\nSteps: \n(1) $EX_i = {=ex}$, $EX_i^2 = {=ex2}$, $DX_i = EX_i^2 - (EX_i)^2 = {=dx#4}$.\n(2) $ES = {=n} \\cdot {=ex} = {=n*ex}$, $DS = {=n} \\cdot {=dx#4} = {=n*dx#3}$.\n(3) enough means $S \\le {=K}$: $z = \\frac{{=K} - {=n*ex}}{\\sqrt{{=n*dx#3}}} = {=z#2}$, so $P \\approx \\Phi({=z#2}) = {=pnorm(z)#3}$.\nWatch out: divide by the standard deviation of the total, $\\sqrt{n\\,DX_i}$; \"enough\" is the lower tail, $\\Phi(z)$."
       }
     },
     {
@@ -319,7 +319,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$EX_i = {=w} \\cdot \\tfrac12 + (-1) \\cdot \\tfrac12 = {=(w - 1)/2}$."
+            "en": "What's asked: $EX_i$, the expected net gain of one game.\nFormula: $EX_i = \\sum x\\,p$.\nNumbers: ${=w} \\cdot \\frac12 + (-1) \\cdot \\frac12$.\nAnswer: ${=(w - 1)/2}$.\nWatch out: the lost denar counts as $-1$."
           },
           "traps": [
             {
@@ -342,7 +342,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$EX_i^2 = \\frac{{=w^2} + 1}{2} = {=(w^2 + 1)/2}$, so $DX_i = {=(w^2 + 1)/2} - {=(w - 1)/2}^2 = {=(w^2 + 1)/2 - ((w - 1)/2)^2}$."
+            "en": "What's asked: $DX_i$.\nFormula: $DX_i = EX_i^2 - (EX_i)^2$.\nNumbers: $EX_i^2 = \\frac{{=w^2} + 1}{2} = {=(w^2 + 1)/2}$; $DX_i = {=(w^2 + 1)/2} - {=(w - 1)/2}^2$.\nAnswer: ${=(w^2 + 1)/2 - ((w - 1)/2)^2}$.\nWatch out: $(-1)^2 = 1$ in $EX_i^2$."
           },
           "traps": [
             {
@@ -365,7 +365,7 @@
             "value": 0.003
           },
           "explanation": {
-            "en": "$S = \\sum X_i$ has $ES = {=n} \\cdot {=(w - 1)/2} = {=n*(w - 1)/2}$ and $DS = {=n} \\cdot {=(w^2 + 1)/2 - ((w - 1)/2)^2}$. $P\\{S > 0\\} = 1 - \\Phi\\!\\left(\\frac{0 - ES}{\\sqrt{DS}}\\right) = {=1 - pnorm((0 - n*(w-1)/2)/sqrt(n*((w^2 + 1)/2 - ((w - 1)/2)^2)))#3}$."
+            "en": "What's asked: $P\\{S > 0\\}$: he ends up ahead after ${=n}$ games.\nFormula: $S \\approx N(ES, DS)$, $P\\{S > 0\\} = 1 - \\Phi\\left(\\frac{0 - ES}{\\sqrt{DS}}\\right)$.\nNumbers: $ES = {=n} \\cdot {=(w - 1)/2} = {=n*(w - 1)/2}$, $DS = {=n} \\cdot {=(w^2 + 1)/2 - ((w - 1)/2)^2}$.\nAnswer: ${=1 - pnorm((0 - n*(w-1)/2)/sqrt(n*((w^2 + 1)/2 - ((w - 1)/2)^2)))#3}$.\nWatch out: \"more money\" is $S > 0$, the upper tail."
           },
           "traps": [
             {
@@ -393,7 +393,7 @@
         }
       },
       "explanation": {
-        "en": "One game: $X_i = {=w}$ with probability $1/2$, $X_i = -1$ with probability $1/2$. For a sum of $n$ independent, identically distributed variables, $S_n \\approx N(n\\,EX_i,\\ n\\,DX_i)$, so $P\\{S_n < x\\} \\approx \\Phi\\!\\left(\\frac{x - n\\,EX_i}{\\sqrt{n\\,DX_i}}\\right)$."
+        "en": "Setting: one game: win ${=w}$ denars with probability $\\frac12$, lose 1 denar with probability $\\frac12$; ${=n}$ independent games.\nPlan: CLT: for a sum of $n$ independent, identically distributed variables, $S_n \\approx N(n\\,EX_i,\\ n\\,DX_i)$, so $P\\{S_n < x\\} \\approx \\Phi\\left(\\frac{x - n\\,EX_i}{\\sqrt{n\\,DX_i}}\\right)$."
       }
     },
     {
@@ -413,7 +413,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$60 \\cdot {=lam} = {=60*lam}$."
+            "en": "What's asked: the expected number in an hour.\nFormula: $E\\sum X_i = 60\\lambda$.\nNumbers: $60 \\cdot {=lam}$.\nAnswer: ${=60*lam}$."
           },
           "traps": [
             {
@@ -436,7 +436,7 @@
             "value": 0.003
           },
           "explanation": {
-            "en": "$P\\{S \\ge {=T}\\} \\approx 1 - \\Phi\\!\\left(\\frac{{=T} - {=60*lam}}{\\sqrt{{=60*lam}}}\\right) = 1 - \\Phi({=(T - 60*lam)/sqrt(60*lam)#2}) = {=1 - pnorm((T - 60*lam)/sqrt(60*lam))#3}$."
+            "en": "What's asked: $P\\{S \\ge {=T}\\}$.\nFormula: $P\\{S \\ge T\\} \\approx 1 - \\Phi\\left(\\frac{T - ES}{\\sqrt{DS}}\\right)$.\nNumbers: $z = \\frac{{=T} - {=60*lam}}{\\sqrt{{=60*lam}}} = {=(T - 60*lam)/sqrt(60*lam)#2}$.\nAnswer: $1 - \\Phi({=(T - 60*lam)/sqrt(60*lam)#2}) = {=1 - pnorm((T - 60*lam)/sqrt(60*lam))#3}$.\nWatch out: \"at least\" is the upper tail; for Poisson the variance equals the mean, so divide by $\\sqrt{{=60*lam}}$."
           },
           "traps": [
             {
@@ -473,7 +473,7 @@
         }
       },
       "explanation": {
-        "en": "For $P(\\lambda)$, $EX = DX = \\lambda$. In one hour: $\\sum_{i=1}^{60} X_i$ with mean and variance $60\\lambda = {=60*lam}$; by the CLT it is about $N({=60*lam}, {=60*lam})$."
+        "en": "Setting: pedestrians per minute $X_i \\sim P({=lam})$, independent; an hour has 60 minutes.\nPlan: for Poisson $EX = DX = \\lambda$. In an hour $S = \\sum_{i=1}^{60} X_i$ has mean and variance $60\\lambda = {=60*lam}$, and by the CLT $S \\approx N({=60*lam}, {=60*lam})$."
       }
     },
     {
@@ -503,7 +503,7 @@
         }
       },
       "explanation": {
-        "en": "By the CLT, $P\\{|\\bar X - m| \\le \\varepsilon\\} \\approx 2\\Phi\\!\\left(\\frac{\\varepsilon\\sqrt n}{\\sigma}\\right) - 1 \\ge 0.9973$ needs $\\Phi(\\cdot) \\ge 0.99865$, i.e. $\\frac{\\varepsilon\\sqrt n}{\\sigma} \\ge 3$. So $n \\ge \\frac{9\\sigma^2}{\\varepsilon^2} = \\frac{9 \\cdot {=v}}{{=eps}^2} = {=9*v/eps^2}$; the answer is the smallest whole number: ${=ceiling(9*v/eps^2)}$."
+        "en": "What's asked: the smallest $n$ with $P\\{|\\bar X - m| \\le {=eps}\\} \\ge 0.9973$ (variance ${=v}$).\nFormula: CLT: $P\\{|\\bar X - m| \\le \\varepsilon\\} \\approx 2\\Phi\\left(\\frac{\\varepsilon\\sqrt n}{\\sigma}\\right) - 1$.\nSteps: $2\\Phi(\\cdot) - 1 \\ge 0.9973 \\iff \\Phi(\\cdot) \\ge 0.99865 \\iff \\frac{\\varepsilon\\sqrt n}{\\sigma} \\ge 3$. So $n \\ge \\frac{9\\sigma^2}{\\varepsilon^2} = \\frac{9 \\cdot {=v}}{{=eps}^2} = {=9*v/eps^2}$.\nAnswer: the smallest whole number: ${=ceiling(9*v/eps^2)}$.\nWatch out: ${=v}$ is already the variance $\\sigma^2$; and 3 comes from $\\Phi(3) = 0.99865$."
       },
       "traps": [
         {
@@ -563,7 +563,7 @@
         }
       },
       "explanation": {
-        "en": "$X \\approx N(np, npq)$ with $np = {=n*p}$ and $\\sqrt{npq} = {=sqrt(n*p*(1-p))#3}$: $P\\{X < {=k}\\} \\approx \\Phi\\!\\left(\\frac{{=k} - {=n*p}}{{=sqrt(n*p*(1-p))#3}}\\right) = \\Phi({=(k - n*p)/sqrt(n*p*(1-p))#2}) = {=pnorm((k - n*p)/sqrt(n*p*(1-p)))#3}$."
+        "en": "What's asked: $P\\{X < {=k}\\}$ for $X \\sim B({=n}, {=p})$ with the normal approximation.\nFormula: de Moivre–Laplace: $X \\approx N(np, npq)$, $P\\{X < k\\} \\approx \\Phi\\left(\\frac{k - np}{\\sqrt{npq}}\\right)$.\nNumbers: $np = {=n*p}$, $\\sqrt{npq} = {=sqrt(n*p*(1-p))#3}$; $z = \\frac{{=k} - {=n*p}}{{=sqrt(n*p*(1-p))#3}} = {=(k - n*p)/sqrt(n*p*(1-p))#2}$.\nAnswer: $\\Phi({=(k - n*p)/sqrt(n*p*(1-p))#2}) = {=pnorm((k - n*p)/sqrt(n*p*(1-p)))#3}$.\nWatch out: divide by $\\sqrt{npq}$, not $npq$; the question wants the approximation, not the exact binomial value."
       },
       "traps": [
         {
@@ -604,7 +604,7 @@
             "value": 0.0005
           },
           "explanation": {
-            "en": "$D\\bar X = \\frac{\\sigma^2}{n} = \\frac{{=s^2}}{{=n}} = {=s^2/n#3}$."
+            "en": "What's asked: $D\\bar X$.\nFormula: $D\\bar X = \\frac{\\sigma^2}{n}$.\nNumbers: $\\frac{{=s^2}}{{=n}}$.\nAnswer: ${=s^2/n#3}$.\nWatch out: use the variance $\\sigma^2 = {=s^2}$, not $\\sigma = {=s}$."
           },
           "traps": [
             {
@@ -633,7 +633,7 @@
             "value": 0.003
           },
           "explanation": {
-            "en": "$\\sigma_{\\bar X} = \\frac{{=s}}{\\sqrt{{=n}}} = {=s/sqrt(n)#3}$, so $P\\{|\\bar X - {=m}| < {=c}\\} = 2\\Phi\\!\\left(\\frac{{=c}}{{=s/sqrt(n)#3}}\\right) - 1 = 2\\Phi({=c/(s/sqrt(n))#2}) - 1 = {=2*pnorm(c/(s/sqrt(n))) - 1#3}$."
+            "en": "What's asked: $P\\{|\\bar X - {=m}| < {=c}\\}$.\nFormula: $P\\{|\\bar X - m| < c\\} = 2\\Phi\\left(\\frac{c}{\\sigma/\\sqrt n}\\right) - 1$.\nNumbers: $\\sigma_{\\bar X} = \\frac{{=s}}{\\sqrt{{=n}}} = {=s/sqrt(n)#3}$; $z = \\frac{{=c}}{{=s/sqrt(n)#3}} = {=c/(s/sqrt(n))#2}$.\nAnswer: $2\\Phi({=c/(s/sqrt(n))#2}) - 1 = {=2*pnorm(c/(s/sqrt(n))) - 1#3}$.\nWatch out: the mean's standard deviation is $\\frac{\\sigma}{\\sqrt n}$; and the event is two-sided."
           },
           "traps": [
             {
@@ -661,7 +661,7 @@
             "type": "strict"
           },
           "explanation": {
-            "en": "$S^2 = \\frac{1}{n-1}\\sum (X_i - \\bar X)^2$ is unbiased: $ES^2 = \\sigma^2 = {=s^2}$."
+            "en": "What's asked: $ES^2$.\nFormula: $S^2 = \\frac{1}{n-1}\\sum (X_i - \\bar X)^2$ is unbiased: $ES^2 = \\sigma^2$.\nAnswer: ${=s^2}$.\nWatch out: the $\\frac1n$ version would give $\\frac{n-1}{n}\\sigma^2$."
           },
           "traps": [
             {
@@ -708,7 +708,7 @@
         }
       },
       "explanation": {
-        "en": "For a normal sample, $\\bar X \\sim N\\!\\left(m, \\frac{\\sigma^2}{n}\\right)$ exactly (no approximation), and $S^2$ is unbiased: $ES^2 = \\sigma^2$."
+        "en": "Setting: a sample of ${=n}$ from $N({=m}, {=s^2})$.\nPlan: for a normal sample $\\bar X \\sim N\\left(m, \\frac{\\sigma^2}{n}\\right)$ exactly (no approximation), and $S^2$ is unbiased: $ES^2 = \\sigma^2$."
       }
     },
     {
@@ -719,7 +719,7 @@
       "points": 1,
       "answer": false,
       "explanation": {
-        "en": "No: the CLT works for any independent, identically distributed variables with a finite variance (Bernoulli, Poisson, exponential, …). That's what makes it useful. If the $X_i$ **are** normal, $\\bar X$ is exactly normal, without the CLT."
+        "en": "What's asked: whether the CLT needs normal variables.\nAnswer: no: it works for any independent, identically distributed variables with a finite variance (Bernoulli, Poisson, exponential, …). That's what makes it useful.\nWatch out: if the $X_i$ are normal, $\\bar X$ is exactly normal, without the CLT."
       }
     },
     {
@@ -735,7 +735,7 @@
           },
           "correct": true,
           "why": {
-            "en": "Unbiased, and what R's `var()` computes."
+            "en": "Unbiased, and what R's var() computes."
           }
         },
         {
@@ -767,7 +767,7 @@
         }
       ],
       "explanation": {
-        "en": "$S^2 = \\frac{1}{n-1}\\sum (X_i - \\bar X)^2$. Dividing by $n - 1$ instead of $n$ makes it unbiased ($ES^2 = \\sigma^2$), because the deviations from $\\bar X$ are a little smaller than those from the true mean."
+        "en": "What's asked: the formula for the sample variance $S^2$.\nFormula: $S^2 = \\frac{1}{n-1}\\sum (X_i - \\bar X)^2$.\nAnswer: the version divided by $n - 1$.\nWatch out: dividing by $n - 1$ makes it unbiased ($ES^2 = \\sigma^2$): deviations from $\\bar X$ are a little smaller than those from the true mean."
       }
     }
   ]
