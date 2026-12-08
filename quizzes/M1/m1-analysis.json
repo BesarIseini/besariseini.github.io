@@ -1,0 +1,364 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-analysis",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "analysis",
+  "category": "Practical",
+  "title": {
+    "en": "Analysis of functions"
+  },
+  "description": {
+    "en": "Extrema, monotonicity, inflection points and concavity. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = x^2({=c(4, 3, 1, 5, 5, 2)[k]} - {=c(1, 3, 3, 1, 2, 3)[k]}\\ln x)$ for $x > 0$."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "It has a"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "maximum"
+          },
+          "choices": [
+            {
+              "en": "maximum"
+            },
+            {
+              "en": "minimum"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "at $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(33.12, 1.65, 0.85, 90.02, 7.39, 1.18)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "with value"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(548.32, 4.08, 1.07, 4051.54, 54.6, 2.09)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$f$ is increasing on"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "(0, x*]"
+          },
+          "choices": [
+            {
+              "en": "(0, x*]"
+            },
+            {
+              "en": "[x*, ∞)"
+            },
+            {
+              "en": "(0, ∞)"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** $f'(x) = x({=c(8, 6, 2, 10, 10, 4)[k]} - {=c(2, 6, 6, 2, 4, 6)[k]}\\ln x - {=c(1, 3, 3, 1, 2, 3)[k]})$.\n\n**Steps:**\n1. $f' = 0$ ⇔ $\\ln x = \\frac{{=c(7, 3, -1, 9, 8, 1)[k]}}{{=c(2, 6, 6, 2, 4, 6)[k]}}$ ⇔ $x^* = e^{{=c(3.5, 0.5, -0.167, 4.5, 2, 0.167)[k]}} \\approx {=c(33.12, 1.65, 0.85, 90.02, 7.39, 1.18)[k]}$.\n2. $f' > 0$ before $x^*$ and $< 0$ after: a maximum.\n3. $f(x^*) = (x^*)^2 \\cdot \\frac{{=c(1, 3, 3, 1, 2, 3)[k]}}{2} \\approx {=c(548.32, 4.08, 1.07, 4051.54, 54.6, 2.09)[k]}$.\n4. In GeoGebra: `Extremum(f, 0.1, 50)`, `Solve(f'(x) > 0)`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\dfrac{\\ln(x - {=c(3, 2, 1, 1, 0, 0)[k]})}{(x - {=c(3, 2, 1, 1, 0, 0)[k]})^{=c(4, 2, 4, 3, 2, 3)[k]}}$."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Its maximum is at $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4.28, 3.65, 2.28, 2.4, 1.65, 1.4)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "with value"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.09, 0.18, 0.09, 0.12, 0.18, 0.12)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. With $u = x - {=c(3, 2, 1, 1, 0, 0)[k]}$: $\\left(\\frac{\\ln u}{u^{=c(4, 2, 4, 3, 2, 3)[k]}}\\right)' = \\frac{1 - {=c(4, 2, 4, 3, 2, 3)[k]}\\ln u}{u^{{=c(5, 3, 5, 4, 3, 4)[k]}}} = 0$ ⇔ $u = e^{1/{=c(4, 2, 4, 3, 2, 3)[k]}}$.\n2. $f = \\frac{1/{=c(4, 2, 4, 3, 2, 3)[k]}}{e} = \\frac{1}{{=c(4, 2, 4, 3, 2, 3)[k]}e}$."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = x^3 {?k==1|+ 6x^2 - 4x - 4|}{?k==2|+ 4x^2 - 8x - 4|}{?k==3|+ 0x^2 - 3x - 3|}{?k==4|+ 6x^2 - 12x - 1|}{?k==5|- 2x^2 - 7x + 2|}{?k==6|+ 4x^2 - 11x - 5|}$."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Inflection point: $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-2, -1.33, 0, -2, 0.67, -1.33)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$y =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(20, 11.41, -3, 39, -3.26, 14.41)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Local maximum at $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-4.31, -3.44, -1, -4.83, -1, -3.67)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "local minimum at $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.31, 0.77, 1, 0.83, 2.33, 1)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. $f'' = 6x {?k==1|+ 12 = 0$ → $x = -2$ (it always changes sign).\n2. $f' = 3x^2 + 12x - 4 = 0$ → $x \\approx -4.31, 0.31|}{?k==2|+ 8 = 0$ → $x = -1.33$ (it always changes sign).\n2. $f' = 3x^2 + 8x - 8 = 0$ → $x \\approx -3.44, 0.77|}{?k==3|+ 0 = 0$ → $x = 0$ (it always changes sign).\n2. $f' = 3x^2 + 0x - 3 = 0$ → $x \\approx -1, 1|}{?k==4|+ 12 = 0$ → $x = -2$ (it always changes sign).\n2. $f' = 3x^2 + 12x - 12 = 0$ → $x \\approx -4.83, 0.83|}{?k==5|- 4 = 0$ → $x = 0.67$ (it always changes sign).\n2. $f' = 3x^2 - 4x - 7 = 0$ → $x \\approx -1, 2.33|}{?k==6|+ 8 = 0$ → $x = -1.33$ (it always changes sign).\n2. $f' = 3x^2 + 8x - 11 = 0$ → $x \\approx -3.67, 1|}$; the smaller one is the maximum (the cubic rises, falls, rises).\n3. In GeoGebra: `InflectionPoint(f)`, `Extremum(f)`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = x^4 - {=c(18, 6, 24, 3, 8, 2)[k]}x^2$."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$f$ is concave down (испакната) on"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "(−s, s)"
+          },
+          "choices": [
+            {
+              "en": "(−s, s)"
+            },
+            {
+              "en": "(−∞, −s) ∪ (s, ∞)"
+            },
+            {
+              "en": "(0, ∞)"
+            },
+            {
+              "en": "nowhere"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "where $s =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1.73, 1, 2, 0.71, 1.15, 0.58)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. $f'' = 12x^2 - {=c(36, 12, 48, 6, 16, 4)[k]} < 0$ ⇔ $x^2 < {=c(18, 6, 24, 3, 8, 2)[k]}/6$ ⇔ $\\lvert x \\rvert < {=c(1.73, 1, 2, 0.71, 1.15, 0.58)[k]}$.\n2. In GeoGebra: `Solve(f''(x) < 0)`."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which GeoGebra commands help analyse a function?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Extremum(f, a, b)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Local extrema in an interval."
+          }
+        },
+        {
+          "text": {
+            "en": "InflectionPoint(f)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Inflection points (polynomials and more)."
+          }
+        },
+        {
+          "text": {
+            "en": "Solve(f'(x) > 0)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Where f increases."
+          }
+        },
+        {
+          "text": {
+            "en": "Asymptote(f)"
+          },
+          "correct": true,
+          "why": {
+            "en": "All asymptotes it finds."
+          }
+        },
+        {
+          "text": {
+            "en": "TableText(f)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not analysis."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** Extremum, InflectionPoint, Solve with f' or f'', Asymptote; Limit for asymptotes by hand."
+      }
+    }
+  ]
+}

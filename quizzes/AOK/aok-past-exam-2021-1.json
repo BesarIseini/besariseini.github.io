@@ -1,0 +1,2086 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-past-exam-2021-1",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "past-exams",
+  "category": "Exam",
+  "title": {
+    "en": "Exam 2021 (I)"
+  },
+  "description": {
+    "en": "2021 exam: hazards and reordering, caches, virtual memory, the datapath with sw, CPI of an instruction mix, big-endian loads, IEEE 754, a sequential circuit."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "The code is: The pipeline has 5 stages and forwarding; the register file is written in the first half of a cycle and read in the second."
+      },
+      "points": 0,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "1  add $s1, $s2, $s3\n2  lw $t0, 0($s1)\n3  sub $s4, $s2, $s3\n4  lw $t1, 0($s4)\n5  slt $t2, $s4, $t1\n6  sw $t2, 0($s1)\n7  ori $t5, $t5, 0"
+        }
+      ],
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "question": {
+            "en": "Which lines have a data conflict with an earlier line?"
+          },
+          "points": 1,
+          "options": [
+            {
+              "text": {
+                "en": "line 1"
+              },
+              "correct": false,
+              "why": {
+                "en": "No source register is written by the two previous lines."
+              }
+            },
+            {
+              "text": {
+                "en": "line 2"
+              },
+              "correct": true,
+              "why": {
+                "en": "It reads a register written by one of the two lines before it."
+              }
+            },
+            {
+              "text": {
+                "en": "line 3"
+              },
+              "correct": false,
+              "why": {
+                "en": "No source register is written by the two previous lines."
+              }
+            },
+            {
+              "text": {
+                "en": "line 4"
+              },
+              "correct": true,
+              "why": {
+                "en": "It reads a register written by one of the two lines before it."
+              }
+            },
+            {
+              "text": {
+                "en": "line 5"
+              },
+              "correct": true,
+              "why": {
+                "en": "It reads a register written by one of the two lines before it."
+              }
+            },
+            {
+              "text": {
+                "en": "line 6"
+              },
+              "correct": true,
+              "why": {
+                "en": "It reads a register written by one of the two lines before it."
+              }
+            },
+            {
+              "text": {
+                "en": "line 7"
+              },
+              "correct": false,
+              "why": {
+                "en": "No source register is written by the two previous lines."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**Steps:**\n1. Line 2: $s1 from line 1 (forwarding)\n2. Line 4: $s4 from line 3 (forwarding)\n3. Line 5: $t1 from line 4 (load right before → stall), $s4 from line 3 (forwarding)\n4. Line 6: $t2 from line 5 (forwarding)"
+          },
+          "fixedOrder": true
+        },
+        {
+          "type": "multiple_choice",
+          "question": {
+            "en": "Which lines must wait a stall cycle?"
+          },
+          "points": 1,
+          "options": [
+            {
+              "text": {
+                "en": "line 1"
+              },
+              "correct": false,
+              "why": {
+                "en": "Forwarding is enough (or there's no conflict)."
+              }
+            },
+            {
+              "text": {
+                "en": "line 2"
+              },
+              "correct": false,
+              "why": {
+                "en": "Forwarding is enough (or there's no conflict)."
+              }
+            },
+            {
+              "text": {
+                "en": "line 3"
+              },
+              "correct": false,
+              "why": {
+                "en": "Forwarding is enough (or there's no conflict)."
+              }
+            },
+            {
+              "text": {
+                "en": "line 4"
+              },
+              "correct": false,
+              "why": {
+                "en": "Forwarding is enough (or there's no conflict)."
+              }
+            },
+            {
+              "text": {
+                "en": "line 5"
+              },
+              "correct": true,
+              "why": {
+                "en": "It uses a register loaded by the line right before it."
+              }
+            },
+            {
+              "text": {
+                "en": "line 6"
+              },
+              "correct": false,
+              "why": {
+                "en": "Forwarding is enough (or there's no conflict)."
+              }
+            },
+            {
+              "text": {
+                "en": "line 7"
+              },
+              "correct": false,
+              "why": {
+                "en": "Forwarding is enough (or there's no conflict)."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**Answer:** only loads followed directly by a use stall: lines 5."
+          },
+          "fixedOrder": true
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "How many clock cycles does the code take?"
+          },
+          "points": 1,
+          "answer": 12,
+          "tolerance": {
+            "type": "strict"
+          },
+          "explanation": {
+            "en": "**Numbers:** 7 instructions + 4 to fill the pipeline + 1 stall(s) = 12."
+          },
+          "traps": [
+            {
+              "answer": 11,
+              "note": {
+                "en": "Add the stall cycles."
+              }
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. Line 2: $s1 from line 1 (forwarding)\n2. Line 4: $s4 from line 3 (forwarding)\n3. Line 5: $t1 from line 4 (load right before → stall), $s4 from line 3 (forwarding)\n4. Line 6: $t2 from line 5 (forwarding)"
+      }
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "Reorder the code (moving one line) so that no stall is needed. The pipeline has 5 stages and forwarding."
+      },
+      "points": 1,
+      "items": [
+        {
+          "en": "1  add $s1, $s2, $s3"
+        },
+        {
+          "en": "2  lw $t0, 0($s1)"
+        },
+        {
+          "en": "3  sub $s4, $s2, $s3"
+        },
+        {
+          "en": "4  lw $t1, 0($s4)"
+        },
+        {
+          "en": "7  ori $t5, $t5, 0"
+        },
+        {
+          "en": "5  slt $t2, $s4, $t1"
+        },
+        {
+          "en": "6  sw $t2, 0($s1)"
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "1  add $s1, $s2, $s3"
+        },
+        {
+          "en": "2  lw $t0, 0($s1)"
+        },
+        {
+          "en": "3  sub $s4, $s2, $s3"
+        },
+        {
+          "en": "4  lw $t1, 0($s4)"
+        },
+        {
+          "en": "7  ori $t5, $t5, 0"
+        },
+        {
+          "en": "5  slt $t2, $s4, $t1"
+        },
+        {
+          "en": "6  sw $t2, 0($s1)"
+        }
+      ],
+      "layout": "verticalNumbered",
+      "explanation": {
+        "en": "**Steps:**\n1. The only stall is slt (line 5) right after lw $t1 (line 4).\n2. Line 7 (ori $t5) is independent: put it between 4 and 5.\n3. Now slt is two lines after the load, and forwarding from MEM/WB is enough."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A direct-mapped cache splits the (byte) address into tag 2 bits, index 3 bits and offset 5 bits."
+      },
+      "points": 7,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Block size:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 32,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "number of blocks:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "capacity:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 256,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "main memory:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 1024,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "each cache block is shared by"
+          },
+          "textAfter": {
+            "en": " memory blocks;"
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "checking needs"
+          },
+          "textAfter": {
+            "en": " comparison(s)"
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "of the"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "tag"
+          },
+          "choices": [
+            {
+              "en": "tag"
+            },
+            {
+              "en": "index"
+            },
+            {
+              "en": "offset"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 2⁵ = 32 B blocks, 2³ = 8 blocks, 8 · 32 = 256 B.\n2. 2¹⁰ = 1024 B of memory = 32 blocks, 32 / 8 = 4 per cache block (= 2^tag).\n3. Direct mapping: one tag comparison."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "SRAM compared with DRAM:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "is faster and more expensive, so it is used for caches"
+          },
+          "correct": true,
+          "why": {
+            "en": "SRAM uses 6 transistors per bit and needs no refresh."
+          }
+        },
+        {
+          "text": {
+            "en": "is slower and cheaper, so it is used for main memory"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's DRAM."
+          }
+        },
+        {
+          "text": {
+            "en": "must be refreshed"
+          },
+          "correct": false,
+          "why": {
+            "en": "DRAM needs refreshing (a capacitor per bit)."
+          }
+        },
+        {
+          "text": {
+            "en": "keeps data without power"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both are volatile."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** SRAM: fast, expensive, caches. DRAM: dense, cheaper, refreshed, main memory."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Pages are 32 B, virtual addresses have 11 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 00001100001."
+      },
+      "points": 7,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Page</th><th>Frame</th><th>Valid</th></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>3</td><td>0</td></tr><tr><td>2</td><td>1</td><td>0</td></tr><tr><td>3</td><td>2</td><td>1</td></tr><tr><td>4</td><td>3</td><td>1</td></tr><tr><td>5</td><td>1</td><td>0</td></tr><tr><td>6</td><td>0</td><td>0</td></tr><tr><td>7</td><td>0</td><td>1</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Offset bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "virtual page number bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "physical address bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "page table entries:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 64,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The address is in page"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "which is in frame"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Physical address:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01000001"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 32 B pages → 5 offset bits; 11 − 5 = 6 page bits → 2^6 = 64 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 5 = 8 bits.\n3. 00001100001: page 000011 = 3, offset 00001.\n4. Entry 3: frame 2, valid.\n5. Physical address = frame bits + offset = 010 00001 = 01000001.\n\n**Watch out:** The offset is copied unchanged; only the page number is translated."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The instruction `sw $t3, -2($t5)` is at address 6124 of the instruction memory. Give the values on the marked lines of the datapath while it executes, using the registers and data memory below. Write decimal numbers. Control signals are always numbers (for a signal whose value doesn't matter, an X in the textbook, write 0); for a data field whose value isn't used by this instruction write /. ALU control: AND 0, OR 1, + 2, − 6, slt 7. In this picture the RegDst mux (C1) takes [20:16] on 0 and [15:11] on 1, the ALUSrc mux (C3) the register on 0 and the immediate on 1, and the MemtoReg mux (C8) the memory data on 0 and the ALU result on 1. C4 is ALUOp: 0 for lw/sw, 1 for beq, 2 for R-type."
+      },
+      "points": 27,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/datapath.png"
+          },
+          "alt": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          },
+          "caption": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Number</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr><tr><td>Register</td><td>$t0</td><td>$t1</td><td>$t2</td><td>$t3</td><td>$t4</td><td>$t5</td><td>$t6</td><td>$t7</td></tr><tr><td>Value</td><td>4</td><td>6</td><td>8</td><td>10</td><td>8</td><td>6</td><td>3</td><td>1</td></tr></table>"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>0</th><th>4</th><th>8</th><th>12</th><th>16</th><th>20</th><th>24</th><th>28</th></tr><tr><td>Data memory</td><td>90</td><td>80</td><td>70</td><td>60</td><td>50</td><td>40</td><td>30</td><td>20</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C8 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 13,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 11,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 10,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6124,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6128,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "After it runs, data memory at address"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": " gets"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 10,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Control for sw: C1 = 0 and C8 = 0 (don't care: nothing is written to a register), C2 RegWrite = 0, C3 = 1, C4 = 0, C5 = 0, C6 = 0, C7 MemWrite = 1.\n2. Fields: I1 base = 13, I2 rt = 11 (the register to store), I3 /, I4 /, I5 offset = -2, I6 /.\n3. Data: D1 = 6, D2 = reg[11] = 10 (the data written to memory), D3 = D4 = -2, D5 = address = 4, D6 /, D7 /.\n4. PC: P1 = 6124, P4 = 6128. R1 = 2, R3 = 0.\n5. Result: memory[4] gets 10.\n\n**Watch out:** Fields an instruction doesn't use are /, but control signals always get a number."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A processor has the CPI per instruction class and the instruction mix in the table. Proposal 1 changes nothing; proposal 2: lw/sw CPI 6 → 3; proposal 3: beq CPI 4 → 1. Compute the average CPI for every proposal, choose the best, and its speedup over proposal 1 (1 decimal)."
+      },
+      "points": 5,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Class</th><th>CPI</th><th>Share</th></tr><tr><td>lw/sw</td><td>6</td><td>30 %</td></tr><tr><td>R-type</td><td>2</td><td>20 %</td></tr><tr><td>beq</td><td>4</td><td>20 %</td></tr><tr><td>j</td><td>1</td><td>30 %</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "CPI with proposal 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3.3,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "CPI with proposal 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2.4,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "CPI with proposal 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2.7,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "The best is proposal"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "2"
+          },
+          "choices": [
+            {
+              "en": "2"
+            },
+            {
+              "en": "3"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Its speedup over proposal 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1.4,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Formula:** CPI = Σ fraction_i · CPI_i; speedup = CPI_old / CPI_new (same instructions, same clock).\n\n**Numbers:** proposal 1: 0.3·6 + 0.2·2 + 0.2·4 + 0.3·1 = 3.3; proposal 2: 2.4; proposal 3: 2.7\n\n**Answer:** proposal 2 (smallest CPI), speedup 3.3 / 2.4 = 1.375 ≈ 1.4."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The program reads bytes from memory. Memory is big-endian (the most significant byte at the lowest address) and unaligned accesses are allowed. What are the registers at the end? Write 8 hexadecimal digits each."
+      },
+      "points": 6,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "addi $s0, $zero, 160\nlw $t1, 0($s0)\nlhu $t2, 4($s0)\naddi $s0, $s0, 6\nlb $t3, 0($s0)\nsll $t4, $t1, 16\nor $t5, $t4, $t2"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>160</th><th>161</th><th>162</th><th>163</th><th>164</th><th>165</th><th>166</th></tr><tr><td>Content</td><td>9F</td><td>75</td><td>05</td><td>36</td><td>EA</td><td>12</td><td>9C</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$s0 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "000000A6"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "9F750536"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0000EA12"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "FFFFFF9C"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "05360000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0536EA12"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** Big-endian: a word at address a is bytes a, a+1, a+2, a+3 from the most significant. lb/lh sign-extend, lbu/lhu zero-extend.\n\n**Steps:**\n1. `addi $s0, $zero, 160` → $s0 = 000000A0\n2. `lw $t1, 0($s0)` → $t1 = 9F750536\n3. `lhu $t2, 4($s0)` → $t2 = 0000EA12\n4. `addi $s0, $s0, 6` → $s0 = 000000A6\n5. `lb $t3, 0($s0)` → $t3 = FFFFFF9C\n6. `sll $t4, $t1, 16` → $t4 = 05360000\n7. `or $t5, $t4, $t2` → $t5 = 0536EA12\n\n**Watch out:** addi changes the base register, so later offsets count from the new value."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A single-precision IEEE 754 number is 0xC0FE0000."
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Sign bit:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Exponent (8 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10000001"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Mantissa (23 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "11111100000000000000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The number in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -7.9375,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The number in hexadecimal (like -A.A):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "-7.F"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 0xC0FE0000 = 1 10000001 11111100000000000000000.\n2. Sign 1; exponent 10000001 = 129, minus 127 → 2^2; mantissa 11111100000000000000000.\n3. Value: −1.111111 × 2^2 = −111.1111 (binary) = -7.9375.\n4. In hex: group the binary digits by 4 around the point → -7.F.\n\n**Answer:** 1, 10000001, 11111100000000000000000, -7.9375 = -7.F (hex)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The program reads bytes from memory. Memory is big-endian (the most significant byte at the lowest address) and unaligned accesses are allowed. What are the registers at the end? Write 8 hexadecimal digits each."
+      },
+      "points": 6,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "addi $s4, $zero, 136\nlw $t1, 0($s4)\nlhu $t2, 4($s4)\naddi $s4, $s4, 6\nlb $t3, 0($s4)\nsll $t4, $t1, 16\nor $t5, $t4, $t2"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>136</th><th>137</th><th>138</th><th>139</th><th>140</th><th>141</th><th>142</th></tr><tr><td>Content</td><td>B7</td><td>26</td><td>1E</td><td>3C</td><td>28</td><td>91</td><td>DC</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$s4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0000008E"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "B7261E3C"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00002891"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "FFFFFFDC"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1E3C0000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1E3C2891"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** Big-endian: a word at address a is bytes a, a+1, a+2, a+3 from the most significant. lb/lh sign-extend, lbu/lhu zero-extend.\n\n**Steps:**\n1. `addi $s4, $zero, 136` → $s4 = 00000088\n2. `lw $t1, 0($s4)` → $t1 = B7261E3C\n3. `lhu $t2, 4($s4)` → $t2 = 00002891\n4. `addi $s4, $s4, 6` → $s4 = 0000008E\n5. `lb $t3, 0($s4)` → $t3 = FFFFFFDC\n6. `sll $t4, $t1, 16` → $t4 = 1E3C0000\n7. `or $t5, $t4, $t2` → $t5 = 1E3C2891\n\n**Watch out:** addi changes the base register, so later offsets count from the new value."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Main memory has 16384 words; a direct-mapped cache has 8 blocks of 16 words (addresses count words). A program reads the words at addresses 253 to 345, 2 times in a row. For the final tags write −1 for a block that is still empty."
+      },
+      "points": 17,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Address bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 14,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "word (offset) bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "block (index) bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "tag bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 7,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "First pass: hits"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 86,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "misses"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 7,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Every next pass: hits"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 93,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "misses"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Total hit rate (%):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 96.24,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 0:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 4:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 5:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 6:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 7:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 16384 words → 14 address bits; 16 words per block → 4 word bits; 8 blocks → 3 index bits; tag = 14 − 4 − 3 = 7.\n2. Addresses 253–345 lie in memory blocks 15–21 (block = address div 16); memory block B goes to cache block B mod 8 with tag B div 8.\n3. First pass: one miss for the first word of each memory block, 7 misses, 86 hits.\n4. Next passes: 0 misses (blocks that were evicted by another block with the same index), 93 hits.\n5. Hit rate = 179 / 186 = 96.2366 %.\n6. Final tags (−1 = never filled): 2, 2, 2, 2, 2, 2, -1, 1.\n\n**Watch out:** Count a miss only when the block isn't in the cache; the other words of a block that was just loaded are hits."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The sequential circuit in the picture has a T flip-flop A and a D flip-flop B. Choose the equations and fill in the state table: for each present state Q_AQ_B and input XY write the next state Q_A⁺Q_B⁺ (two bits), and the output Z of each state."
+      },
+      "points": 23,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/seq-t-d.png"
+          },
+          "alt": {
+            "en": "T flip-flop A, D flip-flop B, output Z"
+          },
+          "caption": {
+            "en": "T flip-flop A, D flip-flop B, output Z"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Q_A⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Q_A ⊕ X'Y"
+          },
+          "choices": [
+            {
+              "en": "Q_A ⊕ X'Y"
+            },
+            {
+              "en": "X'Y"
+            },
+            {
+              "en": "Q_A · X'Y"
+            },
+            {
+              "en": "Q_A + X'Y"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "X ⊕ Y"
+          },
+          "choices": [
+            {
+              "en": "X ⊕ Y"
+            },
+            {
+              "en": "Q_B ⊕ X ⊕ Y"
+            },
+            {
+              "en": "X + Y"
+            },
+            {
+              "en": "X · Y"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Z ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Q_A · Q_B'"
+          },
+          "choices": [
+            {
+              "en": "Q_A · Q_B'"
+            },
+            {
+              "en": "Q_A + Q_B'"
+            },
+            {
+              "en": "Q_A' · Q_B"
+            },
+            {
+              "en": "Q_A ⊕ Q_B"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 00, XY = 00: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 00, XY = 01: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "11"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 00, XY = 10: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 00, XY = 11: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Q_AQ_B = 00: Z ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 01, XY = 00: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 01, XY = 01: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "11"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 01, XY = 10: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 01, XY = 11: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Q_AQ_B = 01: Z ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 10, XY = 00: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 10, XY = 01: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 10, XY = 10: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "11"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 10, XY = 11: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Q_AQ_B = 10: Z ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 11, XY = 00: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 11, XY = 01: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 11, XY = 10: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "11"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 11, XY = 11: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Q_AQ_B = 11: Z ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. A T flip-flop toggles when T = 1: Q_A⁺ = Q_A ⊕ T_A = Q_A ⊕ X'Y.\n2. A D flip-flop takes D: Q_B⁺ = D_B = X ⊕ Y.\n3. Z depends only on the state (Moore): Z = Q_A · Q_B'.\n4. Table (state: next states for XY = 00, 01, 10, 11; output): 00: 00, 11, 01, 00; Z = 0 / 01: 00, 11, 01, 00; Z = 0 / 10: 10, 01, 11, 10; Z = 1 / 11: 10, 01, 11, 10; Z = 0.\n\n**Watch out:** X'Y is 1 only for XY = 01: that's the only input that toggles A."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Two's complement with n = 7 bits. Shifts follow the course rule: a left shift keeps the sign bit and shifts the other n − 1 bits (zeros come in from the right); a right shift is arithmetic (copies of the sign bit come in from the left)."
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "1101000 − 0011001 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1001111"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "no overflow"
+          },
+          "choices": [
+            {
+              "en": "overflow"
+            },
+            {
+              "en": "no overflow"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "0011001 in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 25,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "1101000 << 3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "1101000 >> 3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1111101"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 1101000 = -24, 0011001 = 25; −y = 1100111; 1101000 + 1100111 = 1001111 (-49), no overflow (-24 − 25 = -49 fits).\n2. << 3: keep the sign bit, shift the rest → 1000000.\n3. >> 3: copy the sign bit → 1111101."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A single-precision IEEE 754 number is 0xC0DA0000."
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Sign bit:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Exponent (8 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10000001"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Mantissa (23 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10110100000000000000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The number in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -6.8125,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The number in hexadecimal (like -A.A):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "-6.D"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 0xC0DA0000 = 1 10000001 10110100000000000000000.\n2. Sign 1; exponent 10000001 = 129, minus 127 → 2^2; mantissa 10110100000000000000000.\n3. Value: −1.101101 × 2^2 = −110.1101 (binary) = -6.8125.\n4. In hex: group the binary digits by 4 around the point → -6.D.\n\n**Answer:** 1, 10000001, 10110100000000000000000, -6.8125 = -6.D (hex)."
+      }
+    }
+  ]
+}

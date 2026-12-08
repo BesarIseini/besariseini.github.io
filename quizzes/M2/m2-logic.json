@@ -1,0 +1,1120 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m2-logic",
+  "revision": 1,
+  "courseId": "M2",
+  "topicId": "logic",
+  "category": "Practical",
+  "title": {
+    "en": "Propositional logic"
+  },
+  "description": {
+    "en": "Truth values, tautologies and contradictions, equivalences, values of r, translations and definitions. New formulas on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 2640,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "math": true,
+  "tags": [
+    "Mathematics 2",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let τ(p) = T, τ(q) = {?k==1|T, τ(r) = ⊥|}{?k==2|⊥, τ(r) = ⊥|}{?k==3|T, τ(r) = T|}{?k==4|⊥, τ(r) = ⊥|}{?k==5|T, τ(r) = T|}{?k==6|T, τ(r) = T|}. Find the truth value of each formula."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|¬(p∧q)→r|}{?k==2|(p→r)∧(q→r)|}{?k==3|(¬p∨q)∧(q→¬r)|}{?k==4|(p→r)∧(q→r)|}{?k==5|¬(p∧q)→r|}{?k==6|(p↔q)⊕r|} :"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|T|}{?k==2|⊥|}{?k==3|⊥|}{?k==4|⊥|}{?k==5|T|}{?k==6|⊥|}"
+          },
+          "choices": [
+            {
+              "en": "T"
+            },
+            {
+              "en": "⊥"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|(p∨q)→r|}{?k==2|¬(p∨¬q)∨r|}{?k==3|¬p↔(q∨r)|}{?k==4|¬(p∨¬q)∨r|}{?k==5|(p⊕q)∧¬r|}{?k==6|(p→q)∨(q→r)|} :"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|⊥|}{?k==2|⊥|}{?k==3|⊥|}{?k==4|⊥|}{?k==5|⊥|}{?k==6|T|}"
+          },
+          "choices": [
+            {
+              "en": "T"
+            },
+            {
+              "en": "⊥"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|(p→r)∧(q→r)|}{?k==2|(p↔q)⊕r|}{?k==3|¬(p∧q)→r|}{?k==4|¬p↔(q∨r)|}{?k==5|¬p↔(q∨r)|}{?k==6|(p⊕q)∧¬r|} :"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|⊥|}{?k==2|⊥|}{?k==3|T|}{?k==4|T|}{?k==5|⊥|}{?k==6|⊥|}"
+          },
+          "choices": [
+            {
+              "en": "T"
+            },
+            {
+              "en": "⊥"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|(¬p∨q)∧(q→¬r)|}{?k==2|¬(p∧q)→r|}{?k==3|(p∨q)→r|}{?k==4|p→(q∧r)|}{?k==5|¬(p∨¬q)∨r|}{?k==6|p→(q∧r)|} :"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|T|}{?k==2|⊥|}{?k==3|T|}{?k==4|⊥|}{?k==5|T|}{?k==6|T|}"
+          },
+          "choices": [
+            {
+              "en": "T"
+            },
+            {
+              "en": "⊥"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Replace the variables by their values and evaluate from the inside out. → is false only for T → ⊥; ↔ is true when both sides are equal; ⊕ when they differ.\n\n**Steps:**\n1. {?k==1|¬(p∧q)→r with p=T, q=T, r=⊥ gives T.\n2. (p∨q)→r with p=T, q=T, r=⊥ gives ⊥.\n3. (p→r)∧(q→r) with p=T, q=T, r=⊥ gives ⊥.\n4. (¬p∨q)∧(q→¬r) with p=T, q=T, r=⊥ gives T|}{?k==2|(p→r)∧(q→r) with p=T, q=⊥, r=⊥ gives ⊥.\n2. ¬(p∨¬q)∨r with p=T, q=⊥, r=⊥ gives ⊥.\n3. (p↔q)⊕r with p=T, q=⊥, r=⊥ gives ⊥.\n4. ¬(p∧q)→r with p=T, q=⊥, r=⊥ gives ⊥|}{?k==3|(¬p∨q)∧(q→¬r) with p=T, q=T, r=T gives ⊥.\n2. ¬p↔(q∨r) with p=T, q=T, r=T gives ⊥.\n3. ¬(p∧q)→r with p=T, q=T, r=T gives T.\n4. (p∨q)→r with p=T, q=T, r=T gives T|}{?k==4|(p→r)∧(q→r) with p=T, q=⊥, r=⊥ gives ⊥.\n2. ¬(p∨¬q)∨r with p=T, q=⊥, r=⊥ gives ⊥.\n3. ¬p↔(q∨r) with p=T, q=⊥, r=⊥ gives T.\n4. p→(q∧r) with p=T, q=⊥, r=⊥ gives ⊥|}{?k==5|¬(p∧q)→r with p=T, q=T, r=T gives T.\n2. (p⊕q)∧¬r with p=T, q=T, r=T gives ⊥.\n3. ¬p↔(q∨r) with p=T, q=T, r=T gives ⊥.\n4. ¬(p∨¬q)∨r with p=T, q=T, r=T gives T|}{?k==6|(p↔q)⊕r with p=T, q=T, r=T gives ⊥.\n2. (p→q)∨(q→r) with p=T, q=T, r=T gives T.\n3. (p⊕q)∧¬r with p=T, q=T, r=T gives ⊥.\n4. p→(q∧r) with p=T, q=T, r=T gives T|}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Is each formula a tautology, a contradiction or a contingency (neither)?"
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|(p→q)∧(q→p)|}{?k==2|((p→q)∧q)→p|}{?k==3|(p∧q)∨(¬p∧¬q)|}{?k==4|p∨¬p|}{?k==5|(p→q)∨(q→p)|}{?k==6|p→(p∧q)|} :"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|contingenc|}{?k==2|contingenc|}{?k==3|contingenc|}{?k==4|tautolog|}{?k==5|tautolog|}{?k==6|contingenc|}y"
+          },
+          "choices": [
+            {
+              "en": "tautology"
+            },
+            {
+              "en": "contradiction"
+            },
+            {
+              "en": "contingency"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|(p→q)∧(p∧¬q)|}{?k==2|((p→q)∧p)→q|}{?k==3|(p→q)∧(q→p)|}{?k==4|((p→q)∧q)→p|}{?k==5|¬(p→q)∧q|}{?k==6|¬(p∨q)↔(¬p∧¬q)|} :"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|contradiction|}{?k==2|tautology|}{?k==3|contingency|}{?k==4|contingency|}{?k==5|contradiction|}{?k==6|tautology|}"
+          },
+          "choices": [
+            {
+              "en": "tautology"
+            },
+            {
+              "en": "contradiction"
+            },
+            {
+              "en": "contingency"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|((p→q)∧q)→p|}{?k==2|p→¬(p∧q)|}{?k==3|p∧¬p|}{?k==4|(p→q)∧(q→p)|}{?k==5|¬(p∨q)↔(¬p∧¬q)|}{?k==6|¬q∧(p→q)|} :"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|contingency|}{?k==2|contingency|}{?k==3|contradiction|}{?k==4|contingency|}{?k==5|tautology|}{?k==6|contingency|}"
+          },
+          "choices": [
+            {
+              "en": "tautology"
+            },
+            {
+              "en": "contradiction"
+            },
+            {
+              "en": "contingency"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|¬(p∨q)↔(¬p∧¬q)|}{?k==2|p→(p∧q)|}{?k==3|(p→r)∨(q→r)|}{?k==4|(p→q)↔(¬q→¬p)|}{?k==5|(p→q)∧(q→p)|}{?k==6|(p∨q)∧¬p∧¬q|} :"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|tautology|}{?k==2|contingency|}{?k==3|contingency|}{?k==4|tautology|}{?k==5|contingency|}{?k==6|contradiction|}"
+          },
+          "choices": [
+            {
+              "en": "tautology"
+            },
+            {
+              "en": "contradiction"
+            },
+            {
+              "en": "contingency"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Tautology: true in every row of the truth table; contradiction: false in every row; contingency: true in some rows and false in others.\n\n**Steps:**\n1. {?k==1|(p→q)∧(q→p): contingency.\n2. (p→q)∧(p∧¬q): contradiction.\n3. ((p→q)∧q)→p: contingency.\n4. ¬(p∨q)↔(¬p∧¬q): tautology|}{?k==2|((p→q)∧q)→p: contingency.\n2. ((p→q)∧p)→q: tautology.\n3. p→¬(p∧q): contingency.\n4. p→(p∧q): contingency|}{?k==3|(p∧q)∨(¬p∧¬q): contingency.\n2. (p→q)∧(q→p): contingency.\n3. p∧¬p: contradiction.\n4. (p→r)∨(q→r): contingency|}{?k==4|p∨¬p: tautology.\n2. ((p→q)∧q)→p: contingency.\n3. (p→q)∧(q→p): contingency.\n4. (p→q)↔(¬q→¬p): tautology|}{?k==5|(p→q)∨(q→p): tautology.\n2. ¬(p→q)∧q: contradiction.\n3. ¬(p∨q)↔(¬p∧¬q): tautology.\n4. (p→q)∧(q→p): contingency|}{?k==6|p→(p∧q): contingency.\n2. ¬(p∨q)↔(¬p∧¬q): tautology.\n3. ¬q∧(p→q): contingency.\n4. (p∨q)∧¬p∧¬q: contradiction|}.\n\n**Watch out:** A formula that is not a contradiction is satisfiable; it need not be a tautology."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the formula that makes each line an equivalence."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|¬(p∧q)|}{?k==2|p∧¬p|}{?k==3|p∨¬p|}{?k==4|p⊕q|}{?k==5|¬(p→q)|}{?k==6|p⊕q|} ≡"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|¬p∨¬q|}{?k==2|⊥|}{?k==3|T|}{?k==4|¬p↔q|}{?k==5|p∧¬q|}{?k==6|¬p↔q|}"
+          },
+          "choices": [
+            {
+              "en": "¬p∨q"
+            },
+            {
+              "en": "¬p∧¬q"
+            },
+            {
+              "en": "¬p∨¬q"
+            },
+            {
+              "en": "T"
+            },
+            {
+              "en": "p"
+            },
+            {
+              "en": "⊥"
+            },
+            {
+              "en": "p∧¬q"
+            },
+            {
+              "en": "¬q→¬p"
+            },
+            {
+              "en": "¬p↔q"
+            },
+            {
+              "en": "(p→q)∧(q→p)"
+            },
+            {
+              "en": "(p∧q)∨(p∧r)"
+            },
+            {
+              "en": "q"
+            },
+            {
+              "en": "¬p"
+            },
+            {
+              "en": "p∨q"
+            },
+            {
+              "en": "¬q∨p"
+            },
+            {
+              "en": "p∧q"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|p⊕q|}{?k==2|¬¬p|}{?k==3|¬(p→q)|}{?k==4|p→q|}{?k==5|p∨(p∧q)|}{?k==6|¬¬p|} ≡"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|¬p↔q|}{?k==2|p|}{?k==3|p∧¬q|}{?k==4|¬q→¬p|}{?k==5|p|}{?k==6|p|}"
+          },
+          "choices": [
+            {
+              "en": "¬p∨q"
+            },
+            {
+              "en": "¬p∧¬q"
+            },
+            {
+              "en": "¬p∨¬q"
+            },
+            {
+              "en": "T"
+            },
+            {
+              "en": "p"
+            },
+            {
+              "en": "⊥"
+            },
+            {
+              "en": "p∧¬q"
+            },
+            {
+              "en": "¬q→¬p"
+            },
+            {
+              "en": "¬p↔q"
+            },
+            {
+              "en": "(p→q)∧(q→p)"
+            },
+            {
+              "en": "(p∧q)∨(p∧r)"
+            },
+            {
+              "en": "q"
+            },
+            {
+              "en": "¬p"
+            },
+            {
+              "en": "p∨q"
+            },
+            {
+              "en": "¬q∨p"
+            },
+            {
+              "en": "p∧q"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|¬(p→q)|}{?k==2|¬(p∧q)|}{?k==3|p∨(p∧q)|}{?k==4|p∨(p∧q)|}{?k==5|¬¬p|}{?k==6|p∧T|} ≡"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|p∧¬q|}{?k==2|¬p∨¬q|}{?k==3|p|}{?k==4|p|}{?k==5|p|}{?k==6|p|}"
+          },
+          "choices": [
+            {
+              "en": "¬p∨q"
+            },
+            {
+              "en": "¬p∧¬q"
+            },
+            {
+              "en": "¬p∨¬q"
+            },
+            {
+              "en": "T"
+            },
+            {
+              "en": "p"
+            },
+            {
+              "en": "⊥"
+            },
+            {
+              "en": "p∧¬q"
+            },
+            {
+              "en": "¬q→¬p"
+            },
+            {
+              "en": "¬p↔q"
+            },
+            {
+              "en": "(p→q)∧(q→p)"
+            },
+            {
+              "en": "(p∧q)∨(p∧r)"
+            },
+            {
+              "en": "q"
+            },
+            {
+              "en": "¬p"
+            },
+            {
+              "en": "p∨q"
+            },
+            {
+              "en": "¬q∨p"
+            },
+            {
+              "en": "p∧q"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|¬(p∧q) ≡ ¬p∨¬q (De Morgan).\n2. p⊕q ≡ ¬p↔q (⊕ is the negated ↔).\n3. ¬(p→q) ≡ p∧¬q (negated implication|}{?k==2|p∧¬p ≡ ⊥ (negation law).\n2. ¬¬p ≡ p (double negation).\n3. ¬(p∧q) ≡ ¬p∨¬q (De Morgan|}{?k==3|p∨¬p ≡ T (negation law).\n2. ¬(p→q) ≡ p∧¬q (negated implication).\n3. p∨(p∧q) ≡ p (absorption|}{?k==4|p⊕q ≡ ¬p↔q (⊕ is the negated ↔).\n2. p→q ≡ ¬q→¬p (contrapositive).\n3. p∨(p∧q) ≡ p (absorption|}{?k==5|¬(p→q) ≡ p∧¬q (negated implication).\n2. p∨(p∧q) ≡ p (absorption).\n3. ¬¬p ≡ p (double negation|}{?k==6|p⊕q ≡ ¬p↔q (⊕ is the negated ↔).\n2. ¬¬p ≡ p (double negation).\n3. p∧T ≡ p (identity|}).\n\n**Watch out:** Check a candidate with the one row where it could fail, e.g. p=T, q=⊥ for →."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "For τ(p) = {?k==1|T and τ(q) = T|}{?k==2|T and τ(q) = T|}{?k==3|T and τ(q) = ⊥|}{?k==4|T and τ(q) = ⊥|}{?k==5|T and τ(q) = T|}{?k==6|⊥ and τ(q) = T|}, which values of r make the formula true?"
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "({?k==1|¬(p∧r)→q)→(¬r∨q)|}{?k==2|p∨r)↔(q∧r)|}{?k==3|r→p)∧(q∨r)|}{?k==4|r→p)∧(q∨r)|}{?k==5|¬(p∧r)→q)→(¬r∨q)|}{?k==6|p∧r)→¬q|} :"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|any value of r|}{?k==2|r = T|}{?k==3|r = T|}{?k==4|r = T|}{?k==5|any value of r|}{?k==6|any value of r|}"
+          },
+          "choices": [
+            {
+              "en": "r = T"
+            },
+            {
+              "en": "r = ⊥"
+            },
+            {
+              "en": "any value of r"
+            },
+            {
+              "en": "no such value"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|(p∨r)↔(q∧r)|}{?k==2|(p→r)∧(r→q)|}{?k==3|p∧q→r|}{?k==4|p∧q→r|}{?k==5|(p∨r)↔(q∧r)|}{?k==6|(p∨r)↔(q∧r)|} :"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|r = T|}{?k==2|r = T|}{?k==3|any value of r|}{?k==4|any value of r|}{?k==5|r = T|}{?k==6|any value of r|}"
+          },
+          "choices": [
+            {
+              "en": "r = T"
+            },
+            {
+              "en": "r = ⊥"
+            },
+            {
+              "en": "any value of r"
+            },
+            {
+              "en": "no such value"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "{?k==1|¬r↔(p∧q)|}{?k==2|(¬(p∧r)→q)→(¬r∨q)|}{?k==3|(p∨r)↔(q∧r)|}{?k==4|(p→r)∧(r→q)|}{?k==5|(p∧r)→¬q|}{?k==6|¬r↔(p∧q)|} :"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|r = ⊥|}{?k==2|any value of r|}{?k==3|no such value|}{?k==4|no such value|}{?k==5|r = ⊥|}{?k==6|r = T|}"
+          },
+          "choices": [
+            {
+              "en": "r = T"
+            },
+            {
+              "en": "r = ⊥"
+            },
+            {
+              "en": "any value of r"
+            },
+            {
+              "en": "no such value"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Try r = T and r = ⊥ and keep the values that give T.\n\n**Steps:**\n1. ({?k==1|¬(p∧r)→q)→(¬r∨q): any value of r.\n2. (p∨r)↔(q∧r): r = T.\n3. ¬r↔(p∧q): r = ⊥|}{?k==2|p∨r)↔(q∧r): r = T.\n2. (p→r)∧(r→q): r = T.\n3. (¬(p∧r)→q)→(¬r∨q): any value of r|}{?k==3|r→p)∧(q∨r): r = T.\n2. p∧q→r: any value of r.\n3. (p∨r)↔(q∧r): no such value|}{?k==4|r→p)∧(q∨r): r = T.\n2. p∧q→r: any value of r.\n3. (p→r)∧(r→q): no such value|}{?k==5|¬(p∧r)→q)→(¬r∨q): any value of r.\n2. (p∨r)↔(q∧r): r = T.\n3. (p∧r)→¬q: r = ⊥|}{?k==6|p∧r)→¬q: any value of r.\n2. (p∨r)↔(q∧r): any value of r.\n3. ¬r↔(p∧q): r = T|}."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A propositional formula is a contradiction iff:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "it is false for all values of its variables"
+          },
+          "correct": true,
+          "why": {
+            "en": "That's the definition."
+          }
+        },
+        {
+          "text": {
+            "en": "there are values for which it is false"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's \"not a tautology\"."
+          }
+        },
+        {
+          "text": {
+            "en": "there are values for which it is true"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's satisfiable."
+          }
+        },
+        {
+          "text": {
+            "en": "it is true for all values"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a tautology."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** false in every row."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A formula is NOT satisfiable iff:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "it is false for all values of the variables"
+          },
+          "correct": true,
+          "why": {
+            "en": "Not satisfiable = no row makes it true = contradiction."
+          }
+        },
+        {
+          "text": {
+            "en": "there are values for which it is false"
+          },
+          "correct": false,
+          "why": {
+            "en": "That only says it isn't a tautology."
+          }
+        },
+        {
+          "text": {
+            "en": "it is true for all values"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a tautology."
+          }
+        },
+        {
+          "text": {
+            "en": "there are values for which it is true"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's exactly satisfiable."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** false for all values (a contradiction)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A system of specifications is consistent iff:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "all requirements can be true at the same time"
+          },
+          "correct": true,
+          "why": {
+            "en": "Some assignment makes every requirement true."
+          }
+        },
+        {
+          "text": {
+            "en": "some requirements can be true at the same time"
+          },
+          "correct": false,
+          "why": {
+            "en": "All of them must be."
+          }
+        },
+        {
+          "text": {
+            "en": "at least one requirement is always true"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        },
+        {
+          "text": {
+            "en": "all requirements are always true"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's too strong."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** there is an assignment making all of them true."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which of these are propositions? (Course rule: a sentence with a variable counts as a proposition when its truth value doesn't depend on the variable.)"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "x + 9 = x − 7"
+          },
+          "correct": true,
+          "why": {
+            "en": "False for every x: its truth value is fixed."
+          }
+        },
+        {
+          "text": {
+            "en": "2 | 18x, x an integer"
+          },
+          "correct": true,
+          "why": {
+            "en": "True for every integer x."
+          }
+        },
+        {
+          "text": {
+            "en": "x + 3 = −2, x a natural number"
+          },
+          "correct": true,
+          "why": {
+            "en": "False for every natural x."
+          }
+        },
+        {
+          "text": {
+            "en": "x + 3 = 8"
+          },
+          "correct": false,
+          "why": {
+            "en": "Depends on x: a propositional function."
+          }
+        },
+        {
+          "text": {
+            "en": "y⁶ − 3 < 0"
+          },
+          "correct": false,
+          "why": {
+            "en": "Depends on y."
+          }
+        },
+        {
+          "text": {
+            "en": "13 is an unlucky number"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not true or false: an opinion."
+          }
+        },
+        {
+          "text": {
+            "en": "The square and the rectangle are siblings"
+          },
+          "correct": false,
+          "why": {
+            "en": "Meaningless as a statement."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** the three sentences whose truth doesn't depend on the variable.\n\n**Watch out:** Opinions and meaningless sentences aren't propositions."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "p: Toni studies, q: Toni is sleepy. Which readings say p ⇒ q?"
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "\"Whenever Toni studies, he's sleepy\":"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "\"Toni is sleepy only if he studies\":"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "\"Toni is sleepy if he studies\":"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "\"Toni doesn't study or isn't sleepy\":"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "\"It is enough for Toni to study to be sleepy\":"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. \"whenever p, q\", \"q if p\" and \"p is sufficient for q\" all mean p ⇒ q.\n2. \"q only if p\" means q ⇒ p.\n3. \"¬p ∨ ¬q\" is ¬(p∧q), a different formula."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Translate with p: you solve many tasks, q: you'll pass Structured Programming."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "\"You'll pass SP only if you solve many tasks\" ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "q → p"
+          },
+          "choices": [
+            {
+              "en": "q → p"
+            },
+            {
+              "en": "p → q"
+            },
+            {
+              "en": "p ↔ q"
+            },
+            {
+              "en": "q ∨ p"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "its negation ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "q ∧ ¬p"
+          },
+          "choices": [
+            {
+              "en": "q ∧ ¬p"
+            },
+            {
+              "en": "¬q → ¬p"
+            },
+            {
+              "en": "p ∧ ¬q"
+            },
+            {
+              "en": "¬q ∨ p"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. \"A only if B\" = A → B, here q → p.\n2. ¬(q → p) ≡ q ∧ ¬p: you'll pass without solving many tasks."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Fill in with ¬p and q so that each sentence means q → ¬p."
+      },
+      "points": 8,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": " if"
+          },
+          "answer": {
+            "en": "¬p"
+          },
+          "choices": [
+            {
+              "en": "¬p"
+            },
+            {
+              "en": "q"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "q"
+          },
+          "choices": [
+            {
+              "en": "¬p"
+            },
+            {
+              "en": "q"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": " only if"
+          },
+          "answer": {
+            "en": "q"
+          },
+          "choices": [
+            {
+              "en": "¬p"
+            },
+            {
+              "en": "q"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "¬p"
+          },
+          "choices": [
+            {
+              "en": "¬p"
+            },
+            {
+              "en": "q"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": " follows from"
+          },
+          "answer": {
+            "en": "¬p"
+          },
+          "choices": [
+            {
+              "en": "¬p"
+            },
+            {
+              "en": "q"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "q"
+          },
+          "choices": [
+            {
+              "en": "¬p"
+            },
+            {
+              "en": "q"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": " is necessary for"
+          },
+          "answer": {
+            "en": "¬p"
+          },
+          "choices": [
+            {
+              "en": "¬p"
+            },
+            {
+              "en": "q"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "q"
+          },
+          "choices": [
+            {
+              "en": "¬p"
+            },
+            {
+              "en": "q"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. \"B if A\" = A → B: ¬p if q.\n2. \"A only if B\" = A → B: q only if ¬p.\n3. \"B follows from A\": ¬p follows from q.\n4. \"B is necessary for A\": ¬p is necessary for q."
+      }
+    }
+  ]
+}

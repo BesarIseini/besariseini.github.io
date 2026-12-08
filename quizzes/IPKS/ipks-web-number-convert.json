@@ -1,0 +1,387 @@
+{
+  "$schema": "../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "ipks-web-number-convert",
+  "revision": 1,
+  "courseId": "IPKS",
+  "topicId": "web-tasks-ipks",
+  "category": "Midterm",
+  "title": {
+    "en": "Midterm task: Ten-digit number (CONVERT, STORE, CHECK)"
+  },
+  "description": {
+    "en": "Practical exam task: move the digits of a ten-digit number two places, convert every digit, check whether it is perfect and store it."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-07",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "web",
+    "html",
+    "javascript",
+    "dom"
+  ],
+  "questions": [
+    {
+      "type": "web",
+      "question": {
+        "en": "Make a web page with a text field and the buttons **<**, **>**, **CONVERT**, **STORE** and **CHECK** (one HTML file, as at the exam).\nA ten-digit number is typed into the field.\n\n- **>** moves the digits **two places to the right** (the last two digits come first); **<** moves them **two places to\n  the left** (the first two digits go last). They can be pressed any number of times.\n- **CONVERT** subtracts **2** from every digit; if the result is negative, **10** is added (so 1 becomes 9 and 0 becomes 8).\n- **CHECK** checks whether the number is **perfect**: it has **at least three digits divisible by 3** (0, 3, 6, 9).\n  If it is, **совршен** is written under the field; otherwise nothing.\n- **STORE** removes the number from the field and adds it to the **list** under it, where all stored numbers are kept.\n\nSee the picture for an example (in the picture, the last two digits of the converted number are printed wrongly:\n3457865412 becomes **1235643290**).\n\n**How it is checked.** The tests use your page like a person: fields are found by the text of their label (the texts in the picture, in Macedonian or English), buttons by their text, and the rows, list items or cards your page adds after a click are the *items*. An error message can be an `alert` or text on the page. How the page looks is ticked by you after the check."
+      },
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/ipks/number-convert.png"
+          },
+          "alt": {
+            "en": "How the page should look"
+          },
+          "caption": {
+            "en": "How the page should look"
+          }
+        }
+      ],
+      "solution": "<!DOCTYPE html>\n<html lang=\"mk\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Десетцифрен број</title>\n    <style>\n        body { font-family: \"Times New Roman\", serif; }\n        input { width: 200px; }\n        #result { min-height: 1.2em; }\n    </style>\n    <script>\n        function field() {\n            return document.getElementById(\"number\");\n        }\n\n        function right() {\n            const n = field().value;\n            if (n.length > 2) field().value = n.slice(-2) + n.slice(0, -2);\n        }\n\n        function left() {\n            const n = field().value;\n            if (n.length > 2) field().value = n.slice(2) + n.slice(0, 2);\n        }\n\n        function convert() {\n            field().value = field().value.split(\"\").map(d => (Number(d) + 8) % 10).join(\"\");\n        }\n\n        function check() {\n            const n = field().value;\n            const divisible = n.split(\"\").filter(d => Number(d) % 3 === 0).length;\n            document.getElementById(\"result\").textContent = divisible >= 3 ? \"совршен\" : \"\";\n        }\n\n        function store() {\n            const n = field().value.trim();\n            if (!n) return;\n            const item = document.createElement(\"li\");\n            item.textContent = n;\n            document.getElementById(\"stored\").appendChild(item);\n            field().value = \"\";\n            document.getElementById(\"result\").textContent = \"\";\n        }\n    </script>\n</head>\n<body>\n<div>\n    <input type=\"text\" id=\"number\">\n    <button onclick=\"left()\">&lt;</button>\n    <button onclick=\"right()\">&gt;</button>\n    <button onclick=\"convert()\">CONVERT</button>\n    <button onclick=\"store()\">STORE</button>\n    <button onclick=\"check()\">CHECK</button>\n</div>\n<p id=\"result\"></p>\n<ul id=\"stored\"></ul>\n</body>\n</html>\n",
+      "tests": [
+        {
+          "name": {
+            "en": "> moves the digits two places to the right (the last two digits come first)"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "1234578654"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "5412345786"
+              }
+            },
+            {
+              "click": ">"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "8654123457"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "< moves the digits two places to the left (the first two digits go last)"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "1234578654"
+            },
+            {
+              "click": "<"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "3457865412"
+              }
+            },
+            {
+              "click": "<"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "5786541234"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The buttons can be pressed any number of times"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "4315679435"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "4315679435"
+              }
+            },
+            {
+              "click": "<"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "4315679435"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "CONVERT subtracts 2 from every digit (10 is added when the result is negative)"
+          },
+          "points": 15,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "3457865412"
+            },
+            {
+              "click": "CONVERT"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "1235643290"
+              }
+            },
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "0123456789"
+            },
+            {
+              "click": "CONVERT"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "8901234567"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "CHECK writes “совршен” when at least three digits are divisible by 3"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "1235643290"
+            },
+            {
+              "click": "CHECK"
+            },
+            {
+              "expect": {
+                "text": [
+                  "совршен",
+                  "perfect"
+                ],
+                "present": true
+              }
+            },
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "1111111369"
+            },
+            {
+              "click": "CHECK"
+            },
+            {
+              "expect": {
+                "text": [
+                  "совршен",
+                  "perfect"
+                ],
+                "present": true
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "CHECK writes nothing when fewer than three digits are divisible by 3"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "1234578654"
+            },
+            {
+              "click": "CHECK"
+            },
+            {
+              "expect": {
+                "text": [
+                  "совршен",
+                  "perfect"
+                ],
+                "present": false
+              }
+            },
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "1111111136"
+            },
+            {
+              "click": "CHECK"
+            },
+            {
+              "expect": {
+                "text": [
+                  "совршен",
+                  "perfect"
+                ],
+                "present": false
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "STORE moves the number from the field into the list below"
+          },
+          "points": 15,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "2345673159"
+            },
+            {
+              "click": "STORE"
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "2345673159"
+                ]
+              }
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": ""
+              }
+            },
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "4315679435"
+            },
+            {
+              "click": "CONVERT"
+            },
+            {
+              "click": "STORE"
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "2193457213"
+                ]
+              }
+            },
+            {
+              "expect": {
+                "entries": 2
+              }
+            }
+          ]
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The page looks like the picture: the text field with the buttons <, >, CONVERT, STORE and CHECK next to it, and the list of stored numbers under it."
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**Moving two places:** right: `n.slice(-2) + n.slice(0, -2)`; left: `n.slice(2) + n.slice(0, 2)`.\n\n**CONVERT** digit by digit: `(Number(d) + 8) % 10` is \"minus 2, plus 10 when negative\" in one step.\n\n**Perfect:** count the digits with `Number(d) % 3 === 0` (0 counts: 0 is divisible by 3).\n\n**STORE:** append an `<li>` to the list and empty the field."
+      }
+    }
+  ]
+}

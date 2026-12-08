@@ -1,0 +1,827 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-past-midterm-2-2020",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "past-midterm-2",
+  "category": "Midterm",
+  "title": {
+    "en": "Midterm 2, 2020"
+  },
+  "description": {
+    "en": "Second midterm, 2019/20: the single-cycle datapath, IEEE 754, a program to complete, big-endian loads."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The instruction `lw $t5, -8($t2)` is at address 4088 of the instruction memory. Give the values on the marked lines of the datapath while it executes, using the registers and data memory below. Write decimal numbers. Control signals are always numbers (for a signal whose value doesn't matter, an X in the textbook, write 0); for a data field whose value isn't used by this instruction write /. ALU control: AND 0, OR 1, + 2, − 6, slt 7. In this picture the RegDst mux (C1) takes [20:16] on 0 and [15:11] on 1, the ALUSrc mux (C3) the register on 0 and the immediate on 1, and the MemtoReg mux (C8) the memory data on 0 and the ALU result on 1. C4 is ALUOp: 0 for lw/sw, 1 for beq, 2 for R-type."
+      },
+      "points": 27,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/datapath.png"
+          },
+          "alt": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          },
+          "caption": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Number</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr><tr><td>Register</td><td>$t0</td><td>$t1</td><td>$t2</td><td>$t3</td><td>$t4</td><td>$t5</td><td>$t6</td><td>$t7</td></tr><tr><td>Value</td><td>4</td><td>6</td><td>8</td><td>10</td><td>8</td><td>4</td><td>3</td><td>1</td></tr></table>"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>0</th><th>4</th><th>8</th><th>12</th><th>16</th><th>20</th><th>24</th><th>28</th></tr><tr><td>Data memory</td><td>90</td><td>80</td><td>70</td><td>60</td><td>50</td><td>40</td><td>30</td><td>20</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C8 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 10,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 13,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 13,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 90,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 90,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4088,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4092,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "After it runs, register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t5"
+          },
+          "choices": [
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            },
+            {
+              "en": "$t2"
+            },
+            {
+              "en": "$t3"
+            },
+            {
+              "en": "$t4"
+            },
+            {
+              "en": "$t5"
+            },
+            {
+              "en": "$t6"
+            },
+            {
+              "en": "$t7"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": " gets"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 90,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Control for lw: C1 = 0 (write to rt), C2 = 1, C3 = 1 (immediate), C4 = 0 (add), C5 = 0, C6 MemRead = 1, C7 = 0, C8 = 0 (memory data is written back).\n2. Fields: I1 base = 10, I2 rt = 13, I3 /, I4 = rt = 13, I5 offset = -8, I6 /.\n3. Data: D1 = 8, D2 / (rt is only written), D3 = D4 = -8, D5 = address = 8 + -8 = 0, D6 = memory[0] = 90, D7 = D6 = 90.\n4. PC: P1 = 4088, P4 = 4092. R1 = 2 (add), R3 = 0.\n5. Result: $t5 gets 90.\n\n**Watch out:** Fields an instruction doesn't use are /, but control signals always get a number."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Represent 9.875 in IEEE 754 single precision."
+      },
+      "points": 7,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Normalised: ±"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1.001111"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "× 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Sign bit:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Exponent (8 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10000010"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Mantissa (23 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00111100000000000000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The whole word (32 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01000001000111100000000000000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "In hex (8 digits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "411E0000"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 9.875 = 1001.111 in binary (fraction: multiply by 2 and take the integer digits).\n2. Normalise: 1001.111 = 1.001111 × 2^3 (move the point 3 places).\n3. Sign: 0 (positive).\n4. Exponent: 3 + 127 = 130 = 10000010.\n5. Mantissa: the bits after the leading 1, padded with zeros to 23: 00111100000000000000000.\n6. Word: sign, exponent, mantissa one after another = 01000001000111100000000000000000 = 0x411E0000.\n\n**Watch out:** The leading 1 is hidden: it isn't stored in the mantissa. The bias for single precision is 127."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "$t0 = 1011 and $t1 = 1010 (binary). After `or $t2, $t0, $t1`, $t2 ="
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1011"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. OR works bit by bit: 1 or 1 = 1, 0 or 0 = 0, 1 or 1 = 1, 1 or 0 = 1.\n\n**Answer:** 1011"
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "PC = 148 and the instruction `lw $1, 32($2)` is fetched. What is the address of the next instruction fetched after it?"
+      },
+      "points": 1,
+      "answer": 152,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Answer:** 148 + 4 = 152: every instruction is 4 bytes and lw doesn't change the flow.\n\n**Watch out:** 32($2) is a data address, not an instruction address."
+      },
+      "traps": [
+        {
+          "answer": 180,
+          "note": {
+            "en": "The offset belongs to the data address, not to the PC."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program: the procedure soberi returns in $v0 the sum of the positive elements of the array whose address is in $a0 and length in $a1."
+      },
+      "points": 9,
+      "language": "mips",
+      "template": "main:  add  $a0, $s2, $zero        # array address\n       add  $a1, $s3, $zero        # length\n       jal  soberi\n       add  $a0, $zero, [[0]]    # print the result\n       addi $v0, $zero, 1\n       syscall\n       ...\nsoberi: addi $v0, $zero, 0\n       addi $s2, $zero, 0          # i = 0\njamka: beq  $s2, $a1, [[1]]\n       sll  $t7, [[2]], 2\n       add  $t7, $a0, [[3]]\n       lw   $s1, 0([[4]])\n       slt  [[5]], $zero, $s1    # 1 if $s1 > 0\n       beq  $t3, $zero, [[6]]\n       add  $v0, $v0, $s1\npreskokni: addi $s2, $s2, 1\n       j    [[7]]\nizlez: [[8]] $ra",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$v0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "izlez"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s2"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t7"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t7"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t3"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "preskokni"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "jamka"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "jr"
+          },
+          "mistakes": 0
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. Leave the loop when i = n.\n2. The element's address is $a0 + 4·i.\n3. slt $t3, $zero, $s1 sets $t3 = 1 when 0 < $s1; skip the add when it is 0.\n4. Return with jr $ra; the caller prints $v0.\n\n**Watch out:** The original paper wrote `slti $t3, $s1, 0x8FFFFFFF`, which doesn't fit a 16-bit immediate; this version uses slt."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The program reads bytes from memory. Memory is big-endian (the most significant byte at the lowest address) and unaligned accesses are allowed. What are the registers at the end? Write 8 hexadecimal digits each."
+      },
+      "points": 6,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "addi $s0, $zero, 68\nlw $t1, 0($s0)\nlhu $t2, 4($s0)\naddi $s0, $s0, 6\nlb $t3, 0($s0)\nsll $t4, $t1, 16\nor $t5, $t4, $t2"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>68</th><th>69</th><th>70</th><th>71</th><th>72</th><th>73</th><th>74</th></tr><tr><td>Content</td><td>96</td><td>1B</td><td>E2</td><td>D6</td><td>92</td><td>CB</td><td>BA</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$s0 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0000004A"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "961BE2D6"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "000092CB"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "FFFFFFBA"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "E2D60000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "E2D692CB"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** Big-endian: a word at address a is bytes a, a+1, a+2, a+3 from the most significant. lb/lh sign-extend, lbu/lhu zero-extend.\n\n**Steps:**\n1. `addi $s0, $zero, 68` → $s0 = 00000044\n2. `lw $t1, 0($s0)` → $t1 = 961BE2D6\n3. `lhu $t2, 4($s0)` → $t2 = 000092CB\n4. `addi $s0, $s0, 6` → $s0 = 0000004A\n5. `lb $t3, 0($s0)` → $t3 = FFFFFFBA\n6. `sll $t4, $t1, 16` → $t4 = E2D60000\n7. `or $t5, $t4, $t2` → $t5 = E2D692CB\n\n**Watch out:** addi changes the base register, so later offsets count from the new value."
+      }
+    }
+  ]
+}

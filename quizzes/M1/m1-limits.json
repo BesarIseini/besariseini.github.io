@@ -1,0 +1,713 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-limits",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "limits",
+  "category": "Practical",
+  "title": {
+    "en": "Limits and continuity"
+  },
+  "description": {
+    "en": "One-sided limits from tables, limits at infinity, continuity of piecewise functions and oblique asymptotes. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 2160,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\dfrac{\\ln(\\cos {=c(2, 3, 2, 4, 5, 5)[k]}x)}{x^2}$ for $x \\ne 0$ and $f(0) = 1$. Estimate $\\lim_{x \\to 0^{?k==1|-|}{?k==2|-|}{?k==3|+|}{?k==4|+|}{?k==5|-|}{?k==6|+|}} f(x)$ from a table."
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f({=c(-0.3, -0.3, 0.3, 0.3, -0.3, 0.3)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-2.1329, -5.2827, -2.1329, -11.2791, -29.4309, -29.4309)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f({=c(-0.1, -0.1, 0.1, 0.1, -0.1, 0.1)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-2.0135, -4.5692, -2.0135, -8.2229, -13.0584, -13.0584)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f({=c(-0.01, -0.01, 0.01, 0.01, -0.01, 0.01)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-2.0001, -4.5007, -2.0001, -8.0021, -12.5052, -12.5052)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to 0^{?k==1|-|}{?k==2|-|}{?k==3|+|}{?k==4|+|}{?k==5|-|}{?k==6|+|}} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-2, -4.5, -2, -8, -12.5, -12.5)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$f$ at 0 is"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "discontinuous"
+          },
+          "choices": [
+            {
+              "en": "continuous"
+            },
+            {
+              "en": "discontinuous"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. $\\cos {=c(2, 3, 2, 4, 5, 5)[k]}x \\approx 1 - \\frac{{=c(4, 9, 4, 16, 25, 25)[k]}x^2}{2}$ and $\\ln(1 + u) \\approx u$, so $f \\approx -\\frac{{=c(4, 9, 4, 16, 25, 25)[k]}}{2}$.\n2. In GeoGebra: `Limit{?k==1|Below(f, 0)` → $-2.0|}{?k==2|Below(f, 0)` → $-4.5|}{?k==3|Above(f, 0)` → $-2.0|}{?k==4|Above(f, 0)` → $-8.0|}{?k==5|Below(f, 0)` → $-12.5|}{?k==6|Above(f, 0)` → $-12.5|}$.\n3. It isn't $f(0) = 1$: a removable discontinuity."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\dfrac{{?k==1|5x^3 + 1|}{?k==2|1x^3 + 4|}{?k==3|3x^3 - 1|}{?k==4|5x^3 - 2|}{?k==5|1x^3 - 9|}{?k==6|5x^3 + 9|}}{{=c(2, 2, 3, 3, 3, 3)[k]}x^3 + {=c(2, 7, 3, 7, 8, 8)[k]}}$. Estimate $\\lim_{x \\to {?k==1|-|}{?k==2|+|}{?k==3|+|}{?k==4|+|}{?k==5|-|}{?k==6|+|}\\infty} f(x)$."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f({=c(-100, 100, 100, 100, -100, 100)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2.5, 0.5, 1, 1.6667, 0.3333, 1.6667)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f({=c(-1000, 1000, 1000, 1000, -1000, 1000)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2.5, 0.5, 1, 1.6667, 0.3333, 1.6667)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The limit:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2.5, 0.5, 1, 1.67, 0.33, 1.67)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. The highest powers dominate: $\\dfrac{{=c(5, 1, 3, 5, 1, 5)[k]}x^3}{{=c(2, 2, 3, 3, 3, 3)[k]}x^3} = {?k==1|2.5$.\n2. In GeoGebra: `Limit(f, -|}{?k==2|0.5$.\n2. In GeoGebra: `Limit(f, |}{?k==3|1$.\n2. In GeoGebra: `Limit(f, |}{?k==4|1.667$.\n2. In GeoGebra: `Limit(f, |}{?k==5|0.333$.\n2. In GeoGebra: `Limit(f, -|}{?k==6|1.667$.\n2. In GeoGebra: `Limit(f, |}Infinity)`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = (x - {?k==1|1)^2$ for $x < 1$, $f(1) = 2$, and $f(x) = \\tan(x - 1)$ for $x > 1|}{?k==2|3)^2$ for $x < 3$, $f(3) = 3$, and $f(x) = \\sin(x - 3)$ for $x > 3|}{?k==3|2)^2$ for $x < 2$, $f(2) = 1$, and $f(x) = \\sin(x - 2)$ for $x > 2|}{?k==4|1)^2$ for $x < 1$, $f(1) = 3$, and $f(x) = \\tan(x - 1)$ for $x > 1|}{?k==5|2)^2$ for $x < 2$, $f(2) = 0$, and $f(x) = \\sin(x - 2)$ for $x > 2|}{?k==6|1)^2$ for $x < 1$, $f(1) = 0$, and $f(x) = \\tan(x - 1)$ for $x > 1|}$."
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to {=c(1, 3, 2, 1, 2, 1)[k]}^-} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to {=c(1, 3, 2, 1, 2, 1)[k]}^+} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$f$ at {=c(1, 3, 2, 1, 2, 1)[k]} is"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|dis|}{?k==2|dis|}{?k==3|dis|}{?k==4|dis|}{?k==5||}{?k==6||}continuous"
+          },
+          "choices": [
+            {
+              "en": "continuous"
+            },
+            {
+              "en": "discontinuous"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f({=c(1, 3, 2, 1, 2, 1)[k]} - 0.1) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.01,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f({=c(1, 3, 2, 1, 2, 1)[k]} + 0.1) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.1003, 0.0998, 0.0998, 0.1003, 0.0998, 0.1003)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Both pieces give 0 at $x = {?k==1|1$.\n2. $f(1) = 2$: not the limit → discontinuous (removable).\n3. In GeoGebra: `f(x) = If(x < 1, (x - 1)^2, x == 1, 2, …)`, `LimitBelow(f, 1)`, `LimitAbove(f, 1|}{?k==2|3$.\n2. $f(3) = 3$: not the limit → discontinuous (removable).\n3. In GeoGebra: `f(x) = If(x < 3, (x - 3)^2, x == 3, 3, …)`, `LimitBelow(f, 3)`, `LimitAbove(f, 3|}{?k==3|2$.\n2. $f(2) = 1$: not the limit → discontinuous (removable).\n3. In GeoGebra: `f(x) = If(x < 2, (x - 2)^2, x == 2, 1, …)`, `LimitBelow(f, 2)`, `LimitAbove(f, 2|}{?k==4|1$.\n2. $f(1) = 3$: not the limit → discontinuous (removable).\n3. In GeoGebra: `f(x) = If(x < 1, (x - 1)^2, x == 1, 3, …)`, `LimitBelow(f, 1)`, `LimitAbove(f, 1|}{?k==5|2$.\n2. $f(2) = 0$: equal to the limit → continuous.\n3. In GeoGebra: `f(x) = If(x < 2, (x - 2)^2, x == 2, 0, …)`, `LimitBelow(f, 2)`, `LimitAbove(f, 2|}{?k==6|1$.\n2. $f(1) = 0$: equal to the limit → continuous.\n3. In GeoGebra: `f(x) = If(x < 1, (x - 1)^2, x == 1, 0, …)`, `LimitBelow(f, 1)`, `LimitAbove(f, 1|})`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = (x - {=c(2, 4, 1, 4, 3, 3)[k]})^2$ for $x < {=c(2, 4, 1, 4, 3, 3)[k]}$, $f({=c(2, 4, 1, 4, 3, 3)[k]}) = {=c(2, 1, 2, 2, 0, 1)[k]}$, and $f(x) = \\sqrt{x - {=c(2, 4, 1, 4, 3, 3)[k]}}$ for $x > {=c(2, 4, 1, 4, 3, 3)[k]}$."
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to {=c(2, 4, 1, 4, 3, 3)[k]}^-} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to {=c(2, 4, 1, 4, 3, 3)[k]}^+} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$f$ at {=c(2, 4, 1, 4, 3, 3)[k]} is"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|dis|}{?k==2|dis|}{?k==3|dis|}{?k==4|dis|}{?k==5||}{?k==6|dis|}continuous"
+          },
+          "choices": [
+            {
+              "en": "continuous"
+            },
+            {
+              "en": "discontinuous"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f({=c(2, 4, 1, 4, 3, 3)[k]} - 0.1) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.01,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f({=c(2, 4, 1, 4, 3, 3)[k]} + 0.1) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.3162,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Both pieces give 0 at $x = {?k==1|2$.\n2. $f(2) = 2$: not the limit → discontinuous (removable).\n3. In GeoGebra: `f(x) = If(x < 2, (x - 2)^2, x == 2, 2, …)`, `LimitBelow(f, 2)`, `LimitAbove(f, 2|}{?k==2|4$.\n2. $f(4) = 1$: not the limit → discontinuous (removable).\n3. In GeoGebra: `f(x) = If(x < 4, (x - 4)^2, x == 4, 1, …)`, `LimitBelow(f, 4)`, `LimitAbove(f, 4|}{?k==3|1$.\n2. $f(1) = 2$: not the limit → discontinuous (removable).\n3. In GeoGebra: `f(x) = If(x < 1, (x - 1)^2, x == 1, 2, …)`, `LimitBelow(f, 1)`, `LimitAbove(f, 1|}{?k==4|4$.\n2. $f(4) = 2$: not the limit → discontinuous (removable).\n3. In GeoGebra: `f(x) = If(x < 4, (x - 4)^2, x == 4, 2, …)`, `LimitBelow(f, 4)`, `LimitAbove(f, 4|}{?k==5|3$.\n2. $f(3) = 0$: equal to the limit → continuous.\n3. In GeoGebra: `f(x) = If(x < 3, (x - 3)^2, x == 3, 0, …)`, `LimitBelow(f, 3)`, `LimitAbove(f, 3|}{?k==6|3$.\n2. $f(3) = 1$: not the limit → discontinuous (removable).\n3. In GeoGebra: `f(x) = If(x < 3, (x - 3)^2, x == 3, 1, …)`, `LimitBelow(f, 3)`, `LimitAbove(f, 3|})`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Find the oblique asymptotes $y = kx + n$ of $f(x) = {=c(2, 4, 3, 2, 2, 4)[k]}x - \\sqrt{x^2 - {=c(32, 16, 4, 4, 12, 4)[k]}}$."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "For $x \\to +\\infty$: $k =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1, 3, 2, 1, 1, 3)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$n =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "For $x \\to -\\infty$: $k =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(3, 5, 4, 3, 3, 5)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$n =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** $k = \\lim f(x)/x$, $n = \\lim(f(x) - kx)$.\n\n**Steps:**\n1. $\\sqrt{x^2 - {=c(32, 16, 4, 4, 12, 4)[k]}} \\approx \\lvert x \\rvert$: $+x$ on the right, $-x$ on the left.\n2. So $k = {=c(2, 4, 3, 2, 2, 4)[k]} - 1 = {=c(1, 3, 2, 1, 1, 3)[k]}$ on the right and $k = {=c(2, 4, 3, 2, 2, 4)[k]} + 1 = {=c(3, 5, 4, 3, 3, 5)[k]}$ on the left.\n3. $\\sqrt{x^2 - {=c(32, 16, 4, 4, 12, 4)[k]}} - \\lvert x \\rvert = \\dfrac{{=c(-32, -16, -4, -4, -12, -4)[k]}}{\\sqrt{x^2 - {=c(32, 16, 4, 4, 12, 4)[k]}} + \\lvert x \\rvert} \\to 0$, so $n = 0$.\n4. In GeoGebra: `Asymptote(f)`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\dfrac{\\ln x}{x^{=c(5, 3, 3, 4, 4, 2)[k]} - 1}$. A table near $x = 1$ uses the step 0.01."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f(0.99) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.2051, 0.3384, 0.3384, 0.2551, 0.2551, 0.505)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f(1.01) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.1951, 0.3284, 0.3284, 0.2451, 0.2451, 0.495)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to 1} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.2, 0.3333, 0.3333, 0.25, 0.25, 0.5)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to {=c(5, 2, 5, 5, 2, 2)[k]}} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.0005, 0.099, 0.013, 0.0026, 0.0462, 0.231)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Both sides approach $1/{=c(5, 3, 3, 4, 4, 2)[k]}$: $\\ln x \\approx x - 1$ and $x^{=c(5, 3, 3, 4, 4, 2)[k]} - 1 \\approx {=c(5, 3, 3, 4, 4, 2)[k]}(x - 1)$ near 1.\n2. At $x = {=c(5, 2, 5, 5, 2, 2)[k]}$ the function is continuous: the limit is $f({=c(5, 2, 5, 5, 2, 2)[k]})$.\n3. In GeoGebra: `Limit(f, 1)`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "GeoGebra commands for limits:"
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$\\lim_{x \\to a^-}$:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "LimitBelow(f, a)"
+          },
+          "choices": [
+            {
+              "en": "LimitBelow(f, a)"
+            },
+            {
+              "en": "LimitAbove(f, a)"
+            },
+            {
+              "en": "Limit(f, a)"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$\\lim_{x \\to a^+}$:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "LimitAbove(f, a)"
+          },
+          "choices": [
+            {
+              "en": "LimitBelow(f, a)"
+            },
+            {
+              "en": "LimitAbove(f, a)"
+            },
+            {
+              "en": "Limit(f, a)"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$\\lim_{x \\to +\\infty}$:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Limit(f, Infinity)"
+          },
+          "choices": [
+            {
+              "en": "Limit(f, Infinity)"
+            },
+            {
+              "en": "Limit(f, oo)"
+            },
+            {
+              "en": "LimitAbove(f, Infinity)"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Answer:** Below = from the left, Above = from the right; `Infinity` (or ∞) for infinite points."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "`Limit(sin(1/x), 0)` in GeoGebra gives *undefined*. Why?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "the function oscillates and has no limit at 0"
+          },
+          "correct": true,
+          "why": {
+            "en": "sin(1/x) takes all values in [−1, 1] in every neighbourhood of 0."
+          }
+        },
+        {
+          "text": {
+            "en": "the limit is infinite"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's bounded."
+          }
+        },
+        {
+          "text": {
+            "en": "GeoGebra can't compute limits at 0"
+          },
+          "correct": false,
+          "why": {
+            "en": "It can."
+          }
+        },
+        {
+          "text": {
+            "en": "the limit is 0"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's x sin(1/x)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** no limit (oscillation)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A function $f$ is continuous at $a$ when:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "$\\lim_{x \\to a} f(x)$ exists and equals $f(a)$"
+          },
+          "correct": true,
+          "why": {
+            "en": "Both one-sided limits equal f(a)."
+          }
+        },
+        {
+          "text": {
+            "en": "$f(a)$ is defined"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not enough."
+          }
+        },
+        {
+          "text": {
+            "en": "the left limit exists"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both sides and f(a)."
+          }
+        },
+        {
+          "text": {
+            "en": "$f$ has no hole anywhere"
+          },
+          "correct": false,
+          "why": {
+            "en": "Continuity is at a point."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** limit = value."
+      }
+    }
+  ]
+}

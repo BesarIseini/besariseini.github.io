@@ -1,0 +1,407 @@
+{
+  "$schema": "../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "ipks-web-number-flip",
+  "revision": 1,
+  "courseId": "IPKS",
+  "topicId": "web-tasks-ipks",
+  "category": "Midterm",
+  "title": {
+    "en": "Midterm task: Ten-digit number (FLIP, STORE, CHECK)"
+  },
+  "description": {
+    "en": "Practical exam task: move the digits of a ten-digit number, flip it, check whether it is perfect and store it in a list."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-07",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "web",
+    "html",
+    "javascript",
+    "dom"
+  ],
+  "questions": [
+    {
+      "type": "web",
+      "question": {
+        "en": "Make a web page with a text field and the buttons **<**, **>**, **FLIP**, **STORE** and **CHECK** (one HTML file, as at the exam).\nA ten-digit number is typed into the field.\n\n- **>** moves the digits **one place to the right** (the last digit comes first); **<** moves them **one place to the\n  left** (the first digit goes last). They can be pressed any number of times.\n- **FLIP** turns the number around (reverses it).\n- **CHECK** checks whether the number is **perfect**: a perfect number has **two even digits one right after the other**.\n  If it is, **перфектен** is written under the field; otherwise nothing.\n- **STORE** removes the number from the field and adds it to the **list** under it, where all stored numbers are kept.\n\nSee the picture for an example.\n\n**How it is checked.** The tests use your page like a person: fields are found by the text of their label (the texts in the picture, in Macedonian or English), buttons by their text, and the rows, list items or cards your page adds after a click are the *items*. An error message can be an `alert` or text on the page. How the page looks is ticked by you after the check."
+      },
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/ipks/number-flip.png"
+          },
+          "alt": {
+            "en": "How the page should look"
+          },
+          "caption": {
+            "en": "How the page should look"
+          }
+        }
+      ],
+      "solution": "<!DOCTYPE html>\n<html lang=\"mk\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Десетцифрен број</title>\n    <style>\n        body { font-family: \"Times New Roman\", serif; }\n        input { width: 200px; }\n        #result { min-height: 1.2em; }\n    </style>\n    <script>\n        function field() {\n            return document.getElementById(\"number\");\n        }\n\n        function right() {\n            const n = field().value;\n            if (n.length > 1) field().value = n.slice(-1) + n.slice(0, -1);\n        }\n\n        function left() {\n            const n = field().value;\n            if (n.length > 1) field().value = n.slice(1) + n[0];\n        }\n\n        function flip() {\n            field().value = field().value.split(\"\").reverse().join(\"\");\n        }\n\n        function check() {\n            const n = field().value;\n            let perfect = false;\n            for (let i = 0; i + 1 < n.length; i++) {\n                if (Number(n[i]) % 2 === 0 && Number(n[i + 1]) % 2 === 0) perfect = true;\n            }\n            document.getElementById(\"result\").textContent = perfect ? \"перфектен\" : \"\";\n        }\n\n        function store() {\n            const n = field().value.trim();\n            if (!n) return;\n            const item = document.createElement(\"li\");\n            item.textContent = n;\n            document.getElementById(\"stored\").appendChild(item);\n            field().value = \"\";\n            document.getElementById(\"result\").textContent = \"\";\n        }\n    </script>\n</head>\n<body>\n<div>\n    <input type=\"text\" id=\"number\">\n    <button onclick=\"left()\">&lt;</button>\n    <button onclick=\"right()\">&gt;</button>\n    <button onclick=\"flip()\">FLIP</button>\n    <button onclick=\"store()\">STORE</button>\n    <button onclick=\"check()\">CHECK</button>\n</div>\n<p id=\"result\"></p>\n<ul id=\"stored\"></ul>\n</body>\n</html>\n",
+      "tests": [
+        {
+          "name": {
+            "en": "> moves the digits one place to the right (the last digit comes first)"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "1234567890"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "0123456789"
+              }
+            },
+            {
+              "click": ">"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "9012345678"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "< moves the digits one place to the left (the first digit goes last)"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "1234567890"
+            },
+            {
+              "click": "<"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "2345678901"
+              }
+            },
+            {
+              "click": "<"
+            },
+            {
+              "click": "<"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "4567890123"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The buttons can be pressed any number of times"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "4315679435"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "4315679435"
+              }
+            },
+            {
+              "click": "<"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "4315679435"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "FLIP turns the number around"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "3156795314"
+            },
+            {
+              "click": "FLIP"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "4135976513"
+              }
+            },
+            {
+              "click": "FLIP"
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": "3156795314"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "CHECK writes “перфектен” under the field when two even digits come one after the other"
+          },
+          "points": 15,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "2345673159"
+            },
+            {
+              "click": "CHECK"
+            },
+            {
+              "expect": {
+                "text": [
+                  "перфектен",
+                  "perfect"
+                ],
+                "present": false
+              }
+            },
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "1357924680"
+            },
+            {
+              "click": "CHECK"
+            },
+            {
+              "expect": {
+                "text": [
+                  "перфектен",
+                  "perfect"
+                ],
+                "present": true
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "CHECK writes nothing for a number without two even digits in a row"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "1234567890"
+            },
+            {
+              "click": "CHECK"
+            },
+            {
+              "expect": {
+                "text": [
+                  "перфектен",
+                  "perfect"
+                ],
+                "present": false
+              }
+            },
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "9192939495"
+            },
+            {
+              "click": "CHECK"
+            },
+            {
+              "expect": {
+                "text": [
+                  "перфектен",
+                  "perfect"
+                ],
+                "present": false
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "STORE moves the number from the field into the list below"
+          },
+          "points": 15,
+          "steps": [
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "2345673159"
+            },
+            {
+              "click": "STORE"
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "2345673159"
+                ]
+              }
+            },
+            {
+              "expect": {
+                "field": {
+                  "index": 0
+                },
+                "value": ""
+              }
+            },
+            {
+              "fill": {
+                "index": 0
+              },
+              "value": "4315679435"
+            },
+            {
+              "click": ">"
+            },
+            {
+              "click": "STORE"
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "5431567943"
+                ]
+              }
+            },
+            {
+              "expect": {
+                "entries": 2
+              }
+            },
+            {
+              "expect": {
+                "entry": 0,
+                "contains": [
+                  "2345673159"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The page looks like the picture: the text field with the buttons <, >, FLIP, STORE and CHECK next to it, and the list of stored numbers under it."
+          },
+          "points": 10
+        }
+      ],
+      "explanation": {
+        "en": "**Moving digits** is string slicing: right: `n.slice(-1) + n.slice(0, -1)`; left: `n.slice(1) + n[0]`.\n**FLIP:** `n.split(\"\").reverse().join(\"\")`.\n\n**Perfect:** look at each pair of neighbours: `Number(n[i]) % 2 === 0 && Number(n[i + 1]) % 2 === 0`.\n\n**STORE:** create an `<li>` with the number, append it to the `<ul>`, then empty the field (`field.value = \"\"`)."
+      }
+    }
+  ]
+}

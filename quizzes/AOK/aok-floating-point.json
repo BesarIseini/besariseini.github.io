@@ -1,0 +1,574 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-floating-point",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "floating-point",
+  "category": "Practical",
+  "title": {
+    "en": "IEEE 754 floating point"
+  },
+  "description": {
+    "en": "Decimal to IEEE 754 single precision and back, normalised form, the exponent field, decimal floating-point addition and the theory. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 2160,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Represent {?k==1|-220.|}{?k==2|-28.|}{?k==3|-22.2|}{?k==4|-206.62|}{?k==5|-227.|}{?k==6|166.|}5 in IEEE 754 single precision."
+      },
+      "points": 9,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Integer part in binary:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1{?k==1|1011100|}{?k==2|1100|}{?k==3|0110|}{?k==4|1001110|}{?k==5|1100011|}{?k==6|0100110|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Fraction part in binary (after the point):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1||}{?k==2||}{?k==3|0|}{?k==4|10|}{?k==5||}{?k==6||}1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Normalised: ±"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1.{?k==1|1011100|}{?k==2|1100|}{?k==3|01100|}{?k==4|100111010|}{?k==5|1100011|}{?k==6|0100110|}1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "× 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(7, 4, 4, 7, 7, 7)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Sign bit:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|1|}{?k==2|1|}{?k==3|1|}{?k==4|1|}{?k==5|1|}{?k==6|0|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Exponent (8 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10000{?k==1|110|}{?k==2|011|}{?k==3|011|}{?k==4|110|}{?k==5|110|}{?k==6|110|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Mantissa (23 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|1011100100|}{?k==2|1100100000|}{?k==3|0110010000|}{?k==4|1001110101|}{?k==5|1100011100|}{?k==6|0100110100|}0000000000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The whole word (32 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|1100001101011100100|}{?k==2|1100000111100100000|}{?k==3|1100000110110010000|}{?k==4|1100001101001110101|}{?k==5|1100001101100011100|}{?k==6|0100001100100110100|}0000000000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "In hex (8 digits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|C35C8|}{?k==2|C1E40|}{?k==3|C1B20|}{?k==4|C34EA|}{?k==5|C3638|}{?k==6|43268|}000"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|220.5 = 11011100.1 in binary (fraction: multiply by 2 and take the integer digits).\n2. Normalise: 11011100.1 = 1.10111001 × 2^7 (move the point 7 places).\n3. Sign: 1 (negative).\n4. Exponent: 7 + 127 = 134 = 10000110.\n5. Mantissa: the bits after the leading 1, padded with zeros to 23: 10111001000000000000000.\n6. Word: sign, exponent, mantissa one after another = 11000011010111001000000000000000 = 0xC35C8|}{?k==2|28.5 = 11100.1 in binary (fraction: multiply by 2 and take the integer digits).\n2. Normalise: 11100.1 = 1.11001 × 2^4 (move the point 4 places).\n3. Sign: 1 (negative).\n4. Exponent: 4 + 127 = 131 = 10000011.\n5. Mantissa: the bits after the leading 1, padded with zeros to 23: 11001000000000000000000.\n6. Word: sign, exponent, mantissa one after another = 11000001111001000000000000000000 = 0xC1E40|}{?k==3|22.25 = 10110.01 in binary (fraction: multiply by 2 and take the integer digits).\n2. Normalise: 10110.01 = 1.011001 × 2^4 (move the point 4 places).\n3. Sign: 1 (negative).\n4. Exponent: 4 + 127 = 131 = 10000011.\n5. Mantissa: the bits after the leading 1, padded with zeros to 23: 01100100000000000000000.\n6. Word: sign, exponent, mantissa one after another = 11000001101100100000000000000000 = 0xC1B20|}{?k==4|206.625 = 11001110.101 in binary (fraction: multiply by 2 and take the integer digits).\n2. Normalise: 11001110.101 = 1.1001110101 × 2^7 (move the point 7 places).\n3. Sign: 1 (negative).\n4. Exponent: 7 + 127 = 134 = 10000110.\n5. Mantissa: the bits after the leading 1, padded with zeros to 23: 10011101010000000000000.\n6. Word: sign, exponent, mantissa one after another = 11000011010011101010000000000000 = 0xC34EA|}{?k==5|227.5 = 11100011.1 in binary (fraction: multiply by 2 and take the integer digits).\n2. Normalise: 11100011.1 = 1.11000111 × 2^7 (move the point 7 places).\n3. Sign: 1 (negative).\n4. Exponent: 7 + 127 = 134 = 10000110.\n5. Mantissa: the bits after the leading 1, padded with zeros to 23: 11000111000000000000000.\n6. Word: sign, exponent, mantissa one after another = 11000011011000111000000000000000 = 0xC3638|}{?k==6|166.5 = 10100110.1 in binary (fraction: multiply by 2 and take the integer digits).\n2. Normalise: 10100110.1 = 1.01001101 × 2^7 (move the point 7 places).\n3. Sign: 0 (positive).\n4. Exponent: 7 + 127 = 134 = 10000110.\n5. Mantissa: the bits after the leading 1, padded with zeros to 23: 01001101000000000000000.\n6. Word: sign, exponent, mantissa one after another = 01000011001001101000000000000000 = 0x43268|}000.\n\n**Watch out:** The leading 1 is hidden: it isn't stored in the mantissa. The bias for single precision is 127."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A single-precision IEEE 754 number is 0x{?k==1|C2C78|}{?k==2|C3176|}{?k==3|C1D50|}{?k==4|42A70|}{?k==5|C338C|}{?k==6|C3060|}000."
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Sign bit:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|1|}{?k==2|1|}{?k==3|1|}{?k==4|0|}{?k==5|1|}{?k==6|1|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Exponent (8 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10000{?k==1|101|}{?k==2|110|}{?k==3|011|}{?k==4|101|}{?k==5|110|}{?k==6|110|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Mantissa (23 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|1000111100|}{?k==2|0010111011|}{?k==3|1010101000|}{?k==4|0100111000|}{?k==5|0111000110|}{?k==6|0000110000|}0000000000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The number in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-99.75, -151.375, -26.625, 83.5, -184.75, -134)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The number in hexadecimal (like -A.A):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|-63.C|}{?k==2|-97.6|}{?k==3|-1A.A|}{?k==4|53.8|}{?k==5|-B8.C|}{?k==6|-86|}"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. 0x{?k==1|C2C78000 = 1 10000101 10001111000000000000000.\n2. Sign 1; exponent 10000101 = 133, minus 127 → 2^6; mantissa 10001111000000000000000.\n3. Value: −1.10001111 × 2^6 = −1100011.11 (binary) = -99.75.\n4. In hex: group the binary digits by 4 around the point → -63.C.\n\n**Answer:** 1, 10000101, 10001111000000000000000, -99.75 = -63.C|}{?k==2|C3176000 = 1 10000110 00101110110000000000000.\n2. Sign 1; exponent 10000110 = 134, minus 127 → 2^7; mantissa 00101110110000000000000.\n3. Value: −1.0010111011 × 2^7 = −10010111.011 (binary) = -151.375.\n4. In hex: group the binary digits by 4 around the point → -97.6.\n\n**Answer:** 1, 10000110, 00101110110000000000000, -151.375 = -97.6|}{?k==3|C1D50000 = 1 10000011 10101010000000000000000.\n2. Sign 1; exponent 10000011 = 131, minus 127 → 2^4; mantissa 10101010000000000000000.\n3. Value: −1.1010101 × 2^4 = −11010.101 (binary) = -26.625.\n4. In hex: group the binary digits by 4 around the point → -1A.A.\n\n**Answer:** 1, 10000011, 10101010000000000000000, -26.625 = -1A.A|}{?k==4|42A70000 = 0 10000101 01001110000000000000000.\n2. Sign 0; exponent 10000101 = 133, minus 127 → 2^6; mantissa 01001110000000000000000.\n3. Value: 1.0100111 × 2^6 = 1010011.1 (binary) = 83.5.\n4. In hex: group the binary digits by 4 around the point → 53.8.\n\n**Answer:** 0, 10000101, 01001110000000000000000, 83.5 = 53.8|}{?k==5|C338C000 = 1 10000110 01110001100000000000000.\n2. Sign 1; exponent 10000110 = 134, minus 127 → 2^7; mantissa 01110001100000000000000.\n3. Value: −1.011100011 × 2^7 = −10111000.11 (binary) = -184.75.\n4. In hex: group the binary digits by 4 around the point → -B8.C.\n\n**Answer:** 1, 10000110, 01110001100000000000000, -184.75 = -B8.C|}{?k==6|C3060000 = 1 10000110 00001100000000000000000.\n2. Sign 1; exponent 10000110 = 134, minus 127 → 2^7; mantissa 00001100000000000000000.\n3. Value: −1.000011 × 2^7 = −10000110.0 (binary) = -134.\n4. In hex: group the binary digits by 4 around the point → -86.\n\n**Answer:** 1, 10000110, 00001100000000000000000, -134 = -86|} (hex)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Write {?k==1|91.|}{?k==2|-211.12|}{?k==3|-136.|}{?k==4|-181.12|}{?k==5|67.12|}{?k==6|169.|}5 in normalised binary form 1.xxx × 2^e."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1.{?k==1|011011|}{?k==2|101001100|}{?k==3|0001000|}{?k==4|011010100|}{?k==5|00001100|}{?k==6|0101001|}1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "× 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(6, 7, 7, 7, 6, 7)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|91.5 = 1011011.1 (binary).\n2. Move the point 6 places left: 1.0110111 × 2^6.\n\n**Answer:** 1.0110111 × 2^6|}{?k==2|-211.125 = 11010011.001 (binary).\n2. Move the point 7 places left: 1.1010011001 × 2^7.\n\n**Answer:** 1.1010011001 × 2^7|}{?k==3|-136.5 = 10001000.1 (binary).\n2. Move the point 7 places left: 1.00010001 × 2^7.\n\n**Answer:** 1.00010001 × 2^7|}{?k==4|-181.125 = 10110101.001 (binary).\n2. Move the point 7 places left: 1.0110101001 × 2^7.\n\n**Answer:** 1.0110101001 × 2^7|}{?k==5|67.125 = 1000011.001 (binary).\n2. Move the point 6 places left: 1.000011001 × 2^6.\n\n**Answer:** 1.000011001 × 2^6|}{?k==6|169.5 = 10101001.1 (binary).\n2. Move the point 7 places left: 1.01010011 × 2^7.\n\n**Answer:** 1.01010011 × 2^7|}."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "{?k==1|706|}{?k==2|68|}{?k==3|1804|}{?k==4|1548|}{?k==5|1895|}{?k==6|1975|} is stored as an IEEE 754 single-precision number. What is the value of its 8-bit exponent field, in decimal?"
+      },
+      "points": 1,
+      "answer": "=c(136, 133, 137, 137, 137, 137)[k]",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Numbers:** {?k==1|706 = 1.01100001 × 2^9; biased exponent = 9 + 127 = 136.\n\n**Answer:** 136|}{?k==2|68 = 1.0001 × 2^6; biased exponent = 6 + 127 = 133.\n\n**Answer:** 133|}{?k==3|1804 = 1.11000011 × 2^10; biased exponent = 10 + 127 = 137.\n\n**Answer:** 137|}{?k==4|1548 = 1.10000011 × 2^10; biased exponent = 10 + 127 = 137.\n\n**Answer:** 137|}{?k==5|1895 = 1.1101100111 × 2^10; biased exponent = 10 + 127 = 137.\n\n**Answer:** 137|}{?k==6|1975 = 1.1110110111 × 2^10; biased exponent = 10 + 127 = 137.\n\n**Answer:** 137|}."
+      },
+      "traps": [
+        {
+          "answer": "=c(9, 6, 10, 10, 10, 10)[k]",
+          "note": {
+            "en": "That's the real exponent; the field stores it plus the bias 127."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Add {?k==1|1.888 × 10^2 + 9.118 × 10^-1|}{?k==2|9.678 × 10^2 + 2.008 × 10^1|}{?k==3|4.785 × 10^0 + 7.944 × 10^-3|}{?k==4|7.237 × 10^2 + 9.828 × 10^0|}{?k==5|8.298 × 10^0 + 6.651 × 10^-2|}{?k==6|3.141 × 10^3 + 1.883 × 10^2|} in decimal floating point with a 4-digit significand (X.XXX) and rounding to nearest."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Result: "
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1.897, 9.879, 4.793, 7.335, 8.365, 3.329)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0005
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "× 10^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2, 2, 0, 2, 0, 3)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Align the smaller exponent to the bigger: {?k==1|9.118 × 10^-1 = 0.009118 × 10^2.\n2. Add the significands: 1.888 + 0.009118 = 1.897118.\n3. Normalise (one non-zero digit before the point): 1.897118 × 10^2.\n4. Round to 4 digits: 1.897 × 10^2.\n\n**Answer:** 1.897 × 10^2|}{?k==2|2.008 × 10^1 = 0.2008 × 10^2.\n2. Add the significands: 9.678 + 0.2008 = 9.8788.\n3. Normalise (one non-zero digit before the point): 9.8788 × 10^2.\n4. Round to 4 digits: 9.879 × 10^2.\n\n**Answer:** 9.879 × 10^2|}{?k==3|7.944 × 10^-3 = 0.007944 × 10^0.\n2. Add the significands: 4.785 + 0.007944 = 4.792944.\n3. Normalise (one non-zero digit before the point): 4.792944 × 10^0.\n4. Round to 4 digits: 4.793 × 10^0.\n\n**Answer:** 4.793 × 10^0|}{?k==4|9.828 × 10^0 = 0.09828 × 10^2.\n2. Add the significands: 7.237 + 0.09828 = 7.33528.\n3. Normalise (one non-zero digit before the point): 7.33528 × 10^2.\n4. Round to 4 digits: 7.335 × 10^2.\n\n**Answer:** 7.335 × 10^2|}{?k==5|6.651 × 10^-2 = 0.06651 × 10^0.\n2. Add the significands: 8.298 + 0.06651 = 8.36451.\n3. Normalise (one non-zero digit before the point): 8.36451 × 10^0.\n4. Round to 4 digits: 8.365 × 10^0.\n\n**Answer:** 8.365 × 10^0|}{?k==6|1.883 × 10^2 = 0.1883 × 10^3.\n2. Add the significands: 3.141 + 0.1883 = 3.3293.\n3. Normalise (one non-zero digit before the point): 3.3293 × 10^3.\n4. Round to 4 digits: 3.329 × 10^3.\n\n**Answer:** 3.329 × 10^3|}."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "When two floating-point numbers are multiplied, their exponents are:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "added"
+          },
+          "correct": true,
+          "why": {
+            "en": "x·2^a · y·2^b = (x·y)·2^(a+b). With biased exponents, subtract one bias after adding."
+          }
+        },
+        {
+          "text": {
+            "en": "multiplied"
+          },
+          "correct": false,
+          "why": {
+            "en": "Powers multiply by adding exponents."
+          }
+        },
+        {
+          "text": {
+            "en": "subtracted"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's division."
+          }
+        },
+        {
+          "text": {
+            "en": "left unchanged"
+          },
+          "correct": false,
+          "why": {
+            "en": "The product's exponent is the sum."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** added (and the significands are multiplied)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In floating-point addition, the result is normalised:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "after the significands are added"
+          },
+          "correct": true,
+          "why": {
+            "en": "The sum may be ≥ 2 or have leading zeros, so it is normalised afterwards (and then rounded)."
+          }
+        },
+        {
+          "text": {
+            "en": "before the exponents are compared"
+          },
+          "correct": false,
+          "why": {
+            "en": "First the smaller number is shifted to match exponents."
+          }
+        },
+        {
+          "text": {
+            "en": "only when the signs differ"
+          },
+          "correct": false,
+          "why": {
+            "en": "Any sum may need normalising."
+          }
+        },
+        {
+          "text": {
+            "en": "never"
+          },
+          "correct": false,
+          "why": {
+            "en": "It must be normalised to be stored."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. compare exponents and shift the smaller number right\n2. add the significands\n3. normalise the sum\n4. round\n\n**Answer:** after adding."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "IEEE 754 keeps two extra bits on the right during intermediate additions. Which?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "guard"
+          },
+          "correct": true,
+          "why": {
+            "en": "The first extra bit."
+          }
+        },
+        {
+          "text": {
+            "en": "round"
+          },
+          "correct": true,
+          "why": {
+            "en": "The second extra bit; together they make rounding accurate."
+          }
+        },
+        {
+          "text": {
+            "en": "carry"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not one of the two kept bits."
+          }
+        },
+        {
+          "text": {
+            "en": "parity"
+          },
+          "correct": false,
+          "why": {
+            "en": "Parity is for error detection."
+          }
+        },
+        {
+          "text": {
+            "en": "overflow"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not a kept bit."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** guard and round (a third, sticky, is also used in full IEEE rounding)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In IEEE 754 the exponent is stored in:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "biased notation (exponent + 127 for single precision)"
+          },
+          "correct": true,
+          "why": {
+            "en": "So exponents compare like unsigned integers."
+          }
+        },
+        {
+          "text": {
+            "en": "two's complement"
+          },
+          "correct": false,
+          "why": {
+            "en": "No: a bias is used."
+          }
+        },
+        {
+          "text": {
+            "en": "sign-magnitude"
+          },
+          "correct": false,
+          "why": {
+            "en": "No: a bias is used."
+          }
+        },
+        {
+          "text": {
+            "en": "one's complement"
+          },
+          "correct": false,
+          "why": {
+            "en": "No: a bias is used."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** biased: stored = real + 127 (single), + 1023 (double)."
+      }
+    }
+  ]
+}

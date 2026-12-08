@@ -1,0 +1,1535 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-past-midterm-1-2020",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "past-midterm-1",
+  "category": "Midterm",
+  "title": {
+    "en": "Midterm 1, 2020"
+  },
+  "description": {
+    "en": "First midterm, 2019/20: performance, addressing, IEEE 754, two's complement, Huffman coding, Amdahl's and Gustafson's laws, instruction formats."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 5040,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Program 1 executes 50 instructions with CPI = 3 on a clock with period 1 ps. Program 2 executes 50 instructions with CPI = 2 on a clock with period 0.5 ps."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Execution time of program 1:"
+          },
+          "textAfter": {
+            "en": " ps"
+          },
+          "answer": 150,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Execution time of program 2:"
+          },
+          "textAfter": {
+            "en": " ps"
+          },
+          "answer": 50.0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Program"
+          },
+          "textAfter": {
+            "en": " is the slower one,"
+          },
+          "answer": {
+            "en": "1"
+          },
+          "choices": [
+            {
+              "en": "1"
+            },
+            {
+              "en": "2"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "it is"
+          },
+          "textAfter": {
+            "en": " times slower."
+          },
+          "answer": 3.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": 0.33,
+              "note": {
+                "en": "That's the faster program's time divided by the slower one's; slower means the bigger time on top."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**What's asked:** the CPU time of each program and how many times one is slower.\n\n**Formula:** CPU time = I · CPI · T (instructions × cycles per instruction × clock period).\n\n**Numbers:** program 1: 50 · 3 · 1 = 150 ps; program 2: 50 · 2 · 0.5 = 50 ps.\n\n**Answer:** program 1 is slower: 150 / 50 = 3 times."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "`bne $s0, $s1, Label1` is an example of which addressing mode?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "register"
+          },
+          "correct": false,
+          "why": {
+            "en": "all operands are registers."
+          }
+        },
+        {
+          "text": {
+            "en": "immediate"
+          },
+          "correct": false,
+          "why": {
+            "en": "a constant is in the instruction."
+          }
+        },
+        {
+          "text": {
+            "en": "base (displacement)"
+          },
+          "correct": false,
+          "why": {
+            "en": "address = register + constant."
+          }
+        },
+        {
+          "text": {
+            "en": "PC-relative"
+          },
+          "correct": true,
+          "why": {
+            "en": "target = PC + 4 + 4·offset ✓"
+          }
+        },
+        {
+          "text": {
+            "en": "pseudo-direct"
+          },
+          "correct": false,
+          "why": {
+            "en": "the target field replaces the low bits of the PC."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** PC-relative: target = PC + 4 + 4·offset."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A processor's clock period is 500 ps. What is its clock frequency in MHz?"
+      },
+      "points": 1,
+      "answer": 2000.0,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**What's asked:** the clock frequency f from the period T.\n\n**Formula:** f = 1 / T.\n\n**Numbers:** T = 500 ps = 500·10⁻¹² s, so f = 1 / (500·10⁻¹²) Hz = 10¹² / 500 Hz = 2 000 000 000 Hz.\n\n**Answer:** 2000 MHz.\n\n**Watch out:** 10¹² / T gives Hz; divide by 10⁶ for MHz."
+      },
+      "traps": [
+        {
+          "answer": 2.0,
+          "note": {
+            "en": "That's GHz; the question asks for MHz."
+          }
+        },
+        {
+          "answer": 2000000.0,
+          "note": {
+            "en": "That's kHz; 1 MHz = 10⁶ Hz."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which MIPS code is `while (s1 == s2) s1 += s3;`?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Loop: bne $s1, $s2, Exit / add $s1, $s1, $s3 / j Loop / Exit:"
+          },
+          "correct": true,
+          "why": {
+            "en": "Leave when they differ; otherwise add and jump back."
+          }
+        },
+        {
+          "text": {
+            "en": "Loop: bne $s1, $s2, Exit / add $s1, $s1, $s3 / Exit:"
+          },
+          "correct": false,
+          "why": {
+            "en": "Without `j Loop` the body runs at most once: that's an if."
+          }
+        },
+        {
+          "text": {
+            "en": "Loop: beq $s1, $s2, Exit / add $s1, $s1, $s3 / j Loop / Exit:"
+          },
+          "correct": false,
+          "why": {
+            "en": "That loops while they DIFFER."
+          }
+        },
+        {
+          "text": {
+            "en": "It can't be written in MIPS"
+          },
+          "correct": false,
+          "why": {
+            "en": "Any loop can be written with a branch and a jump."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Idea:** Branch on the opposite condition to leave the loop, and jump back at the end of the body."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How far can `beq` jump? Its offset field has:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "16 bits"
+          },
+          "correct": true,
+          "why": {
+            "en": "I-format: 6 + 5 + 5 + 16. The target is PC + 4 + 4·offset."
+          }
+        },
+        {
+          "text": {
+            "en": "26 bits"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's j."
+          }
+        },
+        {
+          "text": {
+            "en": "32 bits"
+          },
+          "correct": false,
+          "why": {
+            "en": "The whole instruction is 32 bits."
+          }
+        },
+        {
+          "text": {
+            "en": "5 bits"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a register field."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** 16 bits."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "When two floating-point numbers are multiplied, their exponents are:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "added"
+          },
+          "correct": true,
+          "why": {
+            "en": "x·2^a · y·2^b = (x·y)·2^(a+b). With biased exponents, subtract one bias after adding."
+          }
+        },
+        {
+          "text": {
+            "en": "multiplied"
+          },
+          "correct": false,
+          "why": {
+            "en": "Powers multiply by adding exponents."
+          }
+        },
+        {
+          "text": {
+            "en": "subtracted"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's division."
+          }
+        },
+        {
+          "text": {
+            "en": "left unchanged"
+          },
+          "correct": false,
+          "why": {
+            "en": "The product's exponent is the sum."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** added (and the significands are multiplied)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which memories are non-volatile (keep their data without power)?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "flash and magnetic disk"
+          },
+          "correct": true,
+          "why": {
+            "en": "Both keep data without power."
+          }
+        },
+        {
+          "text": {
+            "en": "RAM and cache"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are volatile."
+          }
+        },
+        {
+          "text": {
+            "en": "RAM and flash"
+          },
+          "correct": false,
+          "why": {
+            "en": "RAM is volatile."
+          }
+        },
+        {
+          "text": {
+            "en": "cache and magnetic disk"
+          },
+          "correct": false,
+          "why": {
+            "en": "Cache (SRAM) is volatile."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** flash and magnetic disk."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A single-precision IEEE 754 number is 0xC1290000."
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Sign bit:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Exponent (8 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10000010"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Mantissa (23 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01010010000000000000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The number in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -10.5625,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The number in hexadecimal (like -A.A):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "-A.9"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 0xC1290000 = 1 10000010 01010010000000000000000.\n2. Sign 1; exponent 10000010 = 130, minus 127 → 2^3; mantissa 01010010000000000000000.\n3. Value: −1.0101001 × 2^3 = −1010.1001 (binary) = -10.5625.\n4. In hex: group the binary digits by 4 around the point → -A.9.\n\n**Answer:** 1, 10000010, 01010010000000000000000, -10.5625 = -A.9 (hex)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Use two's complement (RC) with n = 6 bits: x = 000110, y = 101100. Write results with 6 bits. Shifts follow the course rule: a left shift keeps the sign bit and shifts the other n − 1 bits (zeros come in from the right); a right shift is arithmetic (copies of the sign bit come in from the left)."
+      },
+      "points": 10,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "x in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "y in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -20,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "−x + y ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "100110"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "no overflow"
+          },
+          "choices": [
+            {
+              "en": "overflow"
+            },
+            {
+              "en": "no overflow"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x + y ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "110010"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "no overflow"
+          },
+          "choices": [
+            {
+              "en": "overflow"
+            },
+            {
+              "en": "no overflow"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x << 3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "010000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "y << 3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "100000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x >> 3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "y >> 3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "111101"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** Overflow happens only when both addends have the same sign and the result's sign is different.\n\n**Steps:**\n1. x = 000110 = 6, y = 101100 = -20.\n2. −x + y, −x = 111010: 111010 + 101100 = 1100110 → the carry out of the top bit is dropped → 100110; the result keeps the operands' sign → no overflow.\n3. x + y: 000110 + 101100 = 110010 → 110010; the operands have different signs, so no overflow is possible.\n4. << 3: keep the sign bit, shift the other bits: 000110 → 010000, 101100 → 100000.\n5. >> 3: copy the sign bit in from the left: 000110 → 000000, 101100 → 111101.\n\n**Watch out:** The left shift here is the course rule, not MIPS sll (which would shift the sign bit out too)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A string of 231 letters has A 53 times, B 76 times, C 30 times and D 72 times. It is encoded with a Huffman code."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Length of the code of A:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "of B:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "of C:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "of D:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Bits for ADBBBC:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 12,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Bits for the whole string:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 462,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Join the two rarest: C (30) + A (53) = 83.\n2. Then D (72) + B (76) = 148.\n3. Then 83 + 148 = 231: the root.\n4. Every letter is two levels deep → 2-bit codes.\n5. ADBBBC: 6 letters · 2 = 12 bits; the string: 231 · 2 = 462 bits.\n\n**Watch out:** The exact 0/1 labels depend on which branch is called 0, but the lengths don't."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A program runs for 140 s on one processor; 70 % of it can be parallelised. Round to 2 decimals."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The serial part runs for"
+          },
+          "textAfter": {
+            "en": " s."
+          },
+          "answer": 42.0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Speedup on 10 processors by Amdahl's law:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2.7,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": 7.3,
+              "note": {
+                "en": "That's Gustafson's (scaled) speedup."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Speedup on 10 processors by Gustafson's law:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 7.3,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": 2.7,
+              "note": {
+                "en": "That's Amdahl's speedup."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** Amdahl: the problem size is fixed, so the serial part limits the speedup. Gustafson: the parallel part grows with the processors (scaled speedup).\n\n**Formula:** serial = (1 − p)·T; S_Amdahl = 1 / ((1 − p) + p/N); S_Gustafson = (1 − p) + p·N.\n\n**Numbers:** p = 0.7, N = 10: serial = 0.3 · 140 = 42 s; S_A = 1 / (0.3 + 0.7/10) = 2.7027; S_G = 0.3 + 0.7·10 = 7.3.\n\n**Answer:** 42 s, 2.7, 7.3."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The same program runs on computers A and B. A runs it in 10 s at 4 GHz, B in 6 s at 10 GHz."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Clock cycles on A: "
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 40000000000.0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Clock cycles on B: "
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 60000000000.0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "B needs"
+          },
+          "textAfter": {
+            "en": " % more clock cycles than A."
+          },
+          "answer": 50.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": 33.33,
+              "note": {
+                "en": "That compares with B's count; \"more than A\" means divide by A's cycles."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**What's asked:** the number of clock cycles on each computer and how much more B needs.\n\n**Formula:** cycles = time · frequency = time / period.\n\n**Numbers:** f_A = 4 GHz, f_B = 10 GHz. A: 10 · 4 000 000 000 = 40 000 000 000; B: 6 · 10 000 000 000 = 60 000 000 000.\n\n**Answer:** B / A = 1.5, so B needs 50 % more cycles.\n\n**Watch out:** Enter the cycle counts with all their digits, e.g. 20000000000."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Units in this course use powers of ten for capacities: 1 GB ="
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "10^"
+          },
+          "textAfter": {
+            "en": " bytes"
+          },
+          "answer": 9,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 30,
+              "note": {
+                "en": "2³⁰ is a GiB; here 1 GB = 10⁹ B."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "that is 10^"
+          },
+          "textAfter": {
+            "en": " MB."
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 6,
+              "note": {
+                "en": "10⁶ MB is a terabyte; 1 GB = 1000 MB."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Numbers:** 1 GB = 10⁹ B, 1 MB = 10⁶ B, so 1 GB = 10⁹ / 10⁶ = 10³ MB.\n\n**Answer:** 9 and 3."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which memories are volatile (lose their content without power)?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "RAM"
+          },
+          "correct": true,
+          "why": {
+            "en": "DRAM/SRAM need power."
+          }
+        },
+        {
+          "text": {
+            "en": "cache"
+          },
+          "correct": true,
+          "why": {
+            "en": "Cache is SRAM."
+          }
+        },
+        {
+          "text": {
+            "en": "flash"
+          },
+          "correct": false,
+          "why": {
+            "en": "Flash keeps data without power."
+          }
+        },
+        {
+          "text": {
+            "en": "magnetic disk"
+          },
+          "correct": false,
+          "why": {
+            "en": "Non-volatile."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** RAM and cache; flash and disks are non-volatile."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A computer X has performance P_X and runs a program in time T_X. Which relation is right?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "P_X = 1 / T_X"
+          },
+          "correct": true,
+          "why": {
+            "en": "Performance is the inverse of execution time: less time, more performance."
+          }
+        },
+        {
+          "text": {
+            "en": "P_X = T_X"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then a slower computer would have more performance."
+          }
+        },
+        {
+          "text": {
+            "en": "P_X = T_X²"
+          },
+          "correct": false,
+          "why": {
+            "en": "No such relation."
+          }
+        },
+        {
+          "text": {
+            "en": "P_X = 1 − T_X"
+          },
+          "correct": false,
+          "why": {
+            "en": "Time isn't a fraction of 1."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** P = 1/T."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "If T_X > T_Y (X needs more time for the same program), then:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "P_X < P_Y"
+          },
+          "correct": true,
+          "why": {
+            "en": "More time means less performance."
+          }
+        },
+        {
+          "text": {
+            "en": "P_X > P_Y"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the other way round."
+          }
+        },
+        {
+          "text": {
+            "en": "P_X = P_Y"
+          },
+          "correct": false,
+          "why": {
+            "en": "The times differ, so the performances do too."
+          }
+        },
+        {
+          "text": {
+            "en": "It can't be decided"
+          },
+          "correct": false,
+          "why": {
+            "en": "P = 1/T decides it."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Idea:** P = 1/T, so the bigger time gives the smaller performance.\n\n**Answer:** P_X < P_Y."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "What is RegWrite for `sw` in the single-cycle datapath?"
+      },
+      "points": 1,
+      "answer": 0,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Answer:** 0: sw writes memory, not a register."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "`add $s2, $s1, $s0` is an example of which addressing mode?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "register"
+          },
+          "correct": true,
+          "why": {
+            "en": "all operands are registers ✓"
+          }
+        },
+        {
+          "text": {
+            "en": "immediate"
+          },
+          "correct": false,
+          "why": {
+            "en": "a constant is in the instruction."
+          }
+        },
+        {
+          "text": {
+            "en": "base (displacement)"
+          },
+          "correct": false,
+          "why": {
+            "en": "address = register + constant."
+          }
+        },
+        {
+          "text": {
+            "en": "PC-relative"
+          },
+          "correct": false,
+          "why": {
+            "en": "target = PC + 4 + 4·offset."
+          }
+        },
+        {
+          "text": {
+            "en": "pseudo-direct"
+          },
+          "correct": false,
+          "why": {
+            "en": "the target field replaces the low bits of the PC."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** register: all operands are registers."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "4-bit binary: 0101 + 0100 ="
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1001"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Answer:** 5 + 4 = 9 = 1001."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How do you divide $t2 by $t3 and put the quotient in $t1?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "div $t2, $t3 / mflo $t1"
+          },
+          "correct": true,
+          "why": {
+            "en": "div leaves the quotient in LO and the remainder in HI."
+          }
+        },
+        {
+          "text": {
+            "en": "div $t2, $t3 / mfhi $t1"
+          },
+          "correct": false,
+          "why": {
+            "en": "HI holds the remainder."
+          }
+        },
+        {
+          "text": {
+            "en": "div $t1, $t2, $t3 / mflo $t1"
+          },
+          "correct": false,
+          "why": {
+            "en": "div takes two registers."
+          }
+        },
+        {
+          "text": {
+            "en": "srl $t1, $t2, $t3"
+          },
+          "correct": false,
+          "why": {
+            "en": "srl shifts by a constant."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** div, then mflo."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "$t0 = 1010 and $t1 = 1001 (binary). After `or $t2, $t0, $t1`, $t2 ="
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1011"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. OR works bit by bit: 1 or 1 = 1, 0 or 0 = 0, 1 or 0 = 1, 0 or 1 = 1.\n\n**Answer:** 1011"
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "$t0 = 0011 and $t1 = 1010 (binary). After `and $t2, $t0, $t1`, $t2 ="
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0010"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. AND works bit by bit: 0 and 1 = 0, 0 and 0 = 0, 1 and 1 = 1, 1 and 0 = 0.\n\n**Answer:** 0010"
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "PC = 1120. The instruction `j` is fetched and its 26-bit target field is 287. What is the PC after it (pseudo-direct addressing)?"
+      },
+      "points": 1,
+      "answer": 1148,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Target = the top 4 bits of PC + 4 (here 0) followed by field · 4 = 287 · 4 = 1148.\n\n**Answer:** 1148."
+      },
+      "traps": [
+        {
+          "answer": 287,
+          "note": {
+            "en": "The field counts words: multiply by 4."
+          }
+        },
+        {
+          "answer": 2272,
+          "note": {
+            "en": "j isn't PC-relative: the field replaces the low 28 bits."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Write 30.75 in normalised binary form 1.xxx × 2^e."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1.111011"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "× 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 30.75 = 11110.11 (binary).\n2. Move the point 4 places left: 1.111011 × 2^4.\n\n**Answer:** 1.111011 × 2^4."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Write 1.125 in normalised binary form 1.xxx × 2^e."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1.001"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "× 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 1.125 = 1.001 (binary).\n2. Move the point 0 places left: 1.001 × 2^0.\n\n**Answer:** 1.001 × 2^0."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The instruction (I-format) has the fields 8, 3, 3, 158 (op, rs, rt, immediate). Which instruction is it, which register does it write, and what is the value written to the destination register?"
+      },
+      "points": 3,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Register</th><th>$0</th><th>$1</th><th>$2</th><th>$3</th><th>$4</th><th>$5</th></tr><tr><td>Value</td><td>0</td><td>74</td><td>38</td><td>65</td><td>21</td><td>47</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Instruction:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "addi"
+          },
+          "choices": [
+            {
+              "en": "add"
+            },
+            {
+              "en": "sub"
+            },
+            {
+              "en": "addi"
+            },
+            {
+              "en": "lw"
+            },
+            {
+              "en": "sll"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Destination register: $"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Value / address:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 223,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** op = 0 means R-format and the funct field names the operation (32 add, 34 sub, 0 sll); op 8 is addi, op 35 is lw.\n\n**Steps:**\n1. op 8 = addi: $3 = $3 + 158 = 65 + 158 = 223\n\n**Answer:** addi, $3, 223.\n\n**Watch out:** In I-format the destination is rt (second field); in R-format it is rd (third register field)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The instruction (I-format) has the fields 35, 2, 5, 38 (op, rs, rt, offset). Which instruction is it, which register does it write, and what is the memory address that is read?"
+      },
+      "points": 3,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Register</th><th>$0</th><th>$1</th><th>$2</th><th>$3</th><th>$4</th><th>$5</th></tr><tr><td>Value</td><td>0</td><td>10</td><td>14</td><td>16</td><td>18</td><td>20</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Instruction:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "lw"
+          },
+          "choices": [
+            {
+              "en": "add"
+            },
+            {
+              "en": "sub"
+            },
+            {
+              "en": "addi"
+            },
+            {
+              "en": "lw"
+            },
+            {
+              "en": "sll"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Destination register: $"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Value / address:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 52,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** op = 0 means R-format and the funct field names the operation (32 add, 34 sub, 0 sll); op 8 is addi, op 35 is lw.\n\n**Steps:**\n1. op 35 = lw $5, 38($2): address = $2 + 38 = 14 + 38 = 52\n\n**Answer:** lw, $5, 52.\n\n**Watch out:** In I-format the destination is rt (second field); in R-format it is rd (third register field)."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "PC = 204 and the instruction `beq $t1, $t2, L` with offset field 37 is fetched. What is the output of the branch-target adder?"
+      },
+      "points": 1,
+      "answer": 356,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Numbers:** PC + 4 + 4·37 = 208 + 148 = 356 (the adder computes it whether or not the branch is taken)."
+      },
+      "traps": [
+        {
+          "answer": 208,
+          "note": {
+            "en": "That's PC + 4, the other adder."
+          }
+        }
+      ]
+    }
+  ]
+}

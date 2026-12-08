@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m2-induction",
+  "revision": 1,
+  "courseId": "M2",
+  "topicId": "induction",
+  "category": "Practical",
+  "title": {
+    "en": "Mathematical induction"
+  },
+  "description": {
+    "en": "Induction proofs for divisibility, claims to check and a proof to order. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "math": true,
+  "tags": [
+    "Mathematics 2",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Prove by induction that {?k==1|10|}{?k==2|6|}{?k==3|3|}{?k==4|4|}{?k==5|4|}{?k==6|4|} | {?k==1|11ⁿ − 1|}{?k==2|7ⁿ − 1|}{?k==3|4ⁿ − 1|}{?k==4|5ⁿ − 1|}{?k==5|5ⁿ + 3|}{?k==6|9ⁿ + 3|} for every natural n ≥ 1. Fill in the numbers."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Base case: {?k==1|11¹ − 1|}{?k==2|7¹ − 1|}{?k==3|4¹ − 1|}{?k==4|5¹ − 1|}{?k==5|5¹ + 3|}{?k==6|9¹ + 3|} ="
+          },
+          "textAfter": {
+            "en": ", divisible by {?k==1|10|}{?k==2|6|}{?k==3|3|}{?k==4|4|}{?k==5|4|}{?k==6|4|}."
+          },
+          "answer": "=c(10, 6, 3, 4, 8, 12)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step: {?k==1|11^(k+1) − 1|}{?k==2|7^(k+1) − 1|}{?k==3|4^(k+1) − 1|}{?k==4|5^(k+1) − 1|}{?k==5|5^(k+1) + 3|}{?k==6|9^(k+1) + 3|} ="
+          },
+          "textAfter": {
+            "en": "·({?k==1|11^k − 1|}{?k==2|7^k − 1|}{?k==3|4^k − 1|}{?k==4|5^k − 1|}{?k==5|5^k + 3|}{?k==6|9^k + 3|})"
+          },
+          "answer": "=c(11, 7, 4, 5, 5, 9)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "+ ("
+          },
+          "textAfter": {
+            "en": ")   (and {?k==1|10 divides both parts, so 10|}{?k==2|6 divides both parts, so 6|}{?k==3|3 divides both parts, so 3|}{?k==4|4 divides both parts, so 4|}{?k==5|4 divides both parts, so 4|}{?k==6|4 divides both parts, so 4|} | {?k==1|11^(k+1) − 1|}{?k==2|7^(k+1) − 1|}{?k==3|4^(k+1) − 1|}{?k==4|5^(k+1) − 1|}{?k==5|5^(k+1) + 3|}{?k==6|9^(k+1) + 3|})."
+          },
+          "answer": "=c(10, 6, 3, 4, -12, -24)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. n = 1: {?k==1|10 = 10·1.\n2. Assume 10|}{?k==2|6 = 6·1.\n2. Assume 6|}{?k==3|3 = 3·1.\n2. Assume 3|}{?k==4|4 = 4·1.\n2. Assume 4|}{?k==5|8 = 4·2.\n2. Assume 4|}{?k==6|12 = 4·3.\n2. Assume 4|} | {?k==1|11^k − 1 (inductive hypothesis).\n3. 11^(k+1) − 1 = 11·(11^k − 1) + 10: the first part is a multiple of 10 by the hypothesis, and 10|}{?k==2|7^k − 1 (inductive hypothesis).\n3. 7^(k+1) − 1 = 7·(7^k − 1) + 6: the first part is a multiple of 6 by the hypothesis, and 6|}{?k==3|4^k − 1 (inductive hypothesis).\n3. 4^(k+1) − 1 = 4·(4^k − 1) + 3: the first part is a multiple of 3 by the hypothesis, and 3|}{?k==4|5^k − 1 (inductive hypothesis).\n3. 5^(k+1) − 1 = 5·(5^k − 1) + 4: the first part is a multiple of 4 by the hypothesis, and 4|}{?k==5|5^k + 3 (inductive hypothesis).\n3. 5^(k+1) + 3 = 5·(5^k + 3) − 12: the first part is a multiple of 4 by the hypothesis, and 4|}{?k==6|9^k + 3 (inductive hypothesis).\n3. 9^(k+1) + 3 = 9·(9^k + 3) − 24: the first part is a multiple of 4 by the hypothesis, and 4|} | {?k==1|10|}{?k==2|6|}{?k==3|3|}{?k==4|4|}{?k==5|12|}{?k==6|24|}.\n4. By the principle of mathematical induction the statement holds for all n ≥ 1."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Prove by induction that {?k==1|4|}{?k==2|6|}{?k==3|5|}{?k==4|3|}{?k==5|10|}{?k==6|4|} | {?k==1|5ⁿ + 3|}{?k==2|7ⁿ − 1|}{?k==3|6ⁿ − 1|}{?k==4|4ⁿ − 1|}{?k==5|11ⁿ − 1|}{?k==6|5ⁿ − 1|} for every natural n ≥ 1. Fill in the numbers."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Base case: {?k==1|5¹ + 3|}{?k==2|7¹ − 1|}{?k==3|6¹ − 1|}{?k==4|4¹ − 1|}{?k==5|11¹ − 1|}{?k==6|5¹ − 1|} ="
+          },
+          "textAfter": {
+            "en": ", divisible by {?k==1|4|}{?k==2|6|}{?k==3|5|}{?k==4|3|}{?k==5|10|}{?k==6|4|}."
+          },
+          "answer": "=c(8, 6, 5, 3, 10, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step: {?k==1|5^(k+1) + 3|}{?k==2|7^(k+1) − 1|}{?k==3|6^(k+1) − 1|}{?k==4|4^(k+1) − 1|}{?k==5|11^(k+1) − 1|}{?k==6|5^(k+1) − 1|} ="
+          },
+          "textAfter": {
+            "en": "·({?k==1|5^k + 3|}{?k==2|7^k − 1|}{?k==3|6^k − 1|}{?k==4|4^k − 1|}{?k==5|11^k − 1|}{?k==6|5^k − 1|})"
+          },
+          "answer": "=c(5, 7, 6, 4, 11, 5)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "+ ("
+          },
+          "textAfter": {
+            "en": ")   (and {?k==1|4 divides both parts, so 4|}{?k==2|6 divides both parts, so 6|}{?k==3|5 divides both parts, so 5|}{?k==4|3 divides both parts, so 3|}{?k==5|10 divides both parts, so 10|}{?k==6|4 divides both parts, so 4|} | {?k==1|5^(k+1) + 3|}{?k==2|7^(k+1) − 1|}{?k==3|6^(k+1) − 1|}{?k==4|4^(k+1) − 1|}{?k==5|11^(k+1) − 1|}{?k==6|5^(k+1) − 1|})."
+          },
+          "answer": "=c(-12, 6, 5, 3, 10, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. n = 1: {?k==1|8 = 4·2.\n2. Assume 4|}{?k==2|6 = 6·1.\n2. Assume 6|}{?k==3|5 = 5·1.\n2. Assume 5|}{?k==4|3 = 3·1.\n2. Assume 3|}{?k==5|10 = 10·1.\n2. Assume 10|}{?k==6|4 = 4·1.\n2. Assume 4|} | {?k==1|5^k + 3 (inductive hypothesis).\n3. 5^(k+1) + 3 = 5·(5^k + 3) − 12: the first part is a multiple of 4 by the hypothesis, and 4|}{?k==2|7^k − 1 (inductive hypothesis).\n3. 7^(k+1) − 1 = 7·(7^k − 1) + 6: the first part is a multiple of 6 by the hypothesis, and 6|}{?k==3|6^k − 1 (inductive hypothesis).\n3. 6^(k+1) − 1 = 6·(6^k − 1) + 5: the first part is a multiple of 5 by the hypothesis, and 5|}{?k==4|4^k − 1 (inductive hypothesis).\n3. 4^(k+1) − 1 = 4·(4^k − 1) + 3: the first part is a multiple of 3 by the hypothesis, and 3|}{?k==5|11^k − 1 (inductive hypothesis).\n3. 11^(k+1) − 1 = 11·(11^k − 1) + 10: the first part is a multiple of 10 by the hypothesis, and 10|}{?k==6|5^k − 1 (inductive hypothesis).\n3. 5^(k+1) − 1 = 5·(5^k − 1) + 4: the first part is a multiple of 4 by the hypothesis, and 4|} | {?k==1|12|}{?k==2|6|}{?k==3|5|}{?k==4|3|}{?k==5|10|}{?k==6|4|}.\n4. By the principle of mathematical induction the statement holds for all n ≥ 1."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "True or false: for every natural n ≥ {?k==1|1, 6|}{?k==2|1, 6|}{?k==3|0, 3|}{?k==4|0, 3|}{?k==5|0, 2|}{?k==6|1, 3|} | {?k==1|3ⁿ + 4^(n+1) − 1|}{?k==2|3ⁿ + 5^(n+1)|}{?k==3|4ⁿ + 3^(n+1) − 2|}{?k==4|2ⁿ + 2^(n+1)|}{?k==5|7ⁿ + 3^(n+1) + 2|}{?k==6|6ⁿ + 4^(n+1) + 3|}."
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|T|}{?k==2|⊥|}{?k==3|⊥|}{?k==4|T|}{?k==5|T|}{?k==6|⊥|}"
+          },
+          "choices": [
+            {
+              "en": "T"
+            },
+            {
+              "en": "⊥"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|Holds for all n checked, and the induction step works|}{?k==2|n = 1: 28 is not divisible by 6, a counterexample|}{?k==3|n = 0: 2 is not divisible by 3, a counterexample|}{?k==4|Holds for all n checked, and the induction step works|}{?k==5|Holds for all n checked, and the induction step works|}{?k==6|n = 1: 25 is not divisible by 3, a counterexample|}.\n\n**Watch out:** Always check the base case first: a statement can have a working induction step and a false base case."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "True or false: for every natural n ≥ {?k==1|1, 2|}{?k==2|1, 3|}{?k==3|1, 2|}{?k==4|0, 6|}{?k==5|0, 5|}{?k==6|0, 6|} | {?k==1|3ⁿ + 5^(n+1)|}{?k==2|4ⁿ + 4^(n+1) − 3|}{?k==3|2ⁿ + 2^(n+1) + 3|}{?k==4|4ⁿ + 4^(n+1) − 3|}{?k==5|2ⁿ + 5^(n+1) − 2|}{?k==6|4ⁿ + 5^(n+1) + 3|}."
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|T|}{?k==2|⊥|}{?k==3|⊥|}{?k==4|⊥|}{?k==5|⊥|}{?k==6|⊥|}"
+          },
+          "choices": [
+            {
+              "en": "T"
+            },
+            {
+              "en": "⊥"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|Holds for all n checked, and the induction step works|}{?k==2|n = 1: 17 is not divisible by 3, a counterexample|}{?k==3|n = 1: 9 is not divisible by 2, a counterexample|}{?k==4|n = 0: 2 is not divisible by 6, a counterexample|}{?k==5|n = 0: 4 is not divisible by 5, a counterexample|}{?k==6|n = 0: 9 is not divisible by 6, a counterexample|}.\n\n**Watch out:** Always check the base case first: a statement can have a working induction step and a false base case."
+      }
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "Order the steps of the proof that 4 | 9ⁿ + 3 for every n ≥ 1."
+      },
+      "points": 1,
+      "items": [
+        {
+          "en": "n = 1: 9 + 3 = 12 and 4 | 12."
+        },
+        {
+          "en": "Assume 4 | 9^k + 3, i.e. 9^k + 3 = 4a for an integer a."
+        },
+        {
+          "en": "9^(k+1) + 3 = 9·9^k + 3 = 8·9^k + (9^k + 3)."
+        },
+        {
+          "en": "By the hypothesis this is 8·9^k + 4a = 4(2·9^k + a)."
+        },
+        {
+          "en": "So 4 | 9^(k+1) + 3, and by induction it holds for all n ≥ 1."
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "n = 1: 9 + 3 = 12 and 4 | 12."
+        },
+        {
+          "en": "Assume 4 | 9^k + 3, i.e. 9^k + 3 = 4a for an integer a."
+        },
+        {
+          "en": "9^(k+1) + 3 = 9·9^k + 3 = 8·9^k + (9^k + 3)."
+        },
+        {
+          "en": "By the hypothesis this is 8·9^k + 4a = 4(2·9^k + a)."
+        },
+        {
+          "en": "So 4 | 9^(k+1) + 3, and by induction it holds for all n ≥ 1."
+        }
+      ],
+      "layout": "verticalNumbered",
+      "explanation": {
+        "en": "**Answer:** base case, hypothesis, rewrite using the hypothesis, factor out 4, conclude."
+      }
+    }
+  ]
+}

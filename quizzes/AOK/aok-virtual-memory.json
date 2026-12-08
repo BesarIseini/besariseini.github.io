@@ -1,0 +1,590 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-virtual-memory",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "virtual-memory",
+  "category": "Practical",
+  "title": {
+    "en": "Virtual memory"
+  },
+  "description": {
+    "en": "Page and memory sizes, address translation with a page table, the TLB and page faults. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 2160,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Virtual addresses have {?k==1|26 bits, physical addresses 24 bits, and the page offset is 12|}{?k==2|32 bits, physical addresses 29 bits, and the page offset is 10|}{?k==3|32 bits, physical addresses 30 bits, and the page offset is 10|}{?k==4|31 bits, physical addresses 29 bits, and the page offset is 11|}{?k==5|34 bits, physical addresses 29 bits, and the page offset is 10|}{?k==6|32 bits, physical addresses 29 bits, and the page offset is 11|} bits. Use 1 KB = 2¹⁰ B here."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Page size: 2^"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": "=c(12, 10, 10, 11, 10, 11)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "virtual memory: 2^"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": "=c(26, 32, 32, 31, 34, 32)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "physical memory: 2^"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": "=c(24, 29, 30, 29, 29, 29)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "virtual pages: 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(14, 22, 22, 20, 24, 21)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "physical frames: 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(12, 19, 20, 18, 19, 18)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "page table entries: 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(14, 22, 22, 20, 24, 21)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Page = 2^1{?k==1|2 B = 4 KB.\n2. Virtual memory = 2^26 B = 64 MB; physical = 2^24 B = 16 MB.\n3. Virtual page number: 26 − 12 = 14 bits → 2^14 pages, and the page table has one entry per virtual page.\n4. Physical frame number: 24 − 12 = 12|}{?k==2|0 B = 1 KB.\n2. Virtual memory = 2^32 B = 4 GB; physical = 2^29 B = 512 MB.\n3. Virtual page number: 32 − 10 = 22 bits → 2^22 pages, and the page table has one entry per virtual page.\n4. Physical frame number: 29 − 10 = 19|}{?k==3|0 B = 1 KB.\n2. Virtual memory = 2^32 B = 4 GB; physical = 2^30 B = 1 GB.\n3. Virtual page number: 32 − 10 = 22 bits → 2^22 pages, and the page table has one entry per virtual page.\n4. Physical frame number: 30 − 10 = 20|}{?k==4|1 B = 2 KB.\n2. Virtual memory = 2^31 B = 2 GB; physical = 2^29 B = 512 MB.\n3. Virtual page number: 31 − 11 = 20 bits → 2^20 pages, and the page table has one entry per virtual page.\n4. Physical frame number: 29 − 11 = 18|}{?k==5|0 B = 1 KB.\n2. Virtual memory = 2^34 B = 16 GB; physical = 2^29 B = 512 MB.\n3. Virtual page number: 34 − 10 = 24 bits → 2^24 pages, and the page table has one entry per virtual page.\n4. Physical frame number: 29 − 10 = 19|}{?k==6|1 B = 2 KB.\n2. Virtual memory = 2^32 B = 4 GB; physical = 2^29 B = 512 MB.\n3. Virtual page number: 32 − 11 = 21 bits → 2^21 pages, and the page table has one entry per virtual page.\n4. Physical frame number: 29 − 11 = 18|} bits."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Pages are {?k==1|16 B, virtual addresses have 9 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 000101100|}{?k==2|16 B, virtual addresses have 11 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 00000011000|}{?k==3|16 B, virtual addresses have 10 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 0000000000|}{?k==4|32 B, virtual addresses have 11 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 00000011000|}{?k==5|16 B, virtual addresses have 10 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 0000011001|}{?k==6|32 B, virtual addresses have 10 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 0011110010|}."
+      },
+      "points": 7,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Page</th><th>Frame</th><th>Valid</th></tr><tr><td>0</td><td>{?k==1|2</td><td>0</td></tr><tr><td>1</td><td>5</td><td>1</td></tr><tr><td>2</td><td>4</td><td>1</td></tr><tr><td>3</td><td>6</td><td>1</td></tr><tr><td>4</td><td>3</td><td>1</td></tr><tr><td>5</td><td>1</td><td>0</td></tr><tr><td>6</td><td>2</td><td>1</td></tr><tr><td>7</td><td>4</td><td>0|}{?k==2|7</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>2</td><td>7</td><td>1</td></tr><tr><td>3</td><td>3</td><td>1</td></tr><tr><td>4</td><td>0</td><td>0</td></tr><tr><td>5</td><td>2</td><td>1</td></tr><tr><td>6</td><td>0</td><td>0</td></tr><tr><td>7</td><td>6</td><td>0|}{?k==3|7</td><td>1</td></tr><tr><td>1</td><td>4</td><td>0</td></tr><tr><td>2</td><td>7</td><td>0</td></tr><tr><td>3</td><td>5</td><td>1</td></tr><tr><td>4</td><td>2</td><td>1</td></tr><tr><td>5</td><td>7</td><td>0</td></tr><tr><td>6</td><td>3</td><td>1</td></tr><tr><td>7</td><td>6</td><td>1|}{?k==4|3</td><td>1</td></tr><tr><td>1</td><td>6</td><td>0</td></tr><tr><td>2</td><td>7</td><td>0</td></tr><tr><td>3</td><td>2</td><td>0</td></tr><tr><td>4</td><td>5</td><td>0</td></tr><tr><td>5</td><td>2</td><td>0</td></tr><tr><td>6</td><td>7</td><td>1</td></tr><tr><td>7</td><td>6</td><td>1|}{?k==5|0</td><td>0</td></tr><tr><td>1</td><td>7</td><td>1</td></tr><tr><td>2</td><td>4</td><td>1</td></tr><tr><td>3</td><td>3</td><td>0</td></tr><tr><td>4</td><td>3</td><td>1</td></tr><tr><td>5</td><td>3</td><td>0</td></tr><tr><td>6</td><td>1</td><td>1</td></tr><tr><td>7</td><td>3</td><td>1|}{?k==6|1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>3</td><td>1</td></tr><tr><td>3</td><td>6</td><td>1</td></tr><tr><td>4</td><td>2</td><td>0</td></tr><tr><td>5</td><td>3</td><td>1</td></tr><tr><td>6</td><td>1</td><td>1</td></tr><tr><td>7</td><td>6</td><td>1|}</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Offset bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 4, 4, 5, 4, 5)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "virtual page number bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5, 7, 6, 6, 6, 5)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "physical address bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(7, 7, 7, 8, 7, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "page table entries:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(32, 128, 64, 64, 64, 32)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The address is in page"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2, 1, 0, 0, 1, 7)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "which is in frame"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 0, 7, 3, 7, 6)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Physical address:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|1001100|}{?k==2|0001000|}{?k==3|1110000|}{?k==4|01111000|}{?k==5|1111001|}{?k==6|11010010|}"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|16 B pages → 4 offset bits; 9 − 4 = 5 page bits → 2^5 = 32 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 4 = 7 bits.\n3. 000101100: page 00010 = 2, offset 1100.\n4. Entry 2: frame 4, valid.\n5. Physical address = frame bits + offset = 100 1100 = 1001100|}{?k==2|16 B pages → 4 offset bits; 11 − 4 = 7 page bits → 2^7 = 128 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 4 = 7 bits.\n3. 00000011000: page 0000001 = 1, offset 1000.\n4. Entry 1: frame 0, valid.\n5. Physical address = frame bits + offset = 000 1000 = 0001000|}{?k==3|16 B pages → 4 offset bits; 10 − 4 = 6 page bits → 2^6 = 64 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 4 = 7 bits.\n3. 0000000000: page 000000 = 0, offset 0000.\n4. Entry 0: frame 7, valid.\n5. Physical address = frame bits + offset = 111 0000 = 1110000|}{?k==4|32 B pages → 5 offset bits; 11 − 5 = 6 page bits → 2^6 = 64 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 5 = 8 bits.\n3. 00000011000: page 000000 = 0, offset 11000.\n4. Entry 0: frame 3, valid.\n5. Physical address = frame bits + offset = 011 11000 = 01111000|}{?k==5|16 B pages → 4 offset bits; 10 − 4 = 6 page bits → 2^6 = 64 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 4 = 7 bits.\n3. 0000011001: page 000001 = 1, offset 1001.\n4. Entry 1: frame 7, valid.\n5. Physical address = frame bits + offset = 111 1001 = 1111001|}{?k==6|32 B pages → 5 offset bits; 10 − 5 = 5 page bits → 2^5 = 32 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 5 = 8 bits.\n3. 0011110010: page 00111 = 7, offset 10010.\n4. Entry 7: frame 6, valid.\n5. Physical address = frame bits + offset = 110 10010 = 11010010|}.\n\n**Watch out:** The offset is copied unchanged; only the page number is translated."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Pages are {?k==1|8 B, virtual addresses have 9 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 000010001|}{?k==2|32 B, virtual addresses have 9 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 000001110|}{?k==3|16 B, virtual addresses have 11 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 00000110111|}{?k==4|16 B, virtual addresses have 10 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 0001010111|}{?k==5|8 B, virtual addresses have 11 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 00000111101|}{?k==6|16 B, virtual addresses have 11 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 00000100000|}."
+      },
+      "points": 7,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Page</th><th>Frame</th><th>Valid</th></tr><tr><td>0</td><td>{?k==1|0</td><td>1</td></tr><tr><td>1</td><td>3</td><td>1</td></tr><tr><td>2</td><td>1</td><td>1</td></tr><tr><td>3</td><td>0</td><td>1</td></tr><tr><td>4</td><td>7</td><td>0</td></tr><tr><td>5</td><td>4</td><td>1</td></tr><tr><td>6</td><td>1</td><td>1</td></tr><tr><td>7</td><td>7</td><td>0|}{?k==2|4</td><td>1</td></tr><tr><td>1</td><td>4</td><td>0</td></tr><tr><td>2</td><td>7</td><td>0</td></tr><tr><td>3</td><td>3</td><td>1</td></tr><tr><td>4</td><td>5</td><td>1</td></tr><tr><td>5</td><td>3</td><td>1</td></tr><tr><td>6</td><td>7</td><td>1</td></tr><tr><td>7</td><td>5</td><td>1|}{?k==3|4</td><td>1</td></tr><tr><td>1</td><td>2</td><td>1</td></tr><tr><td>2</td><td>6</td><td>1</td></tr><tr><td>3</td><td>0</td><td>1</td></tr><tr><td>4</td><td>6</td><td>1</td></tr><tr><td>5</td><td>0</td><td>1</td></tr><tr><td>6</td><td>2</td><td>1</td></tr><tr><td>7</td><td>3</td><td>1|}{?k==4|5</td><td>0</td></tr><tr><td>1</td><td>6</td><td>1</td></tr><tr><td>2</td><td>1</td><td>0</td></tr><tr><td>3</td><td>3</td><td>0</td></tr><tr><td>4</td><td>0</td><td>1</td></tr><tr><td>5</td><td>1</td><td>1</td></tr><tr><td>6</td><td>7</td><td>1</td></tr><tr><td>7</td><td>3</td><td>1|}{?k==5|4</td><td>1</td></tr><tr><td>1</td><td>7</td><td>1</td></tr><tr><td>2</td><td>1</td><td>1</td></tr><tr><td>3</td><td>3</td><td>0</td></tr><tr><td>4</td><td>0</td><td>1</td></tr><tr><td>5</td><td>6</td><td>1</td></tr><tr><td>6</td><td>7</td><td>0</td></tr><tr><td>7</td><td>1</td><td>1|}{?k==6|2</td><td>1</td></tr><tr><td>1</td><td>6</td><td>0</td></tr><tr><td>2</td><td>4</td><td>1</td></tr><tr><td>3</td><td>1</td><td>1</td></tr><tr><td>4</td><td>0</td><td>0</td></tr><tr><td>5</td><td>2</td><td>1</td></tr><tr><td>6</td><td>1</td><td>0</td></tr><tr><td>7</td><td>3</td><td>1|}</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Offset bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(3, 5, 4, 4, 3, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "virtual page number bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(6, 4, 7, 6, 8, 7)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "physical address bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(6, 8, 7, 7, 6, 7)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "page table entries:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(64, 16, 128, 64, 256, 128)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The address is in page"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2, 0, 3, 5, 7, 2)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "which is in frame"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1, 4, 0, 1, 1, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Physical address:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|001001|}{?k==2|10001110|}{?k==3|0000111|}{?k==4|0010111|}{?k==5|001101|}{?k==6|1000000|}"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|8 B pages → 3 offset bits; 9 − 3 = 6 page bits → 2^6 = 64 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 3 = 6 bits.\n3. 000010001: page 000010 = 2, offset 001.\n4. Entry 2: frame 1, valid.\n5. Physical address = frame bits + offset = 001 001 = 001001|}{?k==2|32 B pages → 5 offset bits; 9 − 5 = 4 page bits → 2^4 = 16 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 5 = 8 bits.\n3. 000001110: page 0000 = 0, offset 01110.\n4. Entry 0: frame 4, valid.\n5. Physical address = frame bits + offset = 100 01110 = 10001110|}{?k==3|16 B pages → 4 offset bits; 11 − 4 = 7 page bits → 2^7 = 128 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 4 = 7 bits.\n3. 00000110111: page 0000011 = 3, offset 0111.\n4. Entry 3: frame 0, valid.\n5. Physical address = frame bits + offset = 000 0111 = 0000111|}{?k==4|16 B pages → 4 offset bits; 10 − 4 = 6 page bits → 2^6 = 64 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 4 = 7 bits.\n3. 0001010111: page 000101 = 5, offset 0111.\n4. Entry 5: frame 1, valid.\n5. Physical address = frame bits + offset = 001 0111 = 0010111|}{?k==5|8 B pages → 3 offset bits; 11 − 3 = 8 page bits → 2^8 = 256 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 3 = 6 bits.\n3. 00000111101: page 00000111 = 7, offset 101.\n4. Entry 7: frame 1, valid.\n5. Physical address = frame bits + offset = 001 101 = 001101|}{?k==6|16 B pages → 4 offset bits; 11 − 4 = 7 page bits → 2^7 = 128 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 4 = 7 bits.\n3. 00000100000: page 0000010 = 2, offset 0000.\n4. Entry 2: frame 4, valid.\n5. Physical address = frame bits + offset = 100 0000 = 1000000|}.\n\n**Watch out:** The offset is copied unchanged; only the page number is translated."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A TLB is:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "a cache that holds recently used address translations"
+          },
+          "correct": true,
+          "why": {
+            "en": "It avoids reading the page table on every access."
+          }
+        },
+        {
+          "text": {
+            "en": "the page table itself"
+          },
+          "correct": false,
+          "why": {
+            "en": "The page table is in main memory."
+          }
+        },
+        {
+          "text": {
+            "en": "a disk buffer"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        },
+        {
+          "text": {
+            "en": "a cache for instructions"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** a translation cache."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "A TLB miss can mean:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "the page is in memory; only a TLB entry has to be created"
+          },
+          "correct": true,
+          "why": {
+            "en": "The translation is in the page table."
+          }
+        },
+        {
+          "text": {
+            "en": "the page is not in memory, and the OS handles a page fault"
+          },
+          "correct": true,
+          "why": {
+            "en": "Then the page table entry is invalid too."
+          }
+        },
+        {
+          "text": {
+            "en": "the address is a TLB entry"
+          },
+          "correct": false,
+          "why": {
+            "en": "Meaningless."
+          }
+        },
+        {
+          "text": {
+            "en": "a hardware failure"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** either a missing TLB entry or a page fault."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Virtual memory places pages"
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ";"
+          },
+          "answer": {
+            "en": "fully associatively"
+          },
+          "choices": [
+            {
+              "en": "fully associatively"
+            },
+            {
+              "en": "direct-mapped"
+            },
+            {
+              "en": "2-way set-associatively"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "finding the frame of a page needs"
+          },
+          "textAfter": {
+            "en": " tag comparisons"
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 1,
+              "note": {
+                "en": "The page table is indexed by the page number: no comparison."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Answer:** fully associative placement (any page in any frame); the page table is indexed directly, so no comparisons.\n\n**Watch out:** Associative placement doesn't need a search here because of the page table."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "The number of virtual addresses is usually bigger than the number of physical addresses."
+      },
+      "points": 1,
+      "answer": true,
+      "explanation": {
+        "en": "**Answer:** True: virtual memory gives each program a big address space backed by a smaller main memory and disk."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Where is the page table stored?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "in main memory"
+          },
+          "correct": true,
+          "why": {
+            "en": "It's too big for the processor; a register points to it."
+          }
+        },
+        {
+          "text": {
+            "en": "in the TLB"
+          },
+          "correct": false,
+          "why": {
+            "en": "The TLB caches some entries."
+          }
+        },
+        {
+          "text": {
+            "en": "on the disk only"
+          },
+          "correct": false,
+          "why": {
+            "en": "It must be reachable fast."
+          }
+        },
+        {
+          "text": {
+            "en": "in the ALU"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** main memory."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "If the power goes off, the data in RAM is lost."
+      },
+      "points": 1,
+      "answer": true,
+      "explanation": {
+        "en": "**Answer:** True: RAM is volatile."
+      }
+    }
+  ]
+}

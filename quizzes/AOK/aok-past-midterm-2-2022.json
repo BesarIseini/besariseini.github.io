@@ -1,0 +1,826 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-past-midterm-2-2022",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "past-midterm-2",
+  "category": "Midterm",
+  "title": {
+    "en": "Midterm 2, 2022"
+  },
+  "description": {
+    "en": "Second midterm, 2021/22: caches, pipeline hazards and flushing, exceptions, TLB misses."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "An address in a direct-mapped cache has tag 0001, index (block) 10 and offset (word + byte) 011. Addresses count bytes."
+      },
+      "points": 9,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The address in binary:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "000110011"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 51,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Block size:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "number of blocks:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "cache capacity:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 32,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "main memory:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 512,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "each cache block is shared by"
+          },
+          "textAfter": {
+            "en": " memory blocks"
+          },
+          "answer": 16,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Checking whether a block is in the cache needs"
+          },
+          "textAfter": {
+            "en": " comparison(s)"
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "of the"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "tag"
+          },
+          "choices": [
+            {
+              "en": "tag"
+            },
+            {
+              "en": "index"
+            },
+            {
+              "en": "offset"
+            },
+            {
+              "en": "whole address"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Address = tag, index, offset written one after another = 000110011 = 51.\n2. Offset 3 bits → blocks of 2^3 = 8 B; index 2 bits → 4 blocks.\n3. Capacity = 4 · 8 = 32 B; memory = 2^9 = 512 B.\n4. The tag tells apart the 2^4 = 16 memory blocks that map to the same cache block.\n5. Direct mapping: the index picks one block, so one tag comparison."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Forwarding solves:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "data hazards"
+          },
+          "correct": true,
+          "why": {
+            "en": "It sends a result to a later instruction before it's written back."
+          }
+        },
+        {
+          "text": {
+            "en": "control hazards"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those need prediction or flushing."
+          }
+        },
+        {
+          "text": {
+            "en": "structural hazards"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those need more hardware."
+          }
+        },
+        {
+          "text": {
+            "en": "cache misses"
+          },
+          "correct": false,
+          "why": {
+            "en": "Unrelated."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** data hazards (except load-use, which still needs one stall)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A branch is taken; the branch is resolved in ID. Which pipeline register has its control signals zeroed (flushed)?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "IF/ID"
+          },
+          "correct": true,
+          "why": {
+            "en": "The instruction fetched after the branch is turned into a nop."
+          }
+        },
+        {
+          "text": {
+            "en": "ID/EX"
+          },
+          "correct": false,
+          "why": {
+            "en": "The branch itself is there."
+          }
+        },
+        {
+          "text": {
+            "en": "EX/MEM"
+          },
+          "correct": false,
+          "why": {
+            "en": "Older instructions are correct."
+          }
+        },
+        {
+          "text": {
+            "en": "MEM/WB"
+          },
+          "correct": false,
+          "why": {
+            "en": "Older instructions are correct."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** IF/ID (IF.Flush)."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "How many clock cycles does this code take on the 5-stage pipeline with forwarding?\n`lw $s0, 100($s1)` / `sub $s2, $s2, $s4` / `addi $s3, $s2, 4` / `add $s1, $s3, $t1`"
+      },
+      "points": 1,
+      "answer": 8,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. sub → addi ($s2) and addi → add ($s3) are solved by forwarding.\n2. lw's $s0 isn't used, so no stall.\n3. 4 + 4 = 8 cycles."
+      },
+      "traps": [
+        {
+          "answer": 9,
+          "note": {
+            "en": "No stall: the loaded $s0 isn't used by the next instruction."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "An exception that comes from outside the processor is called:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "an interrupt"
+          },
+          "correct": true,
+          "why": {
+            "en": "E.g. from an I/O device."
+          }
+        },
+        {
+          "text": {
+            "en": "a trap"
+          },
+          "correct": false,
+          "why": {
+            "en": "A trap comes from an instruction (e.g. syscall)."
+          }
+        },
+        {
+          "text": {
+            "en": "an overflow"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's an internal arithmetic exception."
+          }
+        },
+        {
+          "text": {
+            "en": "a page fault"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's raised by memory translation inside the processor."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** interrupt."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Writing only to the cache block and writing it to the lower level when it is replaced is:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "write-back"
+          },
+          "correct": true,
+          "why": {
+            "en": "A dirty bit marks changed blocks."
+          }
+        },
+        {
+          "text": {
+            "en": "write-through"
+          },
+          "correct": false,
+          "why": {
+            "en": "That writes to memory every time."
+          }
+        },
+        {
+          "text": {
+            "en": "write-allocate"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's about write misses."
+          }
+        },
+        {
+          "text": {
+            "en": "no-write"
+          },
+          "correct": false,
+          "why": {
+            "en": "No such policy."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** write-back."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Increasing the associativity:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "decreases the miss rate"
+          },
+          "correct": true,
+          "why": {
+            "en": "Fewer conflict misses."
+          }
+        },
+        {
+          "text": {
+            "en": "increases the time to find the data"
+          },
+          "correct": true,
+          "why": {
+            "en": "More tags to compare and a bigger mux."
+          }
+        },
+        {
+          "text": {
+            "en": "decreases the hit time"
+          },
+          "correct": false,
+          "why": {
+            "en": "It increases it."
+          }
+        },
+        {
+          "text": {
+            "en": "removes compulsory misses"
+          },
+          "correct": false,
+          "why": {
+            "en": "First accesses always miss."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** fewer misses, slower hits."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A direct-mapped cache: index 11, offset (word + byte) 1 bit, tag 1000. What is the block size in bytes?"
+      },
+      "points": 1,
+      "answer": 2,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Answer:** a 1-bit offset addresses 2¹ = 2 bytes per block."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The smallest unit that is either in the cache or not is the:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "block (line)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Data moves between levels in whole blocks."
+          }
+        },
+        {
+          "text": {
+            "en": "word"
+          },
+          "correct": false,
+          "why": {
+            "en": "A block can hold several words."
+          }
+        },
+        {
+          "text": {
+            "en": "byte"
+          },
+          "correct": false,
+          "why": {
+            "en": "Too small."
+          }
+        },
+        {
+          "text": {
+            "en": "page"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's virtual memory."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** block."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which instruction has no immediate (constant) field?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "jr"
+          },
+          "correct": true,
+          "why": {
+            "en": "jr $ra is R-format: the target comes from a register."
+          }
+        },
+        {
+          "text": {
+            "en": "j"
+          },
+          "correct": false,
+          "why": {
+            "en": "j has a 26-bit target field."
+          }
+        },
+        {
+          "text": {
+            "en": "sw"
+          },
+          "correct": false,
+          "why": {
+            "en": "sw has a 16-bit offset."
+          }
+        },
+        {
+          "text": {
+            "en": "lw"
+          },
+          "correct": false,
+          "why": {
+            "en": "lw has a 16-bit offset."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** jr."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "A branch is taken in the pipeline (resolved in ID). Which stages are flushed?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "IF"
+          },
+          "correct": true,
+          "why": {
+            "en": "Only the instruction fetched after the branch is wrong."
+          }
+        },
+        {
+          "text": {
+            "en": "ID"
+          },
+          "correct": false,
+          "why": {
+            "en": "The branch itself is there."
+          }
+        },
+        {
+          "text": {
+            "en": "EX"
+          },
+          "correct": false,
+          "why": {
+            "en": "Older instruction."
+          }
+        },
+        {
+          "text": {
+            "en": "MEM"
+          },
+          "correct": false,
+          "why": {
+            "en": "Older instruction."
+          }
+        },
+        {
+          "text": {
+            "en": "WB"
+          },
+          "correct": false,
+          "why": {
+            "en": "Older instruction."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** IF only (IF.Flush zeroes IF/ID)."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "A TLB miss can mean:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "the page is in memory; only a TLB entry has to be created"
+          },
+          "correct": true,
+          "why": {
+            "en": "The translation is in the page table."
+          }
+        },
+        {
+          "text": {
+            "en": "the page is not in memory, and the OS handles a page fault"
+          },
+          "correct": true,
+          "why": {
+            "en": "Then the page table entry is invalid too."
+          }
+        },
+        {
+          "text": {
+            "en": "the address is a TLB entry"
+          },
+          "correct": false,
+          "why": {
+            "en": "Meaningless."
+          }
+        },
+        {
+          "text": {
+            "en": "a hardware failure"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** either a missing TLB entry or a page fault."
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "The code is: The pipeline has 5 stages and forwarding; the register file is written in the first half of a cycle and read in the second."
+      },
+      "points": 0,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "1  add $s1, $s2, $s3\n2  lw $t0, 0($s1)\n3  slt $t2, $t0, $s1\n4  lw $t1, 0($s4)\n5  slt $t2, $t0, $t1\n6  sw $s1, 0($s4)"
+        }
+      ],
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "question": {
+            "en": "Which lines have a data conflict with an earlier line?"
+          },
+          "points": 1,
+          "options": [
+            {
+              "text": {
+                "en": "line 1"
+              },
+              "correct": false,
+              "why": {
+                "en": "No source register is written by the two previous lines."
+              }
+            },
+            {
+              "text": {
+                "en": "line 2"
+              },
+              "correct": true,
+              "why": {
+                "en": "It reads a register written by one of the two lines before it."
+              }
+            },
+            {
+              "text": {
+                "en": "line 3"
+              },
+              "correct": true,
+              "why": {
+                "en": "It reads a register written by one of the two lines before it."
+              }
+            },
+            {
+              "text": {
+                "en": "line 4"
+              },
+              "correct": false,
+              "why": {
+                "en": "No source register is written by the two previous lines."
+              }
+            },
+            {
+              "text": {
+                "en": "line 5"
+              },
+              "correct": true,
+              "why": {
+                "en": "It reads a register written by one of the two lines before it."
+              }
+            },
+            {
+              "text": {
+                "en": "line 6"
+              },
+              "correct": false,
+              "why": {
+                "en": "No source register is written by the two previous lines."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**Steps:**\n1. Line 2: $s1 from line 1 (forwarding)\n2. Line 3: $t0 from line 2 (load right before → stall), $s1 from line 1 (forwarding)\n3. Line 5: $t1 from line 4 (load right before → stall)"
+          },
+          "fixedOrder": true
+        },
+        {
+          "type": "multiple_choice",
+          "question": {
+            "en": "Which lines must wait a stall cycle?"
+          },
+          "points": 1,
+          "options": [
+            {
+              "text": {
+                "en": "line 1"
+              },
+              "correct": false,
+              "why": {
+                "en": "Forwarding is enough (or there's no conflict)."
+              }
+            },
+            {
+              "text": {
+                "en": "line 2"
+              },
+              "correct": false,
+              "why": {
+                "en": "Forwarding is enough (or there's no conflict)."
+              }
+            },
+            {
+              "text": {
+                "en": "line 3"
+              },
+              "correct": true,
+              "why": {
+                "en": "It uses a register loaded by the line right before it."
+              }
+            },
+            {
+              "text": {
+                "en": "line 4"
+              },
+              "correct": false,
+              "why": {
+                "en": "Forwarding is enough (or there's no conflict)."
+              }
+            },
+            {
+              "text": {
+                "en": "line 5"
+              },
+              "correct": true,
+              "why": {
+                "en": "It uses a register loaded by the line right before it."
+              }
+            },
+            {
+              "text": {
+                "en": "line 6"
+              },
+              "correct": false,
+              "why": {
+                "en": "Forwarding is enough (or there's no conflict)."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**Answer:** only loads followed directly by a use stall: lines 3, 5."
+          },
+          "fixedOrder": true
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "How many clock cycles does the code take?"
+          },
+          "points": 1,
+          "answer": 12,
+          "tolerance": {
+            "type": "strict"
+          },
+          "explanation": {
+            "en": "**Numbers:** 6 instructions + 4 to fill the pipeline + 2 stall(s) = 12."
+          },
+          "traps": [
+            {
+              "answer": 10,
+              "note": {
+                "en": "Add the stall cycles."
+              }
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. Line 2: $s1 from line 1 (forwarding)\n2. Line 3: $t0 from line 2 (load right before → stall), $s1 from line 1 (forwarding)\n3. Line 5: $t1 from line 4 (load right before → stall)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-mips-memory",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "mips",
+  "category": "Practical",
+  "title": {
+    "en": "Big-endian loads and stores"
+  },
+  "description": {
+    "en": "Trace programs with lw, lh, lhu, lb, sw, sh and sb on a big-endian memory and give registers or memory bytes in hex. New values on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The program reads bytes from memory. Memory is big-endian (the most significant byte at the lowest address) and unaligned accesses are allowed. What are the registers at the end? Write 8 hexadecimal digits each."
+      },
+      "points": 6,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "addi $s0, $zero, {?k==1|48|}{?k==2|20|}{?k==3|204|}{?k==4|84|}{?k==5|40|}{?k==6|132|}\nlw $t1, 0($s0)\nlhu $t2, 4($s0)\naddi $s0, $s0, 6\nlb $t3, 0($s0)\nsll $t4, $t1, 16\nor $t5, $t4, $t2"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>{?k==1|48</th><th>49</th><th>50</th><th>51</th><th>52</th><th>53</th><th>54</th></tr><tr><td>Content</td><td>9A</td><td>79</td><td>8E</td><td>9E</td><td>D0</td><td>4F</td><td>51|}{?k==2|20</th><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th></tr><tr><td>Content</td><td>33</td><td>70</td><td>18</td><td>10</td><td>08</td><td>70</td><td>07|}{?k==3|204</th><th>205</th><th>206</th><th>207</th><th>208</th><th>209</th><th>210</th></tr><tr><td>Content</td><td>FB</td><td>2E</td><td>E1</td><td>53</td><td>71</td><td>D9</td><td>F5|}{?k==4|84</th><th>85</th><th>86</th><th>87</th><th>88</th><th>89</th><th>90</th></tr><tr><td>Content</td><td>C2</td><td>02</td><td>B0</td><td>9E</td><td>12</td><td>59</td><td>8A|}{?k==5|40</th><th>41</th><th>42</th><th>43</th><th>44</th><th>45</th><th>46</th></tr><tr><td>Content</td><td>CD</td><td>B7</td><td>58</td><td>FD</td><td>78</td><td>63</td><td>90|}{?k==6|132</th><th>133</th><th>134</th><th>135</th><th>136</th><th>137</th><th>138</th></tr><tr><td>Content</td><td>57</td><td>77</td><td>29</td><td>6C</td><td>7B</td><td>56</td><td>60|}</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$s0 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "000000{?k==1|36|}{?k==2|1A|}{?k==3|D2|}{?k==4|5A|}{?k==5|2E|}{?k==6|8A|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|9A798E9E|}{?k==2|33701810|}{?k==3|FB2EE153|}{?k==4|C202B09E|}{?k==5|CDB758FD|}{?k==6|5777296C|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0000{?k==1|D04F|}{?k==2|0870|}{?k==3|71D9|}{?k==4|1259|}{?k==5|7863|}{?k==6|7B56|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|00000051|}{?k==2|00000007|}{?k==3|FFFFFFF5|}{?k==4|FFFFFF8A|}{?k==5|FFFFFF90|}{?k==6|00000060|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|8E9E|}{?k==2|1810|}{?k==3|E153|}{?k==4|B09E|}{?k==5|58FD|}{?k==6|296C|}0000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|8E9ED04F|}{?k==2|18100870|}{?k==3|E15371D9|}{?k==4|B09E1259|}{?k==5|58FD7863|}{?k==6|296C7B56|}"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Big-endian: a word at address a is bytes a, a+1, a+2, a+3 from the most significant. lb/lh sign-extend, lbu/lhu zero-extend.\n\n**Steps:**\n1. `addi $s0, $zero, {?k==1|48` → $s0 = 00000030\n2. `lw $t1, 0($s0)` → $t1 = 9A798E9E\n3. `lhu $t2, 4($s0)` → $t2 = 0000D04F\n4. `addi $s0, $s0, 6` → $s0 = 00000036\n5. `lb $t3, 0($s0)` → $t3 = 00000051\n6. `sll $t4, $t1, 16` → $t4 = 8E9E0000\n7. `or $t5, $t4, $t2` → $t5 = 8E9ED04F|}{?k==2|20` → $s0 = 00000014\n2. `lw $t1, 0($s0)` → $t1 = 33701810\n3. `lhu $t2, 4($s0)` → $t2 = 00000870\n4. `addi $s0, $s0, 6` → $s0 = 0000001A\n5. `lb $t3, 0($s0)` → $t3 = 00000007\n6. `sll $t4, $t1, 16` → $t4 = 18100000\n7. `or $t5, $t4, $t2` → $t5 = 18100870|}{?k==3|204` → $s0 = 000000CC\n2. `lw $t1, 0($s0)` → $t1 = FB2EE153\n3. `lhu $t2, 4($s0)` → $t2 = 000071D9\n4. `addi $s0, $s0, 6` → $s0 = 000000D2\n5. `lb $t3, 0($s0)` → $t3 = FFFFFFF5\n6. `sll $t4, $t1, 16` → $t4 = E1530000\n7. `or $t5, $t4, $t2` → $t5 = E15371D9|}{?k==4|84` → $s0 = 00000054\n2. `lw $t1, 0($s0)` → $t1 = C202B09E\n3. `lhu $t2, 4($s0)` → $t2 = 00001259\n4. `addi $s0, $s0, 6` → $s0 = 0000005A\n5. `lb $t3, 0($s0)` → $t3 = FFFFFF8A\n6. `sll $t4, $t1, 16` → $t4 = B09E0000\n7. `or $t5, $t4, $t2` → $t5 = B09E1259|}{?k==5|40` → $s0 = 00000028\n2. `lw $t1, 0($s0)` → $t1 = CDB758FD\n3. `lhu $t2, 4($s0)` → $t2 = 00007863\n4. `addi $s0, $s0, 6` → $s0 = 0000002E\n5. `lb $t3, 0($s0)` → $t3 = FFFFFF90\n6. `sll $t4, $t1, 16` → $t4 = 58FD0000\n7. `or $t5, $t4, $t2` → $t5 = 58FD7863|}{?k==6|132` → $s0 = 00000084\n2. `lw $t1, 0($s0)` → $t1 = 5777296C\n3. `lhu $t2, 4($s0)` → $t2 = 00007B56\n4. `addi $s0, $s0, 6` → $s0 = 0000008A\n5. `lb $t3, 0($s0)` → $t3 = 00000060\n6. `sll $t4, $t1, 16` → $t4 = 296C0000\n7. `or $t5, $t4, $t2` → $t5 = 296C7B56|}\n\n**Watch out:** addi changes the base register, so later offsets count from the new value."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The program reads bytes from memory. Memory is big-endian (the most significant byte at the lowest address) and unaligned accesses are allowed. What are the registers at the end? Write 8 hexadecimal digits each."
+      },
+      "points": 6,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "addi $s0, $zero, {?k==1|121|}{?k==2|55|}{?k==3|106|}{?k==4|53|}{?k==5|194|}{?k==6|217|}\naddi $s0, $s0, -5\nsrl $t0, $s0, 16\nlb $t1, 5($s0)\nlw $t2, 2($s0)\nor $t3, $s0, $t0\nlh $t4, 3($s0)"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>{?k==1|116</th><th>117</th><th>118</th><th>119</th><th>120</th><th>121</th><th>122</th></tr><tr><td>Content</td><td>8A</td><td>24</td><td>AB</td><td>5F</td><td>97</td><td>CB</td><td>1D|}{?k==2|50</th><th>51</th><th>52</th><th>53</th><th>54</th><th>55</th><th>56</th></tr><tr><td>Content</td><td>91</td><td>8A</td><td>EF</td><td>73</td><td>C9</td><td>2B</td><td>94|}{?k==3|101</th><th>102</th><th>103</th><th>104</th><th>105</th><th>106</th><th>107</th></tr><tr><td>Content</td><td>9E</td><td>BB</td><td>F8</td><td>7F</td><td>D4</td><td>6A</td><td>94|}{?k==4|48</th><th>49</th><th>50</th><th>51</th><th>52</th><th>53</th><th>54</th></tr><tr><td>Content</td><td>9B</td><td>E2</td><td>AF</td><td>7D</td><td>DB</td><td>0B</td><td>51|}{?k==5|189</th><th>190</th><th>191</th><th>192</th><th>193</th><th>194</th><th>195</th></tr><tr><td>Content</td><td>CF</td><td>CF</td><td>B0</td><td>DD</td><td>26</td><td>7B</td><td>30|}{?k==6|212</th><th>213</th><th>214</th><th>215</th><th>216</th><th>217</th><th>218</th></tr><tr><td>Content</td><td>41</td><td>2F</td><td>17</td><td>E4</td><td>92</td><td>A0</td><td>40|}</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$s0 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "000000{?k==1|74|}{?k==2|32|}{?k==3|65|}{?k==4|30|}{?k==5|BD|}{?k==6|D4|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t0 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|FFFFFFCB|}{?k==2|0000002B|}{?k==3|0000006A|}{?k==4|0000000B|}{?k==5|0000007B|}{?k==6|FFFFFFA0|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|AB5F97CB|}{?k==2|EF73C92B|}{?k==3|F87FD46A|}{?k==4|AF7DDB0B|}{?k==5|B0DD267B|}{?k==6|17E492A0|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "000000{?k==1|74|}{?k==2|32|}{?k==3|65|}{?k==4|30|}{?k==5|BD|}{?k==6|D4|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "$t4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|00005F97|}{?k==2|000073C9|}{?k==3|00007FD4|}{?k==4|00007DDB|}{?k==5|FFFFDD26|}{?k==6|FFFFE492|}"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Big-endian: a word at address a is bytes a, a+1, a+2, a+3 from the most significant. lb/lh sign-extend, lbu/lhu zero-extend.\n\n**Steps:**\n1. `addi $s0, $zero, {?k==1|121` → $s0 = 00000079\n2. `addi $s0, $s0, -5` → $s0 = 00000074\n3. `srl $t0, $s0, 16` → $t0 = 00000000\n4. `lb $t1, 5($s0)` → $t1 = FFFFFFCB\n5. `lw $t2, 2($s0)` → $t2 = AB5F97CB\n6. `or $t3, $s0, $t0` → $t3 = 00000074\n7. `lh $t4, 3($s0)` → $t4 = 00005F97|}{?k==2|55` → $s0 = 00000037\n2. `addi $s0, $s0, -5` → $s0 = 00000032\n3. `srl $t0, $s0, 16` → $t0 = 00000000\n4. `lb $t1, 5($s0)` → $t1 = 0000002B\n5. `lw $t2, 2($s0)` → $t2 = EF73C92B\n6. `or $t3, $s0, $t0` → $t3 = 00000032\n7. `lh $t4, 3($s0)` → $t4 = 000073C9|}{?k==3|106` → $s0 = 0000006A\n2. `addi $s0, $s0, -5` → $s0 = 00000065\n3. `srl $t0, $s0, 16` → $t0 = 00000000\n4. `lb $t1, 5($s0)` → $t1 = 0000006A\n5. `lw $t2, 2($s0)` → $t2 = F87FD46A\n6. `or $t3, $s0, $t0` → $t3 = 00000065\n7. `lh $t4, 3($s0)` → $t4 = 00007FD4|}{?k==4|53` → $s0 = 00000035\n2. `addi $s0, $s0, -5` → $s0 = 00000030\n3. `srl $t0, $s0, 16` → $t0 = 00000000\n4. `lb $t1, 5($s0)` → $t1 = 0000000B\n5. `lw $t2, 2($s0)` → $t2 = AF7DDB0B\n6. `or $t3, $s0, $t0` → $t3 = 00000030\n7. `lh $t4, 3($s0)` → $t4 = 00007DDB|}{?k==5|194` → $s0 = 000000C2\n2. `addi $s0, $s0, -5` → $s0 = 000000BD\n3. `srl $t0, $s0, 16` → $t0 = 00000000\n4. `lb $t1, 5($s0)` → $t1 = 0000007B\n5. `lw $t2, 2($s0)` → $t2 = B0DD267B\n6. `or $t3, $s0, $t0` → $t3 = 000000BD\n7. `lh $t4, 3($s0)` → $t4 = FFFFDD26|}{?k==6|217` → $s0 = 000000D9\n2. `addi $s0, $s0, -5` → $s0 = 000000D4\n3. `srl $t0, $s0, 16` → $t0 = 00000000\n4. `lb $t1, 5($s0)` → $t1 = FFFFFFA0\n5. `lw $t2, 2($s0)` → $t2 = 17E492A0\n6. `or $t3, $s0, $t0` → $t3 = 000000D4\n7. `lh $t4, 3($s0)` → $t4 = FFFFE492|}\n\n**Watch out:** addi changes the base register, so later offsets count from the new value."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The program writes registers to memory. Memory is big-endian and unaligned accesses are allowed. What is in memory at addresses {?k==1|100–105|}{?k==2|52–57|}{?k==3|116–121|}{?k==4|68–73|}{?k==5|60–65|}{?k==6|12–17|} at the end (2 hexadecimal digits per byte)?"
+      },
+      "points": 6,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "addi $s3, $zero, {?k==1|100|}{?k==2|52|}{?k==3|116|}{?k==4|68|}{?k==5|60|}{?k==6|12|}\nsll $t3, $t0, 16\nori $t2, $t2, 0x00000000\nsrl $t2, $t2, 16\nor $t4, $t3, $t2\nsh $t1, 0($s3)\nsb $t2, 1($s3)\naddi $s3, $s3, 2\nsw $t4, 0($s3)"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Register</th><th>$s3</th><th>$t0</th><th>$t1</th><th>$t2</th><th>$t3</th><th>$t4</th></tr><tr><td>Initial value (hex)</td><td>{?k==1|10F6BB5B</td><td>5CE49EAD</td><td>D9B23BF8</td><td>7C5BDD15</td><td>CE944022</td><td>27FB1FFE|}{?k==2|0801E380</td><td>2527C3A0</td><td>2DBB92C1</td><td>0322F5B9</td><td>4D830907</td><td>D9F0E6E2|}{?k==3|ED1F3242</td><td>E08CF58A</td><td>9DCF1F70</td><td>D8877993</td><td>51F79FB4</td><td>264580FA|}{?k==4|50BC275B</td><td>AF3405C3</td><td>F6E83A92</td><td>E2A6C71B</td><td>72CE4432</td><td>71208715|}{?k==5|537B9FBF</td><td>E2A5DA96</td><td>37A103D5</td><td>3DF7B50F</td><td>FB0C5619</td><td>61D1EF95|}{?k==6|31A7C633</td><td>AE8A3E6A</td><td>76A78EBF</td><td>56EBE51A</td><td>B88A8025</td><td>56D00567|}</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|100|}{?k==2|52|}{?k==3|116|}{?k==4|68|}{?k==5|60|}{?k==6|12|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|3B|}{?k==2|92|}{?k==3|1F|}{?k==4|3A|}{?k==5|03|}{?k==6|8E|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|101|}{?k==2|53|}{?k==3|117|}{?k==4|69|}{?k==5|61|}{?k==6|13|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|5B|}{?k==2|22|}{?k==3|87|}{?k==4|A6|}{?k==5|F7|}{?k==6|EB|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|102|}{?k==2|54|}{?k==3|118|}{?k==4|70|}{?k==5|62|}{?k==6|14|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|9E|}{?k==2|C3|}{?k==3|F5|}{?k==4|05|}{?k==5|DA|}{?k==6|3E|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|103|}{?k==2|55|}{?k==3|119|}{?k==4|71|}{?k==5|63|}{?k==6|15|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|AD|}{?k==2|A0|}{?k==3|8A|}{?k==4|C3|}{?k==5|96|}{?k==6|6A|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|104|}{?k==2|56|}{?k==3|120|}{?k==4|72|}{?k==5|64|}{?k==6|16|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|7C|}{?k==2|03|}{?k==3|D8|}{?k==4|E2|}{?k==5|3D|}{?k==6|56|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|105|}{?k==2|57|}{?k==3|121|}{?k==4|73|}{?k==5|65|}{?k==6|17|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|5B|}{?k==2|22|}{?k==3|87|}{?k==4|A6|}{?k==5|F7|}{?k==6|EB|}"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Big-endian: sw writes the most significant byte at the lowest address; sh writes the low 2 bytes of the register, sb the lowest byte.\n\n**Steps:**\n1. `addi $s3, $zero, {?k==1|100` → $s3 = 00000064\n2. `sll $t3, $t0, 16` → $t3 = 9EAD0000\n3. `ori $t2, $t2, 0x00000000` → $t2 = 7C5BDD15\n4. `srl $t2, $t2, 16` → $t2 = 00007C5B\n5. `or $t4, $t3, $t2` → $t4 = 9EAD7C5B\n6. `sh $t1, 0($s3)` → [100] = 3B, [101] = F8\n7. `sb $t2, 1($s3)` → [101] = 5B\n8. `addi $s3, $s3, 2` → $s3 = 00000066\n9. `sw $t4, 0($s3)` → [102] = 9E, [103] = AD, [104] = 7C, [105] = 5B|}{?k==2|52` → $s3 = 00000034\n2. `sll $t3, $t0, 16` → $t3 = C3A00000\n3. `ori $t2, $t2, 0x00000000` → $t2 = 0322F5B9\n4. `srl $t2, $t2, 16` → $t2 = 00000322\n5. `or $t4, $t3, $t2` → $t4 = C3A00322\n6. `sh $t1, 0($s3)` → [52] = 92, [53] = C1\n7. `sb $t2, 1($s3)` → [53] = 22\n8. `addi $s3, $s3, 2` → $s3 = 00000036\n9. `sw $t4, 0($s3)` → [54] = C3, [55] = A0, [56] = 03, [57] = 22|}{?k==3|116` → $s3 = 00000074\n2. `sll $t3, $t0, 16` → $t3 = F58A0000\n3. `ori $t2, $t2, 0x00000000` → $t2 = D8877993\n4. `srl $t2, $t2, 16` → $t2 = 0000D887\n5. `or $t4, $t3, $t2` → $t4 = F58AD887\n6. `sh $t1, 0($s3)` → [116] = 1F, [117] = 70\n7. `sb $t2, 1($s3)` → [117] = 87\n8. `addi $s3, $s3, 2` → $s3 = 00000076\n9. `sw $t4, 0($s3)` → [118] = F5, [119] = 8A, [120] = D8, [121] = 87|}{?k==4|68` → $s3 = 00000044\n2. `sll $t3, $t0, 16` → $t3 = 05C30000\n3. `ori $t2, $t2, 0x00000000` → $t2 = E2A6C71B\n4. `srl $t2, $t2, 16` → $t2 = 0000E2A6\n5. `or $t4, $t3, $t2` → $t4 = 05C3E2A6\n6. `sh $t1, 0($s3)` → [68] = 3A, [69] = 92\n7. `sb $t2, 1($s3)` → [69] = A6\n8. `addi $s3, $s3, 2` → $s3 = 00000046\n9. `sw $t4, 0($s3)` → [70] = 05, [71] = C3, [72] = E2, [73] = A6|}{?k==5|60` → $s3 = 0000003C\n2. `sll $t3, $t0, 16` → $t3 = DA960000\n3. `ori $t2, $t2, 0x00000000` → $t2 = 3DF7B50F\n4. `srl $t2, $t2, 16` → $t2 = 00003DF7\n5. `or $t4, $t3, $t2` → $t4 = DA963DF7\n6. `sh $t1, 0($s3)` → [60] = 03, [61] = D5\n7. `sb $t2, 1($s3)` → [61] = F7\n8. `addi $s3, $s3, 2` → $s3 = 0000003E\n9. `sw $t4, 0($s3)` → [62] = DA, [63] = 96, [64] = 3D, [65] = F7|}{?k==6|12` → $s3 = 0000000C\n2. `sll $t3, $t0, 16` → $t3 = 3E6A0000\n3. `ori $t2, $t2, 0x00000000` → $t2 = 56EBE51A\n4. `srl $t2, $t2, 16` → $t2 = 000056EB\n5. `or $t4, $t3, $t2` → $t4 = 3E6A56EB\n6. `sh $t1, 0($s3)` → [12] = 8E, [13] = BF\n7. `sb $t2, 1($s3)` → [13] = EB\n8. `addi $s3, $s3, 2` → $s3 = 0000000E\n9. `sw $t4, 0($s3)` → [14] = 3E, [15] = 6A, [16] = 56, [17] = EB|}"
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The program writes registers to memory. Memory is big-endian and unaligned accesses are allowed. What is in memory at addresses {?k==1|8–14|}{?k==2|48–54|}{?k==3|8–14|}{?k==4|84–90|}{?k==5|8–14|}{?k==6|112–118|} at the end (2 hexadecimal digits per byte)?"
+      },
+      "points": 7,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "addi $s5, $zero, {?k==1|8|}{?k==2|48|}{?k==3|8|}{?k==4|84|}{?k==5|8|}{?k==6|112|}\nsll $t5, $t2, 16\nandi $t3, $t3, 0x0000FFFF\nor $t6, $t5, $t3\nsh $t6, 0($s5)\nsw $t3, 2($s5)\naddi $s5, $s5, 6\nsb $t4, 0($s5)"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Register</th><th>$s5</th><th>$t2</th><th>$t3</th><th>$t4</th><th>$t5</th><th>$t6</th></tr><tr><td>Initial value (hex)</td><td>{?k==1|0A1FE5A8</td><td>308C3D27</td><td>97B5F8E9</td><td>63174B49</td><td>33CC271D</td><td>96F11B44|}{?k==2|AC106BE3</td><td>C6CE9FBD</td><td>CEFE7323</td><td>45FECE29</td><td>9CEA03C6</td><td>78651ADE|}{?k==3|BFE46704</td><td>C44A4C51</td><td>1A078B99</td><td>C0BD712E</td><td>7E9A6129</td><td>E46D37BF|}{?k==4|E90D647D</td><td>DBA0550A</td><td>2C94037E</td><td>2AB27D82</td><td>B5A68A6E</td><td>E2391A32|}{?k==5|5171587B</td><td>2CEDA0B2</td><td>B7C1C63E</td><td>2732E9C4</td><td>7033664E</td><td>B156ECDD|}{?k==6|4E883DA4</td><td>1852B8DD</td><td>1985B33B</td><td>2DB89A1F</td><td>8FD6CFA3</td><td>94E9DB8C|}</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|8|}{?k==2|48|}{?k==3|8|}{?k==4|84|}{?k==5|8|}{?k==6|112|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|F8|}{?k==2|73|}{?k==3|8B|}{?k==4|03|}{?k==5|C6|}{?k==6|B3|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|9|}{?k==2|49|}{?k==3|9|}{?k==4|85|}{?k==5|9|}{?k==6|113|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|E9|}{?k==2|23|}{?k==3|99|}{?k==4|7E|}{?k==5|3E|}{?k==6|3B|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|10|}{?k==2|50|}{?k==3|10|}{?k==4|86|}{?k==5|10|}{?k==6|114|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|11|}{?k==2|51|}{?k==3|11|}{?k==4|87|}{?k==5|11|}{?k==6|115|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|12|}{?k==2|52|}{?k==3|12|}{?k==4|88|}{?k==5|12|}{?k==6|116|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|F8|}{?k==2|73|}{?k==3|8B|}{?k==4|03|}{?k==5|C6|}{?k==6|B3|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|13|}{?k==2|53|}{?k==3|13|}{?k==4|89|}{?k==5|13|}{?k==6|117|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|E9|}{?k==2|23|}{?k==3|99|}{?k==4|7E|}{?k==5|3E|}{?k==6|3B|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "[{?k==1|14|}{?k==2|54|}{?k==3|14|}{?k==4|90|}{?k==5|14|}{?k==6|118|}] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|49|}{?k==2|29|}{?k==3|2E|}{?k==4|82|}{?k==5|C4|}{?k==6|1F|}"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Big-endian: sw writes the most significant byte at the lowest address; sh writes the low 2 bytes of the register, sb the lowest byte.\n\n**Steps:**\n1. `addi $s5, $zero, {?k==1|8` → $s5 = 00000008\n2. `sll $t5, $t2, 16` → $t5 = 3D270000\n3. `andi $t3, $t3, 0x0000FFFF` → $t3 = 0000F8E9\n4. `or $t6, $t5, $t3` → $t6 = 3D27F8E9\n5. `sh $t6, 0($s5)` → [8] = F8, [9] = E9\n6. `sw $t3, 2($s5)` → [10] = 00, [11] = 00, [12] = F8, [13] = E9\n7. `addi $s5, $s5, 6` → $s5 = 0000000E\n8. `sb $t4, 0($s5)` → [14] = 49|}{?k==2|48` → $s5 = 00000030\n2. `sll $t5, $t2, 16` → $t5 = 9FBD0000\n3. `andi $t3, $t3, 0x0000FFFF` → $t3 = 00007323\n4. `or $t6, $t5, $t3` → $t6 = 9FBD7323\n5. `sh $t6, 0($s5)` → [48] = 73, [49] = 23\n6. `sw $t3, 2($s5)` → [50] = 00, [51] = 00, [52] = 73, [53] = 23\n7. `addi $s5, $s5, 6` → $s5 = 00000036\n8. `sb $t4, 0($s5)` → [54] = 29|}{?k==3|8` → $s5 = 00000008\n2. `sll $t5, $t2, 16` → $t5 = 4C510000\n3. `andi $t3, $t3, 0x0000FFFF` → $t3 = 00008B99\n4. `or $t6, $t5, $t3` → $t6 = 4C518B99\n5. `sh $t6, 0($s5)` → [8] = 8B, [9] = 99\n6. `sw $t3, 2($s5)` → [10] = 00, [11] = 00, [12] = 8B, [13] = 99\n7. `addi $s5, $s5, 6` → $s5 = 0000000E\n8. `sb $t4, 0($s5)` → [14] = 2E|}{?k==4|84` → $s5 = 00000054\n2. `sll $t5, $t2, 16` → $t5 = 550A0000\n3. `andi $t3, $t3, 0x0000FFFF` → $t3 = 0000037E\n4. `or $t6, $t5, $t3` → $t6 = 550A037E\n5. `sh $t6, 0($s5)` → [84] = 03, [85] = 7E\n6. `sw $t3, 2($s5)` → [86] = 00, [87] = 00, [88] = 03, [89] = 7E\n7. `addi $s5, $s5, 6` → $s5 = 0000005A\n8. `sb $t4, 0($s5)` → [90] = 82|}{?k==5|8` → $s5 = 00000008\n2. `sll $t5, $t2, 16` → $t5 = A0B20000\n3. `andi $t3, $t3, 0x0000FFFF` → $t3 = 0000C63E\n4. `or $t6, $t5, $t3` → $t6 = A0B2C63E\n5. `sh $t6, 0($s5)` → [8] = C6, [9] = 3E\n6. `sw $t3, 2($s5)` → [10] = 00, [11] = 00, [12] = C6, [13] = 3E\n7. `addi $s5, $s5, 6` → $s5 = 0000000E\n8. `sb $t4, 0($s5)` → [14] = C4|}{?k==6|112` → $s5 = 00000070\n2. `sll $t5, $t2, 16` → $t5 = B8DD0000\n3. `andi $t3, $t3, 0x0000FFFF` → $t3 = 0000B33B\n4. `or $t6, $t5, $t3` → $t6 = B8DDB33B\n5. `sh $t6, 0($s5)` → [112] = B3, [113] = 3B\n6. `sw $t3, 2($s5)` → [114] = 00, [115] = 00, [116] = B3, [117] = 3B\n7. `addi $s5, $s5, 6` → $s5 = 00000076\n8. `sb $t4, 0($s5)` → [118] = 1F|}"
+      }
+    }
+  ]
+}

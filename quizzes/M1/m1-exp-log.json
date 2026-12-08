@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-exp-log",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "exp-log",
+  "category": "Practical",
+  "title": {
+    "en": "Exponential and logarithmic models"
+  },
+  "description": {
+    "en": "Population growth, a logistic model with a profit threshold, and logarithms with any base. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A city had {=c(3, 3, 3, 4, 5, 3)[k]} million inhabitants in 2010 and {=c(2.5, 3.6, 6.1, 5.5, 3.6, 4.4)[k]} million in {=c(2020, 2015, 2015, 2018, 2018, 2018)[k]}. Model: $f(x) = Ce^{kx}$, $x$ = years after 2010."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$C =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(3, 3, 3, 4, 5, 3)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$k =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-0.0182, 0.0365, 0.1419, 0.0398, -0.0411, 0.0479)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Prediction for {=c(2027, 2025, 2020, 2023, 2028, 2023)[k]} (millions):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2.2, 5.18, 12.4, 6.71, 2.39, 5.59)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. $x = 0$: $C = {=c(3, 3, 3, 4, 5, 3)[k]}$.\n2. $x = {=c(10, 5, 5, 8, 8, 8)[k]}$: ${=c(3, 3, 3, 4, 5, 3)[k]}e^{{=c(10, 5, 5, 8, 8, 8)[k]}k} = {=c(2.5, 3.6, 6.1, 5.5, 3.6, 4.4)[k]}$ → $k = \\dfrac{\\ln({=c(2.5, 3.6, 6.1, 5.5, 3.6, 4.4)[k]}/{=c(3, 3, 3, 4, 5, 3)[k]})}{{=c(10, 5, 5, 8, 8, 8)[k]}} \\approx {=c(-0.0182, 0.0365, 0.1419, 0.0398, -0.0411, 0.0479)[k]}$.\n3. $f({=c(17, 15, 10, 13, 18, 13)[k]}) = {=c(3, 3, 3, 4, 5, 3)[k]}e^{{=c(17, 15, 10, 13, 18, 13)[k]}k} \\approx {=c(2.2, 5.18, 12.4, 6.71, 2.39, 5.59)[k]}$.\n4. In GeoGebra: `Solve({=c(3, 3, 3, 4, 5, 3)[k]} e^({=c(10, 5, 5, 8, 8, 8)[k]} k) = {=c(2.5, 3.6, 6.1, 5.5, 3.6, 4.4)[k]}, k)` in the CAS view."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A farm expects $N(t) = \\dfrac{{=c(3000, 2000, 4000, 4000, 4000, 4000)[k]}}{1 + {=c(20, 40, 30, 40, 20, 30)[k]}({=c(0.92, 0.92, 0.95, 0.92, 0.92, 0.9)[k]})^t}$ eggs a day on day $t$, and makes a profit when $N > {=c(400, 400, 400, 400, 500, 600)[k]}$."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$N > {=c(400, 400, 400, 400, 500, 600)[k]}$ from $t >$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(13.48, 27.62, 23.47, 17.89, 12.59, 15.82)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "so the first whole day with a profit is"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(14, 28, 24, 18, 13, 16)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The production never exceeds"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(3000, 2000, 4000, 4000, 4000, 4000)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. $N > {=c(400, 400, 400, 400, 500, 600)[k]}$ ⇔ $1 + {=c(20, 40, 30, 40, 20, 30)[k]}({=c(0.92, 0.92, 0.95, 0.92, 0.92, 0.9)[k]})^t < {=c(3000, 2000, 4000, 4000, 4000, 4000)[k]}/{=c(400, 400, 400, 400, 500, 600)[k]}$ ⇔ $({=c(0.92, 0.92, 0.95, 0.92, 0.92, 0.9)[k]})^t < {=c(0.325, 0.1, 0.3, 0.225, 0.35, 0.1889)[k]}$ ⇔ $t > \\dfrac{\\ln({=c(0.325, 0.1, 0.3, 0.225, 0.35, 0.1889)[k]})}{\\ln {=c(0.92, 0.92, 0.95, 0.92, 0.92, 0.9)[k]}} \\approx {=c(13.48, 27.62, 23.47, 17.89, 12.59, 15.82)[k]}$ (dividing by $\\ln {=c(0.92, 0.92, 0.95, 0.92, 0.92, 0.9)[k]} < 0$ flips the sign).\n2. As $t \\to \\infty$, $({=c(0.92, 0.92, 0.95, 0.92, 0.92, 0.9)[k]})^t \\to 0$ and $N \\to {=c(3000, 2000, 4000, 4000, 4000, 4000)[k]}$: the horizontal asymptote $y = {=c(3000, 2000, 4000, 4000, 4000, 4000)[k]}$ is the maximum it approaches.\n3. In GeoGebra: `Solve({=c(3000, 2000, 4000, 4000, 4000, 4000)[k]}/(1 + {=c(20, 40, 30, 40, 20, 30)[k]} {=c(0.92, 0.92, 0.95, 0.92, 0.92, 0.9)[k]}^t) > {=c(400, 400, 400, 400, 500, 600)[k]}, t)`, `Limit(N, Infinity)`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = {=c(3, 1, 2, 2, 3, 3)[k]}\\log_2({=c(3, 2, 1, 2, 1, 1)[k]}x + 1) - {=c(3, 4, 3, 4, 1, 4)[k]}$."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "In GeoGebra it is entered as"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{=c(3, 1, 2, 2, 3, 3)[k]} log(2, {=c(3, 2, 1, 2, 1, 1)[k]}x + 1) - {=c(3, 4, 3, 4, 1, 4)[k]}"
+          },
+          "choices": [
+            {
+              "en": "{=c(3, 1, 2, 2, 3, 3)[k]} log(2, {=c(3, 2, 1, 2, 1, 1)[k]}x + 1) - {=c(3, 4, 3, 4, 1, 4)[k]}"
+            },
+            {
+              "en": "{=c(3, 1, 2, 2, 3, 3)[k]} log({=c(3, 2, 1, 2, 1, 1)[k]}x + 1, 2) - {=c(3, 4, 3, 4, 1, 4)[k]}"
+            },
+            {
+              "en": "{=c(3, 1, 2, 2, 3, 3)[k]} ln({=c(3, 2, 1, 2, 1, 1)[k]}x + 1) - {=c(3, 4, 3, 4, 1, 4)[k]}"
+            },
+            {
+              "en": "{=c(3, 1, 2, 2, 3, 3)[k]} lg({=c(3, 2, 1, 2, 1, 1)[k]}x + 1) - {=c(3, 4, 3, 4, 1, 4)[k]}"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Its zero: $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.33, 7.5, 1.83, 1.5, 0.26, 1.52)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f(3) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(6.97, -1.19, 1, 1.61, 5, 2)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Its vertical asymptote: $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-0.33, -0.5, -1, -0.5, -1, -1)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. `log(b, x)` is the logarithm with base b; `ln` is base e, `lg` base 10.\n2. $f = 0$ ⇔ $\\log_2({=c(3, 2, 1, 2, 1, 1)[k]}x + 1) = {=c(3, 4, 3, 4, 1, 4)[k]}/{=c(3, 1, 2, 2, 3, 3)[k]}$ ⇔ ${=c(3, 2, 1, 2, 1, 1)[k]}x + 1 = 2^{{=c(3, 4, 3, 4, 1, 4)[k]}/{=c(3, 1, 2, 2, 3, 3)[k]}}$.\n3. The argument must be positive: ${=c(3, 2, 1, 2, 1, 1)[k]}x + 1 > 0$, so the asymptote is $x = -1/{=c(3, 2, 1, 2, 1, 1)[k]}$."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Sliders $a$, $b$, $c$ change $f(x) = ae^{x+b} + c$. What does $c$ do to the graph?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "moves it up or down"
+          },
+          "correct": true,
+          "why": {
+            "en": "Adding a constant shifts vertically; the horizontal asymptote becomes y = c."
+          }
+        },
+        {
+          "text": {
+            "en": "moves it left or right"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's b."
+          }
+        },
+        {
+          "text": {
+            "en": "stretches it vertically"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a."
+          }
+        },
+        {
+          "text": {
+            "en": "nothing"
+          },
+          "correct": false,
+          "why": {
+            "en": "It shifts it."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** vertical shift; $b$ shifts horizontally, $a$ stretches (and flips when negative)."
+      }
+    }
+  ]
+}

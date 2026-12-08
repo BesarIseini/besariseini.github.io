@@ -1,0 +1,1595 @@
+{
+  "$schema": "../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "ipks-web-drone-flights",
+  "revision": 1,
+  "courseId": "IPKS",
+  "topicId": "web-tasks-ipks",
+  "category": "Midterm",
+  "title": {
+    "en": "1st midterm task: Drone flight registration (Регистрирај лет)"
+  },
+  "description": {
+    "en": "Practical exam task (first midterm, 2021/22): register flights of unmanned aircraft, with tag validation, limits, borders, confirm/cancel and a counter."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-07",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "web",
+    "html",
+    "javascript",
+    "dom"
+  ],
+  "questions": [
+    {
+      "type": "web",
+      "question": {
+        "en": "Make a web page for registering flights of unmanned aircraft (one HTML file, as at the exam; the page is in Macedonian).\n\nAt the top the owner enters: **Име и презиме** (name), **Ознака на летало** (aircraft tag), **Координати на лет**\n(take-off coordinates), **Радиус на лет** (radius), **Висина на лет** (height), and chooses **Тип на летало**\nfrom a dropdown: **Едрилица** (glider) or **Дрон** (drone).\n\n- Clicking **Најави** with all fields filled adds the flight to the list of registered flights, and **the fields are reset** (15 points).\n  If a field is empty, an error message is shown (5 points).\n- The tag must have the form **Z3-UNR-1234** (`Z3-UNR-` and four digits) (15 points).\n- The radius can be at most **500 m** and the height at most **150 m** (10 points). These limits **don't apply** when the\n  four digits of the tag are all the same (e.g. `Z3-UNR-1111`).\n- **Every glider** has a border around it; **a drone** has a border only when its **height equals its radius** (10 points).\n- Every flight has the buttons **Потврди** (confirm: the flight turns **green**) and **Откажи** (cancel: the flight is removed) (5 points).\n- Above the list, the number of **currently registered flights** is shown (5 points).\n- The page looks like the picture (15 points).\n\n**How it is checked.** The tests use your page like a person: fields are found by the text of their label (the texts in the picture, in Macedonian or English), buttons by their text, and the rows, list items or cards your page adds after a click are the *items*. An error message can be an `alert` or text on the page. How the page looks is ticked by you after the check."
+      },
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/ipks/drones.png"
+          },
+          "alt": {
+            "en": "How the page should look"
+          },
+          "caption": {
+            "en": "How the page should look"
+          }
+        }
+      ],
+      "solution": "<!DOCTYPE html>\n<html lang=\"mk\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Регистрирај лет</title>\n    <style>\n        h1 { text-align: center; }\n        .row { padding: 5px 0; }\n        label { display: inline-block; width: 200px; }\n        input, select { width: 200px; }\n        #flights li { width: 340px; margin: 6px 0; padding: 4px; }\n        #flights p { margin: 6px 0; }\n        .framed { border: 1px solid black; }\n        .confirmed { background-color: lightgreen; }\n    </style>\n    <script>\n        let registered = 0;\n\n        function sameDigits(tag) {\n            const digits = tag.split(\"-\")[2];\n            return digits[0] === digits[1] && digits[1] === digits[2] && digits[2] === digits[3];\n        }\n\n        function register() {\n            const fields = [\"name\", \"tag\", \"coordinates\", \"radius\", \"height\", \"type\"].map(id => document.getElementById(id));\n            const [name, tag, coordinates, radius, height, type] = fields.map(f => f.value.trim());\n            if (fields.some(f => f.value.trim() === \"\")) {\n                alert(\"Внесете ги сите податоци!\");\n                return;\n            }\n            if (!/^Z3-UNR-\\d{4}$/.test(tag)) {\n                alert(\"Невалидна ознака на летало!\");\n                return;\n            }\n            const r = Number(radius);\n            const h = Number(height);\n            if (!sameDigits(tag) && (r > 500 || h > 150)) {\n                alert(\"Летот не може да се регистрира: радиусот е најмногу 500 m, висината најмногу 150 m.\");\n                return;\n            }\n\n            const item = document.createElement(\"li\");\n            if (type === \"Едрилица\" || (type === \"Дрон\" && r === h)) item.classList.add(\"framed\");\n            item.innerHTML = `<p></p><p>Радиус: ${r}, Висина: ${h}</p><p></p>`;\n            item.children[0].textContent = `${name}, ${tag}`;\n            item.children[2].textContent = type;\n            const confirm = document.createElement(\"button\");\n            confirm.textContent = \"Потврди\";\n            confirm.onclick = () => item.classList.add(\"confirmed\");\n            const cancel = document.createElement(\"button\");\n            cancel.textContent = \"Откажи\";\n            cancel.onclick = () => {\n                item.remove();\n                registered--;\n                show();\n            };\n            item.append(confirm, cancel);\n            document.getElementById(\"flights\").appendChild(item);\n            registered++;\n            show();\n            fields.forEach(f => (f.value = \"\"));\n        }\n\n        function show() {\n            document.getElementById(\"count\").textContent = registered;\n        }\n    </script>\n</head>\n<body>\n<h1>Регистрирај лет</h1>\n<div class=\"row\"><label for=\"name\">Име и презиме</label><input id=\"name\"></div>\n<div class=\"row\"><label for=\"tag\">Ознака на летало</label><input id=\"tag\"></div>\n<div class=\"row\"><label for=\"coordinates\">Координати на лет</label><input id=\"coordinates\"></div>\n<div class=\"row\"><label for=\"radius\">Радиус на лет</label><input id=\"radius\"></div>\n<div class=\"row\"><label for=\"height\">Висина на лет</label><input id=\"height\"></div>\n<div class=\"row\">\n    <label for=\"type\">Тип на летало</label>\n    <select id=\"type\">\n        <option></option>\n        <option>Едрилица</option>\n        <option>Дрон</option>\n    </select>\n</div>\n<div class=\"row\"><button onclick=\"register()\">Најави</button></div>\n<h3>Регистрирани летови</h3>\n<p>Вкупно најавени летови: <span id=\"count\">0</span></p>\n<ul id=\"flights\"></ul>\n</body>\n</html>\n",
+      "tests": [
+        {
+          "name": {
+            "en": "Најави: a flight with all fields filled is added to the list"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Никола Николов"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-1234"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "200"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "90"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Едрилица",
+                "Glider"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "Никола Николов",
+                  "Z3-UNR-1234",
+                  "200",
+                  "90",
+                  "Едрилица"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "After adding, the fields are reset"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Јован Николов"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-1376"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "90"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "90"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Дрон",
+                "Drone"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Име и презиме",
+                  "Name and surname",
+                  "Name"
+                ],
+                "value": ""
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Ознака на летало",
+                  "Ознака",
+                  "Aircraft tag",
+                  "Tag"
+                ],
+                "value": ""
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Координати на лет",
+                  "Координати на полетување",
+                  "Координати",
+                  "Coordinates"
+                ],
+                "value": ""
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Радиус на лет",
+                  "Радиус",
+                  "Radius"
+                ],
+                "value": ""
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Висина на лет",
+                  "Висина",
+                  "Height",
+                  "Altitude"
+                ],
+                "value": ""
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "An empty field gives an error message and nothing is added"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": ""
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Дрон",
+                "Drone"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Ана Ристова"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-4821"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "100"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": ""
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Дрон",
+                "Drone"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The tag must have the form Z3-UNR-1234"
+          },
+          "points": 15,
+          "steps": [
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Марко Марковски"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-123"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "100"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "50"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Дрон",
+                "Drone"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-12345"
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z4-UNR-1234"
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNX-1234"
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-12a4"
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3UNR1234"
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-7391"
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Radius at most 500 and height at most 150, except for tags with four equal digits"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Петар Петров"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-1357"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "501"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "100"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Дрон",
+                "Drone"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Петар Петров"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-1357"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "300"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "151"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Дрон",
+                "Drone"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Петар Петров"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-1357"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "500"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "150"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Дрон",
+                "Drone"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Сара Сарова"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-1111"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "900"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "400"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Едрилица",
+                "Glider"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Gliders have a border; a drone has one only when its radius equals its height"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Никола Николов"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-1234"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "200"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "90"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Едрилица",
+                "Glider"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "border": true
+              }
+            },
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Никола Јованов"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-7391"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "300"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "90"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Дрон",
+                "Drone"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "border": false
+              }
+            },
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Јован Николов"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-1376"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "90"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "90"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Дрон",
+                "Drone"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "border": true
+              }
+            },
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Ема Емова"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-2222"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "40"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "40"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Едрилица",
+                "Glider"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "border": true
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Потврди paints the flight green; Откажи removes it"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Никола Николов"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-1234"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "200"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "90"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Едрилица",
+                "Glider"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Никола Јованов"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-7391"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "300"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "90"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Дрон",
+                "Drone"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "click": {
+                "text": [
+                  "Потврди",
+                  "Confirm"
+                ],
+                "entry": 0
+              }
+            },
+            {
+              "expect": {
+                "entry": 0,
+                "color": "green"
+              }
+            },
+            {
+              "click": {
+                "text": [
+                  "Откажи",
+                  "Cancel"
+                ],
+                "entry": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": 1,
+                "removed": true
+              }
+            },
+            {
+              "expect": {
+                "entry": 0,
+                "color": "green"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The counter shows how many flights are registered now"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Никола Николов"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-1234"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "200"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "90"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Едрилица",
+                "Glider"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "counter": [
+                  "најавени летови",
+                  "пријавени летови",
+                  "регистрирани летови:",
+                  "registered flights",
+                  "announced flights"
+                ],
+                "equals": 1
+              }
+            },
+            {
+              "fill": [
+                "Име и презиме",
+                "Name and surname",
+                "Name"
+              ],
+              "value": "Никола Јованов"
+            },
+            {
+              "fill": [
+                "Ознака на летало",
+                "Ознака",
+                "Aircraft tag",
+                "Tag"
+              ],
+              "value": "Z3-UNR-7391"
+            },
+            {
+              "fill": [
+                "Координати на лет",
+                "Координати на полетување",
+                "Координати",
+                "Coordinates"
+              ],
+              "value": "41.99, 21.43"
+            },
+            {
+              "fill": [
+                "Радиус на лет",
+                "Радиус",
+                "Radius"
+              ],
+              "value": "300"
+            },
+            {
+              "fill": [
+                "Висина на лет",
+                "Висина",
+                "Height",
+                "Altitude"
+              ],
+              "value": "90"
+            },
+            {
+              "select": [
+                "Тип на летало",
+                "Тип",
+                "Aircraft type",
+                "Type"
+              ],
+              "value": [
+                "Дрон",
+                "Drone"
+              ]
+            },
+            {
+              "click": [
+                "Најави",
+                "Register",
+                "Add"
+              ]
+            },
+            {
+              "expect": {
+                "counter": [
+                  "најавени летови",
+                  "пријавени летови",
+                  "регистрирани летови:",
+                  "registered flights",
+                  "announced flights"
+                ],
+                "equals": 2
+              }
+            },
+            {
+              "click": {
+                "text": [
+                  "Откажи",
+                  "Cancel"
+                ],
+                "entry": 0
+              }
+            },
+            {
+              "expect": {
+                "counter": [
+                  "најавени летови",
+                  "пријавени летови",
+                  "регистрирани летови:",
+                  "registered flights",
+                  "announced flights"
+                ],
+                "equals": 1
+              }
+            }
+          ]
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The page looks like the picture: the form with its labels and the Најави button, the heading Регистрирани летови with the counter, and the list of flights with their buttons."
+          },
+          "points": 15
+        }
+      ],
+      "explanation": {
+        "en": "**The tag.** One regular expression checks everything: `/^Z3-UNR-\\d{4}$/.test(tag)`. Splitting on `-` and using\n`parseInt` lets `Z3-UNR-12a4` through (`parseInt(\"12a4\")` is 12), and a condition like `!(n >= 1000 || n <= 9999)` is never true.\n\n**Same digits.** `tag.split(\"-\")[2]` gives the four digits; compare them with each other.\n\n**Texts in Cyrillic.** Compare with the option texts exactly as they are in the `<select>`: a Latin `E` in \"Eдрилица\"\nlooks the same but is a different letter, so `type === \"Едрилица\"` would be false.\n\n**The counter** counts the flights on the list now: it goes down when one is cancelled."
+      }
+    }
+  ]
+}

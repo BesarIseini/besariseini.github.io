@@ -1,0 +1,1172 @@
+{
+  "$schema": "../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "ipks-web-online-classes",
+  "revision": 1,
+  "courseId": "IPKS",
+  "topicId": "web-tasks-ipks",
+  "category": "Midterm",
+  "title": {
+    "en": "1st midterm task: Online classes"
+  },
+  "description": {
+    "en": "Practical exam task (first midterm): a page that registers users for online classes, with validation, colors, a Hire button and a counter."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-07",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "web",
+    "html",
+    "javascript",
+    "dom"
+  ],
+  "questions": [
+    {
+      "type": "web",
+      "question": {
+        "en": "Make a web page for registering users in an online classes system (one HTML file, as at the exam).\n\nAt the top of the page the user enters: **name and surname**, **email**, **age**, **username**, **password**, and chooses\nfrom a dropdown whether the user is a teacher or a student (`teacher`, `student`). Under the form there is a table with\nthe users.\n\n- Clicking **Add** with all fields filled adds a new user to the table; **the fields are not reset** (15 points).\n  If a field is empty, an error message is shown (5 points).\n- Before adding, check that the **username isn't taken**; if it is, the user isn't added and an error is shown (10 points).\n- The **password** must be at least **10 characters** long, with at least **one uppercase letter** and **one digit** (15 points).\n- A user **younger than 18 can't be a teacher**: such a user isn't added (5 points).\n- Every user shows the name and surname, username, email, age and role. **Students are blue, teachers green** (5 points).\n- Every teacher's row also has a **Hire** button. Clicking it removes the button and paints the row **gray** (5 points).\n- Above the table, a field shows **how many teachers are still available** (can be hired) (5 points).\n- The page looks like the picture (15 points).\n\n**How it is checked.** The tests use your page like a person: fields are found by the text of their label (the texts in the picture, in Macedonian or English), buttons by their text, and the rows, list items or cards your page adds after a click are the *items*. An error message can be an `alert` or text on the page. How the page looks is ticked by you after the check."
+      },
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/ipks/online-classes.png"
+          },
+          "alt": {
+            "en": "How the page should look"
+          },
+          "caption": {
+            "en": "How the page should look"
+          }
+        }
+      ],
+      "solution": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Online classes</title>\n    <style>\n        h1 { text-align: center; }\n        .row { padding: 6px 0; }\n        label { display: inline-block; width: 200px; }\n        input, select { width: 250px; }\n        table, th, td { border: 1px solid black; border-collapse: collapse; text-align: center; }\n        th, td { padding: 2px 10px; }\n        .student { background-color: lightblue; }\n        .teacher { background-color: lightgreen; }\n        .hired { background-color: lightgray; }\n    </style>\n    <script>\n        let freeTeachers = 0;\n\n        function validPassword(password) {\n            return password.length >= 10 && /[A-Z]/.test(password) && /[0-9]/.test(password);\n        }\n\n        function addUser() {\n            const name = document.getElementById(\"name\").value.trim();\n            const email = document.getElementById(\"email\").value.trim();\n            const age = document.getElementById(\"age\").value.trim();\n            const username = document.getElementById(\"username\").value.trim();\n            const password = document.getElementById(\"password\").value;\n            const role = document.getElementById(\"role\").value;\n\n            if (!name || !email || !age || !username || !password || !role) {\n                alert(\"All fields are required!\");\n                return;\n            }\n            const taken = [...document.querySelectorAll(\"#users tr\")].some(row => row.dataset.username === username);\n            if (taken) {\n                alert(\"The username is already taken!\");\n                return;\n            }\n            if (!validPassword(password)) {\n                alert(\"The password needs at least 10 characters, an uppercase letter and a digit!\");\n                return;\n            }\n            if (role === \"teacher\" && Number(age) < 18) {\n                alert(\"A teacher can't be younger than 18!\");\n                return;\n            }\n\n            const row = document.createElement(\"tr\");\n            row.dataset.username = username;\n            row.className = role;\n            for (const value of [name, username, email, age, role]) {\n                const cell = document.createElement(\"td\");\n                cell.textContent = value;\n                row.appendChild(cell);\n            }\n            const actions = document.createElement(\"td\");\n            if (role === \"teacher\") {\n                const hire = document.createElement(\"button\");\n                hire.textContent = \"Hire\";\n                hire.onclick = () => {\n                    row.className = \"hired\";\n                    hire.remove();\n                    freeTeachers--;\n                    showFree();\n                };\n                actions.appendChild(hire);\n                freeTeachers++;\n                showFree();\n            }\n            row.appendChild(actions);\n            document.getElementById(\"users\").appendChild(row);\n        }\n\n        function showFree() {\n            document.getElementById(\"free\").textContent = freeTeachers;\n        }\n    </script>\n</head>\n<body>\n<h1>Online classes</h1>\n<div class=\"row\"><label for=\"name\">Name and surname</label><input type=\"text\" id=\"name\"></div>\n<div class=\"row\"><label for=\"email\">Email</label><input type=\"text\" id=\"email\"></div>\n<div class=\"row\"><label for=\"age\">Age</label><input type=\"text\" id=\"age\"></div>\n<div class=\"row\"><label for=\"username\">Username</label><input type=\"text\" id=\"username\"></div>\n<div class=\"row\"><label for=\"password\">Password</label><input type=\"password\" id=\"password\"></div>\n<div class=\"row\">\n    <label for=\"role\">Role</label>\n    <select id=\"role\">\n        <option></option>\n        <option>teacher</option>\n        <option>student</option>\n    </select>\n</div>\n<div class=\"row\"><button onclick=\"addUser()\">Add</button></div>\n<p>Available teachers: <span id=\"free\">0</span></p>\n<h2>Users</h2>\n<table>\n    <thead>\n    <tr><th>Name</th><th>Username</th><th>Email</th><th>Age</th><th>Role</th><th>Actions</th></tr>\n    </thead>\n    <tbody id=\"users\"></tbody>\n</table>\n</body>\n</html>\n",
+      "tests": [
+        {
+          "name": {
+            "en": "Add: a user with all fields filled is added, and the fields keep their values"
+          },
+          "points": 15,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": "Ana Petrova"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "ana@finki.mk"
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "20"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "anap"
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Abcdefgh12"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "student"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "Ana Petrova",
+                  "anap",
+                  "ana@finki.mk",
+                  "20",
+                  "student"
+                ]
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Username",
+                  "Корисничко име"
+                ],
+                "value": "anap"
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Name and surname",
+                  "Name",
+                  "Име и презиме"
+                ],
+                "value": "Ana Petrova"
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Password",
+                  "Лозинка"
+                ],
+                "value": "Abcdefgh12"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "An empty field gives an error message and nothing is added"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": ""
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": "Marko Iliev"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "30"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "markoi"
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Qwertyuio9"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "teacher"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "marko@finki.mk"
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": ""
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "A username that is taken gives an error and the user isn't added"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": "Ivana Ristic"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "ivana@finki.mk"
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "22"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "ivana"
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Passw0rd12"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "student"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": "Ivan Ristov"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "ivan@finki.mk"
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "40"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "ivana"
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Passwrd456"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "teacher"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "expect": {
+                "entries": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The password needs at least 10 characters, an uppercase letter and a digit"
+          },
+          "points": 15,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": "Petar Petrov"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "petar@finki.mk"
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "25"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "petarp"
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Abcdefgh1"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "student"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "abcdefgh12"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "ABCDEFGHIJ"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Abcdefghijk1"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "A user younger than 18 can't be a teacher (a student can)"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": "Sara Nikolova"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "sara@finki.mk"
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "17"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "saran"
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Teacher202"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "teacher"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "student"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "18"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "saran2"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "teacher"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Students are blue, teachers are green"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": "Lena Trajkova"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "lena@finki.mk"
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "19"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "lenat"
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Student202"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "student"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "color": "blue"
+              }
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": "Goran Stojanov"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "goran@finki.mk"
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "45"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "gorans"
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Teacher202"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "teacher"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "color": "green"
+              }
+            },
+            {
+              "expect": {
+                "entry": 0,
+                "color": "blue"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Hire: only teachers have it; it removes the button and paints the row gray"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": "Bojan Kostov"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "bojan@finki.mk"
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "21"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "bojank"
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Student202"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "student"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "button": {
+                  "text": [
+                    "Hire",
+                    "Вработи"
+                  ],
+                  "entry": -1
+                },
+                "present": false
+              }
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": "Teresa Jon"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "teresa@yahoo.com"
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "30"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "teresaj"
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Teacher202"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "teacher"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "button": {
+                  "text": [
+                    "Hire",
+                    "Вработи"
+                  ],
+                  "entry": -1
+                },
+                "present": true
+              }
+            },
+            {
+              "click": {
+                "text": [
+                  "Hire",
+                  "Вработи"
+                ],
+                "entry": -1
+              }
+            },
+            {
+              "expect": {
+                "button": {
+                  "text": [
+                    "Hire",
+                    "Вработи"
+                  ],
+                  "entry": -1
+                },
+                "present": false
+              }
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "color": "gray"
+              }
+            },
+            {
+              "expect": {
+                "entry": 0,
+                "color": "blue"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The counter shows how many teachers can still be hired"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Name",
+                "Име и презиме"
+              ],
+              "value": "Teacher One"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "one@finki.mk"
+            },
+            {
+              "fill": [
+                "Age",
+                "Години"
+              ],
+              "value": "30"
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "t1"
+            },
+            {
+              "fill": [
+                "Password",
+                "Лозинка"
+              ],
+              "value": "Teacher202"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "teacher"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Available teachers",
+                  "Слободни наставници",
+                  "Available"
+                ],
+                "equals": 1
+              }
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "t2"
+            },
+            {
+              "fill": [
+                "Email",
+                "E-mail",
+                "Емаил",
+                "Е-пошта"
+              ],
+              "value": "two@finki.mk"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Available teachers",
+                  "Слободни наставници",
+                  "Available"
+                ],
+                "equals": 2
+              }
+            },
+            {
+              "fill": [
+                "Username",
+                "Корисничко име"
+              ],
+              "value": "s1"
+            },
+            {
+              "select": [
+                "Role",
+                "Улога"
+              ],
+              "value": "student"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Available teachers",
+                  "Слободни наставници",
+                  "Available"
+                ],
+                "equals": 2
+              }
+            },
+            {
+              "click": {
+                "text": [
+                  "Hire",
+                  "Вработи"
+                ],
+                "entry": 0
+              }
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Available teachers",
+                  "Слободни наставници",
+                  "Available"
+                ],
+                "equals": 1
+              }
+            }
+          ]
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The page looks like the picture: the form with its labels, the Add button, the counter above the table, and the Users table with the columns Name, Username, Email, Age, Role and Actions."
+          },
+          "points": 15
+        }
+      ],
+      "explanation": {
+        "en": "**Validation order.** Check the empty fields first, then the username, then the password, then the age rule; stop\n(`return`) at the first problem, after the `alert`. Keep the used usernames in an array or `Set`.\n\n**Password.** `password.length >= 10 && /[A-Z]/.test(password) && /[0-9]/.test(password)`. \"At least 10\" is `>= 10`,\nnot `=== 10`. Testing every character with `c === c.toUpperCase()` also counts digits and signs as uppercase.\n\n**The counter** shows the teachers that can *still* be hired: it goes **up** when a teacher is added and **down** when one is hired.\n\n**Rows.** Build them with `createElement`/`appendChild` (or `innerHTML` with escaped values); only teacher rows get the\nbutton, and `button.remove()` takes it away."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1761 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-datapath",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "datapath",
+  "category": "Practical",
+  "title": {
+    "en": "Single-cycle datapath"
+  },
+  "description": {
+    "en": "Fill in every line of the datapath picture for R-type, lw, sw and beq instructions, with the course's conventions. New instructions and values on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The instruction `{?k==1|and $t5, $t0, $t7` is at address 2192|}{?k==2|add $t4, $t0, $t6` is at address 6892|}{?k==3|slt $t0, $t4, $t7` is at address 4372|}{?k==4|and $t0, $t4, $t2` is at address 3876|}{?k==5|slt $t3, $t0, $t2` is at address 6272|}{?k==6|and $t3, $t5, $t4` is at address 6584|} of the instruction memory. Give the values on the marked lines of the datapath while it executes, using the registers and data memory below. Write decimal numbers. Control signals are always numbers (for a signal whose value doesn't matter, an X in the textbook, write 0); for a data field whose value isn't used by this instruction write /. ALU control: AND 0, OR 1, + 2, − 6, slt 7. In this picture the RegDst mux (C1) takes [20:16] on 0 and [15:11] on 1, the ALUSrc mux (C3) the register on 0 and the immediate on 1, and the MemtoReg mux (C8) the memory data on 0 and the ALU result on 1. C4 is ALUOp: 0 for lw/sw, 1 for beq, 2 for R-type."
+      },
+      "points": 27,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/datapath.png"
+          },
+          "alt": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          },
+          "caption": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Number</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr><tr><td>Register</td><td>$t0</td><td>$t1</td><td>$t2</td><td>$t3</td><td>$t4</td><td>$t5</td><td>$t6</td><td>$t7</td></tr><tr><td>Value</td><td>{?k==1|10</td><td>7</td><td>3</td><td>8</td><td>4</td><td>8</td><td>8</td><td>10|}{?k==2|2</td><td>7</td><td>12</td><td>2</td><td>6</td><td>6</td><td>2</td><td>11|}{?k==3|2</td><td>6</td><td>11</td><td>1</td><td>9</td><td>3</td><td>8</td><td>9|}{?k==4|1</td><td>2</td><td>7</td><td>7</td><td>9</td><td>7</td><td>9</td><td>5|}{?k==5|9</td><td>6</td><td>4</td><td>12</td><td>9</td><td>9</td><td>4</td><td>7|}{?k==6|7</td><td>12</td><td>5</td><td>5</td><td>3</td><td>7</td><td>7</td><td>2|}</td></tr></table>"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>0</th><th>4</th><th>8</th><th>12</th><th>16</th><th>20</th><th>24</th><th>28</th></tr><tr><td>Data memory</td><td>{?k==1|60</td><td>30</td><td>90</td><td>90</td><td>80</td><td>50</td><td>80</td><td>8|}{?k==2|50</td><td>50</td><td>60</td><td>90</td><td>20</td><td>50</td><td>70</td><td>9|}{?k==3|50</td><td>10</td><td>40</td><td>50</td><td>60</td><td>70</td><td>90</td><td>5|}{?k==4|70</td><td>50</td><td>50</td><td>90</td><td>40</td><td>60</td><td>40</td><td>6|}{?k==5|50</td><td>80</td><td>80</td><td>20</td><td>20</td><td>60</td><td>10</td><td>4|}{?k==6|50</td><td>10</td><td>50</td><td>40</td><td>40</td><td>30</td><td>80</td><td>6|}0</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C8 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(8, 8, 12, 12, 8, 13)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(15, 14, 15, 10, 10, 12)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(13, 12, 8, 8, 11, 11)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(13, 12, 8, 8, 11, 11)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(36, 32, 42, 36, 42, 36)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(10, 2, 9, 9, 9, 7)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(10, 2, 9, 7, 4, 3)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(10, 2, 9, 7, 4, 3)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(10, 4, 0, 1, 0, 3)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(10, 4, 0, 1, 0, 3)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2192, 6892, 4372, 3876, 6272, 6584)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2196, 6896, 4376, 3880, 6276, 6588)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 2, 7, 0, 7, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "After it runs, register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t{?k==1|5|}{?k==2|4|}{?k==3|0|}{?k==4|0|}{?k==5|3|}{?k==6|3|}"
+          },
+          "choices": [
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            },
+            {
+              "en": "$t2"
+            },
+            {
+              "en": "$t3"
+            },
+            {
+              "en": "$t4"
+            },
+            {
+              "en": "$t5"
+            },
+            {
+              "en": "$t6"
+            },
+            {
+              "en": "$t7"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": " gets"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(10, 4, 0, 1, 0, 3)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Control for an R-type instruction: C1 RegDst = 1 (write to rd), C2 RegWrite = 1, C3 ALUSrc = 0 (second operand from a register), C4 ALUOp = 2, C5 Branch = 0, C6 MemRead = 0, C7 MemWrite = 0, C8 = 1 (the ALU result is written back).\n2. Instruction fields: I1 rs = {?k==1|8, I2 rt = 15, I3 rd = 13, I4 (write register) = rd = 13, I5 / (no immediate), I6 funct = 36.\n3. Data: D1 = reg[8] = 10, D2 = reg[15] = 10, D3 /, D4 = D2 = 10, D5 = 10 and 10 = 10, D6 / (no memory read), D7 = D5 = 10.\n4. PC: P1 = 2192, P4 = PC + 4 = 2196. R1 = ALU control for and = 0, R3 (PCSrc) = 0.\n5. Result: $t5 gets 10|}{?k==2|8, I2 rt = 14, I3 rd = 12, I4 (write register) = rd = 12, I5 / (no immediate), I6 funct = 32.\n3. Data: D1 = reg[8] = 2, D2 = reg[14] = 2, D3 /, D4 = D2 = 2, D5 = 2 add 2 = 4, D6 / (no memory read), D7 = D5 = 4.\n4. PC: P1 = 6892, P4 = PC + 4 = 6896. R1 = ALU control for add = 2, R3 (PCSrc) = 0.\n5. Result: $t4 gets 4|}{?k==3|12, I2 rt = 15, I3 rd = 8, I4 (write register) = rd = 8, I5 / (no immediate), I6 funct = 42.\n3. Data: D1 = reg[12] = 9, D2 = reg[15] = 9, D3 /, D4 = D2 = 9, D5 = 9 slt 9 = 0, D6 / (no memory read), D7 = D5 = 0.\n4. PC: P1 = 4372, P4 = PC + 4 = 4376. R1 = ALU control for slt = 7, R3 (PCSrc) = 0.\n5. Result: $t0 gets 0|}{?k==4|12, I2 rt = 10, I3 rd = 8, I4 (write register) = rd = 8, I5 / (no immediate), I6 funct = 36.\n3. Data: D1 = reg[12] = 9, D2 = reg[10] = 7, D3 /, D4 = D2 = 7, D5 = 9 and 7 = 1, D6 / (no memory read), D7 = D5 = 1.\n4. PC: P1 = 3876, P4 = PC + 4 = 3880. R1 = ALU control for and = 0, R3 (PCSrc) = 0.\n5. Result: $t0 gets 1|}{?k==5|8, I2 rt = 10, I3 rd = 11, I4 (write register) = rd = 11, I5 / (no immediate), I6 funct = 42.\n3. Data: D1 = reg[8] = 9, D2 = reg[10] = 4, D3 /, D4 = D2 = 4, D5 = 9 slt 4 = 0, D6 / (no memory read), D7 = D5 = 0.\n4. PC: P1 = 6272, P4 = PC + 4 = 6276. R1 = ALU control for slt = 7, R3 (PCSrc) = 0.\n5. Result: $t3 gets 0|}{?k==6|13, I2 rt = 12, I3 rd = 11, I4 (write register) = rd = 11, I5 / (no immediate), I6 funct = 36.\n3. Data: D1 = reg[13] = 7, D2 = reg[12] = 3, D3 /, D4 = D2 = 3, D5 = 7 and 3 = 3, D6 / (no memory read), D7 = D5 = 3.\n4. PC: P1 = 6584, P4 = PC + 4 = 6588. R1 = ALU control for and = 0, R3 (PCSrc) = 0.\n5. Result: $t3 gets 3|}.\n\n**Watch out:** Fields an instruction doesn't use are /, but control signals always get a number."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The instruction `lw $t{?k==1|2, 4($t0)` is at address 4968|}{?k==2|4, 20($t6)` is at address 2028|}{?k==3|5, -4($t2)` is at address 5100|}{?k==4|6, 12($t5)` is at address 316|}{?k==5|2, -12($t7)` is at address 4764|}{?k==6|0, 0($t4)` is at address 2744|} of the instruction memory. Give the values on the marked lines of the datapath while it executes, using the registers and data memory below. Write decimal numbers. Control signals are always numbers (for a signal whose value doesn't matter, an X in the textbook, write 0); for a data field whose value isn't used by this instruction write /. ALU control: AND 0, OR 1, + 2, − 6, slt 7. In this picture the RegDst mux (C1) takes [20:16] on 0 and [15:11] on 1, the ALUSrc mux (C3) the register on 0 and the immediate on 1, and the MemtoReg mux (C8) the memory data on 0 and the ALU result on 1. C4 is ALUOp: 0 for lw/sw, 1 for beq, 2 for R-type."
+      },
+      "points": 27,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/datapath.png"
+          },
+          "alt": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          },
+          "caption": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Number</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr><tr><td>Register</td><td>$t0</td><td>$t1</td><td>$t2</td><td>$t3</td><td>$t4</td><td>$t5</td><td>$t6</td><td>$t7</td></tr><tr><td>Value</td><td>{?k==1|8</td><td>4</td><td>3</td><td>2</td><td>7</td><td>1</td><td>10</td><td>9|}{?k==2|1</td><td>11</td><td>3</td><td>11</td><td>9</td><td>7</td><td>0</td><td>1|}{?k==3|2</td><td>5</td><td>16</td><td>9</td><td>10</td><td>7</td><td>11</td><td>12|}{?k==4|7</td><td>1</td><td>2</td><td>8</td><td>10</td><td>16</td><td>6</td><td>5|}{?k==5|9</td><td>11</td><td>11</td><td>7</td><td>11</td><td>11</td><td>7</td><td>16|}{?k==6|4</td><td>11</td><td>1</td><td>2</td><td>4</td><td>10</td><td>4</td><td>12|}</td></tr></table>"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>0</th><th>4</th><th>8</th><th>12</th><th>16</th><th>20</th><th>24</th><th>28</th></tr><tr><td>Data memory</td><td>{?k==1|90</td><td>90</td><td>60</td><td>80</td><td>40</td><td>10</td><td>60</td><td>5|}{?k==2|10</td><td>50</td><td>10</td><td>10</td><td>80</td><td>90</td><td>50</td><td>4|}{?k==3|80</td><td>70</td><td>10</td><td>60</td><td>60</td><td>50</td><td>60</td><td>8|}{?k==4|60</td><td>80</td><td>50</td><td>50</td><td>90</td><td>60</td><td>90</td><td>7|}{?k==5|90</td><td>30</td><td>20</td><td>40</td><td>30</td><td>20</td><td>40</td><td>3|}{?k==6|70</td><td>80</td><td>40</td><td>20</td><td>90</td><td>50</td><td>40</td><td>6|}0</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C8 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(8, 14, 10, 13, 15, 12)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(10, 12, 13, 14, 10, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(10, 12, 13, 14, 10, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 20, -4, 12, -12, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(8, 0, 16, 16, 16, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 20, -4, 12, -12, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 20, -4, 12, -12, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(12, 20, 12, 28, 4, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(80, 90, 60, 70, 30, 80)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(80, 90, 60, 70, 30, 80)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4968, 2028, 5100, 316, 4764, 2744)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4972, 2032, 5104, 320, 4768, 2748)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "After it runs, register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t{?k==1|2|}{?k==2|4|}{?k==3|5|}{?k==4|6|}{?k==5|2|}{?k==6|0|}"
+          },
+          "choices": [
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            },
+            {
+              "en": "$t2"
+            },
+            {
+              "en": "$t3"
+            },
+            {
+              "en": "$t4"
+            },
+            {
+              "en": "$t5"
+            },
+            {
+              "en": "$t6"
+            },
+            {
+              "en": "$t7"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": " gets"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(80, 90, 60, 70, 30, 80)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Control for lw: C1 = 0 (write to rt), C2 = 1, C3 = 1 (immediate), C4 = 0 (add), C5 = 0, C6 MemRead = 1, C7 = 0, C8 = 0 (memory data is written back).\n2. Fields: I1 base = {?k==1|8, I2 rt = 10, I3 /, I4 = rt = 10, I5 offset = 4, I6 /.\n3. Data: D1 = 8, D2 / (rt is only written), D3 = D4 = 4, D5 = address = 8 + 4 = 12, D6 = memory[12] = 80, D7 = D6 = 80.\n4. PC: P1 = 4968, P4 = 4972. R1 = 2 (add), R3 = 0.\n5. Result: $t2 gets 8|}{?k==2|14, I2 rt = 12, I3 /, I4 = rt = 12, I5 offset = 20, I6 /.\n3. Data: D1 = 0, D2 / (rt is only written), D3 = D4 = 20, D5 = address = 0 + 20 = 20, D6 = memory[20] = 90, D7 = D6 = 90.\n4. PC: P1 = 2028, P4 = 2032. R1 = 2 (add), R3 = 0.\n5. Result: $t4 gets 9|}{?k==3|10, I2 rt = 13, I3 /, I4 = rt = 13, I5 offset = -4, I6 /.\n3. Data: D1 = 16, D2 / (rt is only written), D3 = D4 = -4, D5 = address = 16 + -4 = 12, D6 = memory[12] = 60, D7 = D6 = 60.\n4. PC: P1 = 5100, P4 = 5104. R1 = 2 (add), R3 = 0.\n5. Result: $t5 gets 6|}{?k==4|13, I2 rt = 14, I3 /, I4 = rt = 14, I5 offset = 12, I6 /.\n3. Data: D1 = 16, D2 / (rt is only written), D3 = D4 = 12, D5 = address = 16 + 12 = 28, D6 = memory[28] = 70, D7 = D6 = 70.\n4. PC: P1 = 316, P4 = 320. R1 = 2 (add), R3 = 0.\n5. Result: $t6 gets 7|}{?k==5|15, I2 rt = 10, I3 /, I4 = rt = 10, I5 offset = -12, I6 /.\n3. Data: D1 = 16, D2 / (rt is only written), D3 = D4 = -12, D5 = address = 16 + -12 = 4, D6 = memory[4] = 30, D7 = D6 = 30.\n4. PC: P1 = 4764, P4 = 4768. R1 = 2 (add), R3 = 0.\n5. Result: $t2 gets 3|}{?k==6|12, I2 rt = 8, I3 /, I4 = rt = 8, I5 offset = 0, I6 /.\n3. Data: D1 = 4, D2 / (rt is only written), D3 = D4 = 0, D5 = address = 4 + 0 = 4, D6 = memory[4] = 80, D7 = D6 = 80.\n4. PC: P1 = 2744, P4 = 2748. R1 = 2 (add), R3 = 0.\n5. Result: $t0 gets 8|}0.\n\n**Watch out:** Fields an instruction doesn't use are /, but control signals always get a number."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The instruction `sw $t{?k==1|4, -20($t7)` is at address 7588|}{?k==2|2, 8($t4)` is at address 6912|}{?k==3|3, -4($t1)` is at address 5936|}{?k==4|6, -12($t7)` is at address 7744|}{?k==5|1, 8($t0)` is at address 572|}{?k==6|1, 12($t7)` is at address 5436|} of the instruction memory. Give the values on the marked lines of the datapath while it executes, using the registers and data memory below. Write decimal numbers. Control signals are always numbers (for a signal whose value doesn't matter, an X in the textbook, write 0); for a data field whose value isn't used by this instruction write /. ALU control: AND 0, OR 1, + 2, − 6, slt 7. In this picture the RegDst mux (C1) takes [20:16] on 0 and [15:11] on 1, the ALUSrc mux (C3) the register on 0 and the immediate on 1, and the MemtoReg mux (C8) the memory data on 0 and the ALU result on 1. C4 is ALUOp: 0 for lw/sw, 1 for beq, 2 for R-type."
+      },
+      "points": 27,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/datapath.png"
+          },
+          "alt": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          },
+          "caption": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Number</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr><tr><td>Register</td><td>$t0</td><td>$t1</td><td>$t2</td><td>$t3</td><td>$t4</td><td>$t5</td><td>$t6</td><td>$t7</td></tr><tr><td>Value</td><td>{?k==1|3</td><td>9</td><td>10</td><td>10</td><td>5</td><td>4</td><td>2</td><td>24|}{?k==2|10</td><td>7</td><td>10</td><td>4</td><td>8</td><td>5</td><td>7</td><td>2|}{?k==3|12</td><td>8</td><td>1</td><td>12</td><td>5</td><td>2</td><td>3</td><td>8|}{?k==4|6</td><td>12</td><td>9</td><td>9</td><td>9</td><td>8</td><td>2</td><td>16|}{?k==5|4</td><td>9</td><td>7</td><td>6</td><td>5</td><td>12</td><td>9</td><td>12|}{?k==6|7</td><td>5</td><td>7</td><td>6</td><td>1</td><td>4</td><td>8</td><td>12|}</td></tr></table>"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>0</th><th>4</th><th>8</th><th>12</th><th>16</th><th>20</th><th>24</th><th>28</th></tr><tr><td>Data memory</td><td>{?k==1|90</td><td>80</td><td>30</td><td>80</td><td>30</td><td>40</td><td>80</td><td>5|}{?k==2|30</td><td>80</td><td>70</td><td>40</td><td>20</td><td>20</td><td>30</td><td>9|}{?k==3|10</td><td>70</td><td>40</td><td>40</td><td>10</td><td>60</td><td>30</td><td>1|}{?k==4|80</td><td>10</td><td>80</td><td>10</td><td>50</td><td>60</td><td>30</td><td>4|}{?k==5|30</td><td>40</td><td>70</td><td>70</td><td>50</td><td>30</td><td>60</td><td>3|}{?k==6|60</td><td>70</td><td>90</td><td>90</td><td>90</td><td>60</td><td>10</td><td>7|}0</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C8 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(15, 12, 9, 15, 8, 15)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(12, 10, 11, 14, 9, 9)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-20, 8, -4, -12, 8, 12)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(24, 8, 8, 16, 4, 12)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5, 10, 12, 2, 9, 5)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-20, 8, -4, -12, 8, 12)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-20, 8, -4, -12, 8, 12)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 16, 4, 4, 12, 24)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(7588, 6912, 5936, 7744, 572, 5436)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(7592, 6916, 5940, 7748, 576, 5440)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "After it runs, data memory at address"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 16, 4, 4, 12, 24)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": " gets"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5, 10, 12, 2, 9, 5)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Control for sw: C1 = 0 and C8 = 0 (don't care: nothing is written to a register), C2 RegWrite = 0, C3 = 1, C4 = 0, C5 = 0, C6 = 0, C7 MemWrite = 1.\n2. Fields: I1 base = {?k==1|15, I2 rt = 12 (the register to store), I3 /, I4 /, I5 offset = -20, I6 /.\n3. Data: D1 = 24, D2 = reg[12] = 5 (the data written to memory), D3 = D4 = -20, D5 = address = 4, D6 /, D7 /.\n4. PC: P1 = 7588, P4 = 7592. R1 = 2, R3 = 0.\n5. Result: memory[4] gets 5|}{?k==2|12, I2 rt = 10 (the register to store), I3 /, I4 /, I5 offset = 8, I6 /.\n3. Data: D1 = 8, D2 = reg[10] = 10 (the data written to memory), D3 = D4 = 8, D5 = address = 16, D6 /, D7 /.\n4. PC: P1 = 6912, P4 = 6916. R1 = 2, R3 = 0.\n5. Result: memory[16] gets 10|}{?k==3|9, I2 rt = 11 (the register to store), I3 /, I4 /, I5 offset = -4, I6 /.\n3. Data: D1 = 8, D2 = reg[11] = 12 (the data written to memory), D3 = D4 = -4, D5 = address = 4, D6 /, D7 /.\n4. PC: P1 = 5936, P4 = 5940. R1 = 2, R3 = 0.\n5. Result: memory[4] gets 12|}{?k==4|15, I2 rt = 14 (the register to store), I3 /, I4 /, I5 offset = -12, I6 /.\n3. Data: D1 = 16, D2 = reg[14] = 2 (the data written to memory), D3 = D4 = -12, D5 = address = 4, D6 /, D7 /.\n4. PC: P1 = 7744, P4 = 7748. R1 = 2, R3 = 0.\n5. Result: memory[4] gets 2|}{?k==5|8, I2 rt = 9 (the register to store), I3 /, I4 /, I5 offset = 8, I6 /.\n3. Data: D1 = 4, D2 = reg[9] = 9 (the data written to memory), D3 = D4 = 8, D5 = address = 12, D6 /, D7 /.\n4. PC: P1 = 572, P4 = 576. R1 = 2, R3 = 0.\n5. Result: memory[12] gets 9|}{?k==6|15, I2 rt = 9 (the register to store), I3 /, I4 /, I5 offset = 12, I6 /.\n3. Data: D1 = 12, D2 = reg[9] = 5 (the data written to memory), D3 = D4 = 12, D5 = address = 24, D6 /, D7 /.\n4. PC: P1 = 5436, P4 = 5440. R1 = 2, R3 = 0.\n5. Result: memory[24] gets 5|}.\n\n**Watch out:** Fields an instruction doesn't use are /, but control signals always get a number."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The instruction `beq $t{?k==1|3, $t4, 15` is at address 5004|}{?k==2|5, $t1, -4` is at address 7728|}{?k==3|2, $t5, 25` is at address 5844|}{?k==4|2, $t7, 6` is at address 5528|}{?k==5|2, $t0, 29` is at address 5368|}{?k==6|2, $t5, -14` is at address 5132|} of the instruction memory. Give the values on the marked lines of the datapath while it executes, using the registers and data memory below. Write decimal numbers. Control signals are always numbers (for a signal whose value doesn't matter, an X in the textbook, write 0); for a data field whose value isn't used by this instruction write /. ALU control: AND 0, OR 1, + 2, − 6, slt 7. In this picture the RegDst mux (C1) takes [20:16] on 0 and [15:11] on 1, the ALUSrc mux (C3) the register on 0 and the immediate on 1, and the MemtoReg mux (C8) the memory data on 0 and the ALU result on 1. C4 is ALUOp: 0 for lw/sw, 1 for beq, 2 for R-type."
+      },
+      "points": 26,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/datapath.png"
+          },
+          "alt": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          },
+          "caption": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Number</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr><tr><td>Register</td><td>$t0</td><td>$t1</td><td>$t2</td><td>$t3</td><td>$t4</td><td>$t5</td><td>$t6</td><td>$t7</td></tr><tr><td>Value</td><td>{?k==1|9</td><td>4</td><td>3</td><td>9</td><td>5</td><td>8</td><td>5</td><td>10|}{?k==2|11</td><td>7</td><td>2</td><td>2</td><td>4</td><td>7</td><td>1</td><td>5|}{?k==3|3</td><td>8</td><td>7</td><td>7</td><td>7</td><td>1</td><td>1</td><td>12|}{?k==4|5</td><td>12</td><td>6</td><td>8</td><td>7</td><td>11</td><td>12</td><td>6|}{?k==5|1</td><td>12</td><td>5</td><td>11</td><td>2</td><td>1</td><td>10</td><td>5|}{?k==6|4</td><td>2</td><td>8</td><td>7</td><td>10</td><td>8</td><td>10</td><td>9|}</td></tr></table>"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>0</th><th>4</th><th>8</th><th>12</th><th>16</th><th>20</th><th>24</th><th>28</th></tr><tr><td>Data memory</td><td>{?k==1|40</td><td>70</td><td>90</td><td>20</td><td>40</td><td>30</td><td>10</td><td>6|}{?k==2|80</td><td>80</td><td>30</td><td>30</td><td>50</td><td>60</td><td>70</td><td>3|}{?k==3|20</td><td>70</td><td>40</td><td>80</td><td>40</td><td>10</td><td>80</td><td>6|}{?k==4|10</td><td>50</td><td>90</td><td>30</td><td>10</td><td>90</td><td>60</td><td>3|}{?k==5|60</td><td>90</td><td>60</td><td>10</td><td>10</td><td>20</td><td>10</td><td>1|}{?k==6|70</td><td>80</td><td>90</td><td>50</td><td>40</td><td>20</td><td>80</td><td>8|}0</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C8 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(11, 13, 10, 10, 10, 10)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(12, 9, 13, 15, 8, 13)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(15, -4, 25, 6, 29, -14)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(9, 7, 7, 6, 5, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5, 7, 1, 6, 1, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(15, -4, 25, 6, 29, -14)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5, 7, 1, 6, 1, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 0, 6, 0, 4, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5004, 7728, 5844, 5528, 5368, 5132)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5008, 7716, 5848, 5556, 5372, 5080)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 1, 0, 1, 0, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "After it runs, PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5008, 7716, 5848, 5556, 5372, 5080)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Control for beq: C1 = 0 and C8 = 0 (don't care), C2 = 0, C3 = 0 (compare two registers), C4 = 1 (subtract), C5 Branch = 1, C6 = 0, C7 = 0.\n2. Fields: I1 rs = 1{?k==1|1, I2 rt = 12, I3 /, I4 /, I5 offset = 15, I6 /.\n3. Data: D1 = 9, D2 = D4 = 5, D3 = 15, D5 = 9 − 5 = 4, D6 /, D7 /.\n4. Zero = 0, so R3 = PCSrc = Branch·Zero = 0 and P4 = PC + 4 = 5008. R1 = 6 (subtract).\n5. Result: PC = 5008|}{?k==2|3, I2 rt = 9, I3 /, I4 /, I5 offset = -4, I6 /.\n3. Data: D1 = 7, D2 = D4 = 7, D3 = -4, D5 = 7 − 7 = 0, D6 /, D7 /.\n4. Zero = 1, so R3 = PCSrc = Branch·Zero = 1 and P4 = PC + 4 + 4·-4 = 7716. R1 = 6 (subtract).\n5. Result: PC = 7716|}{?k==3|0, I2 rt = 13, I3 /, I4 /, I5 offset = 25, I6 /.\n3. Data: D1 = 7, D2 = D4 = 1, D3 = 25, D5 = 7 − 1 = 6, D6 /, D7 /.\n4. Zero = 0, so R3 = PCSrc = Branch·Zero = 0 and P4 = PC + 4 = 5848. R1 = 6 (subtract).\n5. Result: PC = 5848|}{?k==4|0, I2 rt = 15, I3 /, I4 /, I5 offset = 6, I6 /.\n3. Data: D1 = 6, D2 = D4 = 6, D3 = 6, D5 = 6 − 6 = 0, D6 /, D7 /.\n4. Zero = 1, so R3 = PCSrc = Branch·Zero = 1 and P4 = PC + 4 + 4·6 = 5556. R1 = 6 (subtract).\n5. Result: PC = 5556|}{?k==5|0, I2 rt = 8, I3 /, I4 /, I5 offset = 29, I6 /.\n3. Data: D1 = 5, D2 = D4 = 1, D3 = 29, D5 = 5 − 1 = 4, D6 /, D7 /.\n4. Zero = 0, so R3 = PCSrc = Branch·Zero = 0 and P4 = PC + 4 = 5372. R1 = 6 (subtract).\n5. Result: PC = 5372|}{?k==6|0, I2 rt = 13, I3 /, I4 /, I5 offset = -14, I6 /.\n3. Data: D1 = 8, D2 = D4 = 8, D3 = -14, D5 = 8 − 8 = 0, D6 /, D7 /.\n4. Zero = 1, so R3 = PCSrc = Branch·Zero = 1 and P4 = PC + 4 + 4·-14 = 5080. R1 = 6 (subtract).\n5. Result: PC = 5080|}.\n\n**Watch out:** Fields an instruction doesn't use are /, but control signals always get a number."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "For `sw`, which control signal is 1?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "MemWrite"
+          },
+          "correct": true,
+          "why": {
+            "en": "sw writes data memory."
+          }
+        },
+        {
+          "text": {
+            "en": "RegWrite"
+          },
+          "correct": false,
+          "why": {
+            "en": "sw writes no register."
+          }
+        },
+        {
+          "text": {
+            "en": "MemRead"
+          },
+          "correct": false,
+          "why": {
+            "en": "sw doesn't read memory."
+          }
+        },
+        {
+          "text": {
+            "en": "Branch"
+          },
+          "correct": false,
+          "why": {
+            "en": "sw isn't a branch."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** MemWrite (RegWrite = 0)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "ALU control lines (4 bits) of the MIPS ALU:"
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "AND:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "OR:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0001"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "add:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0010"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "subtract:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0110"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "slt:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0111"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "NOR:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1100"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Answer:** AND 0000, OR 0001, add 0010, subtract 0110, slt 0111, NOR 1100 (decimal 0, 1, 2, 6, 7, 12)."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "What is the 2-bit ALUOp (as a binary number) for an R-type instruction such as add?"
+      },
+      "points": 1,
+      "answer": 10,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Answer:** 10 (lw/sw 00, beq 01, R-type 10).\n\n**Watch out:** Type it in binary: 10."
+      }
+    }
+  ]
+}

@@ -1,0 +1,543 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-functions",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "functions",
+  "category": "Practical",
+  "title": {
+    "en": "Functions and graphs"
+  },
+  "description": {
+    "en": "Piecewise functions in GeoGebra, holes and asymptotes, domains, parametric arcs and families of lines. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = x^2 + {=c(5, 5, 1, 5, 5, 5)[k]}$ for $x < 0$, $f(x) = {=c(2, 4, 4, 4, 3, 4)[k]}x + {=c(2, -1, 0, 1, 1, 0)[k]}$ for $0 \\le x < 2$ and $f(x) = \\sqrt{x + {=c(0, 2, 1, 4, 3, 2)[k]}}$ for $x \\ge 2$."
+      },
+      "points": 7,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "In GeoGebra:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "f(x) = If(x < 0, x^2 + {=c(5, 5, 1, 5, 5, 5)[k]}, x < 2, {=c(2, 4, 4, 4, 3, 4)[k]}x + {=c(2, -1, 0, 1, 1, 0)[k]}, sqrt(x + {=c(0, 2, 1, 4, 3, 2)[k]}))"
+          },
+          "choices": [
+            {
+              "en": "f(x) = If(x < 0, x^2 + {=c(5, 5, 1, 5, 5, 5)[k]}, x < 2, {=c(2, 4, 4, 4, 3, 4)[k]}x + {=c(2, -1, 0, 1, 1, 0)[k]}, sqrt(x + {=c(0, 2, 1, 4, 3, 2)[k]}))"
+            },
+            {
+              "en": "f(x) = If(x < 0, x^2 + {=c(5, 5, 1, 5, 5, 5)[k]}, {=c(2, 4, 4, 4, 3, 4)[k]}x + {=c(2, -1, 0, 1, 1, 0)[k]}, sqrt(x + {=c(0, 2, 1, 4, 3, 2)[k]}))"
+            },
+            {
+              "en": "f(x) = If(x < 0, x^2 + {=c(5, 5, 1, 5, 5, 5)[k]}) + If(x < 2, {=c(2, 4, 4, 4, 3, 4)[k]}x + {=c(2, -1, 0, 1, 1, 0)[k]})"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f(-3) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(14, 14, 10, 14, 14, 14)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f(0) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2, -1, 0, 1, 1, 0)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f(2) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1.41, 2, 1.73, 2.45, 2.24, 2)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f(5) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2.24, 2.65, 2.45, 3, 2.83, 2.65)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to 2^-} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(6, 7, 8, 9, 7, 8)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to 2^+} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1.41, 2, 1.73, 2.45, 2.24, 2)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. `If(c1, a1, c2, a2, a3)`: the first true condition wins and the last expression is the \"otherwise\" part, written without a condition.\n2. $f(-3) = 9 + {=c(5, 5, 1, 5, 5, 5)[k]}$, $f(0) = {=c(2, -1, 0, 1, 1, 0)[k]}$ (the middle piece starts at 0), $f(2) = \\sqrt{{=c(2, 4, 3, 6, 5, 4)[k]}}$, $f(5) = \\sqrt{{=c(5, 7, 6, 9, 8, 7)[k]}}$.\n3. At 2: the middle piece tends to ${=c(6, 7, 8, 9, 7, 8)[k]}$, the last one to $\\sqrt{{=c(2, 4, 3, 6, 5, 4)[k]}}$."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\dfrac{x^{2} {?k==1|+ 2 x - 3|}{?k==2|+ x - 2|}{?k==3|- 9|}{?k==4|- 3 x + 2|}{?k==5|- x - 12|}{?k==6|+ x - 2|}}{x^{2} {?k==1|- x - 12|}{?k==2|+ x - 2|}{?k==3|- 9|}{?k==4|- 1|}{?k==5|+ 5 x + 6|}{?k==6|+ 3 x + 2|}}$."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The hole is at $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-3, 1, -3, 1, -3, -2)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$y =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.57, 1, 1, -0.5, 7, 3)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The vertical asymptote: $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, -2, 3, -1, -2, -1)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "The function without the hole is made with"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Simplify(f)"
+          },
+          "choices": [
+            {
+              "en": "Simplify(f)"
+            },
+            {
+              "en": "Factor(f)"
+            },
+            {
+              "en": "Root(f)"
+            },
+            {
+              "en": "Asymptote(f)"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Factor: numerator $(x {?k==1|+ 3)(x - 1)$, denominator $(x + 3)(x - 4)$: the common factor cancels except at $x = -3$, where $f$ is undefined — a hole.\n2. The simplified function at $x = -3|}{?k==2|- 1)(x + 2)$, denominator $(x - 1)(x + 2)$: the common factor cancels except at $x = 1$, where $f$ is undefined — a hole.\n2. The simplified function at $x = 1|}{?k==3|+ 3)(x - 3)$, denominator $(x + 3)(x - 3)$: the common factor cancels except at $x = -3$, where $f$ is undefined — a hole.\n2. The simplified function at $x = -3|}{?k==4|- 1)(x - 2)$, denominator $(x - 1)(x + 1)$: the common factor cancels except at $x = 1$, where $f$ is undefined — a hole.\n2. The simplified function at $x = 1|}{?k==5|+ 3)(x - 4)$, denominator $(x + 3)(x + 2)$: the common factor cancels except at $x = -3$, where $f$ is undefined — a hole.\n2. The simplified function at $x = -3|}{?k==6|+ 2)(x - 1)$, denominator $(x + 2)(x + 1)$: the common factor cancels except at $x = -2$, where $f$ is undefined — a hole.\n2. The simplified function at $x = -2|}$: $\\dfrac{{=c(-4, 3, -6, -1, -7, -3)[k]}}{{=c(-7, 3, -6, 2, -1, -1)[k]}} \\approx {=c(0.57, 1, 1, -0.5, 7, 3)[k]}$.\n3. What is left in the denominator vanishes at $x = {=c(4, -2, 3, -1, -2, -1)[k]}$: a vertical asymptote.\n4. In GeoGebra: `g = Simplify(f)`, the hole `({=c(-3, 1, -3, 1, -3, -2)[k]}, g({=c(-3, 1, -3, 1, -3, -2)[k]}))`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "What is the domain of $f(x) = \\dfrac{x}{{=c(2, 2, 4, 3, 3, 3)[k]} - \\sqrt{x - {=c(3, -3, -1, 2, 0, -1)[k]}}}$?"
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "It starts at $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(3, -3, -1, 2, 0, -1)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "and excludes $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(7, 1, 15, 11, 9, 8)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. The root needs $x - {=c(3, -3, -1, 2, 0, -1)[k]} \\ge 0$, so $x \\ge {=c(3, -3, -1, 2, 0, -1)[k]}$.\n2. The denominator is 0 when $\\sqrt{x - {=c(3, -3, -1, 2, 0, -1)[k]}} = {=c(2, 2, 4, 3, 3, 3)[k]}$, i.e. $x = {=c(3, -3, -1, 2, 0, -1)[k]} + {=c(2, 2, 4, 3, 3, 3)[k]}^2 = {=c(7, 1, 15, 11, 9, 8)[k]}$.\n3. Domain: $[{=c(3, -3, -1, 2, 0, -1)[k]}, {=c(7, 1, 15, 11, 9, 8)[k]}) \\cup ({=c(7, 1, 15, 11, 9, 8)[k]}, \\infty)$."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A curve is given by $x = {?k==1|3\\sin t - 2$, $y = 3\\cos t + 0$ for $t \\in [\\pi/2, \\pi|}{?k==2|4\\sin t + 2$, $y = 4\\cos t - 3$ for $t \\in [-\\pi/2, \\pi/2|}{?k==3|4\\sin t - 1$, $y = 4\\cos t - 1$ for $t \\in [-\\pi/2, \\pi/2|}{?k==4|2\\sin t + 2$, $y = 2\\cos t - 2$ for $t \\in [\\pi/2, \\pi|}{?k==5|3\\sin t - 2$, $y = 3\\cos t + 0$ for $t \\in [-\\pi/2, \\pi/2|}{?k==6|2\\sin t + 1$, $y = 2\\cos t + 0$ for $t \\in [\\pi/2, \\pi|}]$."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Start: $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1, -2, -5, 4, -5, 3)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$y =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, -3, -1, -2, 0, 0)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "End: $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-2, 6, 3, 2, 1, 1)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$y =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-3, -3, -1, -4, 0, -2)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The line through them: slope"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1, 0, 0, 1, 0, 1)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$y$-intercept"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-1, -3, -1, -6, 0, -3)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. It is an arc of the circle with centre $({=c(-2, 2, -1, 2, -2, 1)[k]}, {=c(0, -3, -1, -2, 0, 0)[k]})$ and radius {=c(3, 4, 4, 2, 3, 2)[k]}.\n2. Substitute the two ends of the interval for $t$.\n3. In GeoGebra: `Curve({=c(3, 4, 4, 2, 3, 2)[k]} sin(t) + {=c(-2, 2, -1, 2, -2, 1)[k]}, {=c(3, 4, 4, 2, 3, 2)[k]} cos(t) + {=c(0, -3, -1, -2, 0, 0)[k]}, t, a, b)`; `Line(A, B)` through the end points."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The lines $y = k(x {?k==1|+ 1) + -2$, $k = 1, …, 10$, all pass through $(-1, -2|}{?k==2|- 0) + 5$, $k = 1, …, 10$, all pass through $(0, 5|}{?k==3|- 2) + 3$, $k = 1, …, 10$, all pass through $(2, 3|}{?k==4|- 3) + -4$, $k = 1, …, 10$, all pass through $(3, -4|}{?k==5|- 2) + -2$, $k = 1, …, 10$, all pass through $(2, -2|}{?k==6|- 3) + -1$, $k = 1, …, 10$, all pass through $(3, -1|})$."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The one with $k = {=c(5, 5, 4, 3, 3, 2)[k]}$ crosses the $y$-axis at"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(3, 5, -5, -13, -8, -7)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "and the $x$-axis at"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-0.6, -1, 1.25, 4.33, 2.67, 3.5)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. $k = {?k==1|5$: $y = 5(x + 1) + -2$.\n2. $x = 0$: $y = 3$.\n3. $y = 0$: $x = -1 - -2/5 \\approx -0.6$.\n4. In GeoGebra: `Sequence(k (x - -1) + -2|}{?k==2|5$: $y = 5(x - 0) + 5$.\n2. $x = 0$: $y = 5$.\n3. $y = 0$: $x = 0 - 5/5 \\approx -1$.\n4. In GeoGebra: `Sequence(k (x - 0) + 5|}{?k==3|4$: $y = 4(x - 2) + 3$.\n2. $x = 0$: $y = -5$.\n3. $y = 0$: $x = 2 - 3/4 \\approx 1.25$.\n4. In GeoGebra: `Sequence(k (x - 2) + 3|}{?k==4|3$: $y = 3(x - 3) + -4$.\n2. $x = 0$: $y = -13$.\n3. $y = 0$: $x = 3 - -4/3 \\approx 4.33$.\n4. In GeoGebra: `Sequence(k (x - 3) + -4|}{?k==5|3$: $y = 3(x - 2) + -2$.\n2. $x = 0$: $y = -8$.\n3. $y = 0$: $x = 2 - -2/3 \\approx 2.67$.\n4. In GeoGebra: `Sequence(k (x - 2) + -2|}{?k==6|2$: $y = 2(x - 3) + -1$.\n2. $x = 0$: $y = -7$.\n3. $y = 0$: $x = 3 - -1/2 \\approx 3.5$.\n4. In GeoGebra: `Sequence(k (x - 3) + -1|}, k, 1, 10)`."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How is $f(x) = x^2$ for $x < 0$, $f(x) = x$ otherwise, entered in GeoGebra?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "f(x) = If(x < 0, x^2, x)"
+          },
+          "correct": true,
+          "why": {
+            "en": "The last argument is the \"else\" part, without a condition."
+          }
+        },
+        {
+          "text": {
+            "en": "f(x) = If(x < 0, x^2, x >= 0, x)"
+          },
+          "correct": false,
+          "why": {
+            "en": "It works, but the last condition isn't needed."
+          }
+        },
+        {
+          "text": {
+            "en": "f(x) = x^2 If x < 0 else x"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not GeoGebra syntax."
+          }
+        },
+        {
+          "text": {
+            "en": "f(x) = Function(x^2, x)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Function restricts a function to an interval."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** `If(x < 0, x^2, x)`."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How do you show only the part of $f$ on $[-5, 8]$?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "If(-5 <= x <= 8, f(x)) (or Function(f, -5, 8)) and hide f"
+          },
+          "correct": true,
+          "why": {
+            "en": "Both restrict the function; untick f in the Algebra view so it isn't drawn."
+          }
+        },
+        {
+          "text": {
+            "en": "f(-5, 8)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's not a restriction."
+          }
+        },
+        {
+          "text": {
+            "en": "Sequence(f, -5, 8)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a list."
+          }
+        },
+        {
+          "text": {
+            "en": "Zoom(-5, 8)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That only changes the view."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** restrict with `If(-5 <= x <= 8, f(x))` and hide the full graph."
+      }
+    }
+  ]
+}

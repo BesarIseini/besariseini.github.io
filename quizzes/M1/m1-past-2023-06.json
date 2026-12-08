@@ -1,0 +1,252 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-past-2023-06",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "past-exams",
+  "category": "Exam",
+  "title": {
+    "en": "Practical exam, June 2023"
+  },
+  "description": {
+    "en": "June 2023 (marked Calculus 2): integrals and the area between curves, a local quadratic approximation, and a linear differential equation."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\ln(x^2 + 2)$ and $g(x) = \\dfrac{x^2 + 1}{x + 1} - 10$."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$\\int g(x)dx =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "x²/2 − 11x + 2 ln|x + 1| + C"
+          },
+          "choices": [
+            {
+              "en": "x²/2 − 11x + 2 ln|x + 1| + C"
+            },
+            {
+              "en": "x²/2 − x + 2 ln|x + 1| − 10x"
+            },
+            {
+              "en": "(x³/3 + x)/(x + 1) − 10x + C"
+            },
+            {
+              "en": "ln|x + 1| − 10x + C"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\int_1^5 f(x)dx =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 9.3,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The curves meet (for $x > 0$) at $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 16.5,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The area between them and the $y$-axis:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 103.48,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Divide: $\\frac{x^2+1}{x+1} = x - 1 + \\frac{2}{x+1}$, so $\\int g = \\frac{x^2}{2} - x + 2\\ln|x+1| - 10x + C$.\n2. `Integral(f, 1, 5)` ≈ 9.3.\n3. `Intersect(f, g)`: $x \\approx 16.5$ (and $-0.84$, left of the $y$-axis).\n4. The region is bounded by $x = 0$ (the $y$-axis) and $x = 16.5$, with $f$ above $g$: `IntegralBetween(f, g, 0, 16.5)` ≈ 103.48."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\dfrac{\\sin(x + 3)}{x - 2}$. Use the local quadratic approximation at $x_0 = 5$."
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f(5) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.3298,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f'(5) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -0.1584,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f''(5) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -0.2242,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The approximation of $f(5.02)$:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.3266,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "the error $|f(5.02) - T_2(5.02)|$ (×10⁶):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.36,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Formula:** $T_2(x) = f(x_0) + f'(x_0)(x - x_0) + \\frac{f''(x_0)}{2}(x - x_0)^2$.\n\n**Steps:**\n1. In GeoGebra: `TaylorPolynomial(f, 5, 2)`.\n2. $T_2(5.02) \\approx 0.326573$, $f(5.02) \\approx 0.326573$."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $y' + 2y - 3x = 0$."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "General solution:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "y = (3/2)x − 3/4 + C e^(−2x)"
+          },
+          "choices": [
+            {
+              "en": "y = (3/2)x − 3/4 + C e^(−2x)"
+            },
+            {
+              "en": "y = C e^(2x) + 3x"
+            },
+            {
+              "en": "y = (3/2)x + C e^(−2x)"
+            },
+            {
+              "en": "y = 3x − 2 + C e^(−x)"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "With $y(0) = 1$: $C =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1.75,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Linear: $y' + 2y = 3x$. Integrating factor $e^{2x}$: $(ye^{2x})' = 3xe^{2x}$, so $ye^{2x} = \\frac{3}{2}xe^{2x} - \\frac34 e^{2x} + C$.\n2. $y(0) = -\\frac34 + C = 1$ → $C = \\frac74$.\n3. In GeoGebra: `SolveODE(y' = 3x - 2y)` (general) and `SolveODE(3x - 2y, (0, 1))` (particular)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1514 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-mips-programs",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "mips",
+  "category": "Practical",
+  "title": {
+    "en": "MIPS programs"
+  },
+  "description": {
+    "en": "Programs to complete (procedures, loops, arrays), program traces with branch fields and PCs, and the addressing-mode machine."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program: the procedure soberi returns in $v0 the sum of the positive elements of the array whose address is in $a0 and length in $a1."
+      },
+      "points": 9,
+      "language": "mips",
+      "template": "main:  add  $a0, $s2, $zero        # array address\n       add  $a1, $s3, $zero        # length\n       jal  soberi\n       add  $a0, $zero, [[0]]    # print the result\n       addi $v0, $zero, 1\n       syscall\n       ...\nsoberi: addi $v0, $zero, 0\n       addi $s2, $zero, 0          # i = 0\njamka: beq  $s2, $a1, [[1]]\n       sll  $t7, [[2]], 2\n       add  $t7, $a0, [[3]]\n       lw   $s1, 0([[4]])\n       slt  [[5]], $zero, $s1    # 1 if $s1 > 0\n       beq  $t3, $zero, [[6]]\n       add  $v0, $v0, $s1\npreskokni: addi $s2, $s2, 1\n       j    [[7]]\nizlez: [[8]] $ra",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$v0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "izlez"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s2"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t7"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t7"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t3"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "preskokni"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "jamka"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "jr"
+          },
+          "mistakes": 0
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. Leave the loop when i = n.\n2. The element's address is $a0 + 4·i.\n3. slt $t3, $zero, $s1 sets $t3 = 1 when 0 < $s1; skip the add when it is 0.\n4. Return with jr $ra; the caller prints $v0.\n\n**Watch out:** The original paper wrote `slti $t3, $s1, 0x8FFFFFFF`, which doesn't fit a 16-bit immediate; this version uses slt."
+      }
+    },
+    {
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program: mnozi returns in $v0 the product of the non-zero elements of the array at $a0 with $a1 elements."
+      },
+      "points": 9,
+      "language": "mips",
+      "template": "main:  add  $a0, $s2, $zero\n       add  $a1, $s3, $zero\n       jal  mnozi\n       add  $a0, $zero, [[0]]\n       addi $v0, $zero, 1\n       syscall\n       ...\nmnozi: addi $v0, $zero, 1\n       addi $s0, $zero, 0\npovtoruvaj: beq $s0, $a1, [[1]]\n       sll  $t6, [[2]], 2\n       add  $t6, $a0, [[3]]\n       lw   $s3, 0([[4]])\n       beq  $s3, $zero, [[5]]\n       mult $v0, $s3\n       [[6]] $v0\nnareden: addi $s0, $s0, 1\n       j    [[7]]\nkraj_povtoruvaj: [[8]] $ra",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$v0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "kraj_povtoruvaj"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t6"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t6"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "nareden"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "mflo"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "povtoruvaj"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "jr"
+          },
+          "mistakes": 0
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. The product starts at 1.\n2. Skip zero elements (they would make the product 0).\n3. mult then mflo for the low word of the product.\n4. jr $ra returns."
+      }
+    },
+    {
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program that computes a = b·c + d/v − 5 (integer division), with a in $s0, b in $s1, c in $s2, d in $s3, v in $s4."
+      },
+      "points": 5,
+      "language": "mips",
+      "template": "mult $s1, [[0]]\n[[1]] $t0          # $t0 = b*c\ndiv  $s3, $s4\n[[2]] $t1          # $t1 = d/v (quotient)\nadd  $s0, [[3]], $t1\n[[4]] $s0, $s0, -5",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s2"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "mflo"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "mflo"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "addi"
+          },
+          "mistakes": 0
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. mult puts the 64-bit product in HI:LO; mflo copies the low word (b·c) to $t0.\n2. div puts the quotient in LO and the remainder in HI; mflo gives d/v.\n3. Add the two and subtract 5 with addi (an immediate −5).\n\n**Watch out:** After div the quotient is in LO (mflo), the remainder in HI (mfhi)."
+      }
+    },
+    {
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program that sets $s0 to 2 if $s1 is divisible by 2, else to 3 if it is divisible by 3, else to −1."
+      },
+      "points": 9,
+      "language": "mips",
+      "template": "          addi $t0, [[0]], 2\n          addi $t1, $zero, 3\n          div  [[1]], $t0\n          [[2]] $t2               # remainder\n          beqz $t2, delivSo2\n          div  [[3]], $t1\n          [[4]] $t2\n          [[5]] $t2, delivSo3\n          addi $s0, $zero, [[6]]\n          [[7]]    kraj\ndelivSo2: addi $s0, $zero, 2\n          j    [[8]]\ndelivSo3: addi $s0, $zero, 3\nkraj:",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$zero"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "mfhi"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "mfhi"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "beqz"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "-1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "j"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "kraj"
+          },
+          "mistakes": 0
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. div leaves the remainder in HI: mfhi reads it.\n2. A zero remainder means divisible: beqz jumps to the matching label.\n3. If neither divides, $s0 = −1 and jump over the other two cases."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The program starts at address {?k==1|116 with $s0 = 0 and $s1 = 12|}{?k==2|120 with $s0 = 8 and $s1 = 8|}{?k==3|48 with $s0 = 16 and $s1 = 8|}{?k==4|32 with $s0 = 16 and $s1 = 8|}{?k==5|136 with $s0 = 8 and $s1 = 4|}{?k==6|120 with $s0 = 8 and $s1 = 12|}; memory holds words (decimal)."
+      },
+      "points": 13,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "{?k==1|116: lw $s0, 0($s0)\n120: slti $t0, $s0, 10\n124: beq $t0, $zero, else\n128: xor $s0, $s0, $s0\n132: addi $s1, $s1, 4\n136: add $s0, $s0, $s1\n140: j exit\n144: else: sub $s0, $s1, $s0\n148: addi $s1, $s1, -4\n152|}{?k==2|120: lw $s0, 0($s0)\n124: slti $t0, $s0, 10\n128: beq $t0, $zero, else\n132: xor $s0, $s0, $s0\n136: addi $s1, $s1, 4\n140: add $s0, $s0, $s1\n144: j exit\n148: else: sub $s0, $s1, $s0\n152: addi $s1, $s1, -4\n156|}{?k==3|48: lw $s0, 0($s0)\n52: slti $t0, $s0, 10\n56: beq $t0, $zero, else\n60: xor $s0, $s0, $s0\n64: addi $s1, $s1, 4\n68: add $s0, $s0, $s1\n72: j exit\n76: else: sub $s0, $s1, $s0\n80: addi $s1, $s1, -4\n84|}{?k==4|32: lw $s0, 0($s0)\n36: slti $t0, $s0, 10\n40: beq $t0, $zero, else\n44: xor $s0, $s0, $s0\n48: addi $s1, $s1, 4\n52: add $s0, $s0, $s1\n56: j exit\n60: else: sub $s0, $s1, $s0\n64: addi $s1, $s1, -4\n68|}{?k==5|136: lw $s0, 0($s0)\n140: slti $t0, $s0, 10\n144: beq $t0, $zero, else\n148: xor $s0, $s0, $s0\n152: addi $s1, $s1, 4\n156: add $s0, $s0, $s1\n160: j exit\n164: else: sub $s0, $s1, $s0\n168: addi $s1, $s1, -4\n172|}{?k==6|120: lw $s0, 0($s0)\n124: slti $t0, $s0, 10\n128: beq $t0, $zero, else\n132: xor $s0, $s0, $s0\n136: addi $s1, $s1, 4\n140: add $s0, $s0, $s1\n144: j exit\n148: else: sub $s0, $s1, $s0\n152: addi $s1, $s1, -4\n156|}: exit: sw $s0, 0($s1)"
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>0</th><th>4</th><th>8</th><th>12</th><th>16</th></tr><tr><td>Content</td><td>{?k==1|1</td><td>11</td><td>12</td><td>5</td><td>11|}{?k==2|14</td><td>6</td><td>0</td><td>10</td><td>2|}{?k==3|19</td><td>-2</td><td>-1</td><td>13</td><td>15|}{?k==4|-5</td><td>16</td><td>14</td><td>14</td><td>8|}{?k==5|10</td><td>15</td><td>-5</td><td>19</td><td>4|}{?k==6|9</td><td>10</td><td>11</td><td>6</td><td>2|}</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The field else in beq $t0, $zero, else ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=c(144, 148, 76, 60, 164, 148)[k]",
+              "note": {
+                "en": "Branches store an offset, not the address."
+              }
+            },
+            {
+              "answer": 5,
+              "note": {
+                "en": "The offset counts from PC + 4."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The field exit in j exit ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(38, 39, 21, 17, 43, 39)[k]",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=c(152, 156, 84, 68, 172, 156)[k]",
+              "note": {
+                "en": "j stores the word address: divide by 4."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "PC value 1 after {?k==1|116|}{?k==2|120|}{?k==3|48|}{?k==4|32|}{?k==5|136|}{?k==6|120|}:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(120, 124, 52, 36, 140, 124)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "PC value 2 after {?k==1|116|}{?k==2|120|}{?k==3|48|}{?k==4|32|}{?k==5|136|}{?k==6|120|}:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(124, 128, 56, 40, 144, 128)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "PC value 3 after {?k==1|116|}{?k==2|120|}{?k==3|48|}{?k==4|32|}{?k==5|136|}{?k==6|120|}:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(128, 132, 76, 44, 148, 148)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "PC value 4 after {?k==1|116|}{?k==2|120|}{?k==3|48|}{?k==4|32|}{?k==5|136|}{?k==6|120|}:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(132, 136, 80, 48, 152, 152)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "At the end $s0 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(16, 12, -7, 12, 8, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "At the end $s1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(16, 12, 4, 12, 8, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Memory changes at address"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(16, 12, 4, 12, 8, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "to the value"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(16, 12, -7, 12, 8, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The program contains R-format instructions:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I-format:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "J-format:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Branch fields hold (target − (PC + 4)) / 4; a j field holds target / 4 (pseudo-direct). Run the code line by line.\n\n**Steps:**\n1. `beq $t0, $zero, else` at {?k==1|124: else is at 144; offset = (144 − (124 + 4)) / 4 = 4.\n2. `j exit`: exit is at address 152; j stores 152 / 4 = 38.\n3. The PC after 116: 120, 124, 128, 132, 136, 140, 152, 156.\n4. Final: $s0 = 16, $s1 = 16.\n5. The sw writes 16 at address 16|}{?k==2|128: else is at 148; offset = (148 − (128 + 4)) / 4 = 4.\n2. `j exit`: exit is at address 156; j stores 156 / 4 = 39.\n3. The PC after 120: 124, 128, 132, 136, 140, 144, 156, 160.\n4. Final: $s0 = 12, $s1 = 12.\n5. The sw writes 12 at address 12|}{?k==3|56: else is at 76; offset = (76 − (56 + 4)) / 4 = 4.\n2. `j exit`: exit is at address 84; j stores 84 / 4 = 21.\n3. The PC after 48: 52, 56, 76, 80, 84, 88.\n4. Final: $s0 = -7, $s1 = 4.\n5. The sw writes -7 at address 4|}{?k==4|40: else is at 60; offset = (60 − (40 + 4)) / 4 = 4.\n2. `j exit`: exit is at address 68; j stores 68 / 4 = 17.\n3. The PC after 32: 36, 40, 44, 48, 52, 56, 68, 72.\n4. Final: $s0 = 12, $s1 = 12.\n5. The sw writes 12 at address 12|}{?k==5|144: else is at 164; offset = (164 − (144 + 4)) / 4 = 4.\n2. `j exit`: exit is at address 172; j stores 172 / 4 = 43.\n3. The PC after 136: 140, 144, 148, 152, 156, 160, 172, 176.\n4. Final: $s0 = 8, $s1 = 8.\n5. The sw writes 8 at address 8|}{?k==6|128: else is at 148; offset = (148 − (128 + 4)) / 4 = 4.\n2. `j exit`: exit is at address 156; j stores 156 / 4 = 39.\n3. The PC after 120: 124, 128, 148, 152, 156, 160.\n4. Final: $s0 = 1, $s1 = 8.\n5. The sw writes 1 at address 8|}.\n6. In the listing: R-format 3 (register operations and shifts), I-format 6 (immediates, loads/stores, branches), J-format 1 (j)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A machine executes `inst_Type1_Type2 OP1, OP2`, meaning OP1 ← OP1 inst OP2. Addressing types: d direct (the value is M[a]), i indirect (the value is M[M[a]]), ix indexed (the value is M[a + IX]), n immediate, r register, rpc the PC. JNEG R, L jumps to L when R < 0. Initially M[0..4] = 2, 2, 2, 2, 2, R = 1, IX = 1, and the program starts at line 1. For every executed instruction give the operand VALUES OP1 and OP2, the effective address EA of the result (a memory address, or R, IX or PC), and the PC of the next instruction. Then give the final state."
+      },
+      "points": 20,
+      "content": [
+        {
+          "type": "code",
+          "language": "text",
+          "code": "1  ADD_d_ix  0, 1\n2  ADD_i_n   2, -1\n3  JNEG      R, kraj\n4  ADD_ix_i  0, 2\n5  ADD_r_d   IX, 3\n6  ADD_r_n   R, -1\n7  ADD_rpc   -5\n8  kraj: END"
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 1: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 2: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "2"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 3: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "PC"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 4: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 5: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "IX"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 6: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "R"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 7,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 7: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "PC"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 8: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "PC"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 9: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "3"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 10: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "IX"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 11: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "R"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 7,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 12: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "PC"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Step 13: OP1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "OP2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "EA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "PC"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "next PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "At the end M[0] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "At the end M[1] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "At the end M[2] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "At the end M[3] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "At the end M[4] ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "IX ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 9,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 1: M[0] = 2, M[1 + IX] = M[2] = 2 → M[0] = 4.\n2. 2: M[M[2]] = M[2] = 2, −1 → M[2] = 1.\n3. 3: R = 1 ≥ 0, no jump.\n4. 4: M[0 + IX] = M[1] = 2, M[M[2]] = M[1] = 2 → M[1] = 4.\n5. 5: IX = 1 + M[3] = 3.\n6. 6: R = 0.\n7. 7: PC (already 8) − 5 = 3.\n8. 3: R = 0, no jump.\n9. 4: M[0 + 3] = M[3] = 2, M[M[2]] = M[1] = 4 → M[3] = 6.\n10. 5: IX = 3 + M[3] = 9.\n11. 6: R = −1.\n12. 7: back to 3.\n13. 3: R = −1 < 0 → jump to 8 (END).\n\n**Watch out:** rpc uses the PC that already points to the next instruction (8), so −5 lands on line 3."
+      }
+    }
+  ]
+}

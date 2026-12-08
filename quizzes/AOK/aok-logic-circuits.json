@@ -1,0 +1,658 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-logic-circuits",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "logic",
+  "category": "Practical",
+  "title": {
+    "en": "Logic circuits"
+  },
+  "description": {
+    "en": "Truth tables to canonical and minimal sums of products, 4-variable Karnaugh maps, a T/D flip-flop circuit and a counter. New functions on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "A function F(a, b, c) is given by its truth table."
+      },
+      "points": 0,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>a</th><th>b</th><th>c</th><th>F</th></tr><tr><td>0</td><td>0</td><td>0</td><td>{?k==1|1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0|}{?k==2|0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0|}{?k==3|0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1|}{?k==4|1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1|}{?k==5|0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0|}{?k==6|0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0|}</td></tr></table>"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "single_choice",
+          "question": {
+            "en": "The canonical sum of products (one minterm per 1 in the table) is:"
+          },
+          "points": 1,
+          "options": [
+            {
+              "text": {
+                "en": "a'b{?k==1|'c' + a'b'c + a'bc' + ab'c|}{?k==2|c + ab'c' + abc'|}{?k==3|'c + a'bc' + ab'c' + abc' + abc|}{?k==4|'c' + a'bc' + abc' + abc|}{?k==5|'c' + a'bc + ab'c' + ab'c|}{?k==6|c' + a'bc + ab'c + abc'|}"
+              },
+              "correct": false,
+              "why": {
+                "en": "Its minterms don't match the rows where F = 1."
+              }
+            },
+            {
+              "text": {
+                "en": "a'b{?k==1|'c' + a'b'c + ab'c' + ab'c|}{?k==2|'c + a'bc + ab'c'|}{?k==3|'c + a'bc' + ab'c' + ab'c + abc|}{?k==4|'c' + ab'c + abc' + abc|}{?k==5|c' + a'bc + ab'c' + ab'c|}{?k==6|c' + ab'c' + ab'c + abc'|}"
+              },
+              "correct": true,
+              "why": {
+                "en": "One minterm per row with F = 1: a variable is primed where its bit is 0."
+              }
+            },
+            {
+              "text": {
+                "en": "a'b{?k==1|'c' + a'b'c + ab'c' + abc|}{?k==2|c' + a'bc + ab'c'|}{?k==3|'c + a'bc' + a'bc + ab'c' + ab'c|}{?k==4|'c' + a'b'c + ab'c + abc'|}{?k==5|'c' + a'bc' + a'bc + ab'c'|}{?k==6|'c' + ab'c' + ab'c + abc'|}"
+              },
+              "correct": false,
+              "why": {
+                "en": "Its minterms don't match the rows where F = 1."
+              }
+            },
+            {
+              "text": {
+                "en": "a'b{?k==1|'c' + a'bc + ab'c' + ab'c|}{?k==2|'c + ab'c' + abc|}{?k==3|'c + a'bc + ab'c' + ab'c + abc|}{?k==4|'c' + ab'c' + abc' + abc|}{?k==5|c' + ab'c' + ab'c + abc'|}{?k==6|c + ab'c' + ab'c + abc'|}"
+              },
+              "correct": false,
+              "why": {
+                "en": "Its minterms don't match the rows where F = 1."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**Steps:**\n1. F = 1 in rows 0{?k==1|00, 001, 100, 101.\n2. Each row gives a minterm: 1 → the variable, 0 → its complement.\n\n**Answer:** a'b'c' + a'b'c + ab'c' + ab'c|}{?k==2|01, 011, 100.\n2. Each row gives a minterm: 1 → the variable, 0 → its complement.\n\n**Answer:** a'b'c + a'bc + ab'c'|}{?k==3|01, 010, 100, 101, 111.\n2. Each row gives a minterm: 1 → the variable, 0 → its complement.\n\n**Answer:** a'b'c + a'bc' + ab'c' + ab'c + abc|}{?k==4|00, 101, 110, 111.\n2. Each row gives a minterm: 1 → the variable, 0 → its complement.\n\n**Answer:** a'b'c' + ab'c + abc' + abc|}{?k==5|10, 011, 100, 101.\n2. Each row gives a minterm: 1 → the variable, 0 → its complement.\n\n**Answer:** a'bc' + a'bc + ab'c' + ab'c|}{?k==6|10, 100, 101, 110.\n2. Each row gives a minterm: 1 → the variable, 0 → its complement.\n\n**Answer:** a'bc' + ab'c' + ab'c + abc'|}"
+          }
+        },
+        {
+          "type": "single_choice",
+          "question": {
+            "en": "The minimal sum of products (from a Karnaugh map) is:"
+          },
+          "points": 1,
+          "options": [
+            {
+              "text": {
+                "en": "{?k==1|b'c + a'c'|}{?k==2|ac' + a'bc|}{?k==3|bc' + ac' + ab + a'b'c|}{?k==4|ab + a'c'|}{?k==5|b'c' + ab' + a'bc|}{?k==6|bc' + ab'c + a'b|}"
+              },
+              "correct": false,
+              "why": {
+                "en": "It covers a 0, misses a 1, or isn't minimal."
+              }
+            },
+            {
+              "text": {
+                "en": "{?k==1|b'|}{?k==2|ab'c' + a'c|}{?k==3|b'c + ac + ab' + a'bc'|}{?k==4|ac + ab + a'b'c'|}{?k==5|ab' + a'b|}{?k==6|bc' + ab'|}"
+              },
+              "correct": true,
+              "why": {
+                "en": "The fewest and largest groups that cover every 1."
+              }
+            },
+            {
+              "text": {
+                "en": "{?k==1|b'c' + abc + a'b'|}{?k==2|ab'c' + a'b|}{?k==3|ab' + a'c + a'b|}{?k==4|b'c + abc' + a'b'|}{?k==5|b'c' + a'b|}{?k==6|b'c' + ac' + ab'|}"
+              },
+              "correct": false,
+              "why": {
+                "en": "It covers a 0, misses a 1, or isn't minimal."
+              }
+            },
+            {
+              "text": {
+                "en": "{?k==1|b'c' + ab' + a'bc|}{?k==2|abc + ab'c' + a'b'c|}{?k==3|c + ab'|}{?k==4|b'c' + ab|}{?k==5|bc' + ab'|}{?k==6|ac' + ab' + a'bc|}"
+              },
+              "correct": false,
+              "why": {
+                "en": "It covers a 0, misses a 1, or isn't minimal."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**Steps:**\n1. {?k==1|b' covers 000, 001, 100, 101\n\n**Answer:** b'|}{?k==2|a'c covers 001, 011; ab'c' covers 100\n\n**Answer:** ab'c' + a'c|}{?k==3|a'bc' covers 010; ab' covers 100, 101; ac covers 101, 111; b'c covers 001, 101\n\n**Answer:** b'c + ac + ab' + a'bc'|}{?k==4|a'b'c' covers 000; ab covers 110, 111; ac covers 101, 111\n\n**Answer:** ac + ab + a'b'c'|}{?k==5|a'b covers 010, 011; ab' covers 100, 101\n\n**Answer:** ab' + a'b|}{?k==6|ab' covers 100, 101; bc' covers 010, 110\n\n**Answer:** bc' + ab'|}\n\n**Watch out:** Groups contain 1, 2 or 4 adjacent cells; neighbours differ in one variable (Gray order)."
+          }
+        }
+      ],
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Answer:** canonical: a'b{?k==1|'c' + a'b'c + ab'c' + ab'c; minimal: b'|}{?k==2|'c + a'bc + ab'c'; minimal: ab'c' + a'c|}{?k==3|'c + a'bc' + ab'c' + ab'c + abc; minimal: b'c + ac + ab' + a'bc'|}{?k==4|'c' + ab'c + abc' + abc; minimal: ac + ab + a'b'c'|}{?k==5|c' + a'bc + ab'c' + ab'c; minimal: ab' + a'b|}{?k==6|c' + ab'c' + ab'c + abc'; minimal: bc' + ab'|}."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Minimise F(w, x, y, z) = Σm({?k==1|0, 2, 3, 11, 13, 14, 15|}{?k==2|1, 3, 5, 7, 9, 10, 14|}{?k==3|0, 2, 5, 6, 10, 14|}{?k==4|0, 1, 5, 10, 12|}{?k==5|1, 7, 8, 10, 11, 13|}{?k==6|4, 5, 6, 11, 14|}) as a sum of products."
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "{?k==1|wyz + wxy + w'y'z' + w'x'y|}{?k==2|x'z + wxyz' + w'z|}{?k==3|wyz' + w'xy'z + w'x'z' + w'x'y|}{?k==4|xy'z' + wx'yz' + w'x'y'|}{?k==5|wxy'z + wx'z' + wx'y + w'xyz' + w'x'y'z|}{?k==6|xyz' + wx'yz + wx'y'z' + w'xz'|}"
+          },
+          "correct": false,
+          "why": {
+            "en": "It covers a 0, misses a 1, or uses more terms or literals than needed."
+          }
+        },
+        {
+          "text": {
+            "en": "{?k==1|x'yz + wy'z + wxyz' + w'x'z'|}{?k==2|wyz' + w'z + w'xy|}{?k==3|yz' + wx'y'z + w'x'z'|}{?k==4|wx'z' + w'y'z + w'x'y'|}{?k==5|wxz + wx'z' + wx'y + w'x'y'z|}{?k==6|xyz' + wx'yz + w'xy'z + w'x'y'z'|}"
+          },
+          "correct": false,
+          "why": {
+            "en": "It covers a 0, misses a 1, or uses more terms or literals than needed."
+          }
+        },
+        {
+          "text": {
+            "en": "{?k==1|x'yz + wxz + wxy + w'x'z'|}{?k==2|x'y'z + wyz' + w'z|}{?k==3|yz' + w'xy'z + w'x'z'|}{?k==4|wxy'z' + wx'yz' + w'y'z + w'x'y'|}{?k==5|wxy'z + wx'z' + wx'y + w'xyz + w'x'y'z|}{?k==6|xyz' + wx'yz + w'xy'|}"
+          },
+          "correct": true,
+          "why": {
+            "en": "The fewest, largest groups that cover all the 1s."
+          }
+        },
+        {
+          "text": {
+            "en": "{?k==1|xyz' + wxz + w'x'z' + w'x'y|}{?k==2|x'y'z + wyz' + wxz' + w'y'z + w'x'z|}{?k==3|yz' + wxz' + w'xy'z|}{?k==4|wy'z' + wx'z' + w'y'z|}{?k==5|x'yz' + wxy'z + wx'z' + w'xyz + w'x'y'z|}{?k==6|wxyz' + wx'yz + w'xy' + w'x'yz'|}"
+          },
+          "correct": false,
+          "why": {
+            "en": "It covers a 0, misses a 1, or uses more terms or literals than needed."
+          }
+        }
+      ],
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. w'{?k==1|x'z' covers minterms 0, 2\n2. wxy covers minterms 14, 15\n3. wxz covers minterms 13, 15\n4. x'yz covers minterms 3, 11\n\n**Answer:** x'yz + wxz + wxy + w'x'z'|}{?k==2|z covers minterms 1, 3, 5, 7\n2. wyz' covers minterms 10, 14\n3. x'y'z covers minterms 1, 9\n\n**Answer:** x'y'z + wyz' + w'z|}{?k==3|x'z' covers minterms 0, 2\n2. w'xy'z covers minterms 5\n3. yz' covers minterms 2, 6, 10, 14\n\n**Answer:** yz' + w'xy'z + w'x'z'|}{?k==4|x'y' covers minterms 0, 1\n2. w'y'z covers minterms 1, 5\n3. wx'yz' covers minterms 10\n4. wxy'z' covers minterms 12\n\n**Answer:** wxy'z' + wx'yz' + w'y'z + w'x'y'|}{?k==5|x'y'z covers minterms 1\n2. w'xyz covers minterms 7\n3. wx'y covers minterms 10, 11\n4. wx'z' covers minterms 8, 10\n5. wxy'z covers minterms 13\n\n**Answer:** wxy'z + wx'z' + wx'y + w'xyz + w'x'y'z|}{?k==6|xy' covers minterms 4, 5\n2. wx'yz covers minterms 11\n3. xyz' covers minterms 6, 14\n\n**Answer:** xyz' + wx'yz + w'xy'|}"
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The sequential circuit in the picture has a T flip-flop A and a D flip-flop B. Choose the equations and fill in the state table: for each present state Q_AQ_B and input XY write the next state Q_A⁺Q_B⁺ (two bits), and the output Z of each state."
+      },
+      "points": 23,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/seq-t-d.png"
+          },
+          "alt": {
+            "en": "T flip-flop A, D flip-flop B, output Z"
+          },
+          "caption": {
+            "en": "T flip-flop A, D flip-flop B, output Z"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Q_A⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Q_A ⊕ X'Y"
+          },
+          "choices": [
+            {
+              "en": "Q_A ⊕ X'Y"
+            },
+            {
+              "en": "X'Y"
+            },
+            {
+              "en": "Q_A · X'Y"
+            },
+            {
+              "en": "Q_A + X'Y"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "X ⊕ Y"
+          },
+          "choices": [
+            {
+              "en": "X ⊕ Y"
+            },
+            {
+              "en": "Q_B ⊕ X ⊕ Y"
+            },
+            {
+              "en": "X + Y"
+            },
+            {
+              "en": "X · Y"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Z ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Q_A · Q_B'"
+          },
+          "choices": [
+            {
+              "en": "Q_A · Q_B'"
+            },
+            {
+              "en": "Q_A + Q_B'"
+            },
+            {
+              "en": "Q_A' · Q_B"
+            },
+            {
+              "en": "Q_A ⊕ Q_B"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 00, XY = 00: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 00, XY = 01: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "11"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 00, XY = 10: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 00, XY = 11: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Q_AQ_B = 00: Z ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 01, XY = 00: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 01, XY = 01: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "11"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 01, XY = 10: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 01, XY = 11: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Q_AQ_B = 01: Z ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 10, XY = 00: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 10, XY = 01: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 10, XY = 10: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "11"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 10, XY = 11: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Q_AQ_B = 10: Z ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 11, XY = 00: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 11, XY = 01: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 11, XY = 10: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "11"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Q_AQ_B = 11, XY = 11: Q_A⁺Q_B⁺ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Q_AQ_B = 11: Z ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. A T flip-flop toggles when T = 1: Q_A⁺ = Q_A ⊕ T_A = Q_A ⊕ X'Y.\n2. A D flip-flop takes D: Q_B⁺ = D_B = X ⊕ Y.\n3. Z depends only on the state (Moore): Z = Q_A · Q_B'.\n4. Table (state: next states for XY = 00, 01, 10, 11; output): 00: 00, 11, 01, 00; Z = 0 / 01: 00, 11, 01, 00; Z = 0 / 10: 10, 01, 11, 10; Z = 1 / 11: 10, 01, 11, 10; Z = 0.\n\n**Watch out:** X'Y is 1 only for XY = 01: that's the only input that toggles A."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The circuit in the picture has four D flip-flops with D1 = 1, D2 = Q1 + Q2', D3 = Q2 and D4 = Q1·Q3. It starts in Q4Q3Q2Q1 = {?k==1|0111 (7|}{?k==2|0100 (4|}{?k==3|0001 (1|}{?k==4|1110 (14|}{?k==5|0000 (0|}{?k==6|1001 (9|}). Write the next four states as decimal numbers (Q4 is the most significant bit)."
+      },
+      "points": 4,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/counter.png"
+          },
+          "alt": {
+            "en": "Four D flip-flops"
+          },
+          "caption": {
+            "en": "Four D flip-flops"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "State 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(15, 3, 3, 5, 3, 3)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "State 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(15, 7, 7, 11, 7, 7)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "State 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(15, 15, 15, 7, 15, 15)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "State 4:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 15,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** On every clock edge each flip-flop takes its D input, all at the same time, computed from the current state.\n\n**Steps:**\n1. Q4Q3Q2Q1 = {?k==1|0111: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 1 → 1111 = 15\n2. Q4Q3Q2Q1 = 1111: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 1 → 1111 = 15\n3. Q4Q3Q2Q1 = 1111: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 1 → 1111 = 15\n4. Q4Q3Q2Q1 = 1|}{?k==2|0100: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 0, D4 = Q1·Q3 = 0 → 0011 = 3\n2. Q4Q3Q2Q1 = 0011: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 0 → 0111 = 7\n3. Q4Q3Q2Q1 = 0111: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 1 → 1111 = 15\n4. Q4Q3Q2Q1 = 1|}{?k==3|0001: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 0, D4 = Q1·Q3 = 0 → 0011 = 3\n2. Q4Q3Q2Q1 = 0011: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 0 → 0111 = 7\n3. Q4Q3Q2Q1 = 0111: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 1 → 1111 = 15\n4. Q4Q3Q2Q1 = 1|}{?k==4|1110: D1 = 1, D2 = Q1 + Q2' = 0, D3 = Q2 = 1, D4 = Q1·Q3 = 0 → 0101 = 5\n2. Q4Q3Q2Q1 = 0101: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 0, D4 = Q1·Q3 = 1 → 1011 = 11\n3. Q4Q3Q2Q1 = 1011: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 0 → 0111 = 7\n4. Q4Q3Q2Q1 = 0|}{?k==5|0000: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 0, D4 = Q1·Q3 = 0 → 0011 = 3\n2. Q4Q3Q2Q1 = 0011: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 0 → 0111 = 7\n3. Q4Q3Q2Q1 = 0111: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 1 → 1111 = 15\n4. Q4Q3Q2Q1 = 1|}{?k==6|1001: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 0, D4 = Q1·Q3 = 0 → 0011 = 3\n2. Q4Q3Q2Q1 = 0011: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 0 → 0111 = 7\n3. Q4Q3Q2Q1 = 0111: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 1 → 1111 = 15\n4. Q4Q3Q2Q1 = 1|}111: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 1 → 1111 = 15"
+      }
+    }
+  ]
+}

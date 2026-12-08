@@ -2,646 +2,2847 @@
   "$schema": "../../../schema/quiz.schema.json",
   "formatVersion": 1,
   "key": "aok-exam-1",
-  "revision": 1,
+  "revision": 2,
   "courseId": "AOK",
+  "topicId": "past-exams",
   "category": "Exam",
-  "title": "AOK Exam 1",
-  "description": "This is a theory heavy AOK quiz.",
+  "title": {
+    "en": "Exam, June 2024"
+  },
+  "description": {
+    "en": "June 2024 exam: performance and power, MIPS basics, instruction encoding, procedures, pipelining, forwarding, the datapath, caches and virtual memory."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
   "date": "2026-06-28",
-  "duration": 600,
+  "duration": 5040,
   "timed": false,
   "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "past papers"
+  ],
   "questions": [
     {
       "type": "fill_in_the_blanks",
-      "question": "Order the phases according to the execution sequence. Enter 0 if the phase does not exist.",
-      "points": 20,
-      "negativePoints": 10,
-      "blanks": [
-        {
-          "type": "number",
-          "textBefore": "ID: ",
-          "textAfter": "<br>",
-          "answer": 2,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "MEM: ",
-          "textAfter": "<br>",
-          "answer": 4,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "SW: ",
-          "textAfter": "<br>",
-          "answer": 0,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "DEC: ",
-          "textAfter": "<br>",
-          "answer": 0,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "EX: ",
-          "textAfter": "<br>",
-          "answer": 3,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "IF: ",
-          "textAfter": "<br>",
-          "answer": 1,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "WB: ",
-          "textAfter": "<br>",
-          "answer": 3,
-          "tolerance": {"type": "strict"}
-        }
-      ],
-      "layout": "unordered"
-    },
-    {
-      "type": "fill_in_the_blanks",
-      "question": "",
-      "points": 20,
-      "negativePoints": 10,
+      "question": {
+        "en": "The clock period is 0.01 s and a program runs for 10 s."
+      },
+      "points": 2,
       "fixedOrder": true,
       "blanks": [
         {
           "type": "number",
-          "textBefore": "A program consists of 8 instructions. If a processor without pipelining is used where each clock cycle has a duration of 6 ns, then the entire program will be executed in ",
-          "textAfter": "",
-          "answer": 8,
-          "tolerance": {"type": "strict"}
+          "textBefore": {
+            "en": "Clock frequency:"
+          },
+          "textAfter": {
+            "en": " Hz"
+          },
+          "answer": 100,
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": " cycles, which is ",
-          "textAfter": "ns.<br><br>",
-          "answer": 48,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "If a MIPS processor with 5 pipeline stages is used where each clock cycle has a duration of 2 ns, then the entire program will be executed in ",
-          "textAfter": "",
-          "answer": 12,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": " cycles, which is ",
-          "textAfter": "ns.<br><br>",
-          "answer": 24,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "The pipelined processor is ",
-          "textAfter": " times ",
-          "answer": 2,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "select",
-          "textBefore": "IF: ",
-          "textAfter": "than the non-pipelined processor.",
-          "answer": "faster",
-          "choices": ["faster", "slower"],
-          "mistakes": 0
+          "textBefore": {
+            "en": "the program takes"
+          },
+          "textAfter": {
+            "en": " clock cycles."
+          },
+          "answer": 1000,
+          "tolerance": {
+            "type": "strict"
+          }
         }
       ],
-      "layout": "unordered"
-    },
-    {
-      "type": "fill_in_the_blanks",
-      "question": "The following code is given: ",
-      "points": 40,
-      "negativePoints": 20,
-      "fixedOrder": true,
-      "blanks": [
-        {
-          "type": "select",
-          "textBefore": "In line 2 ",
-          "textAfter": ". ",
-          "answer": "No hazard",
-          "choices": [
-            "No hazard",
-            "There is a data hazard",
-            "There is a control hazard",
-            "There is a structural hazard",
-            "Cannot determine"
-          ],
-          "mistakes": 0
-        },
-        {
-          "type": "select",
-          "textBefore": "The hazard is caused by the register ",
-          "textAfter": ". ",
-          "answer": "No hazard",
-          "choices": ["No hazard", "$s2", "$s3", "$s0", "$t0"],
-          "mistakes": 0
-        },
-        {
-          "type": "select",
-          "textBefore": " The hazard can be resolved with ",
-          "textAfter": ". <br>",
-          "answer": "No hazard",
-          "choices": ["No hazard", "Stall", "Forwarding", "Branch prediction", "Pipeline flush", "Cannot be resolved"],
-          "mistakes": 0
-        },
-        {
-          "type": "select",
-          "textBefore": "In line 3 ",
-          "textAfter": ". ",
-          "answer": "There is a data hazard",
-          "choices": [
-            "No hazard",
-            "There is a data hazard",
-            "There is a control hazard",
-            "There is a structural hazard",
-            "Cannot determine"
-          ],
-          "mistakes": 0
-        },
-        {
-          "type": "select",
-          "textBefore": "The hazard is caused by the register ",
-          "textAfter": ". ",
-          "answer": "$s2",
-          "choices": ["No hazard", "$s2", "$s3", "$s0", "$t0"],
-          "mistakes": 0
-        },
-        {
-          "type": "select",
-          "textBefore": " The hazard can be resolved with ",
-          "textAfter": ". <br>",
-          "answer": "Stall",
-          "choices": ["No hazard", "Stall", "Forwarding", "Branch prediction", "Pipeline flush", "Cannot be resolved"],
-          "mistakes": 0
-        },
-        {
-          "type": "select",
-          "textBefore": "In line 4 ",
-          "textAfter": ". ",
-          "answer": "There is a data hazard",
-          "choices": [
-            "No hazard",
-            "There is a data hazard",
-            "There is a control hazard",
-            "There is a structural hazard",
-            "Cannot determine"
-          ],
-          "mistakes": 0
-        },
-        {
-          "type": "select",
-          "textBefore": "The hazard is caused by the register ",
-          "textAfter": ". ",
-          "answer": "$s3",
-          "choices": ["No hazard", "$s2", "$s3", "$s0", "$t0"],
-          "mistakes": 0
-        },
-        {
-          "type": "select",
-          "textBefore": " The hazard can be resolved with ",
-          "textAfter": ". <br>",
-          "answer": "Forwarding",
-          "choices": ["No hazard", "Stall", "Forwarding", "Branch prediction", "Pipeline flush", "Cannot be resolved"],
-          "mistakes": 0
-        }
-      ],
-      "layout": "unordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. f = 1 / 0.01 s = 100 Hz.\n2. cycles = 10 s · 100 Hz = 1000."
+      }
     },
     {
       "type": "multiple_choice",
-      "question": "Which of the following pipeline registers exist in a MIPS processor?",
-      "content": [{"type": "text", "text": "Select one or more:"}],
-      "points": 10,
+      "question": {
+        "en": "Which of these should be INCREASED to increase a processor's performance (the rest unchanged)?"
+      },
+      "points": 1,
       "options": [
-        {"text": "IF/MEM", "correct": false},
-        {"text": "WB/ID", "correct": false},
-        {"text": "ID/EX", "correct": true},
-        {"text": "MEM/WB", "correct": true},
-        {"text": "ID/IF", "correct": false},
-        {"text": "EX/WB", "correct": false},
-        {"text": "EX/MEM", "correct": true}
-      ]
+        {
+          "text": {
+            "en": "the clock frequency f"
+          },
+          "correct": true,
+          "why": {
+            "en": "T = I · CPI / f: a bigger f gives a smaller time."
+          }
+        },
+        {
+          "text": {
+            "en": "IPC (instructions per cycle)"
+          },
+          "correct": true,
+          "why": {
+            "en": "IPC = 1/CPI: more instructions per cycle, less time."
+          }
+        },
+        {
+          "text": {
+            "en": "the clock period T"
+          },
+          "correct": false,
+          "why": {
+            "en": "A longer period makes every cycle slower."
+          }
+        },
+        {
+          "text": {
+            "en": "CPI"
+          },
+          "correct": false,
+          "why": {
+            "en": "More cycles per instruction take more time."
+          }
+        },
+        {
+          "text": {
+            "en": "the instruction count I"
+          },
+          "correct": false,
+          "why": {
+            "en": "More instructions take more time."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Formula:** T_CPU = I · CPI · T_clk = I / (IPC · f).\n\n**Answer:** f and IPC."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A program of 50 instructions runs for 10 s on a 20 Hz clock. What is its CPI?"
+      },
+      "points": 1,
+      "answer": 4,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Numbers:** cycles = 10 · 20 = 200; CPI = 200 / 50 = 4."
+      }
     },
     {
       "type": "fill_in_the_blanks",
-      "question": "The following code is given: ",
+      "question": {
+        "en": "Processor A: CPI 2 at 100 MHz; processor B: CPI 4 at 50 MHz (same program)."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "T_A / T_B ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.25,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P_A / P_B ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "A has the"
+          },
+          "textAfter": {
+            "en": " performance."
+          },
+          "answer": {
+            "en": "better"
+          },
+          "choices": [
+            {
+              "en": "better"
+            },
+            {
+              "en": "worse"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. T ∝ CPI / f: A 2 / 100 MHz = 20 ns per instruction, B 4 / 50 MHz = 80 ns.\n2. T_A / T_B = 0.25, P_A / P_B = 4."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The supply voltage is reduced 3 times (the rest unchanged). The dynamic power"
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "decreases"
+          },
+          "choices": [
+            {
+              "en": "decreases"
+            },
+            {
+              "en": "increases"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": " times."
+          },
+          "answer": 9,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Formula:** P = C · V² · f\n\n**Answer:** (1/3)² = 1/9: nine times less."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Facts about MIPS:"
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "MIPS has"
+          },
+          "textAfter": {
+            "en": " registers"
+          },
+          "answer": 32,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "of"
+          },
+          "textAfter": {
+            "en": " bits each;"
+          },
+          "answer": 32,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "a register is named with"
+          },
+          "textAfter": {
+            "en": " bits"
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "an instruction is"
+          },
+          "textAfter": {
+            "en": " bits long;"
+          },
+          "answer": 32,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "memory is"
+          },
+          "textAfter": {
+            "en": "-addressable"
+          },
+          "answer": {
+            "en": "byte"
+          },
+          "choices": [
+            {
+              "en": "byte"
+            },
+            {
+              "en": "word"
+            },
+            {
+              "en": "bit"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "and at most"
+          },
+          "textAfter": {
+            "en": " GB can be addressed."
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 32 registers need log₂ 32 = 5 bits.\n2. Every instruction is 32 bits (4 bytes).\n3. Addresses count bytes; 32-bit addresses reach 2³² B = 4 GB."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "`lw $t0, 16($t1)`, where $t1 holds the base address of an int array:"
+      },
+      "points": 9,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "it"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "reads"
+          },
+          "choices": [
+            {
+              "en": "reads"
+            },
+            {
+              "en": "writes"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "data of"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "4 bytes"
+          },
+          "choices": [
+            {
+              "en": "1 byte"
+            },
+            {
+              "en": "2 bytes"
+            },
+            {
+              "en": "4 bytes"
+            },
+            {
+              "en": "8 bytes"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": " memory: the array element with index"
+          },
+          "answer": {
+            "en": "from"
+          },
+          "choices": [
+            {
+              "en": "from"
+            },
+            {
+              "en": "into"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "The base address is in"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t1"
+          },
+          "choices": [
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "and the data is"
+          },
+          "textAfter": {
+            "en": " register $t0."
+          },
+          "answer": {
+            "en": "stored into"
+          },
+          "choices": [
+            {
+              "en": "stored into"
+            },
+            {
+              "en": "read from"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "If $t0 = 100 and $t1 = 200, the address is"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 216,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 300,
+              "note": {
+                "en": "Base + offset: 200 + 16, not the two registers."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "If every element is 300, afterwards $t0 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 300,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "and $t1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 200,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. lw loads a 4-byte word from address $t1 + 16.\n2. 16 bytes / 4 = index 4.\n3. 200 + 16 = 216; $t0 gets the word (300), $t1 is unchanged."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "−3 in 4-bit two's complement:"
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1101"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 3 = 0011 → invert 1100 → +1 → 1101"
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "$s0, $s1, $s2 are registers 16, 17, 18 and add has funct 32. Write `add $s0, $s1, $s2` in binary, field by field."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "op:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "rs:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10001"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "rt:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10010"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "rd:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "shamt:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "funct:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "100000"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. rs = $s1 = 17 = 10001, rt = $s2 = 18 = 10010, rd = $s0 = 16 = 10000, funct 32 = 100000."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "$t0 = 4 and $t1 = 5. Each instruction runs on its own from these values:"
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "add $t2, $t0, $t1 →"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 9,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "and $t2, $t0, $t1 →"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "or $t2, $t0, $t1 →"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "sll $t0, $t0, 2 → $t0 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 16,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "srl $t0, $t0, 2 → $t0 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "With $s1 = 9: slti $s1, $s1, 7 → $s1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 4 + 5 = 9; 100 AND 101 = 100 = 4; 100 OR 101 = 101 = 5.\n2. 4 · 2² = 16; 4 / 2² = 1.\n3. 9 < 7 is false → 0."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "$t0 = 4, $t1 = 5. What is $t0 after this code?"
+      },
+      "points": 1,
       "content": [
-        {"type": "image", "src": "/images/aokE1-1.png", "alt": "Aok E1"},
         {
           "type": "code",
-          "code": "1: add $s0, $t0, $t1\n2: and $s3, $s2, $s0\n3: or $s4, $s0, $t2",
-          "language": "MIPS"
+          "language": "mips",
+          "code": "100: beq  $t0, $t1, 2\n104: addi $t0, $t0, 4\n108: j    116\n112: addi $t0, $t0, -2\n116: ..."
         }
       ],
-      "points": 40,
-      "negativePoints": 20,
-      "fixedOrder": true,
-      "blanks": [
+      "answer": 8,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. beq: 4 ≠ 5, not taken → 104.\n2. $t0 = 4 + 4 = 8, then j 116 skips the addi at 112.\n\n**Answer:** 8."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "$sp = 128. What is $sp after 2 words are pushed on the stack?"
+      },
+      "points": 1,
+      "answer": 120,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Idea:** The stack grows down: each push does `addi $sp, $sp, -4` and stores a 4-byte word.\n\n**Numbers:** 128 − 2 · 4 = 120.\n\n**Answer:** 120."
+      },
+      "traps": [
         {
-          "type": "string",
-          "textBefore": "If the instruction in line 2 is in the EX stage, then FA will have the value ",
-          "textAfter": " and FB will have the value ",
-          "answer": "00",
-          "mistakes": 0
+          "answer": 136,
+          "note": {
+            "en": "The MIPS stack grows towards lower addresses."
+          }
         },
-        {"type": "string", "textBefore": "", "textAfter": ". <br>", "answer": "10", "mistakes": 0},
         {
-          "type": "string",
-          "textBefore": "If the instruction in line 3 is in the EX stage, then FA will have the value ",
-          "textAfter": " and FB will have the value ",
-          "answer": "01",
-          "mistakes": 0
-        },
-        {"type": "string", "textBefore": "", "textAfter": ". ", "answer": "00", "mistakes": 0}
-      ],
-      "layout": "unordered"
+          "answer": 126,
+          "note": {
+            "en": "Each word is 4 bytes."
+          }
+        }
+      ]
     },
     {
       "type": "fill_in_the_blanks",
-      "question": "Let the instruction add $t1, $t2, $t3, located in the instruction memory at address 1000, be executed in the datapath. Fill in the values (in decimal number system). If a value is not used/applicable, enter the /(forward slash) sign.",
+      "question": {
+        "en": "In a MIPS procedure call:"
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$v0 holds"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "the result"
+          },
+          "choices": [
+            {
+              "en": "the result"
+            },
+            {
+              "en": "an argument"
+            },
+            {
+              "en": "the return address"
+            },
+            {
+              "en": "the stack top"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$a0 holds"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "an argument"
+          },
+          "choices": [
+            {
+              "en": "the result"
+            },
+            {
+              "en": "an argument"
+            },
+            {
+              "en": "the return address"
+            },
+            {
+              "en": "the stack top"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$ra holds"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "the return address"
+          },
+          "choices": [
+            {
+              "en": "the result"
+            },
+            {
+              "en": "an argument"
+            },
+            {
+              "en": "the return address"
+            },
+            {
+              "en": "the stack top"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "If proc calls another procedure, its $ra is"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "saved on the stack"
+          },
+          "choices": [
+            {
+              "en": "saved on the stack"
+            },
+            {
+              "en": "lost"
+            },
+            {
+              "en": "put in $v0"
+            },
+            {
+              "en": "not needed"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "and before proc returns, its $ra is"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "read back from the stack"
+          },
+          "choices": [
+            {
+              "en": "read back from the stack"
+            },
+            {
+              "en": "computed again"
+            },
+            {
+              "en": "taken from $a0"
+            },
+            {
+              "en": "not needed"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Arguments in $a0–$a3, results in $v0–$v1, the return address in $ra (set by jal).\n2. A nested jal overwrites $ra, so proc must push its $ra and pop it before `jr $ra`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The procedure call below starts at the first line."
+      },
+      "points": 4,
       "content": [
-        {"type": "text", "text": "MIPS Datapath Execution Values"},
-        {"type": "image", "src": "/images/aokE1-2.png", "alt": "Aok E2"}
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "1000: addi $a0, $zero, 4\n1004: addi $a1, $zero, 8\n1008: jal  proc\n1012: add  $s1, $v0, $zero\n...\nproc:\n2000: add  $v0, $a0, $a1\n2004: sll  $v0, $v0, 1\n2008: jr   $ra"
+        }
       ],
-      "points": 40,
-      "negativePoints": 20,
       "fixedOrder": true,
       "blanks": [
-        {"type": "string", "textBefore": "C1: ", "textAfter": "&nbsp;&nbsp;", "answer": "1", "mistakes": 0},
-        {"type": "string", "textBefore": "C2: ", "textAfter": "&nbsp;&nbsp;", "answer": "1", "mistakes": 0},
-        {"type": "string", "textBefore": "C3: ", "textAfter": "&nbsp;&nbsp;", "answer": "0", "mistakes": 0},
-        {"type": "string", "textBefore": "C4: ", "textAfter": "&nbsp;&nbsp;", "answer": "2", "mistakes": 0},
-        {"type": "string", "textBefore": "C5: ", "textAfter": "&nbsp;&nbsp;", "answer": "0", "mistakes": 0},
-        {"type": "string", "textBefore": "C6: ", "textAfter": "&nbsp;&nbsp;", "answer": "0", "mistakes": 0},
-        {"type": "string", "textBefore": "C7: ", "textAfter": "&nbsp;&nbsp;", "answer": "0", "mistakes": 0},
-        {"type": "string", "textBefore": "C8: ", "textAfter": "<br><br>", "answer": "1", "mistakes": 0},
-        {"type": "string", "textBefore": "I1: ", "textAfter": "&nbsp;&nbsp;", "answer": "10", "mistakes": 0},
-        {"type": "string", "textBefore": "I2: ", "textAfter": "&nbsp;&nbsp;", "answer": "11", "mistakes": 0},
-        {"type": "string", "textBefore": "I3: ", "textAfter": "&nbsp;&nbsp;", "answer": "9", "mistakes": 0},
-        {"type": "string", "textBefore": "I4: ", "textAfter": "&nbsp;&nbsp;", "answer": "9", "mistakes": 0},
-        {"type": "string", "textBefore": "I5: ", "textAfter": "&nbsp;&nbsp;", "answer": "/", "mistakes": 0},
-        {"type": "string", "textBefore": "I6: ", "textAfter": "<br><br>", "answer": "32", "mistakes": 0},
-        {"type": "string", "textBefore": "D1: ", "textAfter": "&nbsp;&nbsp;", "answer": "8", "mistakes": 0},
-        {"type": "string", "textBefore": "D2: ", "textAfter": "&nbsp;&nbsp;", "answer": "10", "mistakes": 0},
-        {"type": "string", "textBefore": "D3: ", "textAfter": "&nbsp;&nbsp;", "answer": "/", "mistakes": 0},
-        {"type": "string", "textBefore": "D4: ", "textAfter": "&nbsp;&nbsp;", "answer": "10", "mistakes": 0},
-        {"type": "string", "textBefore": "D5: ", "textAfter": "&nbsp;&nbsp;", "answer": "18", "mistakes": 0},
-        {"type": "string", "textBefore": "D6: ", "textAfter": "&nbsp;&nbsp;", "answer": "/", "mistakes": 0},
-        {"type": "string", "textBefore": "D7: ", "textAfter": "<br><br>", "answer": "18", "mistakes": 0},
-        {"type": "string", "textBefore": "P1: ", "textAfter": "&nbsp;&nbsp;", "answer": "1000", "mistakes": 0},
-        {"type": "string", "textBefore": "P4: ", "textAfter": "<br><br>", "answer": "1004", "mistakes": 0},
-        {"type": "string", "textBefore": "R1: ", "textAfter": "&nbsp;&nbsp;", "answer": "2", "mistakes": 0},
-        {"type": "string", "textBefore": "R3: ", "textAfter": "", "answer": "0", "mistakes": 0}
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Right after jal, PC ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2000,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 1012,
+              "note": {
+                "en": "That's the return address in $ra; jal jumps to proc."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "and $ra ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1012,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 1008,
+              "note": {
+                "en": "$ra holds the address of the instruction AFTER jal (jal + 4)."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The procedure returns $v0 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 24,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "After the return, $s1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 24,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
       ],
-      "layout": "unordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. jal stores the return address PC + 4 = 1008 + 4 = 1012 in $ra and jumps to proc at 2000.\n2. proc computes $v0 = 4 + 8 = 12, shifted left by 1 → 24.\n3. jr $ra returns to 1012, where $s1 = $v0 = 24.\n\n**Watch out:** Results come back in $v0/$v1, arguments go in $a0–$a3, the return address is in $ra."
+      }
     },
     {
       "type": "fill_in_the_blanks",
-      "question": "Order the memories according to speed (smallest value for the fastest)",
-      "points": 30,
-      "negativePoints": 15,
+      "question": {
+        "en": "Number the stages in execution order; write 0 for something that is not a stage."
+      },
+      "points": 7,
+      "fixedOrder": true,
       "blanks": [
         {
           "type": "number",
-          "textBefore": "Hard Disk (HD): ",
-          "textAfter": "<br>",
-          "answer": 5,
-          "tolerance": {"type": "strict"}
+          "textBefore": {
+            "en": "IF:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": "RAM: ",
-          "textAfter": "<br>",
-          "answer": 3,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "Solid State Disk (SSD): ",
-          "textAfter": "<br>",
-          "answer": 4,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "DVD: ",
-          "textAfter": "<br>",
-          "answer": 6,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "CACHE: ",
-          "textAfter": "<br>",
+          "textBefore": {
+            "en": "ID:"
+          },
+          "textAfter": {
+            "en": ""
+          },
           "answer": 2,
-          "tolerance": {"type": "strict"}
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": "Register: ",
-          "textAfter": "<br>",
-          "answer": 1,
-          "tolerance": {"type": "strict"}
-        }
-      ],
-      "layout": "unordered"
-    },
-    {
-      "type": "fill_in_the_blanks",
-      "question": "Data from a directly mapped cache memory has an index (block) 11, total offset (block/word + byte offset) 011 and tag 0000.",
-      "points": 80,
-      "negativePoints": 20,
-      "fixedOrder": true,
-      "blanks": [
-        {
-          "type": "string",
-          "textBefore": "The address of the data is ",
-          "textAfter": ". ",
-          "answer": "000011011",
-          "mistakes": 0
+          "textBefore": {
+            "en": "EX:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": "Each block has a size of ",
-          "textAfter": " bytes.<br>",
-          "answer": 8,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "The cache memory has a total of ",
-          "textAfter": " blocks, so therefore, the capacity of the cache memory is ",
+          "textBefore": {
+            "en": "MEM:"
+          },
+          "textAfter": {
+            "en": ""
+          },
           "answer": 4,
-          "tolerance": {"type": "strict"}
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": "",
-          "textAfter": " bytes.<br>",
-          "answer": 32,
-          "tolerance": {"type": "strict"}
+          "textBefore": {
+            "en": "WB:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": "The size of the RAM memory is ",
-          "textAfter": " bytes.<br>",
-          "answer": 512,
-          "tolerance": {"type": "strict"}
+          "textBefore": {
+            "en": "DEC:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": "In direct mapping, for each block of the cache memory, ",
-          "textAfter": " blocks from the RAM memory \"compete\".<br>",
-          "answer": 16,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "To see if a given block is located in the cache memory, it is necessary to make ",
-          "textAfter": " comparison(s) of the value of the ",
-          "answer": 1,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "select",
-          "textBefore": "",
-          "textAfter": ".",
-          "answer": "tag",
-          "choices": ["tag", "index", "offset"],
-          "mistakes": 0
+          "textBefore": {
+            "en": "SW:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
         }
       ],
-      "layout": "unordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Answer:** IF 1, ID 2, EX 3, MEM 4, WB 5; DEC and SW aren't stages."
+      }
     },
     {
       "type": "fill_in_the_blanks",
-      "question": "Data from a set-associative cache memory has a set (block) 11, total offset (block/word + byte offset) 001 and tag 0010. Each set consists of 8 blocks.",
-      "points": 60,
-      "negativePoints": 15,
+      "question": {
+        "en": "A program of 8 instructions. Without pipelining the clock period is 6 ns (one cycle per instruction); the 5-stage pipeline has a 2 ns clock and no stalls."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Without pipelining:"
+          },
+          "textAfter": {
+            "en": " cycles,"
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": " ns"
+          },
+          "answer": 48,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "With the pipeline:"
+          },
+          "textAfter": {
+            "en": " cycles,"
+          },
+          "answer": 12,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": " ns."
+          },
+          "answer": 24,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The pipeline is"
+          },
+          "textAfter": {
+            "en": " times"
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "faster"
+          },
+          "choices": [
+            {
+              "en": "faster"
+            },
+            {
+              "en": "slower"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 8 · 6 ns = 48 ns.\n2. 8 + 4 = 12 cycles · 2 ns = 24 ns.\n3. 48 / 24 = 2."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "For each line from 2 on: is there a conflict with an earlier line, on which register, and how is it resolved? Then time the code. The pipeline has 5 stages (IF, ID, EX, MEM, WB) and a forwarding unit; the register file is written in the first half of a cycle and read in the second. \"stall\" means the conflict needs a stall cycle (a load followed directly by a use of its register; forwarding is used after the stall). The forwarding unit's mux inputs are 00 = register file, 10 = EX/MEM, 01 = MEM/WB."
+      },
+      "points": 11,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "1  add $s0, $t0, $t1\n2  lw $s2, 4($t0)\n3  and $s3, $s2, $s4\n4  or $s1, $s3, $s0"
+        },
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/forwarding.png"
+          },
+          "alt": {
+            "en": "Forwarding unit: ForwardA and ForwardB select the ALU inputs"
+          },
+          "caption": {
+            "en": "Forwarding unit: ForwardA and ForwardB select the ALU inputs"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Line 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "no conflict"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "data conflict"
+            },
+            {
+              "en": "control conflict"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "none"
+          },
+          "choices": [
+            {
+              "en": "none"
+            },
+            {
+              "en": "$s0"
+            },
+            {
+              "en": "$s1"
+            },
+            {
+              "en": "$s2"
+            },
+            {
+              "en": "$s3"
+            },
+            {
+              "en": "$s4"
+            },
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "resolved by"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "no conflict"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "forwarding"
+            },
+            {
+              "en": "stall"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Line 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "data conflict"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "data conflict"
+            },
+            {
+              "en": "control conflict"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s2"
+          },
+          "choices": [
+            {
+              "en": "none"
+            },
+            {
+              "en": "$s0"
+            },
+            {
+              "en": "$s1"
+            },
+            {
+              "en": "$s2"
+            },
+            {
+              "en": "$s3"
+            },
+            {
+              "en": "$s4"
+            },
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "resolved by"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "stall"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "forwarding"
+            },
+            {
+              "en": "stall"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Line 4:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "data conflict"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "data conflict"
+            },
+            {
+              "en": "control conflict"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s3"
+          },
+          "choices": [
+            {
+              "en": "none"
+            },
+            {
+              "en": "$s0"
+            },
+            {
+              "en": "$s1"
+            },
+            {
+              "en": "$s2"
+            },
+            {
+              "en": "$s3"
+            },
+            {
+              "en": "$s4"
+            },
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "resolved by"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "forwarding"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "forwarding"
+            },
+            {
+              "en": "stall"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Without pipelining, with a 6 ns clock, the code takes"
+          },
+          "textAfter": {
+            "en": " ns."
+          },
+          "answer": 24,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "With the pipeline (2 ns per stage), counting stalls, it takes"
+          },
+          "textAfter": {
+            "en": " ns."
+          },
+          "answer": 18,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 16,
+              "note": {
+                "en": "Add the stall cycles."
+              }
+            },
+            {
+              "answer": 40,
+              "note": {
+                "en": "In a pipeline the instructions overlap: n + 4 cycles, plus stalls."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Line 2: none of its source registers is written by the two lines before it → no conflict.\n2. Line 3 reads $s2, written by line 2 (1 line before) which is a load: its data is ready only after MEM → one stall, then forwarding.\n3. Line 4 reads $s3, written by line 3 (1 line before) → forwarding.\n4. Without pipelining: 4 instructions · 6 ns = 24 ns.\n5. Pipelined: 4 + 4 (fill) + 1 (stall) = 9 cycles · 2 ns = 18 ns.\n\n**Watch out:** Only the two previous instructions can conflict; three lines apart the register file already has the value."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which of these are pipeline registers in the MIPS processor?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "IF/ID"
+          },
+          "correct": true,
+          "why": {
+            "en": "Between fetch and decode."
+          }
+        },
+        {
+          "text": {
+            "en": "ID/EX"
+          },
+          "correct": true,
+          "why": {
+            "en": "Between decode and execute."
+          }
+        },
+        {
+          "text": {
+            "en": "EX/MEM"
+          },
+          "correct": true,
+          "why": {
+            "en": "Between execute and memory."
+          }
+        },
+        {
+          "text": {
+            "en": "MEM/WB"
+          },
+          "correct": true,
+          "why": {
+            "en": "Between memory and write-back."
+          }
+        },
+        {
+          "text": {
+            "en": "ID/IF"
+          },
+          "correct": false,
+          "why": {
+            "en": "Wrong order."
+          }
+        },
+        {
+          "text": {
+            "en": "EX/WB"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not adjacent stages."
+          }
+        },
+        {
+          "text": {
+            "en": "IF/MEM"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not adjacent stages."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** IF/ID, ID/EX, EX/MEM, MEM/WB: one between each pair of neighbouring stages."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The code runs on the 5-stage pipeline with the forwarding unit in the picture (mux inputs: 00 = register file, 10 = EX/MEM, 01 = MEM/WB). Give the forwarding signals."
+      },
+      "points": 4,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "1  add $s0, $t0, $t1\n2  and $s3, $s2, $s0\n3  or $s4, $s0, $t2"
+        },
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/forwarding.png"
+          },
+          "alt": {
+            "en": "Forwarding unit"
+          },
+          "caption": {
+            "en": "Forwarding unit"
+          }
+        }
+      ],
       "fixedOrder": true,
       "blanks": [
         {
           "type": "string",
-          "textBefore": "The address of the data is ",
-          "textAfter": ".<br>",
-          "answer": "001011001",
+          "textBefore": {
+            "en": "When line 2 is in EX: ForwardA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
           "mistakes": 0
         },
         {
-          "type": "number",
-          "textBefore": "The cache memory has a total of ",
-          "textAfter": " blocks, so therefore, the capacity of the cache memory is ",
-          "answer": 32,
-          "tolerance": {"type": "strict"}
+          "type": "string",
+          "textBefore": {
+            "en": "ForwardB ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10"
+          },
+          "mistakes": 0
         },
         {
-          "type": "number",
-          "textBefore": "",
-          "textAfter": " bytes.<br>",
-          "answer": 256,
-          "tolerance": {"type": "strict"}
+          "type": "string",
+          "textBefore": {
+            "en": "When line 3 is in EX: ForwardA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01"
+          },
+          "mistakes": 0
         },
         {
-          "type": "number",
-          "textBefore": "To see if a given block is located in the cache memory, it is necessary to make ",
-          "textAfter": " comparison(s) of the value of the ",
-          "answer": 8,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "select",
-          "textBefore": "",
-          "textAfter": ".",
-          "answer": "tag",
-          "choices": ["tag", "index", "offset"],
+          "type": "string",
+          "textBefore": {
+            "en": "ForwardB ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
           "mistakes": 0
         }
       ],
-      "layout": "unordered"
-    },
-    {
-      "type": "multiple_choice",
-      "question": "Which of the following statements apply to associative cache mapping?",
-      "content": [{"type": "text", "text": "Select one or more:"}],
-      "points": 10,
-      "options": [
-        {"text": "It offers the lowest miss rate compared to other mapping schemes", "correct": true},
-        {
-          "text": "The same block can be found in different places in the cache memory at different times during program execution (but not present in two places simultaneously)",
-          "correct": true
-        },
-        {
-          "text": "It has the simplest hardware implementation compared to other mapping schemes",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "type": "multiple_choice",
-      "question": "Which of the following statements are true?",
-      "content": [{"type": "text", "text": "Select one or more:"}],
-      "points": 30,
-      "options": [
-        {
-          "text": "In write-back, data is written to main memory only when replacing a block from the cache memory",
-          "correct": true
-        },
-        {"text": "6 is not a valid value for set-associative mapping", "correct": true},
-        {"text": "There is a separate instruction and data L1 cache", "correct": true},
-        {
-          "text": "2-way set associative mapping has better performance than 8-way set associative mapping",
-          "correct": false
-        },
-        {"text": "L1 cache is faster than L3 cache", "correct": true},
-        {
-          "text": "In set-associative mapping, tag comparisons are made for blocks from the entire cache memory",
-          "correct": false
-        }
-      ]
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** ForwardA selects the ALU's first operand (rs), ForwardB the second (rt). EX/MEM holds the result of the instruction just ahead, MEM/WB the one two ahead; if both match, the newer one (EX/MEM) wins. A load's data is not in EX/MEM yet, only in MEM/WB.\n\n**Steps:**\n1. Line 2 in EX: ForwardA = 00, ForwardB = 10 (from the register file), (from EX/MEM: line 1 writes $s0).\n2. Line 3 in EX: ForwardA = 01, ForwardB = 00 (from MEM/WB: line 1 writes $s0), (from the register file)."
+      }
     },
     {
       "type": "fill_in_the_blanks",
-      "question": "A program consists of 1000 instructions. During the execution of the program, only 10 instructions were not in the cache memory. The access to the cache memory is 5 ns, and the access to the RAM memory is 500 ns.<br><br>",
-      "points": 30,
-      "negativePoints": 10,
+      "question": {
+        "en": "The instruction `add $t1, $t2, $t3` is at address 1000 of the instruction memory. Give the values on the marked lines of the datapath while it executes, using the registers and data memory below. Write decimal numbers. Control signals are always numbers (for a signal whose value doesn't matter, an X in the textbook, write 0); for a data field whose value isn't used by this instruction write /. ALU control: AND 0, OR 1, + 2, − 6, slt 7. In this picture the RegDst mux (C1) takes [20:16] on 0 and [15:11] on 1, the ALUSrc mux (C3) the register on 0 and the immediate on 1, and the MemtoReg mux (C8) the memory data on 0 and the ALU result on 1. C4 is ALUOp: 0 for lw/sw, 1 for beq, 2 for R-type."
+      },
+      "points": 27,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/datapath.png"
+          },
+          "alt": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          },
+          "caption": {
+            "en": "Single-cycle MIPS datapath with marked lines"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Number</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr><tr><td>Register</td><td>$t0</td><td>$t1</td><td>$t2</td><td>$t3</td><td>$t4</td><td>$t5</td><td>$t6</td><td>$t7</td></tr><tr><td>Value</td><td>4</td><td>6</td><td>8</td><td>10</td><td>8</td><td>6</td><td>3</td><td>1</td></tr></table>"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Address</th><th>0</th><th>4</th><th>8</th><th>12</th><th>16</th><th>20</th><th>24</th><th>28</th></tr><tr><td>Data memory</td><td>90</td><td>80</td><td>70</td><td>60</td><td>50</td><td>40</td><td>30</td><td>20</td></tr></table>"
+          }
+        }
+      ],
       "fixedOrder": true,
       "blanks": [
         {
           "type": "number",
-          "textBefore": "The miss rate for this program is ",
-          "textAfter": "%. ",
+          "textBefore": {
+            "en": "C1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
           "answer": 1,
-          "tolerance": {"type": "strict"}
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": "The total penalty paid due to misses is ",
-          "textAfter": " ns. ",
-          "answer": 5000,
-          "tolerance": {"type": "strict"}
+          "textBefore": {
+            "en": "C2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": "The average memory access time is ",
-          "textAfter": " ns.",
+          "textBefore": {
+            "en": "C3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "C8 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
           "answer": 10,
-          "tolerance": {"type": "strict"}
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 11,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 9,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 9,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "I6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 32,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D2 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 10,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 10,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D5 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 18,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D6 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "/"
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "D7 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 18,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1000,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "P4 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1004,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R1 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "After it runs, register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t1"
+          },
+          "choices": [
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            },
+            {
+              "en": "$t2"
+            },
+            {
+              "en": "$t3"
+            },
+            {
+              "en": "$t4"
+            },
+            {
+              "en": "$t5"
+            },
+            {
+              "en": "$t6"
+            },
+            {
+              "en": "$t7"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": " gets"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 18,
+          "tolerance": {
+            "type": "strict"
+          }
         }
       ],
-      "layout": "unordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Control for an R-type instruction: C1 RegDst = 1 (write to rd), C2 RegWrite = 1, C3 ALUSrc = 0 (second operand from a register), C4 ALUOp = 2, C5 Branch = 0, C6 MemRead = 0, C7 MemWrite = 0, C8 = 1 (the ALU result is written back).\n2. Instruction fields: I1 rs = 10, I2 rt = 11, I3 rd = 9, I4 (write register) = rd = 9, I5 / (no immediate), I6 funct = 32.\n3. Data: D1 = reg[10] = 8, D2 = reg[11] = 10, D3 /, D4 = D2 = 10, D5 = 8 add 10 = 18, D6 / (no memory read), D7 = D5 = 18.\n4. PC: P1 = 1000, P4 = PC + 4 = 1004. R1 = ALU control for add = 2, R3 (PCSrc) = 0.\n5. Result: $t1 gets 18.\n\n**Watch out:** Fields an instruction doesn't use are /, but control signals always get a number."
+      }
     },
     {
       "type": "fill_in_the_blanks",
-      "question": "Virtual memory uses ",
-      "points": 20,
-      "negativePoints": 10,
+      "question": {
+        "en": "Rank the memories by speed (1 = fastest):"
+      },
+      "points": 6,
       "fixedOrder": true,
       "blanks": [
         {
-          "type": "select",
-          "textBefore": "",
-          "textAfter": " mapping of blocks. ",
-          "answer": "associative",
-          "choices": ["associative", "direct", "set-associative"],
+          "type": "number",
+          "textBefore": {
+            "en": "Register:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Cache:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "RAM:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "SSD:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Hard disk:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "DVD:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Answer:** register, cache, RAM, SSD, hard disk, DVD: faster memory is smaller and costs more per bit."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "An address in a direct-mapped cache has tag 0000, index (block) 11 and offset (word + byte) 011. Addresses count bytes."
+      },
+      "points": 9,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The address in binary:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "000011011"
+          },
           "mistakes": 0
         },
         {
           "type": "number",
-          "textBefore": "To find in which frame the page is mapped, it is necessary to perform comparisons whose number is ",
-          "textAfter": ".",
-          "answer": 0,
-          "tolerance": {"type": "strict"}
+          "textBefore": {
+            "en": "in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 27,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Block size:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "number of blocks:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "cache capacity:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 32,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "main memory:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 512,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "each cache block is shared by"
+          },
+          "textAfter": {
+            "en": " memory blocks"
+          },
+          "answer": 16,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Checking whether a block is in the cache needs"
+          },
+          "textAfter": {
+            "en": " comparison(s)"
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "of the"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "tag"
+          },
+          "choices": [
+            {
+              "en": "tag"
+            },
+            {
+              "en": "index"
+            },
+            {
+              "en": "offset"
+            },
+            {
+              "en": "whole address"
+            }
+          ]
         }
       ],
-      "layout": "unordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Address = tag, index, offset written one after another = 000011011 = 27.\n2. Offset 3 bits → blocks of 2^3 = 8 B; index 2 bits → 4 blocks.\n3. Capacity = 4 · 8 = 32 B; memory = 2^9 = 512 B.\n4. The tag tells apart the 2^4 = 16 memory blocks that map to the same cache block.\n5. Direct mapping: the index picks one block, so one tag comparison."
+      }
     },
     {
       "type": "fill_in_the_blanks",
-      "question": "A computer system implements virtual memory with a page size of 8 bytes. The capacity of the virtual space is 1024 bytes. The capacity of the physical memory is 64 bytes. The contents of a part of the page table are as follows:",
+      "question": {
+        "en": "An address in a 8-way set-associative cache has tag 0010, set 11 and offset (word + byte) 001. Addresses count bytes."
+      },
+      "points": 9,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The address in binary:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "001011001"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 89,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Block size:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "number of sets:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "number of blocks:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 32,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "cache capacity:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 256,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "main memory:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 512,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Checking whether a block is in the cache needs"
+          },
+          "textAfter": {
+            "en": " comparison(s)"
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "of the"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "tag"
+          },
+          "choices": [
+            {
+              "en": "tag"
+            },
+            {
+              "en": "set"
+            },
+            {
+              "en": "offset"
+            },
+            {
+              "en": "whole address"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Address = tag, set, offset = 001011001 = 89.\n2. 4 sets · 8 blocks per set = 32 blocks of 8 B = 256 B.\n3. The set index picks a set; its 8 tags are compared at the same time.\n\n**Watch out:** Comparisons = blocks per set (the associativity), not the number of sets."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Fully associative caches:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "have the lowest miss rate (no conflict misses)"
+          },
+          "correct": true,
+          "why": {
+            "en": "A block can go anywhere."
+          }
+        },
+        {
+          "text": {
+            "en": "can hold a given memory block in different places at different times"
+          },
+          "correct": true,
+          "why": {
+            "en": "Not in two places at once, but anywhere when loaded."
+          }
+        },
+        {
+          "text": {
+            "en": "have the simplest hardware"
+          },
+          "correct": false,
+          "why": {
+            "en": "They need a comparator per block."
+          }
+        },
+        {
+          "text": {
+            "en": "need only one comparison"
+          },
+          "correct": false,
+          "why": {
+            "en": "All tags are compared."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** lowest miss rate, flexible placement, but most comparators."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements are true?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "6 is not a valid associativity"
+          },
+          "correct": true,
+          "why": {
+            "en": "Associativity is a power of two here (1, 2, 4, 8, …)."
+          }
+        },
+        {
+          "text": {
+            "en": "write-back writes to main memory only when a block is replaced"
+          },
+          "correct": true,
+          "why": {
+            "en": "That's write-back."
+          }
+        },
+        {
+          "text": {
+            "en": "L1 is faster than L3"
+          },
+          "correct": true,
+          "why": {
+            "en": "L1 is the smallest and closest."
+          }
+        },
+        {
+          "text": {
+            "en": "L1 is split into instruction and data caches"
+          },
+          "correct": true,
+          "why": {
+            "en": "Separate I- and D-caches avoid structural hazards."
+          }
+        },
+        {
+          "text": {
+            "en": "a set-associative cache compares the tags of all blocks in the cache"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only of the blocks in one set."
+          }
+        },
+        {
+          "text": {
+            "en": "2-way always performs better than 8-way"
+          },
+          "correct": false,
+          "why": {
+            "en": "8-way has fewer conflict misses."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** the first four."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A program executes 1000 instructions; 10 of them are not found in the cache. A cache access takes 5 ns, a main-memory access 500 ns."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Miss rate:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.01,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "total miss penalty:"
+          },
+          "textAfter": {
+            "en": " ns"
+          },
+          "answer": 5000,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "average access time:"
+          },
+          "textAfter": {
+            "en": " ns"
+          },
+          "answer": 10.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": 4995,
+              "note": {
+                "en": "That's not an average; AMAT = hit time + miss rate · miss penalty."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Formula:** AMAT = hit time + miss rate · miss penalty.\n\n**Numbers:** miss rate = 10 / 1000 = 0.01; penalty total = 10 · 500 = 5000 ns; AMAT = 5 + 0.01 · 500 = 10 ns."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Virtual memory places pages"
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ";"
+          },
+          "answer": {
+            "en": "fully associatively"
+          },
+          "choices": [
+            {
+              "en": "fully associatively"
+            },
+            {
+              "en": "direct-mapped"
+            },
+            {
+              "en": "2-way set-associatively"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "finding the frame of a page needs"
+          },
+          "textAfter": {
+            "en": " tag comparisons"
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 1,
+              "note": {
+                "en": "The page table is indexed by the page number: no comparison."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Answer:** fully associative placement (any page in any frame); the page table is indexed directly, so no comparisons.\n\n**Watch out:** Associative placement doesn't need a search here because of the page table."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Pages are 8 B, virtual addresses have 10 bits and physical memory has 8 frames. The first rows of the page table (page → frame, valid) are in the table. Translate the virtual address 0000110111."
+      },
+      "points": 7,
       "content": [
         {
           "type": "table",
-          "table": "[th]Index,[th]Frame,[th]Validity;0,2,1;1,3,1;2,4,0;3,1,1;4,5,1;5,1,0;6,7,1"
+          "table": {
+            "en": "<table><tr><th>Page</th><th>Frame</th><th>Valid</th></tr><tr><td>0</td><td>2</td><td>1</td></tr><tr><td>1</td><td>3</td><td>1</td></tr><tr><td>2</td><td>4</td><td>0</td></tr><tr><td>3</td><td>1</td><td>1</td></tr><tr><td>4</td><td>5</td><td>1</td></tr><tr><td>5</td><td>1</td><td>0</td></tr><tr><td>6</td><td>7</td><td>1</td></tr></table>"
+          }
         }
       ],
-      "points": 80,
-      "negativePoints": 20,
       "fixedOrder": true,
       "blanks": [
         {
           "type": "number",
-          "textBefore": "<br>The size of the virtual address is ",
-          "textAfter": " bits, of which ",
-          "answer": 10,
-          "tolerance": {"type": "strict"}
+          "textBefore": {
+            "en": "Offset bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": "",
-          "textAfter": " bits are for the page, and ",
+          "textBefore": {
+            "en": "virtual page number bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
           "answer": 7,
-          "tolerance": {"type": "strict"}
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": "",
-          "textAfter": " bits are for the offset.<br>",
-          "answer": 3,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "The size of the physical address is ",
-          "textAfter": " bits, of which ",
+          "textBefore": {
+            "en": "physical address bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
           "answer": 6,
-          "tolerance": {"type": "strict"}
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "number",
-          "textBefore": "",
-          "textAfter": " bits are for the frame, and ",
-          "answer": 3,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "",
-          "textAfter": " bits are for the offset.<br>",
-          "answer": 3,
-          "tolerance": {"type": "strict"}
-        },
-        {
-          "type": "number",
-          "textBefore": "The entire page table has a total of ",
-          "textAfter": " entries.<br>",
+          "textBefore": {
+            "en": "page table entries:"
+          },
+          "textAfter": {
+            "en": ""
+          },
           "answer": 128,
-          "tolerance": {"type": "strict"}
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The address is in page"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "which is in frame"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 7,
+          "tolerance": {
+            "type": "strict"
+          }
         },
         {
           "type": "string",
-          "textBefore": "The virtual address 0000110111 maps to the physical address ",
-          "textAfter": " (bits without spaces, enter / if it cannot be determined and explain why).",
-          "answer": "111111",
+          "textBefore": {
+            "en": "Physical address:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "111111"
+          },
           "mistakes": 0
         }
       ],
-      "layout": "unordered"
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 8 B pages → 3 offset bits; 10 − 3 = 7 page bits → 2^7 = 128 entries.\n2. 8 frames → 3 frame bits; physical address 3 + 3 = 6 bits.\n3. 0000110111: page 0000110 = 6, offset 111.\n4. Entry 6: frame 7, valid.\n5. Physical address = frame bits + offset = 111 111 = 111111.\n\n**Watch out:** The offset is copied unchanged; only the page number is translated."
+      }
     }
   ]
 }

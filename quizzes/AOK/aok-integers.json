@@ -1,0 +1,690 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-integers",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "integers",
+  "category": "Practical",
+  "title": {
+    "en": "SM, DC and RC numbers"
+  },
+  "description": {
+    "en": "Encode and decode sign-magnitude, one's and two's complement numbers; add, subtract, detect overflow and shift by the course rule. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 1920,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Write {?k==1|82|}{?k==2|-83|}{?k==3|18|}{?k==4|108|}{?k==5|-47|}{?k==6|-72|} with n = 8 bits in each system."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "SM:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|01010010|}{?k==2|11010011|}{?k==3|00010010|}{?k==4|01101100|}{?k==5|10101111|}{?k==6|11001000|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "DC:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|01010010|}{?k==2|10101100|}{?k==3|00010010|}{?k==4|01101100|}{?k==5|11010000|}{?k==6|10110111|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "RC:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|01010010|}{?k==2|10101101|}{?k==3|00010010|}{?k==4|01101100|}{?k==5|11010001|}{?k==6|10111000|}"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**What's asked:** the 8-bit patterns of {?k==1|82.\n\n**Steps:**\n1. The magnitude 82 = 1010010 in 7 bits.\n2. A positive number looks the same in all three systems: a 0 sign bit and the magnitude.\n\n**Answer:** SM 01010010, DC 01010010, RC 01010010|}{?k==2|-83.\n\n**Steps:**\n1. The magnitude 83 = 1010011 in 7 bits.\n2. SM: sign bit 1 + magnitude → 11010011.\n3. DC: invert every bit of +83 = 01010011 → 10101100.\n4. RC: DC + 1 → 10101101.\n\n**Answer:** SM 11010011, DC 10101100, RC 10101101|}{?k==3|18.\n\n**Steps:**\n1. The magnitude 18 = 0010010 in 7 bits.\n2. A positive number looks the same in all three systems: a 0 sign bit and the magnitude.\n\n**Answer:** SM 00010010, DC 00010010, RC 00010010|}{?k==4|108.\n\n**Steps:**\n1. The magnitude 108 = 1101100 in 7 bits.\n2. A positive number looks the same in all three systems: a 0 sign bit and the magnitude.\n\n**Answer:** SM 01101100, DC 01101100, RC 01101100|}{?k==5|-47.\n\n**Steps:**\n1. The magnitude 47 = 0101111 in 7 bits.\n2. SM: sign bit 1 + magnitude → 10101111.\n3. DC: invert every bit of +47 = 00101111 → 11010000.\n4. RC: DC + 1 → 11010001.\n\n**Answer:** SM 10101111, DC 11010000, RC 11010001|}{?k==6|-72.\n\n**Steps:**\n1. The magnitude 72 = 1001000 in 7 bits.\n2. SM: sign bit 1 + magnitude → 11001000.\n3. DC: invert every bit of +72 = 01001000 → 10110111.\n4. RC: DC + 1 → 10111000.\n\n**Answer:** SM 11001000, DC 10110111, RC 10111000|}.\n\n**Watch out:** Write all 8 bits, leading zeros included."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "What decimal number does the 8-bit pattern 1{?k==1|0011100|}{?k==2|1001000|}{?k==3|0010011|}{?k==4|0110110|}{?k==5|1100000|}{?k==6|0000111|} represent in each system?"
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "SM:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-28, -72, -19, -54, -96, -7)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "DC:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-99, -55, -108, -73, -31, -120)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "RC:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-100, -56, -109, -74, -32, -121)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. SM: sign 1, magnitude {?k==1|0011100 = 28 → -28.\n2. DC: invert → 01100011 = 99 → -99.\n3. RC: the sign bit weighs −2^7 = -128: -128 + 28 = -100 (or invert and add 1).\n\n**Answer:** SM -28, DC -99, RC -100|}{?k==2|1001000 = 72 → -72.\n2. DC: invert → 00110111 = 55 → -55.\n3. RC: the sign bit weighs −2^7 = -128: -128 + 72 = -56 (or invert and add 1).\n\n**Answer:** SM -72, DC -55, RC -56|}{?k==3|0010011 = 19 → -19.\n2. DC: invert → 01101100 = 108 → -108.\n3. RC: the sign bit weighs −2^7 = -128: -128 + 19 = -109 (or invert and add 1).\n\n**Answer:** SM -19, DC -108, RC -109|}{?k==4|0110110 = 54 → -54.\n2. DC: invert → 01001001 = 73 → -73.\n3. RC: the sign bit weighs −2^7 = -128: -128 + 54 = -74 (or invert and add 1).\n\n**Answer:** SM -54, DC -73, RC -74|}{?k==5|1100000 = 96 → -96.\n2. DC: invert → 00011111 = 31 → -31.\n3. RC: the sign bit weighs −2^7 = -128: -128 + 96 = -32 (or invert and add 1).\n\n**Answer:** SM -96, DC -31, RC -32|}{?k==6|0000111 = 7 → -7.\n2. DC: invert → 01111000 = 120 → -120.\n3. RC: the sign bit weighs −2^7 = -128: -128 + 7 = -121 (or invert and add 1).\n\n**Answer:** SM -7, DC -120, RC -121|}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Use two's complement (RC) with n = {?k==1|7 bits: x = 0011111, y = 0101010. Write results with 7|}{?k==2|5 bits: x = 10001, y = 00110. Write results with 5|}{?k==3|8 bits: x = 10011100, y = 10011010. Write results with 8|}{?k==4|5 bits: x = 10011, y = 01111. Write results with 5|}{?k==5|5 bits: x = 10110, y = 01010. Write results with 5|}{?k==6|7 bits: x = 1011001, y = 1101011. Write results with 7|} bits. Shifts follow the course rule: a left shift keeps the sign bit and shifts the other n − 1 bits (zeros come in from the right); a right shift is arithmetic (copies of the sign bit come in from the left)."
+      },
+      "points": 10,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "x in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(31, -15, -100, -13, -10, -39)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "y in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(42, 6, -102, 15, 10, -21)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x − y ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|1110101|}{?k==2|01011|}{?k==3|00000010|}{?k==4|00100|}{?k==5|01100|}{?k==6|1101110|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|no |}{?k==2||}{?k==3|no |}{?k==4||}{?k==5||}{?k==6|no |}overflow"
+          },
+          "choices": [
+            {
+              "en": "overflow"
+            },
+            {
+              "en": "no overflow"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x + y ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|1001001|}{?k==2|10111|}{?k==3|00110110|}{?k==4|00010|}{?k==5|00000|}{?k==6|1000100|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1||}{?k==2|no |}{?k==3||}{?k==4|no |}{?k==5|no |}{?k==6|no |}overflow"
+          },
+          "choices": [
+            {
+              "en": "overflow"
+            },
+            {
+              "en": "no overflow"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x << {?k==1|1|}{?k==2|1|}{?k==3|2|}{?k==4|1|}{?k==5|3|}{?k==6|1|} ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|011111|}{?k==2|1001|}{?k==3|1111000|}{?k==4|1011|}{?k==5|1000|}{?k==6|111001|}0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "y << {?k==1|1|}{?k==2|1|}{?k==3|2|}{?k==4|1|}{?k==5|3|}{?k==6|1|} ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|001010|}{?k==2|0110|}{?k==3|1110100|}{?k==4|0111|}{?k==5|0000|}{?k==6|101011|}0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x >> {?k==1|1|}{?k==2|1|}{?k==3|2|}{?k==4|1|}{?k==5|3|}{?k==6|1|} ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|0001111|}{?k==2|11000|}{?k==3|11100111|}{?k==4|11001|}{?k==5|11110|}{?k==6|1101100|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "y >> {?k==1|1|}{?k==2|1|}{?k==3|2|}{?k==4|1|}{?k==5|3|}{?k==6|1|} ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|0010101|}{?k==2|00011|}{?k==3|11100110|}{?k==4|00111|}{?k==5|00001|}{?k==6|1110101|}"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Overflow happens only when both addends have the same sign and the result's sign is different.\n\n**Steps:**\n1. x = {?k==1|0011111 = 31, y = 0101010 = 42.\n2. x − y = x + (−y), −y = 1010110: 0011111 + 1010110 = 1110101 → 1110101; the operands have different signs, so no overflow is possible.\n3. x + y: 0011111 + 0101010 = 1001001 → 1001001; the operands have the same sign and the result's sign differs → overflow.\n4. << 1: keep the sign bit, shift the other bits: 0011111 → 0111110, 0101010 → 0010100.\n5. >> 1: copy the sign bit in from the left: 0011111 → 0001111, 0101010 → 0010101|}{?k==2|10001 = -15, y = 00110 = 6.\n2. x − y = x + (−y), −y = 11010: 10001 + 11010 = 101011 → the carry out of the top bit is dropped → 01011; the operands have the same sign and the result's sign differs → overflow.\n3. x + y: 10001 + 00110 = 10111 → 10111; the operands have different signs, so no overflow is possible.\n4. << 1: keep the sign bit, shift the other bits: 10001 → 10010, 00110 → 01100.\n5. >> 1: copy the sign bit in from the left: 10001 → 11000, 00110 → 00011|}{?k==3|10011100 = -100, y = 10011010 = -102.\n2. x − y = x + (−y), −y = 01100110: 10011100 + 01100110 = 100000010 → the carry out of the top bit is dropped → 00000010; the operands have different signs, so no overflow is possible.\n3. x + y: 10011100 + 10011010 = 100110110 → the carry out of the top bit is dropped → 00110110; the operands have the same sign and the result's sign differs → overflow.\n4. << 2: keep the sign bit, shift the other bits: 10011100 → 11110000, 10011010 → 11101000.\n5. >> 2: copy the sign bit in from the left: 10011100 → 11100111, 10011010 → 11100110|}{?k==4|10011 = -13, y = 01111 = 15.\n2. x − y = x + (−y), −y = 10001: 10011 + 10001 = 100100 → the carry out of the top bit is dropped → 00100; the operands have the same sign and the result's sign differs → overflow.\n3. x + y: 10011 + 01111 = 100010 → the carry out of the top bit is dropped → 00010; the operands have different signs, so no overflow is possible.\n4. << 1: keep the sign bit, shift the other bits: 10011 → 10110, 01111 → 01110.\n5. >> 1: copy the sign bit in from the left: 10011 → 11001, 01111 → 00111|}{?k==5|10110 = -10, y = 01010 = 10.\n2. x − y = x + (−y), −y = 10110: 10110 + 10110 = 101100 → the carry out of the top bit is dropped → 01100; the operands have the same sign and the result's sign differs → overflow.\n3. x + y: 10110 + 01010 = 100000 → the carry out of the top bit is dropped → 00000; the operands have different signs, so no overflow is possible.\n4. << 3: keep the sign bit, shift the other bits: 10110 → 10000, 01010 → 00000.\n5. >> 3: copy the sign bit in from the left: 10110 → 11110, 01010 → 00001|}{?k==6|1011001 = -39, y = 1101011 = -21.\n2. x − y = x + (−y), −y = 0010101: 1011001 + 0010101 = 1101110 → 1101110; the operands have different signs, so no overflow is possible.\n3. x + y: 1011001 + 1101011 = 11000100 → the carry out of the top bit is dropped → 1000100; the result keeps the operands' sign → no overflow.\n4. << 1: keep the sign bit, shift the other bits: 1011001 → 1110010, 1101011 → 1010110.\n5. >> 1: copy the sign bit in from the left: 1011001 → 1101100, 1101011 → 1110101|}.\n\n**Watch out:** The left shift here is the course rule, not MIPS sll (which would shift the sign bit out too)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Use two's complement (RC) with n = {?k==1|5 bits: x = 00101, y = 11001. Write results with 5|}{?k==2|5 bits: x = 00010, y = 00111. Write results with 5|}{?k==3|7 bits: x = 0111110, y = 0010100. Write results with 7|}{?k==4|6 bits: x = 011100, y = 001000. Write results with 6|}{?k==5|5 bits: x = 11111, y = 00111. Write results with 5|}{?k==6|7 bits: x = 1100110, y = 0010000. Write results with 7|} bits. Shifts follow the course rule: a left shift keeps the sign bit and shifts the other n − 1 bits (zeros come in from the right); a right shift is arithmetic (copies of the sign bit come in from the left)."
+      },
+      "points": 10,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "x in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5, 2, 62, 28, -1, -26)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "y in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-7, 7, 20, 8, 7, 16)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x − y ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|01100|}{?k==2|11011|}{?k==3|0101010|}{?k==4|010100|}{?k==5|11000|}{?k==6|1010110|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "no overflow"
+          },
+          "choices": [
+            {
+              "en": "overflow"
+            },
+            {
+              "en": "no overflow"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x + y ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|11110|}{?k==2|01001|}{?k==3|1010010|}{?k==4|100100|}{?k==5|00110|}{?k==6|1110110|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|no |}{?k==2|no |}{?k==3||}{?k==4||}{?k==5|no |}{?k==6|no |}overflow"
+          },
+          "choices": [
+            {
+              "en": "overflow"
+            },
+            {
+              "en": "no overflow"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x << {?k==1|3|}{?k==2|2|}{?k==3|3|}{?k==4|3|}{?k==5|1|}{?k==6|3|} ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|0100|}{?k==2|0100|}{?k==3|011000|}{?k==4|00000|}{?k==5|1111|}{?k==6|111000|}0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "y << {?k==1|3|}{?k==2|2|}{?k==3|3|}{?k==4|3|}{?k==5|1|}{?k==6|3|} ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|1100|}{?k==2|0110|}{?k==3|010000|}{?k==4|00000|}{?k==5|0111|}{?k==6|000000|}0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x >> {?k==1|3|}{?k==2|2|}{?k==3|3|}{?k==4|3|}{?k==5|1|}{?k==6|3|} ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|00000|}{?k==2|00000|}{?k==3|0000111|}{?k==4|000011|}{?k==5|11111|}{?k==6|1111100|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "y >> {?k==1|3|}{?k==2|2|}{?k==3|3|}{?k==4|3|}{?k==5|1|}{?k==6|3|} ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|11111|}{?k==2|00001|}{?k==3|0000010|}{?k==4|000001|}{?k==5|00011|}{?k==6|0000010|}"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Overflow happens only when both addends have the same sign and the result's sign is different.\n\n**Steps:**\n1. x = {?k==1|00101 = 5, y = 11001 = -7.\n2. x − y = x + (−y), −y = 00111: 00101 + 00111 = 01100 → 01100; the result keeps the operands' sign → no overflow.\n3. x + y: 00101 + 11001 = 11110 → 11110; the operands have different signs, so no overflow is possible.\n4. << 3: keep the sign bit, shift the other bits: 00101 → 01000, 11001 → 11000.\n5. >> 3: copy the sign bit in from the left: 00101 → 00000, 11001 → 11111|}{?k==2|00010 = 2, y = 00111 = 7.\n2. x − y = x + (−y), −y = 11001: 00010 + 11001 = 11011 → 11011; the operands have different signs, so no overflow is possible.\n3. x + y: 00010 + 00111 = 01001 → 01001; the result keeps the operands' sign → no overflow.\n4. << 2: keep the sign bit, shift the other bits: 00010 → 01000, 00111 → 01100.\n5. >> 2: copy the sign bit in from the left: 00010 → 00000, 00111 → 00001|}{?k==3|0111110 = 62, y = 0010100 = 20.\n2. x − y = x + (−y), −y = 1101100: 0111110 + 1101100 = 10101010 → the carry out of the top bit is dropped → 0101010; the operands have different signs, so no overflow is possible.\n3. x + y: 0111110 + 0010100 = 1010010 → 1010010; the operands have the same sign and the result's sign differs → overflow.\n4. << 3: keep the sign bit, shift the other bits: 0111110 → 0110000, 0010100 → 0100000.\n5. >> 3: copy the sign bit in from the left: 0111110 → 0000111, 0010100 → 0000010|}{?k==4|011100 = 28, y = 001000 = 8.\n2. x − y = x + (−y), −y = 111000: 011100 + 111000 = 1010100 → the carry out of the top bit is dropped → 010100; the operands have different signs, so no overflow is possible.\n3. x + y: 011100 + 001000 = 100100 → 100100; the operands have the same sign and the result's sign differs → overflow.\n4. << 3: keep the sign bit, shift the other bits: 011100 → 000000, 001000 → 000000.\n5. >> 3: copy the sign bit in from the left: 011100 → 000011, 001000 → 000001|}{?k==5|11111 = -1, y = 00111 = 7.\n2. x − y = x + (−y), −y = 11001: 11111 + 11001 = 111000 → the carry out of the top bit is dropped → 11000; the result keeps the operands' sign → no overflow.\n3. x + y: 11111 + 00111 = 100110 → the carry out of the top bit is dropped → 00110; the operands have different signs, so no overflow is possible.\n4. << 1: keep the sign bit, shift the other bits: 11111 → 11110, 00111 → 01110.\n5. >> 1: copy the sign bit in from the left: 11111 → 11111, 00111 → 00011|}{?k==6|1100110 = -26, y = 0010000 = 16.\n2. x − y = x + (−y), −y = 1110000: 1100110 + 1110000 = 11010110 → the carry out of the top bit is dropped → 1010110; the result keeps the operands' sign → no overflow.\n3. x + y: 1100110 + 0010000 = 1110110 → 1110110; the operands have different signs, so no overflow is possible.\n4. << 3: keep the sign bit, shift the other bits: 1100110 → 1110000, 0010000 → 0000000.\n5. >> 3: copy the sign bit in from the left: 1100110 → 1111100, 0010000 → 0000010|}.\n\n**Watch out:** The left shift here is the course rule, not MIPS sll (which would shift the sign bit out too)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Use one's complement (DC) with n = 6 bits: x = {?k==1|001101, y = 100010|}{?k==2|110001, y = 011000|}{?k==3|011111, y = 110101|}{?k==4|111011, y = 110011|}{?k==5|001100, y = 010010|}{?k==6|010011, y = 010010|}. Write results with 6 bits."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "x in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(13, -14, 31, -4, 12, 19)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "y in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-29, 24, -10, -12, 18, 18)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "−x + y ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|010101|}{?k==2|100110|}{?k==3|010110|}{?k==4|110111|}{?k==5|000110|}{?k==6|111110|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1||}{?k==2||}{?k==3||}{?k==4|no |}{?k==5|no |}{?k==6|no |}overflow"
+          },
+          "choices": [
+            {
+              "en": "overflow"
+            },
+            {
+              "en": "no overflow"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x + y ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|101111|}{?k==2|001010|}{?k==3|010101|}{?k==4|101111|}{?k==5|011110|}{?k==6|100101|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|no |}{?k==2|no |}{?k==3|no |}{?k==4|no |}{?k==5|no |}{?k==6||}overflow"
+          },
+          "choices": [
+            {
+              "en": "overflow"
+            },
+            {
+              "en": "no overflow"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Overflow happens only when both addends have the same sign and the result's sign is different.\n\n**Steps:**\n1. x = {?k==1|001101 = 13, y = 100010 = -29.\n2. −x + y, −x = 110010: 110010 + 100010 = 1010100 → the carry out of the top bit is added back to the result (end-around carry) → 010101; the operands have the same sign and the result's sign differs → overflow.\n3. x + y: 001101 + 100010 = 101111 → 101111; the operands have different signs, so no overflow is possible|}{?k==2|110001 = -14, y = 011000 = 24.\n2. −x + y, −x = 001110: 001110 + 011000 = 100110 → 100110; the operands have the same sign and the result's sign differs → overflow.\n3. x + y: 110001 + 011000 = 1001001 → the carry out of the top bit is added back to the result (end-around carry) → 001010; the operands have different signs, so no overflow is possible|}{?k==3|011111 = 31, y = 110101 = -10.\n2. −x + y, −x = 100000: 100000 + 110101 = 1010101 → the carry out of the top bit is added back to the result (end-around carry) → 010110; the operands have the same sign and the result's sign differs → overflow.\n3. x + y: 011111 + 110101 = 1010100 → the carry out of the top bit is added back to the result (end-around carry) → 010101; the operands have different signs, so no overflow is possible|}{?k==4|111011 = -4, y = 110011 = -12.\n2. −x + y, −x = 000100: 000100 + 110011 = 110111 → 110111; the operands have different signs, so no overflow is possible.\n3. x + y: 111011 + 110011 = 1101110 → the carry out of the top bit is added back to the result (end-around carry) → 101111; the result keeps the operands' sign → no overflow|}{?k==5|001100 = 12, y = 010010 = 18.\n2. −x + y, −x = 110011: 110011 + 010010 = 1000101 → the carry out of the top bit is added back to the result (end-around carry) → 000110; the operands have different signs, so no overflow is possible.\n3. x + y: 001100 + 010010 = 011110 → 011110; the result keeps the operands' sign → no overflow|}{?k==6|010011 = 19, y = 010010 = 18.\n2. −x + y, −x = 101100: 101100 + 010010 = 111110 → 111110; the operands have different signs, so no overflow is possible.\n3. x + y: 010011 + 010010 = 100101 → 100101; the operands have the same sign and the result's sign differs → overflow|}.\n\n**Watch out:** In one's complement a carry out of the top bit is added back to the result."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "What is −3 in 4-bit two's complement?"
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1101"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. +3 = 0011\n2. invert → 1100\n3. add 1 → 1101\n\n**Answer:** 1101."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Add the 4-bit binary numbers 0101 + 0100 (as unsigned numbers)."
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1001"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Numbers:** 5 + 4 = 9 = 1001.\n\n**Answer:** 1001.\n\n**Watch out:** As two's complement this would overflow (two positives give a negative pattern)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the range of n-bit two's complement numbers?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "−2^(n−1) … 2^(n−1) − 1"
+          },
+          "correct": true,
+          "why": {
+            "en": "One more negative value than positive ones (zero has one pattern)."
+          }
+        },
+        {
+          "text": {
+            "en": "−(2^(n−1) − 1) … 2^(n−1) − 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's SM and DC, where zero has two patterns."
+          }
+        },
+        {
+          "text": {
+            "en": "0 … 2^n − 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's unsigned."
+          }
+        },
+        {
+          "text": {
+            "en": "−2^n … 2^n"
+          },
+          "correct": false,
+          "why": {
+            "en": "Too many values for n bits."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** −2^(n−1) … 2^(n−1) − 1, e.g. −128…127 for 8 bits."
+      }
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-past-august-g2",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "past-exams",
+  "category": "Exam",
+  "title": {
+    "en": "Practical exam, August (group 2)"
+  },
+  "description": {
+    "en": "August, group 2: oblique asymptotes, a family sin(x − B), implicit derivative, domain and monotonicity."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\sqrt{x^2 - 32} - 3x$. Find its oblique asymptotes $y = kx + n$."
+      },
+      "points": 4,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/m1/m1-aug-g2-1.png"
+          },
+          "alt": {
+            "en": "f and its two oblique asymptotes"
+          },
+          "caption": {
+            "en": "f and its two oblique asymptotes"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "As $x \\to +\\infty$: $k =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -2.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$n =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "As $x \\to -\\infty$: $k =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -4.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$n =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Formula:** $k = \\lim \\dfrac{f(x)}{x}$, $n = \\lim (f(x) - kx)$.\n\n**Steps:**\n1. $\\sqrt{x^2 - c} \\approx |x|$: it is $+x$ for $x \\to +\\infty$ and $-x$ for $x \\to -\\infty$, so the two sides get different slopes.\n2. $k_+ = -2$, $k_- = -4$; $n = 0$ on both sides because $\\sqrt{x^2 - c} - |x| \\to 0$.\n3. In GeoGebra: `Limit(f(x)/x, Infinity)`, `Limit(f(x) - -2x, Infinity)`, or `Asymptote(f)`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The family $y = \\sin(x - B),\\ B = 1, …, 5$ is drawn with one command. Then $N$ should be the intersection of $y = \\sin(x - 3)$ and $y = x$ in the first quadrant."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Command:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Sequence(sin(x - B), B, 1, 5)"
+          },
+          "choices": [
+            {
+              "en": "Sequence(sin(x - B), B, 1, 5)"
+            },
+            {
+              "en": "Sequence(sin(x) - B, B, 1, 5)"
+            },
+            {
+              "en": "Sequence(B sin(x), B, 1, 5)"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The only intersection has $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -0.07,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "so in the first quadrant"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "there is none"
+          },
+          "choices": [
+            {
+              "en": "there is none"
+            },
+            {
+              "en": "there is exactly one"
+            },
+            {
+              "en": "there are two"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. $\\sin(x - B)$ shifts $\\sin x$ by $B$ to the right.\n2. For $x > 0$: $\\sin(x - 3) \\le 1$, and for $0 < x \\le 1$ we have $x - 3 \\in (-3, -2]$ where the sine is negative; so $\\sin(x-3) < x$ there.\n3. The only solution is $x \\approx -0.07$, in the third quadrant.\n\n**Watch out:** The paper asked for a first-quadrant point, but there isn't one: GeoGebra's Intersect finds the point near −0.07."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Find $\\dfrac{dy}{dx}$ for $y\\ln x - 1 = \\ln(y^2 + x)$."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Command:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "ImplicitDerivative(…, y, x)"
+          },
+          "choices": [
+            {
+              "en": "ImplicitDerivative(…, y, x)"
+            },
+            {
+              "en": "Derivative(…, x)"
+            },
+            {
+              "en": "Derivative(…, y)"
+            },
+            {
+              "en": "Solve(…, y)"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "On the curve, at $x = 3$, $y \\approx$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3.31,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "and there $y' =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -1.65,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Formula:** $F(x, y) = 0 \\Rightarrow y' = -F_x / F_y$.\n\n**Steps:**\n1. $y' = \\frac{- x + y \\left(x + y^{2}\\right)}{x \\left(2 y - \\left(x + y^{2}\\right) \\log{\\left(x \\right)}\\right)}$.\n2. `NSolve` (or `Root`) for $x = 3$ gives $y \\approx 3.31$; substitute."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\dfrac{x}{\\sqrt{x + 1} - 3}$."
+      },
+      "points": 2,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/m1/m1-aug-g2-4.png"
+          },
+          "alt": {
+            "en": "f(x)"
+          },
+          "caption": {
+            "en": "f(x)"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Domain:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "[−1, 8) ∪ (8, ∞)"
+          },
+          "choices": [
+            {
+              "en": "[−1, 8) ∪ (8, ∞)"
+            },
+            {
+              "en": "[−1, ∞)"
+            },
+            {
+              "en": "(−1, 8) ∪ (8, ∞)"
+            },
+            {
+              "en": "(8, ∞)"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$f$ is decreasing on"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "(−0.97, 8) ∪ (8, 32.97)"
+          },
+          "choices": [
+            {
+              "en": "(−0.97, 8) ∪ (8, 32.97)"
+            },
+            {
+              "en": "[−1, −0.97)"
+            },
+            {
+              "en": "(32.97, ∞)"
+            },
+            {
+              "en": "(8, ∞)"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Domain: $x \\ge -1$ and $\\sqrt{x+1} \\ne 3$, so $[-1, 8) \\cup (8, \\infty)$.\n2. $f' = 0$ at $x = 16 \\pm 12\\sqrt2 \\approx -0.97$ and $32.97$; $f' < 0$ between them (except at 8, not in the domain).\n3. In GeoGebra: `Solve(f'(x) < 0)`."
+      }
+    }
+  ]
+}

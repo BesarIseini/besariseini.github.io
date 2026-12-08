@@ -1,0 +1,943 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m2-predicates",
+  "revision": 1,
+  "courseId": "M2",
+  "topicId": "predicates",
+  "category": "Practical",
+  "title": {
+    "en": "Predicates and quantifiers"
+  },
+  "description": {
+    "en": "Solution sets over a small domain, quantifier equivalences, negations and translations. New predicates on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 2400,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "math": true,
+  "tags": [
+    "Mathematics 2",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "M = {2, 3, …, 8}. A(x): \"x{?k==1|² < 20\", B(x): \"x divides 12\". For each x ∈ M, is x in the solution set of A(x) ↔ |}{?k==2| is prime\", B(x): \"x − 2 > 3\". For each x ∈ M, is x in the solution set of A(x) ↔ |}{?k==3| is odd\", B(x): \"x is even\". For each x ∈ M, is x in the solution set of ¬A(x) ∨ |}{?k==4| divides 12\", B(x): \"x + 2 is prime\". For each x ∈ M, is x in the solution set of A(x) ∧ ¬|}{?k==5| is even\", B(x): \"x divides 12\". For each x ∈ M, is x in the solution set of A(x) ∧ ¬|}{?k==6| is odd\", B(x): \"x + 5 > 10\". For each x ∈ M, is x in the solution set of A(x) → |}B(x)?"
+      },
+      "points": 7,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|Yes|}{?k==2|No|}{?k==3|Yes|}{?k==4|Yes|}{?k==5|No|}{?k==6|Yes|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|Yes|}{?k==2|No|}{?k==3|No|}{?k==4|No|}{?k==5|No|}{?k==6|No|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 4:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|Yes|}{?k==2|Yes|}{?k==3|Yes|}{?k==4|Yes|}{?k==5|No|}{?k==6|Yes|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 5:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|Yes|}{?k==2|No|}{?k==3|No|}{?k==4|No|}{?k==5|No|}{?k==6|No|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 6:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|No|}{?k==2|No|}{?k==3|Yes|}{?k==4|Yes|}{?k==5|No|}{?k==6|Yes|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 7:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|Yes|}{?k==2|Yes|}{?k==3|No|}{?k==4|No|}{?k==5|No|}{?k==6|Yes|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 8:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|Yes|}{?k==2|No|}{?k==3|Yes|}{?k==4|No|}{?k==5|Yes|}{?k==6|Yes|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Work out A(x) and B(x) for each x, then the connective.\n\n**Steps:**\n1. x = 2: A = {?k==1|T, B = T → T\n2. x = 3: A = T, B = T → T\n3. x = 4: A = T, B = T → T\n4. x = 5: A = ⊥, B = ⊥ → T\n5. x = 6: A = ⊥, B = T → ⊥\n6. x = 7: A = ⊥, B = ⊥ → T\n7. x = 8: A = ⊥, B = ⊥ → T|}{?k==2|T, B = ⊥ → ⊥\n2. x = 3: A = T, B = ⊥ → ⊥\n3. x = 4: A = ⊥, B = ⊥ → T\n4. x = 5: A = T, B = ⊥ → ⊥\n5. x = 6: A = ⊥, B = T → ⊥\n6. x = 7: A = T, B = T → T\n7. x = 8: A = ⊥, B = T → ⊥|}{?k==3|⊥, B = T → T\n2. x = 3: A = T, B = ⊥ → ⊥\n3. x = 4: A = ⊥, B = T → T\n4. x = 5: A = T, B = ⊥ → ⊥\n5. x = 6: A = ⊥, B = T → T\n6. x = 7: A = T, B = ⊥ → ⊥\n7. x = 8: A = ⊥, B = T → T|}{?k==4|T, B = ⊥ → T\n2. x = 3: A = T, B = T → ⊥\n3. x = 4: A = T, B = ⊥ → T\n4. x = 5: A = ⊥, B = T → ⊥\n5. x = 6: A = T, B = ⊥ → T\n6. x = 7: A = ⊥, B = ⊥ → ⊥\n7. x = 8: A = ⊥, B = ⊥ → ⊥|}{?k==5|T, B = T → ⊥\n2. x = 3: A = ⊥, B = T → ⊥\n3. x = 4: A = T, B = T → ⊥\n4. x = 5: A = ⊥, B = ⊥ → ⊥\n5. x = 6: A = T, B = T → ⊥\n6. x = 7: A = ⊥, B = ⊥ → ⊥\n7. x = 8: A = T, B = ⊥ → T|}{?k==6|⊥, B = ⊥ → T\n2. x = 3: A = T, B = ⊥ → ⊥\n3. x = 4: A = ⊥, B = ⊥ → T\n4. x = 5: A = T, B = ⊥ → ⊥\n5. x = 6: A = ⊥, B = T → T\n6. x = 7: A = T, B = T → T\n7. x = 8: A = ⊥, B = T → T|}\n\n**Answer:** the solution set is {{?k==1|2, 3, 4, 5, 7, 8|}{?k==2|4, 7|}{?k==3|2, 4, 6, 8|}{?k==4|2, 4, 6|}{?k==5|8|}{?k==6|2, 4, 6, 7, 8|}}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "M = {2, 3, …, 8}. A(x): \"x{?k==1| is prime\", B(x): \"x + 2 is prime\". For each x ∈ M, is x in the solution set of A(x) → B|}{?k==2|² < 20\", B(x): \"x is odd\". For each x ∈ M, is x in the solution set of A(x) → B|}{?k==3| + 2 is prime\", B(x): \"x is even\". For each x ∈ M, is x in the solution set of A(x) ↔ ¬B|}{?k==4| − 2 > 3\", B(x): \"x is prime\". For each x ∈ M, is x in the solution set of B(x) → A|}{?k==5| + 5 > 10\", B(x): \"x² < 20\". For each x ∈ M, is x in the solution set of A(x) ↔ B|}{?k==6|² < 20\", B(x): \"x divides 30\". For each x ∈ M, is x in the solution set of B(x) → A|}(x)?"
+      },
+      "points": 7,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|No|}{?k==2|No|}{?k==3|Yes|}{?k==4|No|}{?k==5|No|}{?k==6|Yes|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|Yes|}{?k==2|Yes|}{?k==3|Yes|}{?k==4|No|}{?k==5|No|}{?k==6|Yes|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 4:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|Yes|}{?k==2|No|}{?k==3|Yes|}{?k==4|Yes|}{?k==5|No|}{?k==6|Yes|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 5:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|Yes|}{?k==2|Yes|}{?k==3|Yes|}{?k==4|No|}{?k==5|Yes|}{?k==6|No|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 6:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|Yes|}{?k==2|Yes|}{?k==3|Yes|}{?k==4|Yes|}{?k==5|No|}{?k==6|No|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 7:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|No|}{?k==2|Yes|}{?k==3|No|}{?k==4|Yes|}{?k==5|No|}{?k==6|Yes|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = 8:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|Yes|}{?k==2|Yes|}{?k==3|Yes|}{?k==4|Yes|}{?k==5|No|}{?k==6|Yes|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Work out A(x) and B(x) for each x, then the connective.\n\n**Steps:**\n1. x = 2: A = {?k==1|T, B = ⊥ → ⊥\n2. x = 3: A = T, B = T → T\n3. x = 4: A = ⊥, B = ⊥ → T\n4. x = 5: A = T, B = T → T\n5. x = 6: A = ⊥, B = ⊥ → T\n6. x = 7: A = T, B = ⊥ → ⊥\n7. x = 8: A = ⊥, B = ⊥ → T|}{?k==2|T, B = ⊥ → ⊥\n2. x = 3: A = T, B = T → T\n3. x = 4: A = T, B = ⊥ → ⊥\n4. x = 5: A = ⊥, B = T → T\n5. x = 6: A = ⊥, B = ⊥ → T\n6. x = 7: A = ⊥, B = T → T\n7. x = 8: A = ⊥, B = ⊥ → T|}{?k==3|⊥, B = T → T\n2. x = 3: A = T, B = ⊥ → T\n3. x = 4: A = ⊥, B = T → T\n4. x = 5: A = T, B = ⊥ → T\n5. x = 6: A = ⊥, B = T → T\n6. x = 7: A = ⊥, B = ⊥ → ⊥\n7. x = 8: A = ⊥, B = T → T|}{?k==4|⊥, B = T → ⊥\n2. x = 3: A = ⊥, B = T → ⊥\n3. x = 4: A = ⊥, B = ⊥ → T\n4. x = 5: A = ⊥, B = T → ⊥\n5. x = 6: A = T, B = ⊥ → T\n6. x = 7: A = T, B = T → T\n7. x = 8: A = T, B = ⊥ → T|}{?k==5|⊥, B = T → ⊥\n2. x = 3: A = ⊥, B = T → ⊥\n3. x = 4: A = ⊥, B = T → ⊥\n4. x = 5: A = ⊥, B = ⊥ → T\n5. x = 6: A = T, B = ⊥ → ⊥\n6. x = 7: A = T, B = ⊥ → ⊥\n7. x = 8: A = T, B = ⊥ → ⊥|}{?k==6|T, B = T → T\n2. x = 3: A = T, B = T → T\n3. x = 4: A = T, B = ⊥ → T\n4. x = 5: A = ⊥, B = T → ⊥\n5. x = 6: A = ⊥, B = T → ⊥\n6. x = 7: A = ⊥, B = ⊥ → T\n7. x = 8: A = ⊥, B = ⊥ → T|}\n\n**Answer:** the solution set is {{?k==1|3, 4, 5, 6, 8|}{?k==2|3, 5, 6, 7, 8|}{?k==3|2, 3, 4, 5, 6, 8|}{?k==4|4, 6, 7, 8|}{?k==5|5|}{?k==6|2, 3, 4, 7, 8|}}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Which formula is equivalent?"
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "∀x(P(x) ∨ Q(x)) ≡"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "none of these"
+          },
+          "choices": [
+            {
+              "en": "∃xP(x) ∨ ∃xQ(x)"
+            },
+            {
+              "en": "∃xP(x) ∧ ∃xQ(x)"
+            },
+            {
+              "en": "∀xP(x) ∧ ∀xQ(x)"
+            },
+            {
+              "en": "∀xP(x) ∨ ∀xQ(x)"
+            },
+            {
+              "en": "none of these"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "∀x(P(x) ∧ Q(x)) ≡"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "∀xP(x) ∧ ∀xQ(x)"
+          },
+          "choices": [
+            {
+              "en": "∃xP(x) ∨ ∃xQ(x)"
+            },
+            {
+              "en": "∃xP(x) ∧ ∃xQ(x)"
+            },
+            {
+              "en": "∀xP(x) ∧ ∀xQ(x)"
+            },
+            {
+              "en": "∀xP(x) ∨ ∀xQ(x)"
+            },
+            {
+              "en": "none of these"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "∃x(P(x) ∧ Q(x)) ≡"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "none of these"
+          },
+          "choices": [
+            {
+              "en": "∃xP(x) ∨ ∃xQ(x)"
+            },
+            {
+              "en": "∃xP(x) ∧ ∃xQ(x)"
+            },
+            {
+              "en": "∀xP(x) ∧ ∀xQ(x)"
+            },
+            {
+              "en": "∀xP(x) ∨ ∀xQ(x)"
+            },
+            {
+              "en": "none of these"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "∃x(P(x) ∨ Q(x)) ≡"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "∃xP(x) ∨ ∃xQ(x)"
+          },
+          "choices": [
+            {
+              "en": "∃xP(x) ∨ ∃xQ(x)"
+            },
+            {
+              "en": "∃xP(x) ∧ ∃xQ(x)"
+            },
+            {
+              "en": "∀xP(x) ∧ ∀xQ(x)"
+            },
+            {
+              "en": "∀xP(x) ∨ ∀xQ(x)"
+            },
+            {
+              "en": "none of these"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. ∀ distributes over ∧, ∃ over ∨.\n2. ∀x(P∨Q) is weaker than ∀xP ∨ ∀xQ (each x may satisfy a different one); ∃x(P∧Q) is stronger than ∃xP ∧ ∃xQ."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "∃x P(x) is false iff:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "P(x) is false for every x in the domain"
+          },
+          "correct": true,
+          "why": {
+            "en": "No witness exists."
+          }
+        },
+        {
+          "text": {
+            "en": "P(x) is true for every x"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then ∃xP(x) is true."
+          }
+        },
+        {
+          "text": {
+            "en": "P(x) is false for some x"
+          },
+          "correct": false,
+          "why": {
+            "en": "A witness may still exist."
+          }
+        },
+        {
+          "text": {
+            "en": "P(x) is true for some x"
+          },
+          "correct": false,
+          "why": {
+            "en": "That makes it true."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** ¬∃xP(x) ≡ ∀x¬P(x)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Over the domain {x1, …, xn}, ¬∀xP(x) is:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "¬P(x1) ∨ ¬P(x2) ∨ … ∨ ¬P(xn)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Some element fails."
+          }
+        },
+        {
+          "text": {
+            "en": "¬P(x1) ∧ … ∧ ¬P(xn)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's ∀x¬P(x)."
+          }
+        },
+        {
+          "text": {
+            "en": "P(x1) ∧ … ∧ P(xn)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's ∀xP(x)."
+          }
+        },
+        {
+          "text": {
+            "en": "P(x1) ∨ … ∨ P(xn)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's ∃xP(x)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** a disjunction of the negations."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "K: driving-school candidates, D: exam parts, P(x, y): \"candidate x passed part y\". Match each statement."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "(∃y)(∀x)¬P(x, y):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Some part of the exam nobody passed"
+          },
+          "choices": [
+            {
+              "en": "Some part of the exam nobody passed"
+            },
+            {
+              "en": "Every candidate passed at least one part"
+            },
+            {
+              "en": "Someone passed all parts"
+            },
+            {
+              "en": "Some part wasn't passed by everyone"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "(∀x)(∃y)P(x, y):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Every candidate passed at least one part"
+          },
+          "choices": [
+            {
+              "en": "Some part of the exam nobody passed"
+            },
+            {
+              "en": "Every candidate passed at least one part"
+            },
+            {
+              "en": "Someone passed all parts"
+            },
+            {
+              "en": "Some part wasn't passed by everyone"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "(∃x)(∀y)P(x, y):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Someone passed all parts"
+          },
+          "choices": [
+            {
+              "en": "Some part of the exam nobody passed"
+            },
+            {
+              "en": "Every candidate passed at least one part"
+            },
+            {
+              "en": "Someone passed all parts"
+            },
+            {
+              "en": "Some part wasn't passed by everyone"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Read the quantifiers left to right: x ranges over candidates, y over parts.\n2. ∃y∀x¬P: there is a part y such that no candidate passed it."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Over which domains is ∀x∃y(x² ≥ y) true?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "N"
+          },
+          "correct": true,
+          "why": {
+            "en": "Take y = 0 (or y = x²)."
+          }
+        },
+        {
+          "text": {
+            "en": "R⁺"
+          },
+          "correct": true,
+          "why": {
+            "en": "Take y = x²."
+          }
+        },
+        {
+          "text": {
+            "en": "Z"
+          },
+          "correct": true,
+          "why": {
+            "en": "Take y = x²."
+          }
+        },
+        {
+          "text": {
+            "en": "R"
+          },
+          "correct": true,
+          "why": {
+            "en": "Take y = x²."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** all four: y = x² always works."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Students: C(x) took the course for the first time, P(x) passed, Q(x) attends regularly."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "\"Nobody who attends regularly failed\" ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "∀x(Q(x)→P(x))"
+          },
+          "choices": [
+            {
+              "en": "∀x(Q(x)→P(x))"
+            },
+            {
+              "en": "∃x(Q(x)∧P(x))"
+            },
+            {
+              "en": "∀x(P(x)→Q(x))"
+            },
+            {
+              "en": "¬∀x(Q(x)∧P(x))"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "\"Every first-timer passed\" ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "∀x(C(x)→P(x))"
+          },
+          "choices": [
+            {
+              "en": "∀x(C(x)→P(x))"
+            },
+            {
+              "en": "∀x(C(x)∧P(x))"
+            },
+            {
+              "en": "∃x(C(x)→P(x))"
+            },
+            {
+              "en": "∀x(P(x)→C(x))"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. \"Every A is B\" is ∀x(A(x)→B(x)), not ∀x(A(x)∧B(x)) (that would say everyone is A).\n2. \"Nobody who is Q failed\" = every Q passed."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Over the integers, which are true?"
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "∀x∃y(xy > 0):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "∀x∃y(x + y = 0):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "∃y∀x(x + y = x):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "∃x∀y(xy = y):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. x = 0 makes xy > 0 impossible.\n2. y = −x.\n3. y = 0.\n4. x = 1."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "\"The difference of two odd numbers is even\", N(x): \"x is odd\"."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "As a formula:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "∀x∀y(N(x)∧N(y)→¬N(x−y))"
+          },
+          "choices": [
+            {
+              "en": "∀x∀y(N(x)∧N(y)→¬N(x−y))"
+            },
+            {
+              "en": "∀x∀y(N(x)∧N(y)→N(x−y))"
+            },
+            {
+              "en": "∃x∃y(¬N(x−y)→N(x)∨N(y))"
+            },
+            {
+              "en": "∀x∀y(¬N(x−y)→N(x)∨N(y))"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Its negation:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "∃x∃y(N(x)∧N(y)∧N(x−y))"
+          },
+          "choices": [
+            {
+              "en": "∃x∃y(N(x)∧N(y)∧N(x−y))"
+            },
+            {
+              "en": "∀x∀y(N(x)∧N(y)∧N(x−y))"
+            },
+            {
+              "en": "∃x∃y(¬N(x)∧¬N(y)∧N(x−y))"
+            },
+            {
+              "en": "∃x∃y(N(x)∨N(y))"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. \"For all odd x, y, x − y is not odd.\"\n2. ¬∀x∀y(A→B) ≡ ∃x∃y(A∧¬B)."
+      }
+    }
+  ]
+}

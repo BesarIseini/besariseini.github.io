@@ -1,0 +1,380 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-past-2020-03-g2t1",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "past-exams",
+  "category": "Exam",
+  "title": {
+    "en": "Practical exam, March 2020 (group 2, slot 1)"
+  },
+  "description": {
+    "en": "03.03.2020: a piecewise function and a table from the left, a tangent with slope 1, decreasing intervals, and an improper area."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which picture is the graph of $f(x) = \\begin{cases} (x-3)^2, & x < 3 \\\\ 3, & x = 3 \\\\ \\sin(x - 3), & x > 3 \\end{cases}$?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "image": {
+            "en": "/images/m1/m1-2020-g2t1-1a-1.png"
+          },
+          "correct": true,
+          "why": {
+            "en": "Left piece, right piece, and the separate value $f(3) = 3$."
+          }
+        },
+        {
+          "image": {
+            "en": "/images/m1/m1-2020-g2t1-1a-2.png"
+          },
+          "correct": false,
+          "why": {
+            "en": "The pieces are swapped."
+          }
+        },
+        {
+          "image": {
+            "en": "/images/m1/m1-2020-g2t1-1a-3.png"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only the left formula, everywhere."
+          }
+        },
+        {
+          "image": {
+            "en": "/images/m1/m1-2020-g2t1-1a-4.png"
+          },
+          "correct": false,
+          "why": {
+            "en": "The right piece is upside down."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. In GeoGebra: `f(x) = If(x < 3, (x - 3)^2, x == 3, 3, sin(x - 3))`.\n2. The point at the joint is drawn separately."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "For the same $f$:"
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to 3^-} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to 3^+} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "so $\\lim_{x \\to 3} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "and $f$ is"
+          },
+          "textAfter": {
+            "en": " at $x = 3$"
+          },
+          "answer": {
+            "en": "discontinuous"
+          },
+          "choices": [
+            {
+              "en": "continuous"
+            },
+            {
+              "en": "discontinuous"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Both pieces are 0 at $x = 3$, so both one-sided limits are 0 and the limit is 0.\n2. $f(3) = 3$ differs from the limit: a removable discontinuity.\n3. In GeoGebra: `LimitBelow(f, 3)`, `LimitAbove(f, 3)`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A table shows 5 values of $f$ for $x$ close to 3 from the left, one row per value as `<x>, <f(x)>`."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Command:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "TableText(Sequence((3 - 0.1^k, f(3 - 0.1^k)), k, 1, 5))"
+          },
+          "choices": [
+            {
+              "en": "TableText(Sequence((3 - 0.1^k, f(3 - 0.1^k)), k, 1, 5))"
+            },
+            {
+              "en": "TableText(Sequence((3 + 0.1^k, f(3 + 0.1^k)), k, 1, 5))"
+            },
+            {
+              "en": "Sequence(f(3), k, 1, 5)"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f(2.9) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.01,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$f(2.99) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0001,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Points $x = 3 - 0.1^k$ approach 3 from the left.\n2. On the left $f = (x - 3)^2$: $f(2.9) = 0.01$, $f(2.99) = 0.0001$ → 0."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = 2x^3 - 2x + 1$. Find the tangent with slope 1 at a point with $x < 0$."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The point of tangency: $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -0.71,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$y =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1.71,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Tangent: $y = 1x + n$ with $n =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2.41,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$f$ is decreasing on"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "(−0.58, 0.58)"
+          },
+          "choices": [
+            {
+              "en": "(−0.58, 0.58)"
+            },
+            {
+              "en": "(−∞, −0.58) ∪ (0.58, ∞)"
+            },
+            {
+              "en": "(−∞, 0)"
+            },
+            {
+              "en": "(0, ∞)"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. $f'(x) = 6 x^{2} - 2 = 1$ → $x = - \\frac{\\sqrt{2}}{2}$ or $x = \\frac{\\sqrt{2}}{2}$.\n2. Take $x = - \\frac{\\sqrt{2}}{2} \\approx -0.71$; $y = f(x) \\approx 1.71$.\n3. $n = y - 1x \\approx 2.41$.\n4. $f' = 6x^2 - 2 < 0$ for $|x| < 1/\\sqrt3 \\approx 0.58$: decreasing there.\n5. In GeoGebra: `Solve(f'(x) = 1)`, then `Tangent((-0.71, f(-0.71)), f)`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $I = \\int_{0}^{3.5} \\left(-3 + x^{- \\cos{\\left(x \\right)}}\\right)dx$."
+      },
+      "points": 2,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/m1/m1-2020-g2t1-3.png"
+          },
+          "alt": {
+            "en": "The integrand"
+          },
+          "caption": {
+            "en": "The integrand"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Near $x = 0$ the integrand behaves like"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1/x"
+          },
+          "choices": [
+            {
+              "en": "1/x"
+            },
+            {
+              "en": "a constant"
+            },
+            {
+              "en": "x"
+            },
+            {
+              "en": "0"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "so the area is"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "infinite (the integral diverges)"
+          },
+          "choices": [
+            {
+              "en": "infinite (the integral diverges)"
+            },
+            {
+              "en": "finite"
+            },
+            {
+              "en": "0"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. At the left end $\\cos \\to 1$, so the power is about $-1$: the integrand $\\approx \\dfrac{1}{x - 0}$.\n2. $\\int_0 \\frac{dx}{x}$ diverges, so the region near the left end has infinite area.\n3. GeoGebra shows a (large) number or undefined because it can't integrate up to the singular point; check with `Integral(f, 0.001, …)`, `Integral(f, 0.000001, …)`: the values keep growing.\n\n**Watch out:** This is a paper problem: the exam asked for a finite area."
+      }
+    }
+  ]
+}

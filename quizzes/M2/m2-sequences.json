@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m2-sequences",
+  "revision": 1,
+  "courseId": "M2",
+  "topicId": "sequences",
+  "category": "Practical",
+  "title": {
+    "en": "Sequences and sums"
+  },
+  "description": {
+    "en": "Arithmetic and geometric sequences, Σ sums, double sums and recurrences by back-substitution. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "math": true,
+  "tags": [
+    "Mathematics 2",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The sequence {?k==1|-13, -11, -9, -7|}{?k==2|2, -1, -4, -7|}{?k==3|2, 5, 8, 11|}{?k==4|-12, -7, -2, 3|}{?k==5|1, 5, 9, 13|}{?k==6|-19, -17, -15, -13|}, … is arithmetic."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$a_{{?k==1|45|}{?k==2|40|}{?k==3|50|}{?k==4|59|}{?k==5|52|}{?k==6|37|}}$ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(75, -115, 149, 278, 205, 53)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$S_{{?k==1|33|}{?k==2|25|}{?k==3|35|}{?k==4|38|}{?k==5|13|}{?k==6|17|}}$ (sum of the first {?k==1|33|}{?k==2|25|}{?k==3|35|}{?k==4|38|}{?k==5|13|}{?k==6|17|} terms) ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(627, -850, 1855, 3059, 325, -51)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** $a_n = a_1 + (n-1)d$, $S_n = \\frac{n}{2}(2a_1 + (n-1)d)$.\n\n**Numbers:** a₁ = {?k==1|-13, d = 2: a = -13 + 44·(2) = 75; S = 33/2·(2·(-13) + 32·(2)) = 627|}{?k==2|2, d = -3: a = 2 + 39·(-3) = -115; S = 25/2·(2·(2) + 24·(-3)) = -850|}{?k==3|2, d = 3: a = 2 + 49·(3) = 149; S = 35/2·(2·(2) + 34·(3)) = 1855|}{?k==4|-12, d = 5: a = -12 + 58·(5) = 278; S = 38/2·(2·(-12) + 37·(5)) = 3059|}{?k==5|1, d = 4: a = 1 + 51·(4) = 205; S = 13/2·(2·(1) + 12·(4)) = 325|}{?k==6|-19, d = 2: a = -19 + 36·(2) = 53; S = 17/2·(2·(-19) + 16·(2)) = -51|}.\n\n**Watch out:** The number of steps from a₁ to aₙ is n − 1."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The sequence {?k==1|2, 4, 8, 16|}{?k==2|1, 3, 9, 27|}{?k==3|-3, -6, -12, -24|}{?k==4|1, 2, 4, 8|}{?k==5|3, 9, 27, 81|}{?k==6|-2, -6, -18, -54|}, … is geometric."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$a_{{?k==1|9|}{?k==2|9|}{?k==3|9|}{?k==4|8|}{?k==5|8|}{?k==6|8|}}$ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(512, 6561, -768, 128, 6561, -4374)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$S_{{?k==1|9|}{?k==2|9|}{?k==3|9|}{?k==4|8|}{?k==5|8|}{?k==6|8|}}$ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1022, 9841, -1533, 255, 9840, -6560)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** $a_n = a_1 q^{n-1}$, $S_n = a_1 \\frac{q^n - 1}{q - 1}$.\n\n**Numbers:** a₁ = {?k==1|2, q = 2: a = 2·(2)^8 = 512; S = 2·((2)^9 − 1)/(2 − 1) = 1022|}{?k==2|1, q = 3: a = 1·(3)^8 = 6561; S = 1·((3)^9 − 1)/(3 − 1) = 9841|}{?k==3|-3, q = 2: a = -3·(2)^8 = -768; S = -3·((2)^9 − 1)/(2 − 1) = -1533|}{?k==4|1, q = 2: a = 1·(2)^7 = 128; S = 1·((2)^8 − 1)/(2 − 1) = 255|}{?k==5|3, q = 3: a = 3·(3)^7 = 6561; S = 3·((3)^8 − 1)/(3 − 1) = 9840|}{?k==6|-2, q = 3: a = -2·(3)^7 = -4374; S = -2·((3)^8 − 1)/(3 − 1) = -6560|}."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Calculate $\\sum_{x={?k==1|21|}{?k==2|18|}{?k==3|7|}{?k==4|19|}{?k==5|7|}{?k==6|21|}}^{{?k==1|38|}{?k==2|32|}{?k==3|37|}{?k==4|37|}{?k==5|29|}{?k==6|32|}} ({?k==1|2|}{?k==2|7|}{?k==3|9|}{?k==4|7|}{?k==5|6|}{?k==6|5|} - x^2)$ (a whole number). Helpful: $\\sum_{k=1}^n k = \\frac{n(n+1)}{2}$, $\\sum_{k=1}^n k^2 = \\frac{n(n+1)(2n+1)}{6}$."
+      },
+      "points": 1,
+      "answer": "=c(-16113, -9550, -17205, -15333, -8326, -8510)[k]",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Σ{?k==1|2 = 2·18; Σx² = 19019 − 2870 = 16149.\n2. Σ from lo to hi = Σ from 1 to hi − Σ from 1 to lo − 1.\n\n**Answer:** -16113|}{?k==2|7 = 7·15; Σx² = 11440 − 1785 = 9655.\n2. Σ from lo to hi = Σ from 1 to hi − Σ from 1 to lo − 1.\n\n**Answer:** -9550|}{?k==3|9 = 9·31; Σx² = 17575 − 91 = 17484.\n2. Σ from lo to hi = Σ from 1 to hi − Σ from 1 to lo − 1.\n\n**Answer:** -17205|}{?k==4|7 = 7·19; Σx² = 17575 − 2109 = 15466.\n2. Σ from lo to hi = Σ from 1 to hi − Σ from 1 to lo − 1.\n\n**Answer:** -15333|}{?k==5|6 = 6·23; Σx² = 8555 − 91 = 8464.\n2. Σ from lo to hi = Σ from 1 to hi − Σ from 1 to lo − 1.\n\n**Answer:** -8326|}{?k==6|5 = 5·12; Σx² = 11440 − 2870 = 8570.\n2. Σ from lo to hi = Σ from 1 to hi − Σ from 1 to lo − 1.\n\n**Answer:** -8510|}.\n\n**Watch out:** Don't forget to subtract the terms below the lower limit, and count the terms: hi − lo + 1."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Calculate $\\sum_{i=0}^{{?k==1|5|}{?k==2|4|}{?k==3|4|}{?k==4|5|}{?k==5|5|}{?k==6|3|}} \\sum_{j=0}^{{?k==1|5|}{?k==2|4|}{?k==3|5|}{?k==4|6|}{?k==5|5|}{?k==6|6|}} ({?k==1|4i + 4|}{?k==2|4i + 3|}{?k==3|4i + 2|}{?k==4|2i + 2|}{?k==5|2i + 3|}{?k==6|5i + 3|}j)$."
+      },
+      "points": 1,
+      "answer": "=c(720, 350, 390, 462, 450, 462)[k]",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Inner sum over j: {?k==1|6·4i + 4·15.\n2. Outer sum over i: 6·4·15 + 6·60 = 720.\n\n**Answer:** 720|}{?k==2|5·4i + 3·10.\n2. Outer sum over i: 5·4·10 + 5·30 = 350.\n\n**Answer:** 350|}{?k==3|6·4i + 2·15.\n2. Outer sum over i: 6·4·10 + 5·30 = 390.\n\n**Answer:** 390|}{?k==4|7·2i + 2·21.\n2. Outer sum over i: 7·2·15 + 6·42 = 462.\n\n**Answer:** 462|}{?k==5|6·2i + 3·15.\n2. Outer sum over i: 6·2·15 + 6·45 = 450.\n\n**Answer:** 450|}{?k==6|7·5i + 3·21.\n2. Outer sum over i: 7·5·6 + 4·63 = 462.\n\n**Answer:** 462|}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Solve $a_{n+1} = a_n + {?k==1|8$, $a_0 = -2|}{?k==2|7$, $a_0 = -4|}{?k==3|6$, $a_0 = 7|}{?k==4|6$, $a_0 = 1|}{?k==5|5$, $a_0 = 4|}{?k==6|2$, $a_0 = 4|}$ by back-substitution: $a_n = A + Bn$."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "A ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-2, -4, 7, 1, 4, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "B ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(8, 7, 6, 6, 5, 2)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$a_{20}$ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(158, 136, 127, 121, 104, 44)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. a_n = a_(n−1) + {?k==1|8 = a_(n−2) + 2·8 = … = a_0 + n·8.\n2. a_n = -2 + 8n; a_20 = 158|}{?k==2|7 = a_(n−2) + 2·7 = … = a_0 + n·7.\n2. a_n = -4 + 7n; a_20 = 136|}{?k==3|6 = a_(n−2) + 2·6 = … = a_0 + n·6.\n2. a_n = 7 + 6n; a_20 = 127|}{?k==4|6 = a_(n−2) + 2·6 = … = a_0 + n·6.\n2. a_n = 1 + 6n; a_20 = 121|}{?k==5|5 = a_(n−2) + 2·5 = … = a_0 + n·5.\n2. a_n = 4 + 5n; a_20 = 104|}{?k==6|2 = a_(n−2) + 2·2 = … = a_0 + n·2.\n2. a_n = 4 + 2n; a_20 = 44|}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Arithmetic: $a_6 = -2$ and $S_8 = 20$."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$a_1$ ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 13,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "d ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -3,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. a₁ + 5d = −2 and 8/2·(2a₁ + 7d) = 20 ⇒ 2a₁ + 7d = 5.\n2. From the first a₁ = −2 − 5d ⇒ −4 − 10d + 7d = 5 ⇒ d = −3, a₁ = 13."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which recurrence does 2, −2, −4, 40, … satisfy?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "$a_n = -6a_{n-1} - 8a_{n-2}$"
+          },
+          "correct": true,
+          "why": {
+            "en": "−6·(−2) − 8·2 = −4 and −6·(−4) − 8·(−2) = 40."
+          }
+        },
+        {
+          "text": {
+            "en": "$a_n = 6a_{n-1} - 8a_{n-2}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Gives −28 for the third term."
+          }
+        },
+        {
+          "text": {
+            "en": "$a_n = -6a_{n-1} + 8a_{n-2}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Gives 28."
+          }
+        },
+        {
+          "text": {
+            "en": "$a_n = 6a_{n-1} + 8a_{n-2}$"
+          },
+          "correct": false,
+          "why": {
+            "en": "Gives 4."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** check each candidate on the third and fourth terms."
+      }
+    }
+  ]
+}

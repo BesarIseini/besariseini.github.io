@@ -1,0 +1,332 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-past-august-g1",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "past-exams",
+  "category": "Exam",
+  "title": {
+    "en": "Practical exam, August (group 1)"
+  },
+  "description": {
+    "en": "August, group 1: oblique asymptotes, a family A sin x and an intersection, implicit derivative, domain and monotonicity."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = 2x - \\sqrt{x^2 - 12}$. Find its oblique asymptotes $y = kx + n$."
+      },
+      "points": 4,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/m1/m1-aug-g1-1.png"
+          },
+          "alt": {
+            "en": "f and its two oblique asymptotes"
+          },
+          "caption": {
+            "en": "f and its two oblique asymptotes"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "As $x \\to +\\infty$: $k =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$n =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "As $x \\to -\\infty$: $k =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$n =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Formula:** $k = \\lim \\dfrac{f(x)}{x}$, $n = \\lim (f(x) - kx)$.\n\n**Steps:**\n1. $\\sqrt{x^2 - c} \\approx |x|$: it is $+x$ for $x \\to +\\infty$ and $-x$ for $x \\to -\\infty$, so the two sides get different slopes.\n2. $k_+ = 1$, $k_- = 3$; $n = 0$ on both sides because $\\sqrt{x^2 - c} - |x| \\to 0$.\n3. In GeoGebra: `Limit(f(x)/x, Infinity)`, `Limit(f(x) - 1x, Infinity)`, or `Asymptote(f)`."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The family $y = A\\sin x,\\ A = 1, …, 10$ is drawn with one command, and $M$ is the intersection of $y = 5\\sin x$ and $y = x$ in the first quadrant."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Command:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Sequence(A sin(x), A, 1, 10)"
+          },
+          "choices": [
+            {
+              "en": "Sequence(A sin(x), A, 1, 10)"
+            },
+            {
+              "en": "Sequence(sin(A x), A, 1, 10)"
+            },
+            {
+              "en": "Sequence(A, A, 1, 10)"
+            },
+            {
+              "en": "A sin(x)"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$M$: $x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2.6,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$y =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2.6,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. `Sequence(A sin(x), A, 1, 10)` gives a list of 10 functions (each can get its own colour).\n2. Solve $5\\sin x = x$ near 2.5: `Intersect(5 sin(x), x, (2.5, 2.5))` or `Root(5 sin(x) - x, 2.5)` → $x \\approx 2.6$, and $y = x$."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Find $\\dfrac{dy}{dx}$ for $\\ln x + 1 = y\\ln(yx - x)$."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Command:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "ImplicitDerivative(…, y, x)"
+          },
+          "choices": [
+            {
+              "en": "ImplicitDerivative(…, y, x)"
+            },
+            {
+              "en": "Derivative(…, x)"
+            },
+            {
+              "en": "Derivative(…, y)"
+            },
+            {
+              "en": "Solve(…, y)"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "On the curve, at $x = 2$, $y \\approx$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2.11,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "and there $y' =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -0.21,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Formula:** $F(x, y) = 0 \\Rightarrow y' = -F_x / F_y$.\n\n**Steps:**\n1. $y' = \\frac{- y \\left(y - 1\\right) + y - 1}{x \\left(y + \\left(y - 1\\right) \\log{\\left(x \\left(y - 1\\right) \\right)}\\right)}$.\n2. `NSolve` (or `Root`) for $x = 2$ gives $y \\approx 2.11$; substitute."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\dfrac{x}{2 - \\sqrt{x - 1}}$."
+      },
+      "points": 2,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/m1/m1-aug-g1-4.png"
+          },
+          "alt": {
+            "en": "f(x)"
+          },
+          "caption": {
+            "en": "f(x)"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Domain:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "[1, 5) ∪ (5, ∞)"
+          },
+          "choices": [
+            {
+              "en": "[1, 5) ∪ (5, ∞)"
+            },
+            {
+              "en": "[1, ∞)"
+            },
+            {
+              "en": "(1, 5) ∪ (5, ∞)"
+            },
+            {
+              "en": "(5, ∞)"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$f$ is increasing on"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "[1, 5) ∪ (5, 18.94]"
+          },
+          "choices": [
+            {
+              "en": "[1, 5) ∪ (5, 18.94]"
+            },
+            {
+              "en": "[1, 5)"
+            },
+            {
+              "en": "(18.94, ∞)"
+            },
+            {
+              "en": "(5, ∞)"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Domain: $x - 1 \\ge 0$ and $\\sqrt{x-1} \\ne 2$, so $[1, 5) \\cup (5, \\infty)$.\n2. $f' = 0$ at $x = 10 + 4\\sqrt5 \\approx 18.94$; $f' > 0$ before it (on both parts of the domain) and $f' < 0$ after.\n3. In GeoGebra: `Solve(f'(x) > 0)`."
+      }
+    }
+  ]
+}

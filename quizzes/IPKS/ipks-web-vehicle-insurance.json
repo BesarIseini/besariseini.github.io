@@ -1,0 +1,1384 @@
+{
+  "$schema": "../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "ipks-web-vehicle-insurance",
+  "revision": 1,
+  "courseId": "IPKS",
+  "topicId": "web-tasks-ipks",
+  "category": "Midterm",
+  "title": {
+    "en": "1st midterm task: Vehicle insurance bills (Осигурување на возила)"
+  },
+  "description": {
+    "en": "Practical exam task (first midterm, 2021/22): generate insurance bills with plate validation, price rules, colors, pay/delete and a counter."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-07",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "web",
+    "html",
+    "javascript",
+    "dom"
+  ],
+  "questions": [
+    {
+      "type": "web",
+      "question": {
+        "en": "Make a web page that generates vehicle insurance bills (one HTML file, as at the exam; the page is in Macedonian).\n\nAt the top the user enters: **Име** and **Презиме** of the owner, **Регистарска таблица** (license plate), **Години на\nстарост** (age of the vehicle) and **Сообраќајна незгода** (an earlier accident: radio buttons **Да** / **Не**).\n\n- Clicking **Генерирај сметка** with all fields filled adds the bill the owner has to pay, and **the fields are reset** (15 points).\n  If a field is empty, an error message is shown (5 points).\n- The plate must have the format of our country: **AB-1234-QW** (two letters, four digits, two letters) (15 points).\n- The price: the base is **3000 denars**; **1000 more** for a golden plate (all four digits the same), and **500 more**\n  if the vehicle had an accident (15 points).\n- The bill is **red** if the vehicle is **older than 30 years**, otherwise **green** (5 points).\n- Every bill has the buttons **Плати** (pay: **both buttons become disabled**) and **Избриши** (delete: the bill is removed) (5 points).\n- Above the bills, the total number of bills is shown (5 points).\n- The page looks like the picture (15 points).\n\nA bill shows the owner's name and surname, the plate, the accidents (Има / Нема), the age of the vehicle and the price.\n\n**How it is checked.** The tests use your page like a person: fields are found by the text of their label (the texts in the picture, in Macedonian or English), buttons by their text, and the rows, list items or cards your page adds after a click are the *items*. An error message can be an `alert` or text on the page. How the page looks is ticked by you after the check."
+      },
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/ipks/insurance.png"
+          },
+          "alt": {
+            "en": "How the page should look"
+          },
+          "caption": {
+            "en": "How the page should look"
+          }
+        }
+      ],
+      "solution": "<!DOCTYPE html>\n<html lang=\"mk\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Осигурување на возила</title>\n    <style>\n        h1 { text-align: center; }\n        .row { padding: 6px 0; }\n        .row > label:first-child { display: inline-block; width: 200px; }\n        .bill { display: inline-block; vertical-align: top; width: 170px; margin: 4px; padding: 20px; border: 1px solid black; }\n        .old { background-color: lightcoral; }\n        .new { background-color: lightgreen; }\n    </style>\n    <script>\n        let bills = 0;\n\n        function golden(plate) {\n            const digits = plate.split(\"-\")[1];\n            return digits.split(\"\").every(d => d === digits[0]);\n        }\n\n        function generate() {\n            const name = document.getElementById(\"name\");\n            const surname = document.getElementById(\"surname\");\n            const plate = document.getElementById(\"plate\");\n            const age = document.getElementById(\"age\");\n            const yes = document.getElementById(\"yes\");\n            const no = document.getElementById(\"no\");\n            if (!name.value.trim() || !surname.value.trim() || !plate.value.trim() || !age.value.trim() || (!yes.checked && !no.checked)) {\n                alert(\"Внесете ги сите податоци!\");\n                return;\n            }\n            if (!/^[A-Z]{2}-\\d{4}-[A-Z]{2}$/.test(plate.value.trim())) {\n                alert(\"Невалидна регистарска таблица!\");\n                return;\n            }\n            let price = 3000;\n            if (golden(plate.value.trim())) price += 1000;\n            if (yes.checked) price += 500;\n\n            const bill = document.createElement(\"div\");\n            bill.className = \"bill \" + (Number(age.value) > 30 ? \"old\" : \"new\");\n            for (const text of [`${name.value.trim()} ${surname.value.trim()}`, plate.value.trim(),\n                `Сообраќајки: ${yes.checked ? \"Има\" : \"Нема\"}`, `Старост на возило: ${age.value.trim()}`, `За плаќање: ${price}`]) {\n                const p = document.createElement(\"p\");\n                p.textContent = text;\n                bill.appendChild(p);\n            }\n            const pay = document.createElement(\"button\");\n            pay.textContent = \"Плати\";\n            const remove = document.createElement(\"button\");\n            remove.textContent = \"Избриши\";\n            pay.onclick = () => {\n                pay.disabled = true;\n                remove.disabled = true;\n            };\n            remove.onclick = () => {\n                bill.remove();\n                bills--;\n                show();\n            };\n            bill.append(pay, remove);\n            document.getElementById(\"bills\").appendChild(bill);\n            bills++;\n            show();\n            for (const field of [name, surname, plate, age]) field.value = \"\";\n            yes.checked = false;\n            no.checked = false;\n        }\n\n        function show() {\n            document.getElementById(\"count\").textContent = bills;\n        }\n    </script>\n</head>\n<body>\n<h1>Осигурување на возила</h1>\n<div class=\"row\"><label for=\"name\">Име</label><input id=\"name\"></div>\n<div class=\"row\"><label for=\"surname\">Презиме</label><input id=\"surname\"></div>\n<div class=\"row\"><label for=\"plate\">Регистарска таблица</label><input id=\"plate\"></div>\n<div class=\"row\"><label for=\"age\">Години на старост</label><input id=\"age\"></div>\n<div class=\"row\">\n    <label>Сообраќајна незгода</label>\n    <input type=\"radio\" name=\"accident\" id=\"yes\"><label for=\"yes\">Да</label>\n    <input type=\"radio\" name=\"accident\" id=\"no\"><label for=\"no\">Не</label>\n</div>\n<div class=\"row\"><button onclick=\"generate()\">Генерирај сметка</button></div>\n<h3>Сметки</h3>\n<p>Вкупно сметки за плаќање: <span id=\"count\">0</span></p>\n<div id=\"bills\"></div>\n</body>\n</html>\n",
+      "tests": [
+        {
+          "name": {
+            "en": "Генерирај сметка: a bill with all fields filled is added"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Никола"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Николов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SN-1379-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "35"
+            },
+            {
+              "check": [
+                "Не",
+                "No"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "Никола",
+                  "Николов",
+                  "SN-1379-AB",
+                  "35"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "After adding, the fields are reset"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Јован"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Јованов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "BT-7315-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "7"
+            },
+            {
+              "check": [
+                "Да",
+                "Yes"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Име",
+                  "Name",
+                  "First name"
+                ],
+                "value": ""
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Презиме",
+                  "Surname",
+                  "Last name"
+                ],
+                "value": ""
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Регистарска таблица",
+                  "Регистарска табличка",
+                  "License plate",
+                  "Plate"
+                ],
+                "value": ""
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Години на старост",
+                  "Старост",
+                  "Vehicle age",
+                  "Age"
+                ],
+                "value": ""
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "An empty field gives an error message and nothing is added"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": ""
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Ана"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Ристова"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SK-1234-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": ""
+            },
+            {
+              "check": [
+                "Да",
+                "Yes"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "5"
+            },
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": ""
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The plate must have the form AB-1234-QW"
+          },
+          "points": 15,
+          "steps": [
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Марко"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Марковски"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SK-123-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "10"
+            },
+            {
+              "check": [
+                "Не",
+                "No"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SK-12345-AB"
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "S1-1234-AB"
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SK-1234-A"
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SK1234AB"
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SK-12A4-AB"
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SK-4821-QW"
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The price: 3000, plus 1000 for a golden plate, plus 500 after an accident"
+          },
+          "points": 15,
+          "steps": [
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Никола"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Николов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SN-1379-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "35"
+            },
+            {
+              "check": [
+                "Не",
+                "No"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "3000"
+                ],
+                "notContains": [
+                  "3500",
+                  "4000",
+                  "4500"
+                ]
+              }
+            },
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Јован"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Николов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "DE-7777-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "2"
+            },
+            {
+              "check": [
+                "Не",
+                "No"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "4000"
+                ]
+              }
+            },
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Јован"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Јованов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "BT-7315-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "7"
+            },
+            {
+              "check": [
+                "Да",
+                "Yes"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "3500"
+                ]
+              }
+            },
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Ема"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Емова"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "OH-0000-ZZ"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "12"
+            },
+            {
+              "check": [
+                "Да",
+                "Yes"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "4500"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Bills of cars older than 30 years are red, the others green"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Никола"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Николов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SN-1379-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "35"
+            },
+            {
+              "check": [
+                "Не",
+                "No"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "color": "red"
+              }
+            },
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Јован"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Николов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "DE-7777-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "2"
+            },
+            {
+              "check": [
+                "Не",
+                "No"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "color": "green"
+              }
+            },
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Ема"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Емова"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "OH-1234-ZZ"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "30"
+            },
+            {
+              "check": [
+                "Не",
+                "No"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "color": "green"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Плати disables both buttons; Избриши removes the bill"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Никола"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Николов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SN-1379-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "35"
+            },
+            {
+              "check": [
+                "Не",
+                "No"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Јован"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Николов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "DE-7777-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "2"
+            },
+            {
+              "check": [
+                "Не",
+                "No"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "click": {
+                "text": [
+                  "Плати",
+                  "Pay"
+                ],
+                "entry": 0
+              }
+            },
+            {
+              "expect": {
+                "button": {
+                  "text": [
+                    "Плати",
+                    "Pay"
+                  ],
+                  "entry": 0
+                },
+                "disabled": true
+              }
+            },
+            {
+              "expect": {
+                "button": {
+                  "text": [
+                    "Избриши",
+                    "Delete"
+                  ],
+                  "entry": 0
+                },
+                "disabled": true
+              }
+            },
+            {
+              "expect": {
+                "button": {
+                  "text": [
+                    "Плати",
+                    "Pay"
+                  ],
+                  "entry": 1
+                },
+                "disabled": false
+              }
+            },
+            {
+              "click": {
+                "text": [
+                  "Избриши",
+                  "Delete"
+                ],
+                "entry": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": 1,
+                "removed": true
+              }
+            },
+            {
+              "expect": {
+                "entry": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The counter shows how many bills there are"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Никола"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Николов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "SN-1379-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "35"
+            },
+            {
+              "check": [
+                "Не",
+                "No"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Вкупно сметки за плаќање",
+                  "Вкупно сметки",
+                  "Total bills",
+                  "Bills to pay"
+                ],
+                "equals": 1
+              }
+            },
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Јован"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Николов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "DE-7777-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "2"
+            },
+            {
+              "check": [
+                "Не",
+                "No"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Вкупно сметки за плаќање",
+                  "Вкупно сметки",
+                  "Total bills",
+                  "Bills to pay"
+                ],
+                "equals": 2
+              }
+            },
+            {
+              "fill": [
+                "Име",
+                "Name",
+                "First name"
+              ],
+              "value": "Јован"
+            },
+            {
+              "fill": [
+                "Презиме",
+                "Surname",
+                "Last name"
+              ],
+              "value": "Јованов"
+            },
+            {
+              "fill": [
+                "Регистарска таблица",
+                "Регистарска табличка",
+                "License plate",
+                "Plate"
+              ],
+              "value": "BT-7315-AB"
+            },
+            {
+              "fill": [
+                "Години на старост",
+                "Старост",
+                "Vehicle age",
+                "Age"
+              ],
+              "value": "7"
+            },
+            {
+              "check": [
+                "Да",
+                "Yes"
+              ]
+            },
+            {
+              "click": [
+                "Генерирај сметка",
+                "Generate bill",
+                "Generate"
+              ]
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Вкупно сметки за плаќање",
+                  "Вкупно сметки",
+                  "Total bills",
+                  "Bills to pay"
+                ],
+                "equals": 3
+              }
+            },
+            {
+              "click": {
+                "text": [
+                  "Плати",
+                  "Pay"
+                ],
+                "entry": 1
+              }
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Вкупно сметки за плаќање",
+                  "Вкупно сметки",
+                  "Total bills",
+                  "Bills to pay"
+                ],
+                "equals": 3
+              }
+            }
+          ]
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The page looks like the picture: the form with its labels, the Да/Не choice and the button, the heading Сметки with the counter, and the bills as boxes side by side."
+          },
+          "points": 15
+        }
+      ],
+      "explanation": {
+        "en": "**The plate.** `/^[A-Z]{2}-\\d{4}-[A-Z]{2}$/.test(plate)`; the golden check reads the middle part:\n`plate.split(\"-\")[1]` and compares its four digits.\n\n**The price** is built step by step: `let price = 3000; if (golden) price += 1000; if (accident) price += 500;`.\n\n**Radio buttons.** Give both the same `name`; `yes.checked` / `no.checked` tell which one was chosen (and neither: an empty field).\n\n**Pay** sets `disabled = true` on both buttons of that bill; **delete** removes the bill (`bill.remove()`). Reset the fields\n(and uncheck the radios) after adding."
+      }
+    }
+  ]
+}

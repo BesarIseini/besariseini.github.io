@@ -1,0 +1,350 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-past-moodle-a",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "past-exams",
+  "category": "Exam",
+  "title": {
+    "en": "Moodle practical A"
+  },
+  "description": {
+    "en": "Moodle practical: limits, continuity and asymptotes of a piecewise function, an implicit tangent, integrals and total area."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "Let $f(x) = \\begin{cases} \\sqrt{|x|}\\,\\dfrac{\\cos\\left(\\pi^{1/x^5}\\right)}{2 + \\sqrt{x^2+3}} + 1, & x \\ge 0 \\\\ \\dfrac{\\cos(\\pi x) - 1}{\\sin(\\pi x)}, & x < 0 \\end{cases}$"
+      },
+      "points": 0,
+      "questions": [
+        {
+          "type": "single_choice",
+          "question": {
+            "en": "$\\lim_{x \\to +\\infty} f(x)$"
+          },
+          "points": 1,
+          "options": [
+            {
+              "text": {
+                "en": "1"
+              },
+              "correct": true,
+              "why": {
+                "en": "Correct."
+              }
+            },
+            {
+              "text": {
+                "en": "0"
+              },
+              "correct": false,
+              "why": {
+                "en": "The fraction goes to 0, but there's a +1."
+              }
+            },
+            {
+              "text": {
+                "en": "+∞"
+              },
+              "correct": false,
+              "why": {
+                "en": "The fraction behaves like $1/\\sqrt x$."
+              }
+            },
+            {
+              "text": {
+                "en": "1.22"
+              },
+              "correct": false,
+              "why": {
+                "en": "No."
+              }
+            },
+            {
+              "text": {
+                "en": "it does not exist"
+              },
+              "correct": false,
+              "why": {
+                "en": "It does: 1."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**Steps:**\n1. $\\sqrt x / \\sqrt{x^2 + 3} \\approx 1/\\sqrt x \\to 0$ and $\\cos(\\pi^{1/x^5}) \\to \\cos 1$ is bounded: the fraction → 0, so $f \\to 1$."
+          }
+        },
+        {
+          "type": "single_choice",
+          "question": {
+            "en": "$\\lim_{x \\to 0^-} f(x)$"
+          },
+          "points": 1,
+          "options": [
+            {
+              "text": {
+                "en": "0"
+              },
+              "correct": true,
+              "why": {
+                "en": "Correct."
+              }
+            },
+            {
+              "text": {
+                "en": "1"
+              },
+              "correct": false,
+              "why": {
+                "en": "No."
+              }
+            },
+            {
+              "text": {
+                "en": "−∞"
+              },
+              "correct": false,
+              "why": {
+                "en": "No: it's 0/0 that tends to 0."
+              }
+            },
+            {
+              "text": {
+                "en": "it does not exist"
+              },
+              "correct": false,
+              "why": {
+                "en": "It does."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**Steps:**\n1. $\\dfrac{\\cos \\pi x - 1}{\\sin \\pi x} = -\\tan\\frac{\\pi x}{2} \\to 0$."
+          }
+        },
+        {
+          "type": "single_choice",
+          "question": {
+            "en": "$\\lim_{x \\to -5^+} f(x)$"
+          },
+          "points": 1,
+          "options": [
+            {
+              "text": {
+                "en": "it does not exist (f → +∞)"
+              },
+              "correct": true,
+              "why": {
+                "en": "Correct."
+              }
+            },
+            {
+              "text": {
+                "en": "1"
+              },
+              "correct": false,
+              "why": {
+                "en": "No."
+              }
+            },
+            {
+              "text": {
+                "en": "0"
+              },
+              "correct": false,
+              "why": {
+                "en": "That's at even integers like −4."
+              }
+            },
+            {
+              "text": {
+                "en": "0.69"
+              },
+              "correct": false,
+              "why": {
+                "en": "No."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**Steps:**\n1. $-\\tan\\frac{\\pi x}{2}$ has poles at odd integers: at $x \\to -5^+$ it goes to $+\\infty$.\n2. The course's key counts an infinite limit as \"does not exist\" (GeoGebra's `LimitAbove(f, -5)` shows ∞)."
+          }
+        },
+        {
+          "type": "single_choice",
+          "question": {
+            "en": "The function $f$"
+          },
+          "points": 1,
+          "options": [
+            {
+              "text": {
+                "en": "is continuous on (−2, −1)"
+              },
+              "correct": true,
+              "why": {
+                "en": "Correct."
+              }
+            },
+            {
+              "text": {
+                "en": "is continuous on (−5, −3)"
+              },
+              "correct": false,
+              "why": {
+                "en": "−4 and −5 are not in the domain ($\\sin \\pi x = 0$)."
+              }
+            },
+            {
+              "text": {
+                "en": "is continuous on (−5, 2)"
+              },
+              "correct": false,
+              "why": {
+                "en": "Poles at the odd negative integers."
+              }
+            },
+            {
+              "text": {
+                "en": "is continuous on [−5, 5)"
+              },
+              "correct": false,
+              "why": {
+                "en": "Not defined at the negative integers."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**Steps:**\n1. For $x < 0$, $f$ is undefined where $\\sin \\pi x = 0$: $x = -1, -2, …$; $(−2, −1)$ contains none of them."
+          }
+        },
+        {
+          "type": "single_choice",
+          "question": {
+            "en": "The horizontal asymptote of $f$"
+          },
+          "points": 1,
+          "options": [
+            {
+              "text": {
+                "en": "y = 1"
+              },
+              "correct": true,
+              "why": {
+                "en": "Correct."
+              }
+            },
+            {
+              "text": {
+                "en": "y = 0"
+              },
+              "correct": false,
+              "why": {
+                "en": "No."
+              }
+            },
+            {
+              "text": {
+                "en": "x = 1"
+              },
+              "correct": false,
+              "why": {
+                "en": "That's vertical."
+              }
+            },
+            {
+              "text": {
+                "en": "there is none"
+              },
+              "correct": false,
+              "why": {
+                "en": "As $x \\to +\\infty$, $f \\to 1$."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**Steps:**\n1. $f \\to 1$ as $x \\to +\\infty$; on the left $f$ keeps oscillating to ±∞, so no asymptote there."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** 1, 0, does not exist (+∞), continuous on (−2, −1), y = 1."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Let $\\dfrac{\\sin(xy^3)\\cos y}{y} = y^3 + 1$. What is the slope of the tangent at $(0, -1)$? Round to 2 decimals (use a decimal point)."
+      },
+      "points": 1,
+      "answer": 0.18,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.01
+      },
+      "explanation": {
+        "en": "**Formula:** $y' = -F_x/F_y$ for $F(x, y) = \\dfrac{\\sin(xy^3)\\cos y}{y} - y^3 - 1$.\n\n**Steps:**\n1. $(0, -1)$ is on the curve: $0 = -1 + 1$.\n2. $F_x = y^2\\cos(xy^3)\\cos y = \\cos 1$ at the point; every other term of $F_y$ has a factor $x$ or $\\sin(xy^3)$, so $F_y = -3y^2 = -3$; $y' = -F_x/F_y = \\cos(1)/3 \\approx 0.18$.\n3. In GeoGebra: `ImplicitDerivative(sin(x y^3) cos(y)/y - y^3 - 1, y, x)` then substitute $x = 0$, $y = -1$."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = 100|x|x^3\\cos(x + 1)$."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\int_{-0.2}^{0.5} f(x)dx =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.09,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The total area between $f$ and the $x$-axis on $[-0.3, 0.5]$:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.13,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. `Integral(f, -0.2, 0.5)` ≈ 0.09.\n2. $f < 0$ for $x < 0$ and $> 0$ for $x > 0$ (on this interval): area = $-\\int_{-0.3}^0 f + \\int_0^{0.5} f$ ≈ 0.13."
+      }
+    }
+  ]
+}

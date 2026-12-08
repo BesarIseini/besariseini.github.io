@@ -1,0 +1,507 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-tables-equations",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "equations",
+  "category": "Practical",
+  "title": {
+    "en": "Tables and equations"
+  },
+  "description": {
+    "en": "Tables with Sequence and TableText, roots of equations with Root and Roots, intersections and exact solutions. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\dfrac{x^2 + {=c(1, 6, 6, 2, 3, 3)[k]}}{x + {=c(1, 1, 1, 3, 1, 2)[k]}}$. A table has the $x$ values $1, {=c(3, 3, 2, 3, 2, 3)[k]}, …, {=c(9, 9, 5, 9, 5, 9)[k]}$ in the first column and $f(x)$ in the second."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Command:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "TableText(Sequence(i, i, 1, {=c(9, 9, 5, 9, 5, 9)[k]}, {=c(2, 2, 1, 2, 1, 2)[k]}), Sequence(f(i), i, 1, {=c(9, 9, 5, 9, 5, 9)[k]}, {=c(2, 2, 1, 2, 1, 2)[k]}), \"v\")"
+          },
+          "choices": [
+            {
+              "en": "TableText(Sequence(i, i, 1, {=c(9, 9, 5, 9, 5, 9)[k]}, {=c(2, 2, 1, 2, 1, 2)[k]}), Sequence(f(i), i, 1, {=c(9, 9, 5, 9, 5, 9)[k]}, {=c(2, 2, 1, 2, 1, 2)[k]}), \"v\")"
+            },
+            {
+              "en": "TableText(Sequence(i, i, 1, {=c(9, 9, 5, 9, 5, 9)[k]}, {=c(2, 2, 1, 2, 1, 2)[k]}), Sequence(f(i), i, 1, {=c(9, 9, 5, 9, 5, 9)[k]}, {=c(2, 2, 1, 2, 1, 2)[k]}))"
+            },
+            {
+              "en": "Sequence(f(i), i, 1, {=c(9, 9, 5, 9, 5, 9)[k]}, {=c(2, 2, 1, 2, 1, 2)[k]})"
+            },
+            {
+              "en": "TableText(f, 1, {=c(9, 9, 5, 9, 5, 9)[k]})"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Row 1: $f(1) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1, 3.5, 3.5, 0.75, 2, 1.33)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Row 2: $f({=c(3, 3, 2, 3, 2, 3)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2.5, 3.75, 3.33, 1.83, 2.33, 2.4)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Row 3: $f({=c(5, 5, 3, 5, 3, 5)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4.33, 5.17, 3.75, 3.38, 3, 4)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Row 4: $f({=c(7, 7, 4, 7, 4, 7)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(6.25, 6.88, 4.4, 5.1, 3.8, 5.78)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Row 5: $f({=c(9, 9, 5, 9, 5, 9)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(8.2, 8.7, 5.17, 6.92, 4.67, 7.64)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. `Sequence(expr, i, from, to, step)` makes a list; `TableText(list1, list2, \"v\")` shows the lists as columns (without \"v\" they are rows).\n2. Values: $f(1) \\approx {=c(1, 3.5, 3.5, 0.75, 2, 1.33)[k]}$, $f({=c(3, 3, 2, 3, 2, 3)[k]}) \\approx {=c(2.5, 3.75, 3.33, 1.83, 2.33, 2.4)[k]}$, $f({=c(5, 5, 3, 5, 3, 5)[k]}) \\approx {=c(4.33, 5.17, 3.75, 3.38, 3, 4)[k]}$, $f({=c(7, 7, 4, 7, 4, 7)[k]}) \\approx {=c(6.25, 6.88, 4.4, 5.1, 3.8, 5.78)[k]}$, $f({=c(9, 9, 5, 9, 5, 9)[k]}) \\approx {=c(8.2, 8.7, 5.17, 6.92, 4.67, 7.64)[k]}$."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = x e^{-x/{=c(2, 3, 4, 3, 5, 5)[k]}}$. A table has the $x$ values $1, {=c(3, 2, 2, 3, 3, 2)[k]}, …, {=c(9, 5, 5, 9, 9, 5)[k]}$ in the first column and $f(x)$ in the second."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Command:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "TableText(Sequence(i, i, 1, {=c(9, 5, 5, 9, 9, 5)[k]}, {=c(2, 1, 1, 2, 2, 1)[k]}), Sequence(f(i), i, 1, {=c(9, 5, 5, 9, 9, 5)[k]}, {=c(2, 1, 1, 2, 2, 1)[k]}), \"v\")"
+          },
+          "choices": [
+            {
+              "en": "TableText(Sequence(i, i, 1, {=c(9, 5, 5, 9, 9, 5)[k]}, {=c(2, 1, 1, 2, 2, 1)[k]}), Sequence(f(i), i, 1, {=c(9, 5, 5, 9, 9, 5)[k]}, {=c(2, 1, 1, 2, 2, 1)[k]}), \"v\")"
+            },
+            {
+              "en": "TableText(Sequence(i, i, 1, {=c(9, 5, 5, 9, 9, 5)[k]}, {=c(2, 1, 1, 2, 2, 1)[k]}), Sequence(f(i), i, 1, {=c(9, 5, 5, 9, 9, 5)[k]}, {=c(2, 1, 1, 2, 2, 1)[k]}))"
+            },
+            {
+              "en": "Sequence(f(i), i, 1, {=c(9, 5, 5, 9, 9, 5)[k]}, {=c(2, 1, 1, 2, 2, 1)[k]})"
+            },
+            {
+              "en": "TableText(f, 1, {=c(9, 5, 5, 9, 9, 5)[k]})"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Row 1: $f(1) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.61, 0.72, 0.78, 0.72, 0.82, 0.82)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Row 2: $f({=c(3, 2, 2, 3, 3, 2)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.67, 1.03, 1.21, 1.1, 1.65, 1.34)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Row 3: $f({=c(5, 3, 3, 5, 5, 3)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.41, 1.1, 1.42, 0.94, 1.84, 1.65)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Row 4: $f({=c(7, 4, 4, 7, 7, 4)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.21, 1.05, 1.47, 0.68, 1.73, 1.8)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Row 5: $f({=c(9, 5, 5, 9, 9, 5)[k]}) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.1, 0.94, 1.43, 0.45, 1.49, 1.84)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. `Sequence(expr, i, from, to, step)` makes a list; `TableText(list1, list2, \"v\")` shows the lists as columns (without \"v\" they are rows).\n2. Values: $f(1) \\approx {=c(0.61, 0.72, 0.78, 0.72, 0.82, 0.82)[k]}$, $f({=c(3, 2, 2, 3, 3, 2)[k]}) \\approx {=c(0.67, 1.03, 1.21, 1.1, 1.65, 1.34)[k]}$, $f({=c(5, 3, 3, 5, 5, 3)[k]}) \\approx {=c(0.41, 1.1, 1.42, 0.94, 1.84, 1.65)[k]}$, $f({=c(7, 4, 4, 7, 7, 4)[k]}) \\approx {=c(0.21, 1.05, 1.47, 0.68, 1.73, 1.8)[k]}$, $f({=c(9, 5, 5, 9, 9, 5)[k]}) \\approx {=c(0.1, 0.94, 1.43, 0.45, 1.49, 1.84)[k]}$."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "How many roots does $f(x) = \\dfrac{x^3 - {?k==1|6x + 5|}{?k==2|8x + 4|}{?k==3|5x - 3|}{?k==4|6x - 4|}{?k==5|7x + 1|}{?k==6|9x - 1|}}{\\lvert x {?k==1|+ 1|}{?k==2|- 2|}{?k==3|+ 2|}{?k==4|- 0|}{?k==5|- 1|}{?k==6|+ 1|} \\rvert}$ have, and where? (Ordered from the smallest.)"
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Number of roots:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3.0,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Root 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-2.79, -3.05, -1.83, -2, -2.71, -2.94)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Root 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1, 0.52, -0.66, -0.73, 0.14, -0.11)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Root 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1.79, 2.53, 2.49, 2.73, 2.57, 3.05)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. The roots are those of the numerator (the denominator only adds a pole at $x = {=c(-1, 2, -2, 0, 1, -1)[k]}$).\n2. Read rough positions from the graph, then refine each with `Root(f, x0)` (or all at once: `Roots(f, -10, 10)`).\n3. Roots: {=c(-2.79, -3.05, -1.83, -2, -2.71, -2.94)[k]}, {=c(1, 0.52, -0.66, -0.73, 0.14, -0.11)[k]}, {=c(1.79, 2.53, 2.49, 2.73, 2.57, 3.05)[k]}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Where does $y = {=c(6, 8, 4, 7, 5, 3)[k]}\\sin x$ meet $y = x$ in the first quadrant? Give the first intersection with $x > 0$."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$x =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2.68, 2.79, 2.47, 2.74, 2.6, 2.28)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$y =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2.68, 2.79, 2.47, 2.74, 2.6, 2.28)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "How many intersections with $x > 0$ are there?"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1, 3, 1, 1, 1, 1)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Solve ${?k==1|6\\sin x = x$: `Intersect(6 sin(x), x, (1, 1))` or `Root(6 sin(x) - x, 2)`.\n2. For $x > 6$ there can't be any: $\\lvert 6\\sin x \\rvert \\le 6 < x$.\n3. Positive solutions: 2.68|}{?k==2|8\\sin x = x$: `Intersect(8 sin(x), x, (1, 1))` or `Root(8 sin(x) - x, 2)`.\n2. For $x > 8$ there can't be any: $\\lvert 8\\sin x \\rvert \\le 8 < x$.\n3. Positive solutions: 2.79, 7.5, 7.96|}{?k==3|4\\sin x = x$: `Intersect(4 sin(x), x, (1, 1))` or `Root(4 sin(x) - x, 2)`.\n2. For $x > 4$ there can't be any: $\\lvert 4\\sin x \\rvert \\le 4 < x$.\n3. Positive solutions: 2.47|}{?k==4|7\\sin x = x$: `Intersect(7 sin(x), x, (1, 1))` or `Root(7 sin(x) - x, 2)`.\n2. For $x > 7$ there can't be any: $\\lvert 7\\sin x \\rvert \\le 7 < x$.\n3. Positive solutions: 2.74|}{?k==5|5\\sin x = x$: `Intersect(5 sin(x), x, (1, 1))` or `Root(5 sin(x) - x, 2)`.\n2. For $x > 5$ there can't be any: $\\lvert 5\\sin x \\rvert \\le 5 < x$.\n3. Positive solutions: 2.6|}{?k==6|3\\sin x = x$: `Intersect(3 sin(x), x, (1, 1))` or `Root(3 sin(x) - x, 2)`.\n2. For $x > 3$ there can't be any: $\\lvert 3\\sin x \\rvert \\le 3 < x$.\n3. Positive solutions: 2.28|}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "`Solve(x^2 = {=c(-5, 6, -3, 5, 4, 3)[k]}x)` gives the solutions:"
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "the smaller:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-5, 0, -3, 0, 0, 0)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "the larger:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 6, 0, 5, 4, 3)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. $x^2 {?k==1|+ 5x = 0$ → $x(x + 5) = 0$ → $x = 0$ or $x = -5|}{?k==2|- 6x = 0$ → $x(x - 6) = 0$ → $x = 0$ or $x = 6|}{?k==3|+ 3x = 0$ → $x(x + 3) = 0$ → $x = 0$ or $x = -3|}{?k==4|- 5x = 0$ → $x(x - 5) = 0$ → $x = 0$ or $x = 5|}{?k==5|- 4x = 0$ → $x(x - 4) = 0$ → $x = 0$ or $x = 4|}{?k==6|- 3x = 0$ → $x(x - 3) = 0$ → $x = 0$ or $x = 3|}$.\n2. `Solve` is exact for polynomial equations up to degree 4."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which commands find solutions of an equation?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Solve(x^2 = 4x)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Exact (symbolic), for equations GeoGebra can solve algebraically."
+          }
+        },
+        {
+          "text": {
+            "en": "Root(f, 2)"
+          },
+          "correct": true,
+          "why": {
+            "en": "One numeric root near the starting point 2."
+          }
+        },
+        {
+          "text": {
+            "en": "Roots(f, -5, 5)"
+          },
+          "correct": true,
+          "why": {
+            "en": "All numeric roots in an interval."
+          }
+        },
+        {
+          "text": {
+            "en": "Sequence(f, 1, 5)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That makes a list."
+          }
+        },
+        {
+          "text": {
+            "en": "TableText(f)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That makes a table."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** Solve (exact), Root (near a point), Roots (in an interval); NSolve also gives numeric solutions."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1335 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m2-relations",
+  "revision": 1,
+  "courseId": "M2",
+  "topicId": "relations",
+  "category": "Practical",
+  "title": {
+    "en": "Relations and orders"
+  },
+  "description": {
+    "en": "Properties, matrices, closures, congruence classes and divisibility orders, plus the theory of orders. New relations on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 2400,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "math": true,
+  "tags": [
+    "Mathematics 2",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "R = {(a,{?k==1|b), (a,d), (b,d), (c,b), (c,c), (d,b), (d,c), (d,d|}{?k==2|c), (b,a), (b,c), (b,d), (c,b), (c,c), (d,a), (d,c|}{?k==3|c), (a,d), (b,b), (b,c), (d,b|}{?k==4|a), (a,d), (b,b), (b,d), (c,a), (c,b), (d,d|}{?k==5|a), (c,a), (d,b), (d,d|}{?k==6|a), (a,b), (a,d), (b,d), (c,a), (c,c|})} on A = {a, b, c, d}. Which properties does R have?"
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "reflexive:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "antireflexive:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "symmetric:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "asymmetric:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "antisymmetric:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|No|}{?k==2|No|}{?k==3|Yes|}{?k==4|Yes|}{?k==5|Yes|}{?k==6|Yes|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "transitive:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|No|}{?k==2|No|}{?k==3|No|}{?k==4|No|}{?k==5|Yes|}{?k==6|No|}"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Reflexive: all (x,x); antireflexive: no (x,x); symmetric: (x,y) ⇒ (y,x); asymmetric: never both (x,y), (y,x) (so no loops either); antisymmetric: both only if x = y; transitive: (x,y), (y,z) ⇒ (x,z).\n\n**Steps:**\n1. reflexive: No.\n2. antireflexive: No.\n3. symmetric: No.\n4. asymmetric: No.\n5. antisymmetric: {?k==1|No.\n6. transitive: No|}{?k==2|No.\n6. transitive: No|}{?k==3|Yes.\n6. transitive: No|}{?k==4|Yes.\n6. transitive: No|}{?k==5|Yes.\n6. transitive: Yes|}{?k==6|Yes.\n6. transitive: No|}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "W = Δ_B ∪ {({?k==1|d,e), (a,e), (e,b|}{?k==2|d,a), (a,e), (c,e|}{?k==3|d,e), (b,d), (a,c|}{?k==4|d,a), (e,d), (d,e|}{?k==5|d,b), (d,a), (e,a|}{?k==6|b,e), (a,e), (c,a|})} on B = {a, b, c, d, e}. Write its matrix (1 if the pair is in W, else 0)."
+      },
+      "points": 25,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row a, column a:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row a, column b:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row a, column c:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 0, 1, 0, 0, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row a, column d:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row a, column e:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1, 1, 0, 0, 0, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row b, column a:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row b, column b:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row b, column c:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row b, column d:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 0, 1, 0, 0, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row b, column e:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 0, 0, 0, 0, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row c, column a:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 0, 0, 0, 0, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row c, column b:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row c, column c:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row c, column d:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row c, column e:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 1, 0, 0, 0, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row d, column a:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 1, 0, 1, 1, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row d, column b:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 0, 0, 0, 1, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row d, column c:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row d, column d:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row d, column e:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1, 0, 1, 1, 0, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row e, column a:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 0, 0, 0, 1, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row e, column b:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1, 0, 0, 0, 0, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row e, column c:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row e, column d:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 0, 0, 1, 0, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "row e, column e:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Δ_B gives 1 on the diagonal.\n2. Each extra pair (x, y) gives a 1 in row x, column y."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "R = {({?k==1|3,2), (3,3), (3,4), (4,3|}{?k==2|1,1), (1,2), (2,4), (3,1|}{?k==3|1,3), (2,4), (3,4), (4,4|}{?k==4|1,2), (2,2), (2,3), (4,4|}{?k==5|1,3), (1,4), (2,1), (2,3|}{?k==6|1,1), (2,1), (3,2), (4,1|})} on A = {1, 2, 3, 4}."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "reflexive closure:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{(1,1), ({?k==1|2,2), (3,2), (3,3), (3,4), (4,3|}{?k==2|1,2), (2,2), (2,4), (3,1), (3,3|}{?k==3|1,3), (2,2), (2,4), (3,3), (3,4|}{?k==4|1,2), (2,2), (2,3), (3,3|}{?k==5|1,3), (1,4), (2,1), (2,2), (2,3), (3,3|}{?k==6|2,1), (2,2), (3,2), (3,3), (4,1|}), (4,4)}"
+          },
+          "choices": [
+            {
+              "en": "{({?k==1|2,3), (3,2), (3,3), (3,4), (4,3|}{?k==2|1,1), (1,2), (1,3), (2,1), (2,4), (3,1), (4,2|}{?k==3|1,3), (2,4), (3,1), (3,4), (4,2), (4,3), (4,4|}{?k==4|1,2), (2,1), (2,2), (2,3), (3,2), (4,4|}{?k==5|1,2), (1,3), (1,4), (2,1), (2,3), (3,1), (3,2), (4,1|}{?k==6|1,1), (1,2), (1,4), (2,1), (2,3), (3,2), (4,1|})}"
+            },
+            {
+              "en": "{(1,{?k==1|1), (2,2), (3,2), (3,3), (3,4), (4,3), (4,4|}{?k==2|1), (1,2), (1,4), (2,4), (3,1), (3,2), (3,4|}{?k==3|3), (1,4), (2,4), (3,4), (4,4|}{?k==4|1), (1,2), (2,2), (2,3), (3,3), (4,4|}{?k==5|3), (1,4), (2,1), (2,3), (2,4|}{?k==6|1), (2,1), (3,1), (3,2), (4,1|})}"
+            },
+            {
+              "en": "{({?k==1|3,2), (3,3), (3,4), (4,2), (4,3), (4,4|}{?k==2|1,1), (1,2), (2,2), (2,4), (3,1), (3,3), (4,4|}{?k==3|1,1), (1,3), (2,2), (2,4), (3,3), (3,4), (4,4|}{?k==4|1,2), (1,3), (2,2), (2,3), (4,4|}{?k==5|1,1), (1,3), (1,4), (2,1), (2,3|}{?k==6|1,1), (2,1), (2,2), (3,2), (3,3), (4,1), (4,4|})}"
+            },
+            {
+              "en": "{(1,1), ({?k==1|3,2), (3,3), (3,4), (4,3|}{?k==2|1,2), (2,4), (3,1|}{?k==3|1,3), (2,4), (3,4), (4,4|}{?k==4|1,2), (2,2), (2,3), (4,4|}{?k==5|1,3), (1,4), (2,1), (2,2), (2,3), (3,3), (4,4|}{?k==6|2,1), (3,2), (4,1|})}"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "symmetric closure:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{({?k==1|2,3), (3,2), (3,3), (3,4), (4,3|}{?k==2|1,1), (1,2), (1,3), (2,1), (2,4), (3,1), (4,2|}{?k==3|1,3), (2,4), (3,1), (3,4), (4,2), (4,3), (4,4|}{?k==4|1,2), (2,1), (2,2), (2,3), (3,2), (4,4|}{?k==5|1,2), (1,3), (1,4), (2,1), (2,3), (3,1), (3,2), (4,1|}{?k==6|1,1), (1,2), (1,4), (2,1), (2,3), (3,2), (4,1|})}"
+          },
+          "choices": [
+            {
+              "en": "{(1,{?k==1|1), (2,2), (3,2), (3,3), (3,4), (4,3|}{?k==2|1), (1,2), (2,2), (2,4), (3,1), (3,3|}{?k==3|3), (2,4), (3,1), (3,4), (4,2), (4,3|}{?k==4|1), (1,2), (2,2), (2,3), (3,3|}{?k==5|1), (1,3), (1,4), (2,1), (2,2), (2,3), (3,3|}{?k==6|1), (2,1), (2,2), (3,2), (3,3), (4,1|}), (4,4)}"
+            },
+            {
+              "en": "{({?k==1|3,2), (3,3), (3,4), (4,2), (4,3), (4,4|}{?k==2|1,1), (1,2), (1,4), (2,4), (3,1), (3,2), (3,4|}{?k==3|1,1), (1,3), (2,2), (2,4), (3,3), (3,4), (4,4|}{?k==4|1,2), (2,1), (2,2), (2,3), (3,2), (4,4|}{?k==5|1,3), (1,4), (2,1), (2,3), (2,4|}{?k==6|1,1), (1,2), (1,4), (2,1), (2,3), (3,2), (4,1|})}"
+            },
+            {
+              "en": "{({?k==1|2,3), (3,2), (3,3), (3,4), (4,3|}{?k==2|1,1), (1,2), (2,4), (3,1|}{?k==3|1,3), (1,4), (2,4), (3,4), (4,4|}{?k==4|1,2), (1,3), (2,2), (2,3), (4,4|}{?k==5|1,1), (1,3), (1,4), (2,1), (2,3|}{?k==6|1,1), (2,1), (3,1), (3,2), (4,1|})}"
+            },
+            {
+              "en": "{(1,{?k==1|1), (3,2), (3,3), (3,4), (4,3|}{?k==2|1), (1,2), (1,3), (2,1), (2,4), (3,1), (4,2|}{?k==3|1), (1,3), (2,4), (3,4), (4,4|}{?k==4|1), (1,2), (2,2), (2,3), (4,4|}{?k==5|2), (1,3), (1,4), (2,1), (2,3), (3,1), (3,2), (4,1|}{?k==6|1), (2,1), (3,2), (4,1|})}"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "transitive closure:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{({?k==1|3,2), (3,3), (3,4), (4,2), (4,3), (4,4|}{?k==2|1,1), (1,2), (1,4), (2,4), (3,1), (3,2), (3,4|}{?k==3|1,3), (1,4), (2,4), (3,4), (4,4|}{?k==4|1,2), (1,3), (2,2), (2,3), (4,4|}{?k==5|1,3), (1,4), (2,1), (2,3), (2,4|}{?k==6|1,1), (2,1), (3,1), (3,2), (4,1|})}"
+          },
+          "choices": [
+            {
+              "en": "{({?k==1|3,2), (3,3), (3,4), (4,2), (4,3), (4,4|}{?k==2|1,1), (1,2), (2,2), (2,4), (3,1), (3,3), (4,4|}{?k==3|1,1), (1,3), (2,2), (2,4), (3,3), (3,4), (4,4|}{?k==4|1,1), (1,2), (2,2), (2,3), (3,3), (4,4|}{?k==5|1,1), (1,3), (1,4), (2,1), (2,2), (2,3), (3,3), (4,4|}{?k==6|1,1), (2,1), (3,1), (3,2), (4,1|})}"
+            },
+            {
+              "en": "{(1,{?k==1|1), (2,2), (3,2), (3,3), (3,4), (4,3), (4,4|}{?k==2|1), (1,2), (1,3), (2,1), (2,4), (3,1), (4,2|}{?k==3|3), (2,4), (3,1), (3,4), (4,2), (4,3), (4,4|}{?k==4|2), (2,1), (2,2), (2,3), (3,2), (4,4|}{?k==5|2), (1,3), (1,4), (2,1), (2,3), (3,1), (3,2), (4,1|}{?k==6|1), (2,1), (2,2), (3,2), (3,3), (4,1), (4,4|})}"
+            },
+            {
+              "en": "{({?k==1|2,3), (3,2), (3,3), (3,4), (4,3|}{?k==2|1,1), (1,2), (2,4), (3,1|}{?k==3|1,3), (1,4), (2,4), (3,4), (4,4|}{?k==4|1,1), (1,2), (2,2), (2,3), (4,4|}{?k==5|1,1), (1,3), (1,4), (2,1), (2,3|}{?k==6|1,1), (1,2), (1,4), (2,1), (2,3), (3,2), (4,1|})}"
+            },
+            {
+              "en": "{(1,{?k==1|1), (3,2), (3,3), (3,4), (4,3|}{?k==2|1), (1,2), (1,4), (2,4), (3,1), (3,2), (3,4|}{?k==3|1), (1,3), (2,4), (3,4), (4,4|}{?k==4|2), (1,3), (2,2), (2,3), (4,4|}{?k==5|3), (1,4), (2,1), (2,3), (2,4|}{?k==6|1), (2,1), (3,2), (4,1|})}"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Reflexive: add every (x, x).\n2. Symmetric: add every reversed pair.\n3. Transitive: keep adding (x, z) for (x, y), (y, z) until nothing changes."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "R on Z: x R y ⇔ {?k==1|4|}{?k==2|4|}{?k==3|5|}{?k==4|4|}{?k==5|4|}{?k==6|3|} | x − y."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "R is an equivalence relation:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "[{?k==1|3|}{?k==2|2|}{?k==3|4|}{?k==4|0|}{?k==5|1|}{?k==6|2|}]_R ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{{?k==1|4k + 3|}{?k==2|4k + 2|}{?k==3|5k + 4|}{?k==4|4k|}{?k==5|4k + 1|}{?k==6|3k + 2|} : k ∈ Z}"
+          },
+          "choices": [
+            {
+              "en": "{{?k==1|4k + 3|}{?k==2|4k + 2|}{?k==3|5k + 4|}{?k==4|4k|}{?k==5|4k + 1|}{?k==6|3k + 2|} : k ∈ Z}"
+            },
+            {
+              "en": "{{?k==1|3|}{?k==2|2|}{?k==3|4|}{?k==4|0|}{?k==5|1|}{?k==6|2|}}"
+            },
+            {
+              "en": "{{?k==1|4k + 0|}{?k==2|4k + 3|}{?k==3|5k + 0|}{?k==4|4k + 1|}{?k==5|4k + 2|}{?k==6|3k + 0|} : k ∈ Z}"
+            },
+            {
+              "en": "Z"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "number of classes:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 4, 5, 4, 4, 3)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Reflexive: {?k==1|4|}{?k==2|4|}{?k==3|5|}{?k==4|4|}{?k==5|4|}{?k==6|3|} | 0. Symmetric: x − y = {?k==1|4k ⇒ y − x = 4(−k). Transitive: x − y = 4k, y − z = 4s ⇒ x − z = 4(k + s).\n2. [3] = all integers with remainder 3 when divided by 4.\n3. There are 4 remainders, so Z/R has 4|}{?k==2|4k ⇒ y − x = 4(−k). Transitive: x − y = 4k, y − z = 4s ⇒ x − z = 4(k + s).\n2. [2] = all integers with remainder 2 when divided by 4.\n3. There are 4 remainders, so Z/R has 4|}{?k==3|5k ⇒ y − x = 5(−k). Transitive: x − y = 5k, y − z = 5s ⇒ x − z = 5(k + s).\n2. [4] = all integers with remainder 4 when divided by 5.\n3. There are 5 remainders, so Z/R has 5|}{?k==4|4k ⇒ y − x = 4(−k). Transitive: x − y = 4k, y − z = 4s ⇒ x − z = 4(k + s).\n2. [0] = all integers with remainder 0 when divided by 4.\n3. There are 4 remainders, so Z/R has 4|}{?k==5|4k ⇒ y − x = 4(−k). Transitive: x − y = 4k, y − z = 4s ⇒ x − z = 4(k + s).\n2. [1] = all integers with remainder 1 when divided by 4.\n3. There are 4 remainders, so Z/R has 4|}{?k==6|3k ⇒ y − x = 3(−k). Transitive: x − y = 3k, y − z = 3s ⇒ x − z = 3(k + s).\n2. [2] = all integers with remainder 2 when divided by 3.\n3. There are 3 remainders, so Z/R has 3|} classes."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The order \"divides\" (a | b) on N. M = {{?k==1|4, 5, 8, 20, 24, 60|}{?k==2|6, 9, 12, 24, 60, 90|}{?k==3|3, 4, 15, 18, 36, 90|}{?k==4|3, 4, 20, 24, 36, 60|}{?k==5|2, 4, 8, 12, 20, 36|}{?k==6|4, 6, 12, 20, 36, 45|}}. Write lists as increasing numbers separated by commas without spaces (e.g. 6,30); \"/\" if there is none."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "least element of M:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|/|}{?k==2|/|}{?k==3|/|}{?k==4|/|}{?k==5|2|}{?k==6|/|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "greatest element of M:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "/"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "minimal elements of M:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|4,5|}{?k==2|6,9|}{?k==3|3,4|}{?k==4|3,4|}{?k==5|2|}{?k==6|4,6,45|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "maximal elements of M:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|24,60|}{?k==2|24,60,90|}{?k==3|36,90|}{?k==4|24,36,60|}{?k==5|8,20,36|}{?k==6|20,36,45|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "inf M in (N, |):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1, 3, 1, 1, 2, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "sup M in (N, |):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(120, 360, 180, 360, 360, 180)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Minimal: no other element of M divides them → {?k==1|4,5. Maximal: they divide no other element → 24,60.\n2. Least/greatest exist only if a single minimal/maximal element is comparable with all: none|}{?k==2|6,9. Maximal: they divide no other element → 24,60,90.\n2. Least/greatest exist only if a single minimal/maximal element is comparable with all: none|}{?k==3|3,4. Maximal: they divide no other element → 36,90.\n2. Least/greatest exist only if a single minimal/maximal element is comparable with all: none|}{?k==4|3,4. Maximal: they divide no other element → 24,36,60.\n2. Least/greatest exist only if a single minimal/maximal element is comparable with all: none|}{?k==5|2. Maximal: they divide no other element → 8,20,36.\n2. Least/greatest exist only if a single minimal/maximal element is comparable with all: 2|}{?k==6|4,6,45. Maximal: they divide no other element → 20,36,45.\n2. Least/greatest exist only if a single minimal/maximal element is comparable with all: none|} / none.\n3. In (N, |) the infimum is the gcd = {?k==1|1 and the supremum the lcm = 12|}{?k==2|3 and the supremum the lcm = 36|}{?k==3|1 and the supremum the lcm = 18|}{?k==4|1 and the supremum the lcm = 36|}{?k==5|2 and the supremum the lcm = 36|}{?k==6|1 and the supremum the lcm = 18|}0; they don't have to be in M."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Yes or no?"
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "There is a relation that is both an equivalence and a partial order:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Every partial order is an equivalence:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Every well-ordered set is a chain:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Every relation has a symmetric closure:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Equality (Δ_A) is reflexive, symmetric, antisymmetric and transitive.\n2. ≤ on N is not symmetric.\n3. In a well-ordered set every pair {a, b} has a least element, so a ≤ b or b ≤ a.\n4. R ∪ R⁻¹ always works."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "An ordered set (poset), yes or no:"
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "always has a maximal element:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "can have more than one maximal element:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "every subset has an upper bound:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "every subset has at most one supremum:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "on a finite non-empty set, can have no minimal element:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "can have no least element:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. (N, ≤) has no maximal element.\n2. {a, b} with no relation: both maximal.\n3. Unrelated elements have no common upper bound.\n4. The supremum is a least element, so it is unique.\n5. A finite poset always has minimal elements.\n6. Two unrelated minimal elements: no least element."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The symmetric closure of R on A is:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "the smallest relation on A that contains R and is symmetric"
+          },
+          "correct": true,
+          "why": {
+            "en": "R ∪ R⁻¹."
+          }
+        },
+        {
+          "text": {
+            "en": "the largest symmetric relation contained in R"
+          },
+          "correct": false,
+          "why": {
+            "en": "Closures add pairs."
+          }
+        },
+        {
+          "text": {
+            "en": "R ∩ R⁻¹"
+          },
+          "correct": false,
+          "why": {
+            "en": "That removes pairs."
+          }
+        },
+        {
+          "text": {
+            "en": "A × A"
+          },
+          "correct": false,
+          "why": {
+            "en": "Too big."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** R ∪ R⁻¹."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "β on people: a β b ⇔ a is the father of b."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "reflexive:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "antireflexive:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "symmetric:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "asymmetric:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "antisymmetric:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "transitive:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Nobody is his own father: antireflexive (so not reflexive).\n2. If a is b's father, b isn't a's: asymmetric, hence antisymmetric, not symmetric.\n3. A father's father is a grandfather, not a father: not transitive."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "μ on people: t μ m ⇔ t is a descendant of m."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "reflexive:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "antireflexive:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "symmetric:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "No"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "asymmetric:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "antisymmetric:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "transitive:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Yes"
+          },
+          "choices": [
+            {
+              "en": "Yes"
+            },
+            {
+              "en": "No"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Nobody descends from himself; descent goes one way; a descendant of a descendant is a descendant."
+      }
+    }
+  ]
+}

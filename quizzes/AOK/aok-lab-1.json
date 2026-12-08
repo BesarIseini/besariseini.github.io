@@ -2,298 +2,699 @@
   "$schema": "../../../schema/quiz.schema.json",
   "formatVersion": 1,
   "key": "aok-lab-1",
-  "revision": 1,
+  "revision": 2,
   "courseId": "AOK",
+  "topicId": "past-labs",
   "category": "Laboratory",
-  "title": "AOK MIPS Code",
-  "description": "MIPS code completion exercises: arithmetic expressions, bit manipulation, if-else, loops, and I/O.",
+  "title": {
+    "en": "Labs 2024: MIPS programs"
+  },
+  "description": {
+    "en": "Laboratory programs 2023/24 to complete: arithmetic with mult/div, bit manipulation, if/else, loops, reading input, divisibility and an array loop."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
   "date": "2026-06-28",
   "duration": 3600,
   "timed": false,
   "shuffleQuestions": false,
-  "tags": ["Verified", "MIPS"],
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "past papers"
+  ],
   "questions": [
     {
-      "type": "fill_in_the_blanks",
-      "question": "Complete the assembly program that computes the following expression: a = b*c + d/v - 5.",
-      "content": [
-        {
-          "type": "code",
-          "code": "# $s0 = a\n# $s1 = b\n# $s2 = c\n# $s3 = d\n# $s4 = v\n# $s5 = 5\n\nmult $s1, ___         # b*c\nmflo $t0              # $t0 = b*c\n\ndiv $s3, $s4\nmflo ___              # $t1 = d/v\n\nadd $s0, ___, $t1    # $s0 = b*c + d/v\n\n___ $s0, $s0, -5     # $s0 = b*c + d/v - 5",
-          "language": "MIPS"
-        }
-      ],
-      "points": 20,
-      "negativePoints": 10,
-      "fixedOrder": true,
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program that computes a = b·c + d/v − 5 (integer division), with a in $s0, b in $s1, c in $s2, d in $s3, v in $s4."
+      },
+      "points": 5,
+      "language": "mips",
+      "template": "mult $s1, [[0]]\n[[1]] $t0          # $t0 = b*c\ndiv  $s3, $s4\n[[2]] $t1          # $t1 = d/v (quotient)\nadd  $s0, [[3]], $t1\n[[4]] $s0, $s0, -5",
       "blanks": [
         {
-          "type": "select",
-          "textBefore": "mult $s1, ",
-          "textAfter": "&nbsp;&nbsp;&nbsp;&nbsp;# b*c<br>",
-          "answer": "$s2",
-          "choices": ["$s0", "$s1", "$s2", "$s3", "$s4", "$s5", "$t0", "$t1"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s2"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "mflo ",
-          "textAfter": "&nbsp;&nbsp;&nbsp;&nbsp;# $t0 = b*c<br>div $s3, $s4<br>",
-          "answer": "$t0",
-          "choices": ["$s0", "$t0", "$t1", "$t2"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "mflo"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "mflo ",
-          "textAfter": "&nbsp;&nbsp;&nbsp;&nbsp;# $t1 = d/v<br>",
-          "answer": "$t1",
-          "choices": ["$s0", "$t0", "$t1", "$t2"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "mflo"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "add $s0, ",
-          "textAfter": ", $t1&nbsp;&nbsp;&nbsp;&nbsp;# $s0 = b*c + d/v<br>",
-          "answer": "$t0",
-          "choices": ["$s0", "$s1", "$t0", "$t1"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t0"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "",
-          "textAfter": " $s0, $s0, -5&nbsp;&nbsp;&nbsp;&nbsp;# $s0 = b*c + d/v - 5",
-          "answer": "addi",
-          "choices": ["add", "addi", "sub", "subi", "addu"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "addi"
+          },
           "mistakes": 0
         }
       ],
-      "layout": "unordered"
+      "explanation": {
+        "en": "**Steps:**\n1. mult puts the 64-bit product in HI:LO; mflo copies the low word (b·c) to $t0.\n2. div puts the quotient in LO and the remainder in HI; mflo gives d/v.\n3. Add the two and subtract 5 with addi (an immediate −5).\n\n**Watch out:** After div the quotient is in LO (mflo), the remainder in HI (mfhi)."
+      }
     },
     {
-      "type": "fill_in_the_blanks",
-      "question": "Complete the assembly program that places the first (most significant) 8 bits of $s0 as the last (least significant) 8 bits of $s1.",
-      "content": [
-        {
-          "type": "code",
-          "code": "srl $s0, ___, ___      # shift $s0 right by 24 to bring top 8 bits to bottom\n\nandi $s1, ___, 0xffffff00   # clear bottom 8 bits of $s1\n\n___ $s1, $s1, ___           # place shifted bits into bottom 8 of $s1",
-          "language": "MIPS"
-        }
-      ],
-      "points": 20,
-      "negativePoints": 10,
-      "fixedOrder": true,
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program that puts the top (most significant) 8 bits of $s0 into the lowest 8 bits of $s1 and leaves the other bits of $s1 unchanged."
+      },
+      "points": 5,
+      "language": "mips",
+      "template": "srl  $s0, [[0]], [[1]]        # the top byte moves to the bottom\nandi $s1, [[2]], 0xffffff00    # clear the lowest byte of $s1\n[[3]]   $s1, $s1, [[4]]",
       "blanks": [
         {
-          "type": "select",
-          "textBefore": "srl $s0, ",
-          "textAfter": ", ",
-          "answer": "$s0",
-          "choices": ["$s0", "$s1", "$t0", "$t1"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s0"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "",
-          "textAfter": "&nbsp;&nbsp;&nbsp;&nbsp;# shift right by 24<br>",
-          "answer": "24",
-          "choices": ["8", "16", "24", "32"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "24"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "andi $s1, ",
-          "textAfter": ", 0xffffff00&nbsp;&nbsp;&nbsp;&nbsp;# clear bottom 8 bits<br>",
-          "answer": "$s1",
-          "choices": ["$s0", "$s1", "$t0", "$t1"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s1"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "",
-          "textAfter": " $s1, $s1, ",
-          "answer": "or",
-          "choices": ["and", "or", "xor", "add", "nor"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "or"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "",
-          "textAfter": "&nbsp;&nbsp;&nbsp;&nbsp;# combine",
-          "answer": "$s0",
-          "choices": ["$s0", "$s1", "$t0", "$t1"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s0"
+          },
           "mistakes": 0
         }
       ],
-      "layout": "unordered"
+      "explanation": {
+        "en": "**Steps:**\n1. srl by 24 moves bits 31–24 to 7–0 and fills with zeros.\n2. The mask 0xffffff00 clears the lowest byte of $s1 (MARS expands this andi with a 32-bit constant into several instructions).\n3. or puts the byte into the cleared place."
+      }
     },
     {
-      "type": "fill_in_the_blanks",
-      "question": "Complete the assembly program that is equivalent to the following C++ code. Variable a is assigned register $s0, variable b is assigned register $s1.",
-      "content": [
-        {
-          "type": "code",
-          "code": "a = 103;\nif (a > 100) {\n    b = a - 100;\n} else {\n    b = a;\n}",
-          "language": "C++"
-        },
-        {
-          "type": "code",
-          "code": "addi $s0, $zero, 103\naddi $t0, $zero, 100\n\nble $s0, $t0, ___    # if a <= 100, go to else\n\naddi $s1, $s0, -100  # b = a - 100\nj ___                 # skip else\n\nelse:\n    addi ___, $s0, 0  # b = a\n\nnextinst:",
-          "language": "MIPS"
-        }
-      ],
-      "points": 20,
-      "negativePoints": 10,
-      "fixedOrder": true,
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program for `a = 103; if (a > 100) b = a − 100; else b = a;` with a in $s0 and b in $s1."
+      },
+      "points": 3,
+      "language": "mips",
+      "template": "      addi $s0, $zero, 103\n      addi $t0, $zero, 100\n      ble  $s0, $t0, [[0]]\n      addi $s1, $s0, -100\n      j    [[1]]\nelse: addi [[2]], $s0, 0\nnextinst:",
       "blanks": [
         {
-          "type": "select",
-          "textBefore": "ble $s0, $t0, ",
-          "textAfter": "&nbsp;&nbsp;&nbsp;&nbsp;# if a <= 100, go to else<br>addi $s1, $s0, -100<br>",
-          "answer": "else",
-          "choices": ["else", "nextinst", "loop", "end", "krajCiklus"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "else"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "j ",
-          "textAfter": "&nbsp;&nbsp;&nbsp;&nbsp;# skip else block<br><br>else:<br>",
-          "answer": "nextinst",
-          "choices": ["else", "nextinst", "loop", "end"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "nextinst"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "addi ",
-          "textAfter": ", $s0, 0&nbsp;&nbsp;&nbsp;&nbsp;# b = a",
-          "answer": "$s1",
-          "choices": ["$s0", "$s1", "$t0", "$t1"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s1"
+          },
           "mistakes": 0
         }
       ],
-      "layout": "unordered"
+      "explanation": {
+        "en": "**Steps:**\n1. Branch to else when the condition is false (a ≤ 100).\n2. After the then-part jump over the else-part to nextinst.\n3. else: b = a + 0.\n\n**Watch out:** Without `j nextinst` the then-part would fall into the else-part and overwrite b."
+      }
     },
     {
-      "type": "fill_in_the_blanks",
-      "question": "Complete the assembly program that computes the sum of the first 10 numbers and stores it in $s3.",
-      "content": [
-        {
-          "type": "code",
-          "code": "add $t0, $zero, 10   # loop limit\nadd $t1, $zero, 1    # counter starts at 1\n\nciklus:\n    bgt ___, $t0, ___  # if counter > 10, exit loop\n\n    add $s3, ___, $t1  # sum += counter\n\n    ___ $t1, $t1, 1   # counter++\n\n    j ciklus\n\nkrajCiklus:",
-          "language": "MIPS"
-        }
-      ],
-      "points": 20,
-      "negativePoints": 10,
-      "fixedOrder": true,
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program that adds the numbers 1 to 10 into $s3."
+      },
+      "points": 5,
+      "language": "mips",
+      "template": "        add  $t0, $zero, 10\n        add  $t1, $zero, 1\nciklus: bgt  [[0]], $t0, [[1]]\n        add  $s3, [[2]], $t1\n        [[3]] $t1, $t1, 1\n        j    [[4]]\nkrajCiklus:",
       "blanks": [
         {
-          "type": "select",
-          "textBefore": "bgt ",
-          "textAfter": ", $t0, ",
-          "answer": "$t1",
-          "choices": ["$t0", "$t1", "$s3", "$zero"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t1"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "",
-          "textAfter": "&nbsp;&nbsp;&nbsp;&nbsp;# exit<br>",
-          "answer": "krajCiklus",
-          "choices": ["ciklus", "krajCiklus", "end", "loop"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "krajCiklus"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "add $s3, ",
-          "textAfter": ", $t1&nbsp;&nbsp;&nbsp;&nbsp;# sum += counter<br>",
-          "answer": "$s3",
-          "choices": ["$s3", "$t0", "$t1", "$zero"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s3"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "",
-          "textAfter": " $t1, $t1, 1&nbsp;&nbsp;&nbsp;&nbsp;# counter++",
-          "answer": "addi",
-          "choices": ["add", "addi", "sub", "subi"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "addi"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "ciklus"
+          },
           "mistakes": 0
         }
       ],
-      "layout": "unordered"
+      "explanation": {
+        "en": "**Steps:**\n1. $t1 counts from 1; leave when $t1 > 10.\n2. Add the counter to the sum: $s3 = $s3 + $t1.\n3. Increment the counter and jump back."
+      }
     },
     {
-      "type": "fill_in_the_blanks",
-      "question": "Complete the assembly program that reads from standard input until 0 is entered, then prints the minimum entered number to standard output.",
-      "content": [
-        {
-          "type": "code",
-          "code": ".data\nnajmalBroj: .asciiz \"Najmaliot broj e: \"\n\n.text\n# $s0 = najmaliot broj\n# $t0 = momentalno vneseniot broj\naddi $t0, $zero, -1        # inicijalizacija na $t0\naddi $s0, $zero, 2147483647  # max INT_32 value\n\nloop:\n    li $v0, 5              # citanje broj od stdin\n    syscall\n\n    add $t0, $zero, $v0    # $t0 = vnesen_broj\n    beq $t0, $zero, endLoop  # ako e vneseno 0, kraj\n\n    blt $t0, $s0, pomal    # vneseniot broj e pomal od min\n    j loop\n\npomal:\n    add $s0, $zero, $t0    # azuriraj min broj\n    j loop\n\nendLoop:\n    # pechati labela\n    la $a0, najmalBroj\n    li $v0, 4\n    syscall\n    # pechati min broj (int)\n    add $a0, $zero, $s0\n    li $v0, 1\n    syscall",
-          "language": "MIPS"
-        }
-      ],
-      "points": 30,
-      "negativePoints": 15,
-      "fixedOrder": true,
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program that reads integers until 0 is entered and then prints the smallest one (0 not counted)."
+      },
+      "points": 9,
+      "language": "mips",
+      "template": ".data\nnajmalBroj: [[0]] \"Najmaliot broj e: \"\n.text\n         [[1]] $t0, $zero, -1\n         addi $s0, $zero, 2147483647   # the biggest int\nloop:    li   [[2]], 5               # read an int\n         syscall\n         add  $t0, $zero, $v0\n         [[3]]  $t0, [[4]], endLoop\n         blt  [[5]], $s0, pomal\n         j    loop\npomal:   add  $s0, [[6]], $t0\n         j    loop\nendLoop: la   [[7]], najmalBroj\n         li   $v0, 4                   # print the string\n         syscall\n         add  $a0, $zero, $s0\n         li   $v0, [[8]]               # print an int\n         syscall",
       "blanks": [
         {
-          "type": "select",
-          "textBefore": "The data directive used for the string is ",
-          "textAfter": ".<br>",
-          "answer": ".asciiz",
-          "choices": [".asciiz", ".word", ".byte", ".space", ".ascii"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": ".asciiz"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "The instruction used to initialize $t0 is ",
-          "textAfter": " $t0, $zero, -1.<br>",
-          "answer": "addi",
-          "choices": ["addi", "add", "li", "lw", "move"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "addi"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "To read an integer from stdin, load $v0 with syscall code ",
-          "textAfter": " before syscall.<br>",
-          "answer": "5",
-          "choices": ["1", "4", "5", "10", "11"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$v0"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "The branch instruction to check if 0 was entered is ",
-          "textAfter": " $t0, $zero, endLoop.<br>",
-          "answer": "beq",
-          "choices": ["beq", "bne", "blt", "bgt", "j"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "beq"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "In pomal, to update the minimum: add $s0, ",
-          "textAfter": ", $t0.<br>",
-          "answer": "$zero",
-          "choices": ["$zero", "$s0", "$t0", "$s1"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$zero"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "To load the address of the label string: la ",
-          "textAfter": ", najmalBroj.<br>",
-          "answer": "$a0",
-          "choices": ["$a0", "$v0", "$t0", "$s0", "$a1"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t0"
+          },
           "mistakes": 0
         },
         {
-          "type": "select",
-          "textBefore": "To print an integer, load $v0 with syscall code ",
-          "textAfter": " before syscall.",
-          "answer": "1",
-          "choices": ["1", "4", "5", "10", "11"],
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$zero"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$a0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1"
+          },
           "mistakes": 0
         }
       ],
-      "layout": "unordered"
+      "explanation": {
+        "en": "**Steps:**\n1. .asciiz stores a zero-terminated string.\n2. syscall 5 reads an int into $v0; syscall 4 prints the string at $a0; syscall 1 prints the int in $a0.\n3. Stop at 0; if the number is smaller than the current minimum, copy it to $s0.\n\n**Watch out:** The minimum starts at the biggest int so that the first number replaces it."
+      }
+    },
+    {
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program that sets $s0 to 2 if $s1 is divisible by 2, else to 3 if it is divisible by 3, else to −1."
+      },
+      "points": 9,
+      "language": "mips",
+      "template": "          addi $t0, [[0]], 2\n          addi $t1, $zero, 3\n          div  [[1]], $t0\n          [[2]] $t2               # remainder\n          beqz $t2, delivSo2\n          div  [[3]], $t1\n          [[4]] $t2\n          [[5]] $t2, delivSo3\n          addi $s0, $zero, [[6]]\n          [[7]]    kraj\ndelivSo2: addi $s0, $zero, 2\n          j    [[8]]\ndelivSo3: addi $s0, $zero, 3\nkraj:",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$zero"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "mfhi"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "mfhi"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "beqz"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "-1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "j"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "kraj"
+          },
+          "mistakes": 0
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. div leaves the remainder in HI: mfhi reads it.\n2. A zero remainder means divisible: beqz jumps to the matching label.\n3. If neither divides, $s0 = −1 and jump over the other two cases."
+      }
+    },
+    {
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program for `for (i = 0; i < n; i++) { proizvod *= a[i]; a[i] = proizvod; }` with the array niza, n in $s1, proizvod in $s2, i in $s3."
+      },
+      "points": 8,
+      "language": "mips",
+      "template": ".data\nniza: .word 1, 3, 5, 7, 9\n.text\n      la   $s0, [[0]]\n      addi $s1, $zero, 5\n      addi $s2, $zero, 1\n      addi $s3, $zero, 0\nloop: beq  $s3, $s1, endLoop\n      sll  $t0, [[1]], 2       # i*4\n      add  $t0, $t0, [[2]]     # &a[i]\n      [[3]]   $t1, 0($t0)\n      mult $t1, $s2\n      [[4]] $s2\n      [[5]]   $s2, 0([[6]])\n      addi $s3, $s3, 1\n      j    [[7]]\nendLoop:\n      li   $v0, 10\n      syscall",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "niza"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s3"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "lw"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "mflo"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "sw"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "loop"
+          },
+          "mistakes": 0
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. The address of a[i] is base + 4·i: sll by 2, then add the base.\n2. Load a[i], multiply, take the low word with mflo.\n3. Store the product back to the same address $t0, increment i and loop."
+      }
     }
   ]
 }

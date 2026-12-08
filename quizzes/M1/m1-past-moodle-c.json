@@ -1,0 +1,188 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-past-moodle-c",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "past-exams",
+  "category": "Exam",
+  "title": {
+    "en": "Moodle practical C"
+  },
+  "description": {
+    "en": "Moodle practical: total area and an improper integral, and inflection points of a rational function."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = (x + 2)\\ln\\sqrt{x + 2}$."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The total area between $f$ and the $x$-axis on $[-1.5, 3]$:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 7.11,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\int_{-1.5}^{-1} f(x)dx =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -0.05,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$\\int_4^{+\\infty} f(x)dx$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "diverges"
+          },
+          "choices": [
+            {
+              "en": "converges"
+            },
+            {
+              "en": "diverges"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. $f < 0$ on $(-1.5, -1)$ (there $x + 2 < 1$) and $> 0$ after: area $= |{-0.05}| + 7.06 \\approx 7.11$.\n2. `Integral(f, -1.5, -1)` ≈ −0.05.\n3. $f \\to \\infty$: the improper integral diverges."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\dfrac{x^2 - 3x + 2}{2x^2 - x - 3}$. Is each point an inflection point of $f$?"
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$x = 1$:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "no"
+          },
+          "choices": [
+            {
+              "en": "yes"
+            },
+            {
+              "en": "no"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$x = 1.5$:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "no"
+          },
+          "choices": [
+            {
+              "en": "yes"
+            },
+            {
+              "en": "no"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$x = 0.86$:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "yes"
+          },
+          "choices": [
+            {
+              "en": "yes"
+            },
+            {
+              "en": "no"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$x = -1$:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "no"
+          },
+          "choices": [
+            {
+              "en": "yes"
+            },
+            {
+              "en": "no"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. $2x^2 - x - 3 = (2x - 3)(x + 1)$: $x = 1.5$ and $x = -1$ are poles, not points of the graph.\n2. $f''(x) = 0$ only at $x \\approx 0.86$, where $f''$ changes sign.\n3. $x = 1$ is a zero of $f$, not an inflection point.\n4. In GeoGebra: `InflectionPoint(f)`."
+      }
+    }
+  ]
+}

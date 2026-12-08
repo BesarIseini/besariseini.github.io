@@ -1,0 +1,1570 @@
+{
+  "$schema": "../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "ipks-web-online-shop",
+  "revision": 1,
+  "courseId": "IPKS",
+  "topicId": "web-tasks-ipks",
+  "category": "Midterm",
+  "title": {
+    "en": "1st midterm task: Online shop"
+  },
+  "description": {
+    "en": "Practical exam task (first midterm): ads for items in two tables (used / never used), with code checks, price, catalogue number, Sold and a counter."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-07",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "web",
+    "html",
+    "javascript",
+    "dom"
+  ],
+  "questions": [
+    {
+      "type": "web",
+      "question": {
+        "en": "Make a web page for advertising items for sale (one HTML file, as at the exam).\n\nAt the top the user enters: the advertiser's **name and surname**, the **item name**, the **item code**, a\n**description**, the **price**, and chooses from a dropdown whether the item is **used** or **never-used**. Under the\nform there are **two tables**: one for used items and one for items that were never used.\n\n- Clicking **Add** with all fields filled adds the ad to the right table; **the fields are not reset** (15 points).\n  If a field is empty, an error message is shown (5 points).\n- If an ad with the same **code** already exists, show an error and don't add it (10 points).\n- The **price must be greater than 0**; it is shown **increased by 10%** (5 points).\n- Every ad shows the advertiser, the item name, the computed price, the code, the **catalogue number** and a **Sold**\n  button. The catalogue number is the **code without its digits and without the `!` sign** (15 points).\n- Clicking **Sold** paints the ad **yellow** and removes the button (10 points).\n- Above the tables, a counter shows how many ads are **active** (not sold) in both tables (5 points).\n- The page looks like the picture (15 points).\n\n**How it is checked.** The tests use your page like a person: fields are found by the text of their label (the texts in the picture, in Macedonian or English), buttons by their text, and the rows, list items or cards your page adds after a click are the *items*. An error message can be an `alert` or text on the page. How the page looks is ticked by you after the check."
+      },
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/ipks/online-shop.png"
+          },
+          "alt": {
+            "en": "How the page should look"
+          },
+          "caption": {
+            "en": "How the page should look"
+          }
+        }
+      ],
+      "solution": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Online shop</title>\n    <style>\n        h1 { text-align: center; }\n        .row { padding: 5px 0; }\n        label { display: inline-block; width: 200px; }\n        input, select { width: 220px; }\n        table, th, td { border: 1px solid black; border-collapse: collapse; }\n        th, td { padding: 3px 8px; }\n        .sold { background-color: yellow; }\n    </style>\n    <script>\n        const codes = new Set();\n        let active = 0;\n\n        function addAd() {\n            const ids = [\"owner\", \"item\", \"code\", \"description\", \"price\", \"condition\"];\n            const fields = ids.map(id => document.getElementById(id));\n            const [owner, item, code, description, price, condition] = fields.map(f => f.value.trim());\n            if (fields.some(f => f.value.trim() === \"\")) {\n                alert(\"All fields are required!\");\n                return;\n            }\n            if (codes.has(code)) {\n                alert(\"An item with this code is already advertised!\");\n                return;\n            }\n            const value = Number(price);\n            if (!(value > 0)) {\n                alert(\"The price must be a number greater than 0!\");\n                return;\n            }\n            codes.add(code);\n            const shown = Math.round(value * 1.1 * 100) / 100;\n            const catalogue = code.replace(/[0-9!]/g, \"\");\n\n            const row = document.createElement(\"tr\");\n            for (const text of [owner, item, shown, code, catalogue]) {\n                const cell = document.createElement(\"td\");\n                cell.textContent = text;\n                row.appendChild(cell);\n            }\n            const cell = document.createElement(\"td\");\n            const sold = document.createElement(\"button\");\n            sold.textContent = \"Sold\";\n            sold.onclick = () => {\n                row.className = \"sold\";\n                sold.remove();\n                active--;\n                showActive();\n            };\n            cell.appendChild(sold);\n            row.appendChild(cell);\n            document.getElementById(condition === \"used\" ? \"used\" : \"new\").appendChild(row);\n            active++;\n            showActive();\n        }\n\n        function showActive() {\n            document.getElementById(\"active\").textContent = active;\n        }\n    </script>\n</head>\n<body>\n<h1>Online shop</h1>\n<div class=\"row\"><label for=\"owner\">Name and surname</label><input id=\"owner\"></div>\n<div class=\"row\"><label for=\"item\">Item name</label><input id=\"item\"></div>\n<div class=\"row\"><label for=\"code\">Item code</label><input id=\"code\"></div>\n<div class=\"row\"><label for=\"description\">Description</label><input id=\"description\"></div>\n<div class=\"row\"><label for=\"price\">Price</label><input id=\"price\"></div>\n<div class=\"row\">\n    <label for=\"condition\">Condition</label>\n    <select id=\"condition\">\n        <option></option>\n        <option>used</option>\n        <option>never-used</option>\n    </select>\n</div>\n<div class=\"row\"><button onclick=\"addAd()\">Add</button></div>\n<p>Active ads: <span id=\"active\">0</span></p>\n<h2>Used items</h2>\n<table>\n    <thead><tr><th>Advertiser</th><th>Item</th><th>Price</th><th>Code</th><th>Catalogue number</th><th></th></tr></thead>\n    <tbody id=\"used\"></tbody>\n</table>\n<h2>Never used items</h2>\n<table>\n    <thead><tr><th>Advertiser</th><th>Item</th><th>Price</th><th>Code</th><th>Catalogue number</th><th></th></tr></thead>\n    <tbody id=\"new\"></tbody>\n</table>\n</body>\n</html>\n",
+      "tests": [
+        {
+          "name": {
+            "en": "Add: an ad with all fields filled is added, and the fields keep their values"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Ana Petrova"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Bicycle"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "BK2024"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "A red city bike"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "100"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "Ana Petrova",
+                  "Bicycle",
+                  "BK2024"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The fields are not reset after adding"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Ana Petrova"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Bicycle"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "BK2024"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "A red city bike"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "100"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Name and surname",
+                  "Advertiser",
+                  "Име и презиме",
+                  "Огласувач"
+                ],
+                "value": "Ana Petrova"
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Item name",
+                  "Item",
+                  "Име на предметот",
+                  "Предмет"
+                ],
+                "value": "Bicycle"
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Item code",
+                  "Code",
+                  "Код на предметот",
+                  "Код"
+                ],
+                "value": "BK2024"
+              }
+            },
+            {
+              "expect": {
+                "field": [
+                  "Price",
+                  "Цена на чинење",
+                  "Цена"
+                ],
+                "value": "100"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "An ad goes into the table of used or of never-used items"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Ana Petrova"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Bicycle"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "BK2024"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "A red city bike"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "100"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "under": [
+                  "used",
+                  "употребувани",
+                  "користени"
+                ]
+              }
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Marko Iliev"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Laptop"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "LT77"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "Still in the box"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "500"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "never-used",
+                "never used",
+                "unused",
+                "new"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "under": [
+                  "never",
+                  "unused",
+                  "new",
+                  "not used",
+                  "некористени",
+                  "неупотребувани",
+                  "нови"
+                ]
+              }
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Ivana Ristic"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Lamp"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "LM5"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "Desk lamp"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "20"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "under": [
+                  "used",
+                  "употребувани",
+                  "користени"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "An empty field gives an error message and nothing is added"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": ""
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Ana Petrova"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Bicycle"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "BK2024"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": ""
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "100"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "A code that is already used gives an error and the ad isn't added"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Ana Petrova"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Bicycle"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "BK2024"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "A red city bike"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "100"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Marko Iliev"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Helmet"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "BK2024"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "For the bike"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "30"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "never-used",
+                "never used",
+                "unused",
+                "new"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "expect": {
+                "entries": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The price must be more than 0 and is shown 10% higher"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Ana Petrova"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Bicycle"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "BK2024"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "A red city bike"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "0"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "-50"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "100"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "110"
+                ]
+              }
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "TB9"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "250"
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "275"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The catalogue number is the code without its digits and the ! sign"
+          },
+          "points": 15,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Ana Petrova"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Bicycle"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "BOOK7!2A"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "A red city bike"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "100"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "BOOK7!2A",
+                  "BOOKA"
+                ]
+              }
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Marko Iliev"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Laptop"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "X1!Y2!Z3"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "Gaming laptop"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "800"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "never-used",
+                "never used",
+                "unused",
+                "new"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "X1!Y2!Z3",
+                  "XYZ"
+                ]
+              }
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Ivana Ristic"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Lamp"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "Q-12!R"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "Desk lamp"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "20"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "entry": -1,
+                "contains": [
+                  "Q-R"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Sold paints the ad yellow and removes its button"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Ana Petrova"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Bicycle"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "BK2024"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "A red city bike"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "100"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Marko Iliev"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Laptop"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "LT77"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "Still in the box"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "500"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "never-used",
+                "never used",
+                "unused",
+                "new"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "click": {
+                "text": [
+                  "Sold",
+                  "Продадено"
+                ],
+                "entry": 1
+              }
+            },
+            {
+              "expect": {
+                "entry": 1,
+                "color": "yellow"
+              }
+            },
+            {
+              "expect": {
+                "button": {
+                  "text": [
+                    "Sold",
+                    "Продадено"
+                  ],
+                  "entry": 1
+                },
+                "present": false
+              }
+            },
+            {
+              "expect": {
+                "button": {
+                  "text": [
+                    "Sold",
+                    "Продадено"
+                  ],
+                  "entry": 0
+                },
+                "present": true
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The counter shows how many ads are active (not sold) in both tables"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Ana Petrova"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Bicycle"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "BK2024"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "A red city bike"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "100"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "used"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Active ads",
+                  "Active items",
+                  "Активни огласи",
+                  "Active"
+                ],
+                "equals": 1
+              }
+            },
+            {
+              "fill": [
+                "Name and surname",
+                "Advertiser",
+                "Име и презиме",
+                "Огласувач"
+              ],
+              "value": "Marko Iliev"
+            },
+            {
+              "fill": [
+                "Item name",
+                "Item",
+                "Име на предметот",
+                "Предмет"
+              ],
+              "value": "Laptop"
+            },
+            {
+              "fill": [
+                "Item code",
+                "Code",
+                "Код на предметот",
+                "Код"
+              ],
+              "value": "LT77"
+            },
+            {
+              "fill": [
+                "Description",
+                "Item description",
+                "Опис на предметот",
+                "Опис"
+              ],
+              "value": "Still in the box"
+            },
+            {
+              "fill": [
+                "Price",
+                "Цена на чинење",
+                "Цена"
+              ],
+              "value": "500"
+            },
+            {
+              "select": [
+                "Condition",
+                "Used",
+                "State",
+                "Состојба",
+                "Употребуван",
+                "Користен"
+              ],
+              "value": [
+                "never-used",
+                "never used",
+                "unused",
+                "new"
+              ]
+            },
+            {
+              "click": [
+                "Add",
+                "Додај"
+              ]
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Active ads",
+                  "Active items",
+                  "Активни огласи",
+                  "Active"
+                ],
+                "equals": 2
+              }
+            },
+            {
+              "click": {
+                "text": [
+                  "Sold",
+                  "Продадено"
+                ],
+                "entry": 0
+              }
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Active ads",
+                  "Active items",
+                  "Активни огласи",
+                  "Active"
+                ],
+                "equals": 1
+              }
+            }
+          ]
+        }
+      ],
+      "rubric": [
+        {
+          "text": {
+            "en": "The page looks like the picture: the form with its labels and the Add button, the counter above the tables, and the two tables (used and never-used items) with their columns."
+          },
+          "points": 15
+        }
+      ],
+      "explanation": {
+        "en": "**Catalogue number:** `code.replace(/[0-9!]/g, \"\")` removes every digit and every `!`.\n\n**Price.** Read it with `Number(...)`; reject `!(value > 0)` (that also rejects text that isn't a number). `value * 1.1` can\nprint as `110.00000000000001`: round it (`Math.round(value * 110) / 100` or `toFixed(2)`).\n\n**Two tables.** Append the row to one `<tbody>` or the other depending on the dropdown.\n\n**The counter** counts ads that are not sold: up when an ad is added, down when one is sold."
+      }
+    }
+  ]
+}

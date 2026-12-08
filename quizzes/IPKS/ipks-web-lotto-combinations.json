@@ -1,0 +1,1193 @@
+{
+  "$schema": "../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "ipks-web-lotto-combinations",
+  "revision": 1,
+  "courseId": "IPKS",
+  "topicId": "web-tasks-ipks",
+  "category": "Midterm",
+  "title": {
+    "en": "1st midterm task: Lotto combinations"
+  },
+  "description": {
+    "en": "Practical exam task (first midterm): register lotto tickets with code validation, draw 7 random numbers, color the cards and pay out wins."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-07",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "web",
+    "html",
+    "javascript",
+    "dom"
+  ],
+  "questions": [
+    {
+      "type": "web",
+      "question": {
+        "en": "Make a web page for paying in lotto combinations (one HTML file, as at the exam).\n\nAt the top the user enters: **Name and surname**, **Ticket amount**, **Code**, **Combination** (7 numbers separated by\ncommas) and chooses **Bonus** from a dropdown (**Yes**, **No**). Under the form, all combinations paid in so far are shown as cards.\n\n- Clicking **Add** with all fields filled adds a card with the new combination (name, code, the 7 numbers, the amount);\n  **the fields are not reset** (15 points). If a field is empty, an error message is shown (5 points).\n- Before adding, check the code: it must **not contain digits or the characters `!` and `%`** (10 points), and it must be\n  **free** (no card uses it yet) (5 points). Otherwise the card isn't added and an error is shown.\n- When 5 combinations are paid in, clicking **Get weekly combination** draws and shows the **7 winning numbers** of the week:\n  each one with `Math.floor(Math.random() * 31) + 1`, drawing again when a number repeats (10 points).\n- Then every card is colored by its hits: **3 or fewer yellow**, **4–5 blue**, **6–7 green** (10 points), and every card\n  gets a **Get paid** button.\n- Above the cards, a counter **Total win:** shows the sum to pay out for all cards together (5 points). A card wins\n  `amount + hits * 30`, plus **500** when the bonus was paid in.\n- **Get paid** removes that card and lowers the total by that card's win (10 points).\n\n**How it is checked.** The tests use your page like a person: fields are found by the text of their label (the texts in the picture, in Macedonian or English), buttons by their text, and the rows, list items or cards your page adds after a click are the *items*. An error message can be an `alert` or text on the page. How the page looks is ticked by you after the check.\n\nIn the tests `Math.random()` returns chosen values, so draw the numbers exactly as written above."
+      },
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/ipks/loto.png"
+          },
+          "alt": {
+            "en": "How the page should look"
+          },
+          "caption": {
+            "en": "How the page should look"
+          }
+        }
+      ],
+      "solution": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>National Lottery Game</title>\n    <style>\n        body { font-family: serif; margin: 20px; }\n        #top { display: flex; gap: 80px; }\n        .row { display: flex; margin: 8px 0; }\n        .row label { width: 150px; }\n        .ball { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;\n                border: 1px solid black; border-radius: 50%; margin: 2px; }\n        #cards { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 30px; }\n        .card { width: 310px; border: 1px solid black; padding: 10px; }\n        .yellow { background: lightyellow; }\n        .blue { background: lightblue; }\n        .green { background: lightgreen; }\n    </style>\n</head>\n<body>\n<h1>National Lottery Game</h1>\n<div id=\"top\">\n    <div>\n        <h2>Assign form</h2>\n        <div class=\"row\"><label for=\"name\">Name and surname:</label><input id=\"name\"></div>\n        <div class=\"row\"><label for=\"amount\">Ticket amount:</label><input id=\"amount\" type=\"number\"></div>\n        <div class=\"row\"><label for=\"code\">Code:</label><input id=\"code\"></div>\n        <div class=\"row\"><label for=\"combination\">Combination:</label><input id=\"combination\"></div>\n        <div class=\"row\"><label for=\"bonus\">Bonus:</label>\n            <select id=\"bonus\"><option>Yes</option><option>No</option></select></div>\n        <button onclick=\"addCard()\">Add</button>\n    </div>\n    <div>\n        <h2>Lucky numbers</h2>\n        <div id=\"lucky\"></div>\n        <button id=\"draw\" onclick=\"draw()\">Get weekly combination</button>\n        <p>Total win: <span id=\"total\">0</span></p>\n    </div>\n</div>\n<div id=\"cards\"></div>\n<script>\n    const cards = [];\n    let total = 0;\n\n    const balls = numbers => numbers.map(n => `<span class=\"ball\">${n}</span>`).join(\"\");\n\n    function addCard() {\n        const name = document.getElementById(\"name\").value.trim();\n        const amount = document.getElementById(\"amount\").value.trim();\n        const code = document.getElementById(\"code\").value.trim();\n        const combination = document.getElementById(\"combination\").value.trim();\n        const bonus = document.getElementById(\"bonus\").value === \"Yes\";\n        if (!name || !amount || !code || !combination) {\n            alert(\"Please fill in all the fields.\");\n            return;\n        }\n        if (/[0-9!%]/.test(code)) {\n            alert(\"The code must not contain numbers or the characters ! and %.\");\n            return;\n        }\n        if (cards.some(c => c.code === code)) {\n            alert(\"This code is already used.\");\n            return;\n        }\n        const numbers = combination.split(\",\").map(n => Number(n.trim()));\n        const el = document.createElement(\"div\");\n        el.className = \"card\";\n        el.innerHTML = `<p>Name: ${name}</p><p>Code: ${code}</p><p>Combination: ${balls(numbers)}</p>\n            <p>Initial amount: ${amount}</p><p class=\"win\"></p>`;\n        document.getElementById(\"cards\").appendChild(el);\n        cards.push({name, amount: Number(amount), code, numbers, bonus, el, win: 0});\n    }\n\n    function draw() {\n        if (cards.length < 5) {\n            alert(\"Add 5 combinations first.\");\n            return;\n        }\n        const lucky = [];\n        while (lucky.length < 7) {\n            const n = Math.floor(Math.random() * 31) + 1;\n            if (!lucky.includes(n)) lucky.push(n);\n        }\n        document.getElementById(\"lucky\").innerHTML = balls(lucky);\n        document.getElementById(\"draw\").disabled = true;\n        total = 0;\n        for (const card of cards) {\n            const hits = card.numbers.filter(n => lucky.includes(n)).length;\n            card.el.classList.add(hits <= 3 ? \"yellow\" : hits <= 5 ? \"blue\" : \"green\");\n            card.win = card.amount + hits * 30 + (card.bonus ? 500 : 0);\n            total += card.win;\n            card.el.querySelector(\".win\").textContent = `Total win: ${card.win}`;\n            const pay = document.createElement(\"button\");\n            pay.textContent = \"Get paid\";\n            pay.onclick = () => getPaid(card);\n            card.el.appendChild(pay);\n        }\n        document.getElementById(\"total\").textContent = total;\n    }\n\n    function getPaid(card) {\n        total -= card.win;\n        document.getElementById(\"total\").textContent = total;\n        card.el.remove();\n        cards.splice(cards.indexOf(card), 1);\n    }\n</script>\n</body>\n</html>\n",
+      "tests": [
+        {
+          "name": {
+            "en": "Add puts a card with the combination; the fields keep their values"
+          },
+          "points": 15,
+          "steps": [
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "DJsAwnJjnsS"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "entry": 0,
+                "contains": [
+                  "Vitomir Vasev",
+                  "DJsAwnJjnsS"
+                ]
+              }
+            },
+            {
+              "expect": {
+                "field": "Name and surname",
+                "value": "Vitomir Vasev"
+              }
+            },
+            {
+              "expect": {
+                "field": "Code",
+                "value": "DJsAwnJjnsS"
+              }
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Svetoljub Monev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "20"
+            },
+            {
+              "fill": "Code",
+              "value": "aKMksSfeNj"
+            },
+            {
+              "fill": "Combination",
+              "value": "1,13,29,12,17,2,28"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            },
+            {
+              "expect": {
+                "entries": 2
+              }
+            },
+            {
+              "expect": {
+                "entry": 1,
+                "contains": [
+                  "Svetoljub Monev",
+                  "aKMksSfeNj"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "An empty field gives an error message and adds no card"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": ""
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": "Name and surname",
+              "value": ""
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "AbCd"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "AbCdE"
+            },
+            {
+              "fill": "Combination",
+              "value": ""
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "A code with numbers, ! or % is refused"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "ABC1"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "AB!C"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "A%BC"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "AbcDef"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "expect": {
+                "message": false
+              }
+            },
+            {
+              "expect": {
+                "added": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "A code that is already used is refused"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "DJsAwnJjnsS"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Svetoljub Monev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "20"
+            },
+            {
+              "fill": "Code",
+              "value": "aKMksSfeNj"
+            },
+            {
+              "fill": "Combination",
+              "value": "1,13,29,12,17,2,28"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Someone Else"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "DJsAwnJjnsS"
+            },
+            {
+              "fill": "Combination",
+              "value": "3,4,6,7,8,11,12"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "expect": {
+                "message": true
+              }
+            },
+            {
+              "expect": {
+                "added": 0
+              }
+            },
+            {
+              "expect": {
+                "entries": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Get weekly combination shows 7 different numbers from 1 to 31"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "DJsAwnJjnsS"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Svetoljub Monev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "20"
+            },
+            {
+              "fill": "Code",
+              "value": "aKMksSfeNj"
+            },
+            {
+              "fill": "Combination",
+              "value": "1,13,29,12,17,2,28"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Kosto Tomev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "50"
+            },
+            {
+              "fill": "Code",
+              "value": "qmKsNSdnSJqjs"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,14,9,16,21,26,30"
+            },
+            {
+              "select": "Bonus",
+              "value": "Yes"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Bogoljub Janev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "30"
+            },
+            {
+              "fill": "Code",
+              "value": "QmKAnJksMMa"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,1,19,14,16,22,18"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Rostislav Petrof"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "40"
+            },
+            {
+              "fill": "Code",
+              "value": "RpTrfLxQ"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,1,9,15,16,31,11"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "random": [
+                0.14516129032258066,
+                0.016129032258064516,
+                0.14516129032258066,
+                0.27419354838709675,
+                0.46774193548387094,
+                0.5,
+                0.9516129032258065,
+                0.3064516129032258
+              ]
+            },
+            {
+              "click": [
+                "Get weekly combination",
+                "Get weekly combinations",
+                "Weekly combination"
+              ]
+            },
+            {
+              "wait": 300
+            },
+            {
+              "expect": {
+                "text": [
+                  "5 1 9 15 16 30 10",
+                  "5, 1, 9, 15, 16, 30, 10",
+                  "5,1,9,15,16,30,10",
+                  "5 - 1 - 9 - 15 - 16 - 30 - 10"
+                ],
+                "present": true
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The cards are colored by the number of hits (≤3 yellow, 4–5 blue, 6–7 green)"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "DJsAwnJjnsS"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Svetoljub Monev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "20"
+            },
+            {
+              "fill": "Code",
+              "value": "aKMksSfeNj"
+            },
+            {
+              "fill": "Combination",
+              "value": "1,13,29,12,17,2,28"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Kosto Tomev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "50"
+            },
+            {
+              "fill": "Code",
+              "value": "qmKsNSdnSJqjs"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,14,9,16,21,26,30"
+            },
+            {
+              "select": "Bonus",
+              "value": "Yes"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Bogoljub Janev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "30"
+            },
+            {
+              "fill": "Code",
+              "value": "QmKAnJksMMa"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,1,19,14,16,22,18"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Rostislav Petrof"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "40"
+            },
+            {
+              "fill": "Code",
+              "value": "RpTrfLxQ"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,1,9,15,16,31,11"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "random": [
+                0.14516129032258066,
+                0.016129032258064516,
+                0.27419354838709675,
+                0.46774193548387094,
+                0.5,
+                0.9516129032258065,
+                0.3064516129032258
+              ]
+            },
+            {
+              "click": [
+                "Get weekly combination",
+                "Get weekly combinations",
+                "Weekly combination"
+              ]
+            },
+            {
+              "wait": 300
+            },
+            {
+              "expect": {
+                "entry": 0,
+                "color": "green"
+              }
+            },
+            {
+              "expect": {
+                "entry": 1,
+                "color": "yellow"
+              }
+            },
+            {
+              "expect": {
+                "entry": 2,
+                "color": "blue"
+              }
+            },
+            {
+              "expect": {
+                "entry": 3,
+                "color": "yellow"
+              }
+            },
+            {
+              "expect": {
+                "entry": 4,
+                "color": "blue"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The counter shows the total win of all cards"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "DJsAwnJjnsS"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Svetoljub Monev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "20"
+            },
+            {
+              "fill": "Code",
+              "value": "aKMksSfeNj"
+            },
+            {
+              "fill": "Combination",
+              "value": "1,13,29,12,17,2,28"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Kosto Tomev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "50"
+            },
+            {
+              "fill": "Code",
+              "value": "qmKsNSdnSJqjs"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,14,9,16,21,26,30"
+            },
+            {
+              "select": "Bonus",
+              "value": "Yes"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Bogoljub Janev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "30"
+            },
+            {
+              "fill": "Code",
+              "value": "QmKAnJksMMa"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,1,19,14,16,22,18"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Rostislav Petrof"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "40"
+            },
+            {
+              "fill": "Code",
+              "value": "RpTrfLxQ"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,1,9,15,16,31,11"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "expect": {
+                "button": [
+                  "Get paid"
+                ],
+                "present": false
+              }
+            },
+            {
+              "random": [
+                0.14516129032258066,
+                0.016129032258064516,
+                0.27419354838709675,
+                0.46774193548387094,
+                0.5,
+                0.9516129032258065,
+                0.3064516129032258
+              ]
+            },
+            {
+              "click": [
+                "Get weekly combination",
+                "Get weekly combinations",
+                "Weekly combination"
+              ]
+            },
+            {
+              "wait": 300
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Total win",
+                  "Total"
+                ],
+                "equals": 1282
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Get paid removes the card and lowers the total by its win"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "fill": "Name and surname",
+              "value": "Vitomir Vasev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "72"
+            },
+            {
+              "fill": "Code",
+              "value": "DJsAwnJjnsS"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,2,9,15,16,30,10"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Svetoljub Monev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "20"
+            },
+            {
+              "fill": "Code",
+              "value": "aKMksSfeNj"
+            },
+            {
+              "fill": "Combination",
+              "value": "1,13,29,12,17,2,28"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Kosto Tomev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "50"
+            },
+            {
+              "fill": "Code",
+              "value": "qmKsNSdnSJqjs"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,14,9,16,21,26,30"
+            },
+            {
+              "select": "Bonus",
+              "value": "Yes"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Bogoljub Janev"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "30"
+            },
+            {
+              "fill": "Code",
+              "value": "QmKAnJksMMa"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,1,19,14,16,22,18"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "fill": "Name and surname",
+              "value": "Rostislav Petrof"
+            },
+            {
+              "fill": "Ticket amount",
+              "value": "40"
+            },
+            {
+              "fill": "Code",
+              "value": "RpTrfLxQ"
+            },
+            {
+              "fill": "Combination",
+              "value": "5,1,9,15,16,31,11"
+            },
+            {
+              "select": "Bonus",
+              "value": "No"
+            },
+            {
+              "click": "Add"
+            },
+            {
+              "random": [
+                0.14516129032258066,
+                0.016129032258064516,
+                0.27419354838709675,
+                0.46774193548387094,
+                0.5,
+                0.9516129032258065,
+                0.3064516129032258
+              ]
+            },
+            {
+              "click": [
+                "Get weekly combination",
+                "Get weekly combinations",
+                "Weekly combination"
+              ]
+            },
+            {
+              "wait": 300
+            },
+            {
+              "expect": {
+                "button": {
+                  "text": [
+                    "Get paid"
+                  ],
+                  "entry": 2
+                },
+                "present": true
+              }
+            },
+            {
+              "click": {
+                "text": [
+                  "Get paid"
+                ],
+                "entry": 2
+              }
+            },
+            {
+              "expect": {
+                "entry": 2,
+                "removed": true
+              }
+            },
+            {
+              "expect": {
+                "entries": 4
+              }
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Total win",
+                  "Total"
+                ],
+                "equals": 612
+              }
+            },
+            {
+              "click": {
+                "text": [
+                  "Get paid"
+                ],
+                "entry": 0
+              }
+            },
+            {
+              "expect": {
+                "counter": [
+                  "Total win",
+                  "Total"
+                ],
+                "equals": 360
+              }
+            }
+          ]
+        }
+      ],
+      "rubric": [],
+      "explanation": {
+        "en": "**Code checks:** `/[0-9!%]/.test(code)` finds a digit, `!` or `%` in one go. For the free code, compare\nwith the codes of the cards you kept: `cards.some(c => c.code === code)`. Comparing arrays with `includes` never finds\nan equal *copy* of an array, so keep strings (or numbers) for such checks.\n\n**Drawing without repeats:**\n```js\nconst lucky = [];\nwhile (lucky.length < 7) {\n    const n = Math.floor(Math.random() * 31) + 1;\n    if (!lucky.includes(n)) lucky.push(n);\n}\n```\n\n**Hits:** `card.numbers.filter(n => lucky.includes(n)).length`; turn the typed numbers into numbers first\n(`split(\",\").map(Number)`), or `\"5\"` won't match `5`.\n\n**Get paid:** keep every card's win, subtract it from the total, update the counter and `remove()` the card."
+      }
+    }
+  ]
+}

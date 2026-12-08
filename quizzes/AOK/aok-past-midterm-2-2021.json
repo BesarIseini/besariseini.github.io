@@ -1,0 +1,689 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-past-midterm-2-2021",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "past-midterm-2",
+  "category": "Midterm",
+  "title": {
+    "en": "Midterm 2, 2021"
+  },
+  "description": {
+    "en": "Second midterm, 2020/21: pipelining, hazards, dual issue, cache addresses and lookups, virtual memory sizes."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Tp is the time between instructions with pipelining, Tnp without, and Pd the number of stages. Ideally:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Tnp = Tp · Pd"
+          },
+          "correct": true,
+          "why": {
+            "en": "Ideal pipelining divides the time between instructions by the number of stages."
+          }
+        },
+        {
+          "text": {
+            "en": "Tp = Pd / Tnp"
+          },
+          "correct": false,
+          "why": {
+            "en": "Units don't work."
+          }
+        },
+        {
+          "text": {
+            "en": "Tnp = Tp / Pd"
+          },
+          "correct": false,
+          "why": {
+            "en": "Upside down."
+          }
+        },
+        {
+          "text": {
+            "en": "none of these"
+          },
+          "correct": false,
+          "why": {
+            "en": "The first one holds ideally."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** Tp = Tnp / Pd, i.e. Tnp = Tp · Pd."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "`add $4, $12, $3` / `lw $2, 4($5)` / `or $13, $6, $4`: what resolves the conflict most efficiently?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "forwarding"
+          },
+          "correct": true,
+          "why": {
+            "en": "or needs $4 from add (two lines before): forwarded from MEM/WB."
+          }
+        },
+        {
+          "text": {
+            "en": "stall"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not needed: no load-use."
+          }
+        },
+        {
+          "text": {
+            "en": "reordering the code"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not needed."
+          }
+        },
+        {
+          "text": {
+            "en": "there is no conflict"
+          },
+          "correct": false,
+          "why": {
+            "en": "or reads $4 two lines after add."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** forwarding."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "`add $4, $12, $3` / `lw $2, 4($4)` / `or $13, $6, $4`: which of these is needed?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "none of these"
+          },
+          "correct": true,
+          "why": {
+            "en": "Both uses of $4 are solved by forwarding, which isn't among the options."
+          }
+        },
+        {
+          "text": {
+            "en": "stall"
+          },
+          "correct": false,
+          "why": {
+            "en": "No load result is used next."
+          }
+        },
+        {
+          "text": {
+            "en": "dynamic branch prediction"
+          },
+          "correct": false,
+          "why": {
+            "en": "There's no branch."
+          }
+        },
+        {
+          "text": {
+            "en": "reducing the branch delay"
+          },
+          "correct": false,
+          "why": {
+            "en": "There's no branch."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** none: forwarding handles it."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which unit does the ID stage use?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "the registers"
+          },
+          "correct": true,
+          "why": {
+            "en": "ID decodes and reads the register file."
+          }
+        },
+        {
+          "text": {
+            "en": "data memory"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's MEM."
+          }
+        },
+        {
+          "text": {
+            "en": "instruction memory"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's IF."
+          }
+        },
+        {
+          "text": {
+            "en": "the ALU"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's EX."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** the register file."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "Interrupts make pipelining easier."
+      },
+      "points": 1,
+      "answer": false,
+      "explanation": {
+        "en": "**Answer:** False: they complicate it."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A direct-mapped cache has 16 blocks. In which cache block does memory block 64 go?"
+      },
+      "points": 1,
+      "answer": 0,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Formula:** cache block = memory block mod number of blocks.\n\n**Numbers:** 64 mod 16 = 0."
+      },
+      "traps": [
+        {
+          "answer": 4,
+          "note": {
+            "en": "That's the tag (div), not the index (mod)."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Reliability is:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "a measure of continuous service accomplishment (the time to a failure)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Reliability is measured by MTTF."
+          }
+        },
+        {
+          "text": {
+            "en": "the state when the actual behaviour deviates from the specified behaviour"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a failure."
+          }
+        },
+        {
+          "text": {
+            "en": "the quality of the delivered service"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's dependability in general."
+          }
+        },
+        {
+          "text": {
+            "en": "service accomplishment with respect to the alternation between accomplishment and interruption"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's availability: MTTF / (MTTF + MTTR)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** continuous service accomplishment."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A static dual-issue MIPS issues one ALU/branch and one load/store instruction per packet. What is the minimum number of packets for\n`sub $s2, $s2, 1` / `lw $s0, 0($s1)` / `addu $s0, $s0, $s2` / `sw $s0, 0($s1)` / `addi $s1, $s1, 4`?"
+      },
+      "points": 1,
+      "answer": 4,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Packet 1: sub + lw (independent).\n2. Packet 2: addi $s1 (ALU) alone — addu must wait for the load.\n3. Packet 3: addu (needs $s0 from lw).\n4. Packet 4: sw (needs the new $s0; sw's offset is adjusted for the changed $s1).\n\n**Answer:** 4."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "An address in a 4-way set-associative cache has tag 00001, set 0011 and offset (word + byte) 111. Addresses count bytes."
+      },
+      "points": 9,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The address in binary:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "000010011111"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 159,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Block size:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "number of sets:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 16,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "number of blocks:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 64,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "cache capacity:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 512,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "main memory:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 4096,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Checking whether a block is in the cache needs"
+          },
+          "textAfter": {
+            "en": " comparison(s)"
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "of the"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "tag"
+          },
+          "choices": [
+            {
+              "en": "tag"
+            },
+            {
+              "en": "set"
+            },
+            {
+              "en": "offset"
+            },
+            {
+              "en": "whole address"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Address = tag, set, offset = 000010011111 = 159.\n2. 16 sets · 4 blocks per set = 64 blocks of 8 B = 512 B.\n3. The set index picks a set; its 4 tags are compared at the same time.\n\n**Watch out:** Comparisons = blocks per set (the associativity), not the number of sets."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A 2-way set-associative cache has 4 sets of one-word blocks; the state is in the table. The (word) address 29 is read:"
+      },
+      "points": 3,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Set</th><th>Valid 0</th><th>Tag 0</th><th>Valid 1</th><th>Tag 1</th></tr><tr><td>00</td><td>Y</td><td>101</td><td>Y</td><td>000</td></tr><tr><td>01</td><td>N</td><td>–</td><td>N</td><td>–</td></tr><tr><td>10</td><td>Y</td><td>010</td><td>Y</td><td>110</td></tr><tr><td>11</td><td>Y</td><td>111</td><td>N</td><td>–</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "set:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "01"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "tag:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "111"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "the access is a"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "miss"
+          },
+          "choices": [
+            {
+              "en": "hit"
+            },
+            {
+              "en": "miss"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 29 = 11101: the low 2 bits 01 select the set, the top 3 bits 111 are the tag.\n2. Both blocks of set 01 are checked: no valid block has this tag → miss."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A direct-mapped cache has 8 one-word lines (3 index bits) and 2 tag bits; its state is in the table. The (word) address 26 is read:"
+      },
+      "points": 3,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Index</th><th>Valid</th><th>Tag</th></tr><tr><td>000</td><td>Y</td><td>10</td></tr><tr><td>001</td><td>Y</td><td>00</td></tr><tr><td>010</td><td>N</td><td>11</td></tr><tr><td>011</td><td>Y</td><td>01</td></tr><tr><td>100</td><td>N</td><td>–</td></tr><tr><td>101</td><td>Y</td><td>01</td></tr><tr><td>110</td><td>Y</td><td>01</td></tr><tr><td>111</td><td>N</td><td>10</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "index:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "010"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "tag:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "11"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "the access is a"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "miss"
+          },
+          "choices": [
+            {
+              "en": "hit"
+            },
+            {
+              "en": "miss"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 26 = 11010: the low 3 bits 010 are the index, the top 2 bits 11 the tag.\n2. Line 010 is not valid → miss.\n\n**Watch out:** A matching tag counts only if the valid bit is set."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Virtual addresses have 32 bits, physical addresses 29 bits, and the page offset is 12 bits. Use 1 KB = 2¹⁰ B here."
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Page size: 2^"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 12,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "virtual memory: 2^"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 32,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "physical memory: 2^"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": 29,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "virtual pages: 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 20,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "physical frames: 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 17,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "page table entries: 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 20,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Page = 2^12 B = 4 KB.\n2. Virtual memory = 2^32 B = 4 GB; physical = 2^29 B = 512 MB.\n3. Virtual page number: 32 − 12 = 20 bits → 2^20 pages, and the page table has one entry per virtual page.\n4. Physical frame number: 29 − 12 = 17 bits."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1739 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-cache",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "cache",
+  "category": "Practical",
+  "title": {
+    "en": "Cache memory"
+  },
+  "description": {
+    "en": "Simulate direct-mapped and fully associative caches, split addresses into fields, look up hits and misses, average access time and the theory. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 4560,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Main memory has {?k==1|512 words; a direct-mapped cache has 8 blocks of 4 words (addresses count words). A program reads the words at addresses 124 to 147, 5 times in a row. A cache access takes 8 cycles, a miss (access to main memory) 77|}{?k==2|8192 words; a direct-mapped cache has 8 blocks of 16 words (addresses count words). A program reads the words at addresses 454 to 599, 2 times in a row. A cache access takes 3 cycles, a miss (access to main memory) 55|}{?k==3|16384 words; a direct-mapped cache has 8 blocks of 16 words (addresses count words). A program reads the words at addresses 287 to 391, 4 times in a row. A cache access takes 8 cycles, a miss (access to main memory) 55|}{?k==4|512 words; a direct-mapped cache has 8 blocks of 8 words (addresses count words). A program reads the words at addresses 265 to 335, 5 times in a row. A cache access takes 8 cycles, a miss (access to main memory) 43|}{?k==5|512 words; a direct-mapped cache has 8 blocks of 8 words (addresses count words). A program reads the words at addresses 65 to 99, 5 times in a row. A cache access takes 8 cycles, a miss (access to main memory) 55|}{?k==6|256 words; a direct-mapped cache has 8 blocks of 16 words (addresses count words). A program reads the words at addresses 45 to 195, 3 times in a row. A cache access takes 3 cycles, a miss (access to main memory) 43|} cycles. For the final tags write −1 for a block that is still empty."
+      },
+      "points": 18,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Address bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(9, 13, 14, 9, 9, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "word (offset) bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2, 4, 4, 3, 3, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "block (index) bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "tag bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 6, 7, 3, 3, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "First pass: hits"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(18, 136, 97, 62, 30, 140)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "misses"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(6, 10, 8, 9, 5, 11)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Every next pass: hits"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(24, 142, 105, 69, 35, 145)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "misses"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 4, 0, 2, 0, 6)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Total hit rate (%):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(95, 95.21, 98.1, 95.21, 97.14, 94.92)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Total clock cycles:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1374, 1604, 3736, 3435, 1635, 2279)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 0:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 4, 3, 5, 1, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 4, 2, 5, 1, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 4, 2, 4, 1, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 4, 2, 4, 1, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 4:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 4, 2, 4, 1, 1)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 5:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-1, 4, 2, 4, -1, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 6:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(-1, 3, 2, 4, -1, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 7:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(3, 3, 2, 4, -1, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|512 words → 9 address bits; 4 words per block → 2 word bits; 8 blocks → 3 index bits; tag = 9 − 2 − 3 = 4.\n2. Addresses 124–147 lie in memory blocks 31–36 (block = address div 4); memory block B goes to cache block B mod 8 with tag B div 8.\n3. First pass: one miss for the first word of each memory block, 6 misses, 18 hits.\n4. Next passes: 0 misses (blocks that were evicted by another block with the same index), 24 hits.\n5. Hit rate = 114 / 120 = 95 %.\n6. Cycles = hits·8 + misses·77 = 114·8 + 6·77 = 1374.\n7. Final tags (−1 = never filled): 4, 4, 4, 4, 4, -1, -1, 3|}{?k==2|8192 words → 13 address bits; 16 words per block → 4 word bits; 8 blocks → 3 index bits; tag = 13 − 4 − 3 = 6.\n2. Addresses 454–599 lie in memory blocks 28–37 (block = address div 16); memory block B goes to cache block B mod 8 with tag B div 8.\n3. First pass: one miss for the first word of each memory block, 10 misses, 136 hits.\n4. Next passes: 4 misses (blocks that were evicted by another block with the same index), 142 hits.\n5. Hit rate = 278 / 292 = 95.2055 %.\n6. Cycles = hits·3 + misses·55 = 278·3 + 14·55 = 1604.\n7. Final tags (−1 = never filled): 4, 4, 4, 4, 4, 4, 3, 3|}{?k==3|16384 words → 14 address bits; 16 words per block → 4 word bits; 8 blocks → 3 index bits; tag = 14 − 4 − 3 = 7.\n2. Addresses 287–391 lie in memory blocks 17–24 (block = address div 16); memory block B goes to cache block B mod 8 with tag B div 8.\n3. First pass: one miss for the first word of each memory block, 8 misses, 97 hits.\n4. Next passes: 0 misses (blocks that were evicted by another block with the same index), 105 hits.\n5. Hit rate = 412 / 420 = 98.0952 %.\n6. Cycles = hits·8 + misses·55 = 412·8 + 8·55 = 3736.\n7. Final tags (−1 = never filled): 3, 2, 2, 2, 2, 2, 2, 2|}{?k==4|512 words → 9 address bits; 8 words per block → 3 word bits; 8 blocks → 3 index bits; tag = 9 − 3 − 3 = 3.\n2. Addresses 265–335 lie in memory blocks 33–41 (block = address div 8); memory block B goes to cache block B mod 8 with tag B div 8.\n3. First pass: one miss for the first word of each memory block, 9 misses, 62 hits.\n4. Next passes: 2 misses (blocks that were evicted by another block with the same index), 69 hits.\n5. Hit rate = 338 / 355 = 95.2113 %.\n6. Cycles = hits·8 + misses·43 = 338·8 + 17·43 = 3435.\n7. Final tags (−1 = never filled): 5, 5, 4, 4, 4, 4, 4, 4|}{?k==5|512 words → 9 address bits; 8 words per block → 3 word bits; 8 blocks → 3 index bits; tag = 9 − 3 − 3 = 3.\n2. Addresses 65–99 lie in memory blocks 8–12 (block = address div 8); memory block B goes to cache block B mod 8 with tag B div 8.\n3. First pass: one miss for the first word of each memory block, 5 misses, 30 hits.\n4. Next passes: 0 misses (blocks that were evicted by another block with the same index), 35 hits.\n5. Hit rate = 170 / 175 = 97.1429 %.\n6. Cycles = hits·8 + misses·55 = 170·8 + 5·55 = 1635.\n7. Final tags (−1 = never filled): 1, 1, 1, 1, 1, -1, -1, -1|}{?k==6|256 words → 8 address bits; 16 words per block → 4 word bits; 8 blocks → 3 index bits; tag = 8 − 4 − 3 = 1.\n2. Addresses 45–195 lie in memory blocks 2–12 (block = address div 16); memory block B goes to cache block B mod 8 with tag B div 8.\n3. First pass: one miss for the first word of each memory block, 11 misses, 140 hits.\n4. Next passes: 6 misses (blocks that were evicted by another block with the same index), 145 hits.\n5. Hit rate = 430 / 453 = 94.9227 %.\n6. Cycles = hits·3 + misses·43 = 430·3 + 23·43 = 2279.\n7. Final tags (−1 = never filled): 1, 1, 1, 1, 1, 0, 0, 0|}.\n\n**Watch out:** Count a miss only when the block isn't in the cache; the other words of a block that was just loaded are hits."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Main memory has {?k==1|512 words; a direct-mapped cache has 4 blocks of 4 words (addresses count words). A program reads the words at addresses 470 to 482, 4 times in a row. A cache access takes 8 cycles, a miss (access to main memory) 43|}{?k==2|16384 words; a direct-mapped cache has 4 blocks of 16 words (addresses count words). A program reads the words at addresses 154 to 237, 4 times in a row. A cache access takes 8 cycles, a miss (access to main memory) 55|}{?k==3|256 words; a direct-mapped cache has 4 blocks of 2 words (addresses count words). A program reads the words at addresses 2 to 11, 2 times in a row. A cache access takes 8 cycles, a miss (access to main memory) 55|}{?k==4|512 words; a direct-mapped cache has 4 blocks of 4 words (addresses count words). A program reads the words at addresses 48 to 56, 4 times in a row. A cache access takes 3 cycles, a miss (access to main memory) 43|}{?k==5|512 words; a direct-mapped cache has 4 blocks of 2 words (addresses count words). A program reads the words at addresses 327 to 337, 2 times in a row. A cache access takes 3 cycles, a miss (access to main memory) 43|}{?k==6|512 words; a direct-mapped cache has 4 blocks of 4 words (addresses count words). A program reads the words at addresses 299 to 311, 4 times in a row. A cache access takes 8 cycles, a miss (access to main memory) 43|} cycles. For the final tags write −1 for a block that is still empty."
+      },
+      "points": 14,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Address bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(9, 14, 8, 9, 9, 9)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "word (offset) bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2, 4, 1, 2, 1, 2)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "block (index) bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "tag bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5, 8, 5, 5, 6, 5)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "First pass: hits"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(9, 78, 5, 6, 5, 9)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "misses"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 6, 5, 3, 6, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Every next pass: hits"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(13, 80, 8, 9, 7, 13)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "misses"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0, 4, 2, 0, 4, 0)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Total hit rate (%):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(92.31, 94.64, 65, 91.67, 54.55, 92.31)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Total clock cycles:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(556, 3534, 489, 228, 466, 556)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 0:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(30, 3, 1, 3, 42, 19)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(29, 3, 1, 3, 41, 19)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(29, 3, 0, 3, 41, 18)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(29, 2, 0, -1, 41, 18)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|512 words → 9 address bits; 4 words per block → 2 word bits; 4 blocks → 2 index bits; tag = 9 − 2 − 2 = 5.\n2. Addresses 470–482 lie in memory blocks 117–120 (block = address div 4); memory block B goes to cache block B mod 4 with tag B div 4.\n3. First pass: one miss for the first word of each memory block, 4 misses, 9 hits.\n4. Next passes: 0 misses (blocks that were evicted by another block with the same index), 13 hits.\n5. Hit rate = 48 / 52 = 92.3077 %.\n6. Cycles = hits·8 + misses·43 = 48·8 + 4·43 = 556.\n7. Final tags (−1 = never filled): 30, 29, 29, 29|}{?k==2|16384 words → 14 address bits; 16 words per block → 4 word bits; 4 blocks → 2 index bits; tag = 14 − 4 − 2 = 8.\n2. Addresses 154–237 lie in memory blocks 9–14 (block = address div 16); memory block B goes to cache block B mod 4 with tag B div 4.\n3. First pass: one miss for the first word of each memory block, 6 misses, 78 hits.\n4. Next passes: 4 misses (blocks that were evicted by another block with the same index), 80 hits.\n5. Hit rate = 318 / 336 = 94.6429 %.\n6. Cycles = hits·8 + misses·55 = 318·8 + 18·55 = 3534.\n7. Final tags (−1 = never filled): 3, 3, 3, 2|}{?k==3|256 words → 8 address bits; 2 words per block → 1 word bits; 4 blocks → 2 index bits; tag = 8 − 1 − 2 = 5.\n2. Addresses 2–11 lie in memory blocks 1–5 (block = address div 2); memory block B goes to cache block B mod 4 with tag B div 4.\n3. First pass: one miss for the first word of each memory block, 5 misses, 5 hits.\n4. Next passes: 2 misses (blocks that were evicted by another block with the same index), 8 hits.\n5. Hit rate = 13 / 20 = 65 %.\n6. Cycles = hits·8 + misses·55 = 13·8 + 7·55 = 489.\n7. Final tags (−1 = never filled): 1, 1, 0, 0|}{?k==4|512 words → 9 address bits; 4 words per block → 2 word bits; 4 blocks → 2 index bits; tag = 9 − 2 − 2 = 5.\n2. Addresses 48–56 lie in memory blocks 12–14 (block = address div 4); memory block B goes to cache block B mod 4 with tag B div 4.\n3. First pass: one miss for the first word of each memory block, 3 misses, 6 hits.\n4. Next passes: 0 misses (blocks that were evicted by another block with the same index), 9 hits.\n5. Hit rate = 33 / 36 = 91.6667 %.\n6. Cycles = hits·3 + misses·43 = 33·3 + 3·43 = 228.\n7. Final tags (−1 = never filled): 3, 3, 3, -1|}{?k==5|512 words → 9 address bits; 2 words per block → 1 word bits; 4 blocks → 2 index bits; tag = 9 − 1 − 2 = 6.\n2. Addresses 327–337 lie in memory blocks 163–168 (block = address div 2); memory block B goes to cache block B mod 4 with tag B div 4.\n3. First pass: one miss for the first word of each memory block, 6 misses, 5 hits.\n4. Next passes: 4 misses (blocks that were evicted by another block with the same index), 7 hits.\n5. Hit rate = 12 / 22 = 54.5455 %.\n6. Cycles = hits·3 + misses·43 = 12·3 + 10·43 = 466.\n7. Final tags (−1 = never filled): 42, 41, 41, 41|}{?k==6|512 words → 9 address bits; 4 words per block → 2 word bits; 4 blocks → 2 index bits; tag = 9 − 2 − 2 = 5.\n2. Addresses 299–311 lie in memory blocks 74–77 (block = address div 4); memory block B goes to cache block B mod 4 with tag B div 4.\n3. First pass: one miss for the first word of each memory block, 4 misses, 9 hits.\n4. Next passes: 0 misses (blocks that were evicted by another block with the same index), 13 hits.\n5. Hit rate = 48 / 52 = 92.3077 %.\n6. Cycles = hits·8 + misses·43 = 48·8 + 4·43 = 556.\n7. Final tags (−1 = never filled): 19, 19, 18, 18|}.\n\n**Watch out:** Count a miss only when the block isn't in the cache; the other words of a block that was just loaded are hits."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Main memory has 4096 words; a fully associative cache has 4 blocks of {?k==1|8 words with FIFO replacement (empty slots are filled in order 0, 1, …). The program reads the word addresses 1529, 1529, 3696, 1152, 1529, 3726, 3696, 1152, 3696, 3696, 1888, 1152 in this order. A hit takes 3 cycles, a miss 77|}{?k==2|4 words with FIFO replacement (empty slots are filled in order 0, 1, …). The program reads the word addresses 2077, 3030, 97, 2077, 2077, 3030, 2077, 3541, 2712, 3030, 3541, 3541 in this order. A hit takes 3 cycles, a miss 55|}{?k==3|8 words with LRU replacement (empty slots are filled in order 0, 1, …). The program reads the words 39–81 twice. A hit takes 3 cycles, a miss 55|}{?k==4|8 words with LRU replacement (empty slots are filled in order 0, 1, …). The program reads the words 59–84 twice. A hit takes 3 cycles, a miss 55|}{?k==5|8 words with LRU replacement (empty slots are filled in order 0, 1, …). The program reads the words 44–79 twice. A hit takes 3 cycles, a miss 55|}{?k==6|4 words with FIFO replacement (empty slots are filled in order 0, 1, …). The program reads the word addresses 1745, 250, 1067, 250, 1345, 1067, 250, 1067, 1345, 1391, 1345, 1745 in this order. A hit takes 3 cycles, a miss 55|}. Write the tags in decimal (−1 for an empty block)."
+      },
+      "points": 11,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Address bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 12,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "word bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(3, 2, 3, 3, 3, 2)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "tag bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(9, 10, 9, 9, 9, 10)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Hits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(7, 7, 72, 48, 62, 6)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "misses:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5, 5, 14, 4, 10, 6)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Hit rate (%):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(58.33, 58.33, 83.72, 92.31, 86.11, 50)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Total clock cycles:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(406, 296, 986, 364, 736, 348)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Tags in the cache at the end, smallest first: "
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(144, 24, 7, 7, 6, 266)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(236, 678, 8, 8, 7, 336)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(462, 757, 9, 9, 8, 347)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(465, 885, 10, 10, 9, 436)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. 12 address bits: {?k==1|3 word bits, tag = 9 bits (fully associative: no index).\n2. The tag of an address is address div 8.\n3. FIFO: the block that came in FIRST is replaced, however often it was used.\n4. 7 hits, 5 misses, hit rate 58.3333 %, cycles 7·3 + 5·77 = 406.\n5. Tags left in the cache: 144, 236, 462, 465|}{?k==2|2 word bits, tag = 10 bits (fully associative: no index).\n2. The tag of an address is address div 4.\n3. FIFO: the block that came in FIRST is replaced, however often it was used.\n4. 7 hits, 5 misses, hit rate 58.3333 %, cycles 7·3 + 5·55 = 296.\n5. Tags left in the cache: 24, 678, 757, 885|}{?k==3|3 word bits, tag = 9 bits (fully associative: no index).\n2. The tag of an address is address div 8.\n3. LRU: the least recently USED block is replaced.\n4. 72 hits, 14 misses, hit rate 83.7209 %, cycles 72·3 + 14·55 = 986.\n5. Tags left in the cache: 7, 8, 9, 10|}{?k==4|3 word bits, tag = 9 bits (fully associative: no index).\n2. The tag of an address is address div 8.\n3. LRU: the least recently USED block is replaced.\n4. 48 hits, 4 misses, hit rate 92.3077 %, cycles 48·3 + 4·55 = 364.\n5. Tags left in the cache: 7, 8, 9, 10|}{?k==5|3 word bits, tag = 9 bits (fully associative: no index).\n2. The tag of an address is address div 8.\n3. LRU: the least recently USED block is replaced.\n4. 62 hits, 10 misses, hit rate 86.1111 %, cycles 62·3 + 10·55 = 736.\n5. Tags left in the cache: 6, 7, 8, 9|}{?k==6|2 word bits, tag = 10 bits (fully associative: no index).\n2. The tag of an address is address div 4.\n3. FIFO: the block that came in FIRST is replaced, however often it was used.\n4. 6 hits, 6 misses, hit rate 50 %, cycles 6·3 + 6·55 = 348.\n5. Tags left in the cache: 266, 336, 347, 436|}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "An address in a direct-mapped cache has tag {?k==1|1011, index (block) 010 and offset (word + byte) 10000|}{?k==2|100, index (block) 001 and offset (word + byte) 0000|}{?k==3|10, index (block) 1010 and offset (word + byte) 11|}{?k==4|1101, index (block) 0010 and offset (word + byte) 00|}{?k==5|01, index (block) 0011 and offset (word + byte) 1001|}{?k==6|10, index (block) 10 and offset (word + byte) 1010|}. Addresses count bytes."
+      },
+      "points": 9,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The address in binary:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|101101010000|}{?k==2|1000010000|}{?k==3|10101011|}{?k==4|1101001000|}{?k==5|0100111001|}{?k==6|10101010|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2896, 528, 171, 840, 313, 170)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Block size:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": "=c(32, 16, 4, 4, 16, 16)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "number of blocks:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(8, 8, 16, 16, 16, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "cache capacity:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": "=c(256, 128, 64, 64, 256, 64)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "main memory:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": "=c(4096, 1024, 256, 1024, 1024, 256)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "each cache block is shared by"
+          },
+          "textAfter": {
+            "en": " memory blocks"
+          },
+          "answer": "=c(16, 8, 4, 16, 4, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Checking whether a block is in the cache needs"
+          },
+          "textAfter": {
+            "en": " comparison(s)"
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "of the"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "tag"
+          },
+          "choices": [
+            {
+              "en": "tag"
+            },
+            {
+              "en": "index"
+            },
+            {
+              "en": "offset"
+            },
+            {
+              "en": "whole address"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Address = tag, index, offset written one after another = {?k==1|101101010000 = 2896.\n2. Offset 5 bits → blocks of 2^5 = 32 B; index 3 bits → 8 blocks.\n3. Capacity = 8 · 32 = 256 B; memory = 2^12 = 4096 B.\n4. The tag tells apart the 2^4 = 16|}{?k==2|1000010000 = 528.\n2. Offset 4 bits → blocks of 2^4 = 16 B; index 3 bits → 8 blocks.\n3. Capacity = 8 · 16 = 128 B; memory = 2^10 = 1024 B.\n4. The tag tells apart the 2^3 = 8|}{?k==3|10101011 = 171.\n2. Offset 2 bits → blocks of 2^2 = 4 B; index 4 bits → 16 blocks.\n3. Capacity = 16 · 4 = 64 B; memory = 2^8 = 256 B.\n4. The tag tells apart the 2^2 = 4|}{?k==4|1101001000 = 840.\n2. Offset 2 bits → blocks of 2^2 = 4 B; index 4 bits → 16 blocks.\n3. Capacity = 16 · 4 = 64 B; memory = 2^10 = 1024 B.\n4. The tag tells apart the 2^4 = 16|}{?k==5|0100111001 = 313.\n2. Offset 4 bits → blocks of 2^4 = 16 B; index 4 bits → 16 blocks.\n3. Capacity = 16 · 16 = 256 B; memory = 2^10 = 1024 B.\n4. The tag tells apart the 2^2 = 4|}{?k==6|10101010 = 170.\n2. Offset 4 bits → blocks of 2^4 = 16 B; index 2 bits → 4 blocks.\n3. Capacity = 4 · 16 = 64 B; memory = 2^8 = 256 B.\n4. The tag tells apart the 2^2 = 4|} memory blocks that map to the same cache block.\n5. Direct mapping: the index picks one block, so one tag comparison."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "An address in a {?k==1|4-way set-associative cache has tag 001, set 10 and offset (word + byte) 010|}{?k==2|8-way set-associative cache has tag 11100, set 100 and offset (word + byte) 001|}{?k==3|8-way set-associative cache has tag 11010, set 11 and offset (word + byte) 0010|}{?k==4|8-way set-associative cache has tag 00001, set 10 and offset (word + byte) 1100|}{?k==5|2-way set-associative cache has tag 110, set 000 and offset (word + byte) 111|}{?k==6|8-way set-associative cache has tag 000, set 10 and offset (word + byte) 110|}. Addresses count bytes."
+      },
+      "points": 9,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The address in binary:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|00110010|}{?k==2|11100100001|}{?k==3|11010110010|}{?k==4|00001101100|}{?k==5|110000111|}{?k==6|00010110|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(50, 1825, 1714, 108, 391, 22)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Block size:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": "=c(8, 8, 16, 16, 8, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "number of sets:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(4, 8, 4, 4, 8, 4)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "number of blocks:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(16, 64, 32, 32, 16, 32)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "cache capacity:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": "=c(128, 512, 512, 512, 128, 256)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "main memory:"
+          },
+          "textAfter": {
+            "en": " B"
+          },
+          "answer": "=c(256, 2048, 2048, 2048, 512, 256)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Checking whether a block is in the cache needs"
+          },
+          "textAfter": {
+            "en": " comparison(s)"
+          },
+          "answer": "=c(4, 8, 8, 8, 2, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "of the"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "tag"
+          },
+          "choices": [
+            {
+              "en": "tag"
+            },
+            {
+              "en": "set"
+            },
+            {
+              "en": "offset"
+            },
+            {
+              "en": "whole address"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Address = tag, set, offset = {?k==1|00110010 = 50.\n2. 4 sets · 4 blocks per set = 16 blocks of 8 B = 128 B.\n3. The set index picks a set; its 4|}{?k==2|11100100001 = 1825.\n2. 8 sets · 8 blocks per set = 64 blocks of 8 B = 512 B.\n3. The set index picks a set; its 8|}{?k==3|11010110010 = 1714.\n2. 4 sets · 8 blocks per set = 32 blocks of 16 B = 512 B.\n3. The set index picks a set; its 8|}{?k==4|00001101100 = 108.\n2. 4 sets · 8 blocks per set = 32 blocks of 16 B = 512 B.\n3. The set index picks a set; its 8|}{?k==5|110000111 = 391.\n2. 8 sets · 2 blocks per set = 16 blocks of 8 B = 128 B.\n3. The set index picks a set; its 2|}{?k==6|00010110 = 22.\n2. 4 sets · 8 blocks per set = 32 blocks of 8 B = 256 B.\n3. The set index picks a set; its 8|} tags are compared at the same time.\n\n**Watch out:** Comparisons = blocks per set (the associativity), not the number of sets."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A direct-mapped cache has 8 one-word lines (3 index bits) and 2 tag bits; its state is in the table. The (word) address {?k==1|4|}{?k==2|1|}{?k==3|8|}{?k==4|9|}{?k==5|2|}{?k==6|3|} is read:"
+      },
+      "points": 3,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Index</th><th>Valid</th><th>Tag</th></tr><tr><td>000</td><td>{?k==1|N</td><td>10</td></tr><tr><td>001</td><td>N</td><td>11</td></tr><tr><td>010</td><td>Y</td><td>00</td></tr><tr><td>011</td><td>N</td><td>00</td></tr><tr><td>100</td><td>N</td><td>00</td></tr><tr><td>101</td><td>N</td><td>01</td></tr><tr><td>110</td><td>Y</td><td>00</td></tr><tr><td>111</td><td>Y</td><td>10|}{?k==2|Y</td><td>11</td></tr><tr><td>001</td><td>Y</td><td>01</td></tr><tr><td>010</td><td>N</td><td>00</td></tr><tr><td>011</td><td>Y</td><td>11</td></tr><tr><td>100</td><td>N</td><td>10</td></tr><tr><td>101</td><td>Y</td><td>11</td></tr><tr><td>110</td><td>Y</td><td>00</td></tr><tr><td>111</td><td>Y</td><td>00|}{?k==3|Y</td><td>10</td></tr><tr><td>001</td><td>Y</td><td>01</td></tr><tr><td>010</td><td>Y</td><td>10</td></tr><tr><td>011</td><td>N</td><td>00</td></tr><tr><td>100</td><td>Y</td><td>11</td></tr><tr><td>101</td><td>Y</td><td>00</td></tr><tr><td>110</td><td>Y</td><td>11</td></tr><tr><td>111</td><td>Y</td><td>11|}{?k==4|N</td><td>10</td></tr><tr><td>001</td><td>Y</td><td>11</td></tr><tr><td>010</td><td>N</td><td>01</td></tr><tr><td>011</td><td>Y</td><td>10</td></tr><tr><td>100</td><td>Y</td><td>00</td></tr><tr><td>101</td><td>N</td><td>11</td></tr><tr><td>110</td><td>Y</td><td>00</td></tr><tr><td>111</td><td>Y</td><td>00|}{?k==5|N</td><td>11</td></tr><tr><td>001</td><td>Y</td><td>10</td></tr><tr><td>010</td><td>Y</td><td>10</td></tr><tr><td>011</td><td>Y</td><td>11</td></tr><tr><td>100</td><td>N</td><td>00</td></tr><tr><td>101</td><td>Y</td><td>10</td></tr><tr><td>110</td><td>Y</td><td>01</td></tr><tr><td>111</td><td>Y</td><td>10|}{?k==6|Y</td><td>00</td></tr><tr><td>001</td><td>N</td><td>11</td></tr><tr><td>010</td><td>Y</td><td>11</td></tr><tr><td>011</td><td>N</td><td>11</td></tr><tr><td>100</td><td>N</td><td>01</td></tr><tr><td>101</td><td>Y</td><td>01</td></tr><tr><td>110</td><td>Y</td><td>10</td></tr><tr><td>111</td><td>Y</td><td>10|}</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "index:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|100|}{?k==2|001|}{?k==3|000|}{?k==4|001|}{?k==5|010|}{?k==6|011|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "tag:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0{?k==1|0|}{?k==2|0|}{?k==3|1|}{?k==4|1|}{?k==5|0|}{?k==6|0|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "the access is a"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "miss"
+          },
+          "choices": [
+            {
+              "en": "hit"
+            },
+            {
+              "en": "miss"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|4 = 00100: the low 3 bits 100 are the index, the top 2 bits 00 the tag.\n2. Line 100 is not valid|}{?k==2|1 = 00001: the low 3 bits 001 are the index, the top 2 bits 00 the tag.\n2. Line 001 is valid with tag 01|}{?k==3|8 = 01000: the low 3 bits 000 are the index, the top 2 bits 01 the tag.\n2. Line 000 is valid with tag 10|}{?k==4|9 = 01001: the low 3 bits 001 are the index, the top 2 bits 01 the tag.\n2. Line 001 is valid with tag 11|}{?k==5|2 = 00010: the low 3 bits 010 are the index, the top 2 bits 00 the tag.\n2. Line 010 is valid with tag 10|}{?k==6|3 = 00011: the low 3 bits 011 are the index, the top 2 bits 00 the tag.\n2. Line 011 is not valid|} → miss.\n\n**Watch out:** A matching tag counts only if the valid bit is set."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A 2-way set-associative cache has 4 sets of one-word blocks; the state is in the table. The (word) address {?k==1|30|}{?k==2|17|}{?k==3|11|}{?k==4|1|}{?k==5|25|}{?k==6|24|} is read:"
+      },
+      "points": 3,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Set</th><th>Valid 0</th><th>Tag 0</th><th>Valid 1</th><th>Tag 1</th></tr><tr><td>00</td><td>{?k==1|Y</td><td>111</td><td>Y</td><td>010</td></tr><tr><td>01</td><td>Y</td><td>101</td><td>Y</td><td>101</td></tr><tr><td>10</td><td>Y</td><td>011</td><td>Y</td><td>000</td></tr><tr><td>11</td><td>Y</td><td>011</td><td>Y</td><td>010|}{?k==2|N</td><td>–</td><td>Y</td><td>000</td></tr><tr><td>01</td><td>Y</td><td>110</td><td>Y</td><td>111</td></tr><tr><td>10</td><td>Y</td><td>100</td><td>Y</td><td>111</td></tr><tr><td>11</td><td>N</td><td>–</td><td>Y</td><td>100|}{?k==3|Y</td><td>000</td><td>Y</td><td>000</td></tr><tr><td>01</td><td>Y</td><td>101</td><td>Y</td><td>101</td></tr><tr><td>10</td><td>N</td><td>–</td><td>N</td><td>–</td></tr><tr><td>11</td><td>Y</td><td>011</td><td>Y</td><td>010|}{?k==4|Y</td><td>000</td><td>Y</td><td>001</td></tr><tr><td>01</td><td>Y</td><td>101</td><td>N</td><td>–</td></tr><tr><td>10</td><td>Y</td><td>010</td><td>Y</td><td>110</td></tr><tr><td>11</td><td>Y</td><td>110</td><td>Y</td><td>001|}{?k==5|N</td><td>–</td><td>Y</td><td>011</td></tr><tr><td>01</td><td>Y</td><td>011</td><td>Y</td><td>001</td></tr><tr><td>10</td><td>Y</td><td>010</td><td>Y</td><td>001</td></tr><tr><td>11</td><td>Y</td><td>010</td><td>Y</td><td>100|}{?k==6|Y</td><td>001</td><td>N</td><td>–</td></tr><tr><td>01</td><td>Y</td><td>111</td><td>N</td><td>–</td></tr><tr><td>10</td><td>Y</td><td>100</td><td>N</td><td>–</td></tr><tr><td>11</td><td>Y</td><td>101</td><td>Y</td><td>010|}</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "set:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|10|}{?k==2|01|}{?k==3|11|}{?k==4|01|}{?k==5|01|}{?k==6|00|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "tag:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|111|}{?k==2|100|}{?k==3|010|}{?k==4|000|}{?k==5|110|}{?k==6|110|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "the access is a"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|miss|}{?k==2|miss|}{?k==3|hit|}{?k==4|miss|}{?k==5|miss|}{?k==6|miss|}"
+          },
+          "choices": [
+            {
+              "en": "hit"
+            },
+            {
+              "en": "miss"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|30 = 11110: the low 2 bits 10 select the set, the top 3 bits 111 are the tag.\n2. Both blocks of set 10 are checked: no valid block has this tag → miss|}{?k==2|17 = 10001: the low 2 bits 01 select the set, the top 3 bits 100 are the tag.\n2. Both blocks of set 01 are checked: no valid block has this tag → miss|}{?k==3|11 = 01011: the low 2 bits 11 select the set, the top 3 bits 010 are the tag.\n2. Both blocks of set 11 are checked: a valid block has this tag → hit|}{?k==4|1 = 00001: the low 2 bits 01 select the set, the top 3 bits 000 are the tag.\n2. Both blocks of set 01 are checked: no valid block has this tag → miss|}{?k==5|25 = 11001: the low 2 bits 01 select the set, the top 3 bits 110 are the tag.\n2. Both blocks of set 01 are checked: no valid block has this tag → miss|}{?k==6|24 = 11000: the low 2 bits 00 select the set, the top 3 bits 110 are the tag.\n2. Both blocks of set 00 are checked: no valid block has this tag → miss|}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A program executes {?k==1|1000 instructions; 5 of them are not found in the cache. A cache access takes 1 ns, a main-memory access 10|}{?k==2|1000 instructions; 20 of them are not found in the cache. A cache access takes 1 ns, a main-memory access 50|}{?k==3|500 instructions; 5 of them are not found in the cache. A cache access takes 5 ns, a main-memory access 20|}{?k==4|500 instructions; 10 of them are not found in the cache. A cache access takes 1 ns, a main-memory access 5|}{?k==5|2000 instructions; 10 of them are not found in the cache. A cache access takes 1 ns, a main-memory access 10|}{?k==6|500 instructions; 20 of them are not found in the cache. A cache access takes 1 ns, a main-memory access 10|}0 ns."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Miss rate:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(0.005, 0.02, 0.01, 0.02, 0.005, 0.04)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.0001
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "total miss penalty:"
+          },
+          "textAfter": {
+            "en": " ns"
+          },
+          "answer": "=c(500, 10000, 1000, 500, 1000, 2000)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "average access time:"
+          },
+          "textAfter": {
+            "en": " ns"
+          },
+          "answer": "=c(1.5, 11, 7, 2, 1.5, 5)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": "=c(499, 9999, 995, 499, 999, 1999)[k]",
+              "note": {
+                "en": "That's not an average; AMAT = hit time + miss rate · miss penalty."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** AMAT = hit time + miss rate · miss penalty.\n\n**Numbers:** miss rate = {?k==1|5 / 1000 = 0.005; penalty total = 5 · 100 = 500 ns; AMAT = 1 + 0.005 · 100 = 1.5|}{?k==2|20 / 1000 = 0.02; penalty total = 20 · 500 = 10000 ns; AMAT = 1 + 0.02 · 500 = 11|}{?k==3|5 / 500 = 0.01; penalty total = 5 · 200 = 1000 ns; AMAT = 5 + 0.01 · 200 = 7|}{?k==4|10 / 500 = 0.02; penalty total = 10 · 50 = 500 ns; AMAT = 1 + 0.02 · 50 = 2|}{?k==5|10 / 2000 = 0.005; penalty total = 10 · 100 = 1000 ns; AMAT = 1 + 0.005 · 100 = 1.5|}{?k==6|20 / 500 = 0.04; penalty total = 20 · 100 = 2000 ns; AMAT = 1 + 0.04 · 100 = 5|} ns."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A direct-mapped cache has {?k==1|32 blocks. In which cache block does memory block 87|}{?k==2|16 blocks. In which cache block does memory block 200|}{?k==3|8 blocks. In which cache block does memory block 75|}{?k==4|8 blocks. In which cache block does memory block 135|}{?k==5|8 blocks. In which cache block does memory block 70|}{?k==6|8 blocks. In which cache block does memory block 181|} go?"
+      },
+      "points": 1,
+      "answer": "=c(23, 8, 3, 7, 6, 5)[k]",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** cache block = memory block mod number of blocks.\n\n**Numbers:** {?k==1|87 mod 32 = 23|}{?k==2|200 mod 16 = 8|}{?k==3|75 mod 8 = 3|}{?k==4|135 mod 8 = 7|}{?k==5|70 mod 8 = 6|}{?k==6|181 mod 8 = 5|}."
+      },
+      "traps": [
+        {
+          "answer": "=c(2, 12, 9, 16, 8, 22)[k]",
+          "note": {
+            "en": "That's the tag (div), not the index (mod)."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Rank the memories by speed (1 = fastest):"
+      },
+      "points": 6,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Register:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Cache:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "RAM:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "SSD:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Hard disk:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "DVD:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Answer:** register, cache, RAM, SSD, hard disk, DVD: faster memory is smaller and costs more per bit."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which memory has the lowest cost per bit?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "magnetic disk"
+          },
+          "correct": true,
+          "why": {
+            "en": "Cheapest per bit, slowest."
+          }
+        },
+        {
+          "text": {
+            "en": "DRAM"
+          },
+          "correct": false,
+          "why": {
+            "en": "Costs more per bit than disk."
+          }
+        },
+        {
+          "text": {
+            "en": "SRAM"
+          },
+          "correct": false,
+          "why": {
+            "en": "The most expensive per bit."
+          }
+        },
+        {
+          "text": {
+            "en": "registers"
+          },
+          "correct": false,
+          "why": {
+            "en": "Most expensive of all."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** magnetic disk."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which memories are volatile (lose their content without power)?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "RAM"
+          },
+          "correct": true,
+          "why": {
+            "en": "DRAM/SRAM need power."
+          }
+        },
+        {
+          "text": {
+            "en": "cache"
+          },
+          "correct": true,
+          "why": {
+            "en": "Cache is SRAM."
+          }
+        },
+        {
+          "text": {
+            "en": "flash"
+          },
+          "correct": false,
+          "why": {
+            "en": "Flash keeps data without power."
+          }
+        },
+        {
+          "text": {
+            "en": "magnetic disk"
+          },
+          "correct": false,
+          "why": {
+            "en": "Non-volatile."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** RAM and cache; flash and disks are non-volatile."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "SRAM compared with DRAM:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "is faster and more expensive, so it is used for caches"
+          },
+          "correct": true,
+          "why": {
+            "en": "SRAM uses 6 transistors per bit and needs no refresh."
+          }
+        },
+        {
+          "text": {
+            "en": "is slower and cheaper, so it is used for main memory"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's DRAM."
+          }
+        },
+        {
+          "text": {
+            "en": "must be refreshed"
+          },
+          "correct": false,
+          "why": {
+            "en": "DRAM needs refreshing (a capacitor per bit)."
+          }
+        },
+        {
+          "text": {
+            "en": "keeps data without power"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both are volatile."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** SRAM: fast, expensive, caches. DRAM: dense, cheaper, refreshed, main memory."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Temporal locality means:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "an item that was referenced will soon be referenced again"
+          },
+          "correct": true,
+          "why": {
+            "en": "That's the definition."
+          }
+        },
+        {
+          "text": {
+            "en": "loops repeat the same instructions and data"
+          },
+          "correct": true,
+          "why": {
+            "en": "Loops are the typical source."
+          }
+        },
+        {
+          "text": {
+            "en": "items are accessed one after another (sequentially)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's spatial locality."
+          }
+        },
+        {
+          "text": {
+            "en": "items near a referenced one will soon be referenced"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's spatial locality."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** re-use of the same item soon."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Writing only to the cache block and writing it to the lower level when it is replaced is:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "write-back"
+          },
+          "correct": true,
+          "why": {
+            "en": "A dirty bit marks changed blocks."
+          }
+        },
+        {
+          "text": {
+            "en": "write-through"
+          },
+          "correct": false,
+          "why": {
+            "en": "That writes to memory every time."
+          }
+        },
+        {
+          "text": {
+            "en": "write-allocate"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's about write misses."
+          }
+        },
+        {
+          "text": {
+            "en": "no-write"
+          },
+          "correct": false,
+          "why": {
+            "en": "No such policy."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** write-back."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Increasing the associativity:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "decreases the miss rate"
+          },
+          "correct": true,
+          "why": {
+            "en": "Fewer conflict misses."
+          }
+        },
+        {
+          "text": {
+            "en": "increases the time to find the data"
+          },
+          "correct": true,
+          "why": {
+            "en": "More tags to compare and a bigger mux."
+          }
+        },
+        {
+          "text": {
+            "en": "decreases the hit time"
+          },
+          "correct": false,
+          "why": {
+            "en": "It increases it."
+          }
+        },
+        {
+          "text": {
+            "en": "removes compulsory misses"
+          },
+          "correct": false,
+          "why": {
+            "en": "First accesses always miss."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** fewer misses, slower hits."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The smallest unit that is either in the cache or not is the:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "block (line)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Data moves between levels in whole blocks."
+          }
+        },
+        {
+          "text": {
+            "en": "word"
+          },
+          "correct": false,
+          "why": {
+            "en": "A block can hold several words."
+          }
+        },
+        {
+          "text": {
+            "en": "byte"
+          },
+          "correct": false,
+          "why": {
+            "en": "Too small."
+          }
+        },
+        {
+          "text": {
+            "en": "page"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's virtual memory."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** block."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements are true?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "6 is not a valid associativity"
+          },
+          "correct": true,
+          "why": {
+            "en": "Associativity is a power of two here (1, 2, 4, 8, …)."
+          }
+        },
+        {
+          "text": {
+            "en": "write-back writes to main memory only when a block is replaced"
+          },
+          "correct": true,
+          "why": {
+            "en": "That's write-back."
+          }
+        },
+        {
+          "text": {
+            "en": "L1 is faster than L3"
+          },
+          "correct": true,
+          "why": {
+            "en": "L1 is the smallest and closest."
+          }
+        },
+        {
+          "text": {
+            "en": "L1 is split into instruction and data caches"
+          },
+          "correct": true,
+          "why": {
+            "en": "Separate I- and D-caches avoid structural hazards."
+          }
+        },
+        {
+          "text": {
+            "en": "a set-associative cache compares the tags of all blocks in the cache"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only of the blocks in one set."
+          }
+        },
+        {
+          "text": {
+            "en": "2-way always performs better than 8-way"
+          },
+          "correct": false,
+          "why": {
+            "en": "8-way has fewer conflict misses."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** the first four."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Fully associative caches:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "have the lowest miss rate (no conflict misses)"
+          },
+          "correct": true,
+          "why": {
+            "en": "A block can go anywhere."
+          }
+        },
+        {
+          "text": {
+            "en": "can hold a given memory block in different places at different times"
+          },
+          "correct": true,
+          "why": {
+            "en": "Not in two places at once, but anywhere when loaded."
+          }
+        },
+        {
+          "text": {
+            "en": "have the simplest hardware"
+          },
+          "correct": false,
+          "why": {
+            "en": "They need a comparator per block."
+          }
+        },
+        {
+          "text": {
+            "en": "need only one comparison"
+          },
+          "correct": false,
+          "why": {
+            "en": "All tags are compared."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** lowest miss rate, flexible placement, but most comparators."
+      }
+    }
+  ]
+}

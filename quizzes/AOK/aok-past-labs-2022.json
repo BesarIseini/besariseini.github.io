@@ -1,0 +1,583 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-past-labs-2022",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "past-labs",
+  "category": "Laboratory",
+  "title": {
+    "en": "Labs 2022: circuits and caches"
+  },
+  "description": {
+    "en": "Laboratory exercises 2021/22: Karnaugh maps, canonical forms, a counter of D flip-flops, direct-mapped and FIFO caches."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Minimise F(w, x, y, z) = Σm(3, 5, 6, 10, 12, 13, 14) as a sum of products."
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "xz' + yz' + w'x'yz + xy'z"
+          },
+          "correct": false,
+          "why": {
+            "en": "It covers a 0 or misses a 1, or it isn't minimal."
+          }
+        },
+        {
+          "text": {
+            "en": "xyz' + xy'z + wyz' + wxy' + w'x'yz"
+          },
+          "correct": true,
+          "why": {
+            "en": "A minimal cover. (Another equally small one is xyz' + xy'z + wyz' + wxz' + w'x'yz.)"
+          }
+        },
+        {
+          "text": {
+            "en": "wxz' + x'yz' + w'yz + xy'z"
+          },
+          "correct": false,
+          "why": {
+            "en": "It covers a 0 or misses a 1, or it isn't minimal."
+          }
+        },
+        {
+          "text": {
+            "en": "w'x'yz + xy'z + wz' + xyz'"
+          },
+          "correct": false,
+          "why": {
+            "en": "It covers a 0 or misses a 1, or it isn't minimal."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. w'x'yz covers 3\n2. wxy' covers 12, 13\n3. wyz' covers 10, 14\n4. xy'z covers 5, 13\n5. xyz' covers 6, 14\n\n**Watch out:** Minterm 12 can be covered by wxy' or by wxz' — two minimal answers: xyz' + xy'z + wyz' + wxy' + w'x'yz and xyz' + xy'z + wyz' + wxz' + w'x'yz."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Minimise F(w, x, y, z) = Σm(1, 4, 7, 9, 11, 13) as a sum of products."
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "x'y'z + wy'z + w'xz' + w'xy"
+          },
+          "correct": false,
+          "why": {
+            "en": "It covers a 0, misses a 1, or uses more terms or literals than needed."
+          }
+        },
+        {
+          "text": {
+            "en": "x'y'z + wy'z + wx'z + w'xyz + w'xy'z'"
+          },
+          "correct": true,
+          "why": {
+            "en": "The fewest, largest groups that cover all the 1s."
+          }
+        },
+        {
+          "text": {
+            "en": "x'y'z + wx'z + wx'y' + w'xyz + w'xy'z'"
+          },
+          "correct": false,
+          "why": {
+            "en": "It covers a 0, misses a 1, or uses more terms or literals than needed."
+          }
+        },
+        {
+          "text": {
+            "en": "x'y'z + wxyz' + wx'z + w'xyz + w'xy'z'"
+          },
+          "correct": false,
+          "why": {
+            "en": "It covers a 0, misses a 1, or uses more terms or literals than needed."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. w'xy'z' covers minterms 4\n2. w'xyz covers minterms 7\n3. wx'z covers minterms 9, 11\n4. wy'z covers minterms 9, 13\n5. x'y'z covers minterms 1, 9\n\n**Answer:** x'y'z + wy'z + wx'z + w'xyz + w'xy'z'"
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Write F = w·y'·z' + w·x'·y·z + w'·x·y·z' in canonical (full) sum-of-products form."
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "w'xyz' + wx'y'z' + wx'yz + wxy'z'"
+          },
+          "correct": true,
+          "why": {
+            "en": "Each term expanded to all four variables."
+          }
+        },
+        {
+          "text": {
+            "en": "w'xyz' + wx'y'z' + wx'yz"
+          },
+          "correct": false,
+          "why": {
+            "en": "Its minterms don't match the expression."
+          }
+        },
+        {
+          "text": {
+            "en": "w'xyz + wx'y'z' + wx'yz + wxy'z'"
+          },
+          "correct": false,
+          "why": {
+            "en": "Its minterms don't match the expression."
+          }
+        },
+        {
+          "text": {
+            "en": "w'xyz' + wx'y'z' + wx'yz + wxy'z' + wxyz'"
+          },
+          "correct": false,
+          "why": {
+            "en": "Its minterms don't match the expression."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. w y' z' is missing x: it becomes w x' y' z' + w x y' z' (minterms 8 and 12).\n2. w x' y z is already full (11); w' x y z' is full (6).\n\n**Answer:** w'xyz' + wx'y'z' + wx'yz + wxy'z'"
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The circuit in the picture has four D flip-flops with D1 = 1, D2 = Q1 + Q2', D3 = Q2 and D4 = Q1·Q3. It starts in Q4Q3Q2Q1 = 1001 (9). Write the next four states as decimal numbers (Q4 is the most significant bit)."
+      },
+      "points": 4,
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/counter.png"
+          },
+          "alt": {
+            "en": "Four D flip-flops"
+          },
+          "caption": {
+            "en": "Four D flip-flops"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "State 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "State 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 7,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "State 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 15,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "State 4:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 15,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** On every clock edge each flip-flop takes its D input, all at the same time, computed from the current state.\n\n**Steps:**\n1. Q4Q3Q2Q1 = 1001: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 0, D4 = Q1·Q3 = 0 → 0011 = 3\n2. Q4Q3Q2Q1 = 0011: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 0 → 0111 = 7\n3. Q4Q3Q2Q1 = 0111: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 1 → 1111 = 15\n4. Q4Q3Q2Q1 = 1111: D1 = 1, D2 = Q1 + Q2' = 1, D3 = Q2 = 1, D4 = Q1·Q3 = 1 → 1111 = 15"
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Main memory has 8192 words; a direct-mapped cache has 4 blocks of 16 words (addresses count words). A program reads the words at addresses 30 to 91, 5 times in a row. For the final tags write −1 for a block that is still empty."
+      },
+      "points": 13,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Address bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 13,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "word (offset) bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "block (index) bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "tag bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 7,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "First pass: hits"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 57,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "misses"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Every next pass: hits"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 60,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "misses"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Total hit rate (%):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 95.81,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 0:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Final tag in block 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 8192 words → 13 address bits; 16 words per block → 4 word bits; 4 blocks → 2 index bits; tag = 13 − 4 − 2 = 7.\n2. Addresses 30–91 lie in memory blocks 1–5 (block = address div 16); memory block B goes to cache block B mod 4 with tag B div 4.\n3. First pass: one miss for the first word of each memory block, 5 misses, 57 hits.\n4. Next passes: 2 misses (blocks that were evicted by another block with the same index), 60 hits.\n5. Hit rate = 297 / 310 = 95.8065 %.\n6. Final tags (−1 = never filled): 1, 1, 0, 0.\n\n**Watch out:** Count a miss only when the block isn't in the cache; the other words of a block that was just loaded are hits."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Main memory has 16384 words; a fully associative cache has 4 blocks of 8 words with FIFO replacement (empty slots are filled in order 0, 1, …). The program reads the words 10–51, three times. Write the tags in decimal (−1 for an empty block)."
+      },
+      "points": 10,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Address bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 14,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "word bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "tag bits:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 11,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Hits in each pass:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 36,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "misses in each pass:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Hit rate (%):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 85.71,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Tags in the cache at the end, smallest first: "
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 14 address bits: 3 word bits, tag = 11 bits (fully associative: no index).\n2. The tag of an address is address div 8.\n3. FIFO: the block that came in FIRST is replaced, however often it was used.\n4. 108 hits, 18 misses, hit rate 85.7143 %.\n5. Tags left in the cache: 3, 4, 5, 6."
+      }
+    }
+  ]
+}

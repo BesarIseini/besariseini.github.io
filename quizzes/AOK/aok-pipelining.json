@@ -1,0 +1,2125 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-pipelining",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "pipelining",
+  "category": "Practical",
+  "title": {
+    "en": "Pipelining and hazards"
+  },
+  "description": {
+    "en": "Conflicts and their resolution, forwarding signals, stalls and timing, stages per cycle, and the theory of the pipeline. New code on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 5040,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "For each line from 2 on: is there a conflict with an earlier line, on which register, and how is it resolved? Then time the code. The pipeline has 5 stages (IF, ID, EX, MEM, WB) and a forwarding unit; the register file is written in the first half of a cycle and read in the second. \"stall\" means the conflict needs a stall cycle (a load followed directly by a use of its register; forwarding is used after the stall). The forwarding unit's mux inputs are 00 = register file, 10 = EX/MEM, 01 = MEM/WB."
+      },
+      "points": 15,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "1  {?k==1|addi $t2, $s2, 5\n2  slt $s0, $t2, $s3\n3  addi $t2, $s0, 1\n4  sw $s2, 4($t2)|}{?k==2|addi $t0, $t1, 5\n2  addi $s1, $t0, 7\n3  addi $t2, $t0, 4\n4  lw $t0, 8($s2)|}{?k==3|addi $t0, $s0, 7\n2  lw $s3, 0($s2)\n3  lw $t0, 0($s3)\n4  addi $s1, $t0, 4|}{?k==4|add $s0, $t1, $s1\n2  slt $t2, $s3, $s0\n3  sw $t2, 0($s2)\n4  sw $s1, 0($t0)|}{?k==5|lw $s2, 0($s0)\n2  addi $t0, $t1, 2\n3  sub $t0, $t1, $s2\n4  addi $s1, $t0, 3|}{?k==6|and $t1, $t2, $s0\n2  lw $s2, 8($t1)\n3  sw $s0, 0($t2)\n4  slt $s1, $s2, $s3|}"
+        },
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/forwarding.png"
+          },
+          "alt": {
+            "en": "Forwarding unit: ForwardA and ForwardB select the ALU inputs"
+          },
+          "caption": {
+            "en": "Forwarding unit: ForwardA and ForwardB select the ALU inputs"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Line 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|data|}{?k==2|data|}{?k==3|no|}{?k==4|data|}{?k==5|no|}{?k==6|data|} conflict"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "data conflict"
+            },
+            {
+              "en": "control conflict"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|$t2|}{?k==2|$t0|}{?k==3|none|}{?k==4|$s0|}{?k==5|none|}{?k==6|$t1|}"
+          },
+          "choices": [
+            {
+              "en": "none"
+            },
+            {
+              "en": "$s0"
+            },
+            {
+              "en": "$s1"
+            },
+            {
+              "en": "$s2"
+            },
+            {
+              "en": "$s3"
+            },
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            },
+            {
+              "en": "$t2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "resolved by"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|forwarding|}{?k==2|forwarding|}{?k==3|no conflict|}{?k==4|forwarding|}{?k==5|no conflict|}{?k==6|forwarding|}"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "forwarding"
+            },
+            {
+              "en": "stall"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Line 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|data|}{?k==2|data|}{?k==3|data|}{?k==4|data|}{?k==5|data|}{?k==6|no|} conflict"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "data conflict"
+            },
+            {
+              "en": "control conflict"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|$s0|}{?k==2|$t0|}{?k==3|$s3|}{?k==4|$t2|}{?k==5|$s2|}{?k==6|none|}"
+          },
+          "choices": [
+            {
+              "en": "none"
+            },
+            {
+              "en": "$s0"
+            },
+            {
+              "en": "$s1"
+            },
+            {
+              "en": "$s2"
+            },
+            {
+              "en": "$s3"
+            },
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            },
+            {
+              "en": "$t2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "resolved by"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|forwarding|}{?k==2|forwarding|}{?k==3|stall|}{?k==4|forwarding|}{?k==5|forwarding|}{?k==6|no conflict|}"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "forwarding"
+            },
+            {
+              "en": "stall"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Line 4:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|data|}{?k==2|no|}{?k==3|data|}{?k==4|no|}{?k==5|data|}{?k==6|data|} conflict"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "data conflict"
+            },
+            {
+              "en": "control conflict"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|$t2|}{?k==2|none|}{?k==3|$t0|}{?k==4|none|}{?k==5|$t0|}{?k==6|$s2|}"
+          },
+          "choices": [
+            {
+              "en": "none"
+            },
+            {
+              "en": "$s0"
+            },
+            {
+              "en": "$s1"
+            },
+            {
+              "en": "$s2"
+            },
+            {
+              "en": "$s3"
+            },
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            },
+            {
+              "en": "$t2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "resolved by"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|forwarding|}{?k==2|no conflict|}{?k==3|stall|}{?k==4|no conflict|}{?k==5|forwarding|}{?k==6|forwarding|}"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "forwarding"
+            },
+            {
+              "en": "stall"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Without pipelining, with a {?k==1|8|}{?k==2|20|}{?k==3|10|}{?k==4|6|}{?k==5|8|}{?k==6|6|} ns clock, the code takes"
+          },
+          "textAfter": {
+            "en": " ns."
+          },
+          "answer": "=c(32, 80, 40, 24, 32, 24)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "With the pipeline ({?k==1|5|}{?k==2|5|}{?k==3|5|}{?k==4|2|}{?k==5|1|}{?k==6|1|} ns per stage), counting stalls, it takes"
+          },
+          "textAfter": {
+            "en": " ns."
+          },
+          "answer": "=c(40, 40, 50, 16, 8, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "When line 3 is in EX: ForwardA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|10|}{?k==2|01|}{?k==3|01|}{?k==4|00|}{?k==5|00|}{?k==6|00|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "ForwardB ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|01|}{?k==2|00|}{?k==3|00|}{?k==4|10|}{?k==5|01|}{?k==6|00|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "When line 4 is in EX: ForwardA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|10|}{?k==2|00|}{?k==3|01|}{?k==4|00|}{?k==5|10|}{?k==6|01|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "ForwardB ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Line 2{?k==1| reads $t2, written by line 1 (1 line before) → forwarding.\n2. Line 3 reads $s0, written by line 2 (1 line before) → forwarding.\n3. Line 4 reads $t2, written by line 3 (1 line before) → forwarding.\n4. Without pipelining: 4 instructions · 8 ns = 32 ns.\n5. Pipelined: 4 + 4 (fill) + 0 (stalls) = 8 cycles · 5 ns = 40 ns.\n6. Line 3 in EX: ForwardA = 10, ForwardB = 01 (from EX/MEM: line 2 writes $s0), (from MEM/WB: line 1 writes $t2).\n7. Line 4 in EX: ForwardA = 10, ForwardB = 00 (from EX/MEM: line 3 writes $t2|}{?k==2| reads $t0, written by line 1 (1 line before) → forwarding.\n2. Line 3 reads $t0, written by line 1 (2 lines before) → forwarding.\n3. Line 4: none of its source registers is written by the two lines before it → no conflict.\n4. Without pipelining: 4 instructions · 20 ns = 80 ns.\n5. Pipelined: 4 + 4 (fill) + 0 (stalls) = 8 cycles · 5 ns = 40 ns.\n6. Line 3 in EX: ForwardA = 01, ForwardB = 00 (from MEM/WB: line 1 writes $t0), (from the register file).\n7. Line 4 in EX: ForwardA = 00, ForwardB = 00 (from the register file|}{?k==3|: none of its source registers is written by the two lines before it → no conflict.\n2. Line 3 reads $s3, written by line 2 (1 line before) which is a load: its data is ready only after MEM → one stall, then forwarding.\n3. Line 4 reads $t0, written by line 3 (1 line before) which is a load: its data is ready only after MEM → one stall, then forwarding.\n4. Without pipelining: 4 instructions · 10 ns = 40 ns.\n5. Pipelined: 4 + 4 (fill) + 2 (stalls) = 10 cycles · 5 ns = 50 ns.\n6. Line 3 in EX: ForwardA = 01, ForwardB = 00 (from MEM/WB: line 2 writes $s3), (from the register file).\n7. Line 4 in EX: ForwardA = 01, ForwardB = 00 (from MEM/WB: line 3 writes $t0|}{?k==4| reads $s0, written by line 1 (1 line before) → forwarding.\n2. Line 3 reads $t2, written by line 2 (1 line before) → forwarding.\n3. Line 4: none of its source registers is written by the two lines before it → no conflict.\n4. Without pipelining: 4 instructions · 6 ns = 24 ns.\n5. Pipelined: 4 + 4 (fill) + 0 (stalls) = 8 cycles · 2 ns = 16 ns.\n6. Line 3 in EX: ForwardA = 00, ForwardB = 10 (from the register file), (from EX/MEM: line 2 writes $t2).\n7. Line 4 in EX: ForwardA = 00, ForwardB = 00 (from the register file|}{?k==5|: none of its source registers is written by the two lines before it → no conflict.\n2. Line 3 reads $s2, written by line 1 (2 lines before) → forwarding.\n3. Line 4 reads $t0, written by line 3 (1 line before) → forwarding.\n4. Without pipelining: 4 instructions · 8 ns = 32 ns.\n5. Pipelined: 4 + 4 (fill) + 0 (stalls) = 8 cycles · 1 ns = 8 ns.\n6. Line 3 in EX: ForwardA = 00, ForwardB = 01 (from the register file), (from MEM/WB: line 1 writes $s2).\n7. Line 4 in EX: ForwardA = 10, ForwardB = 00 (from EX/MEM: line 3 writes $t0|}{?k==6| reads $t1, written by line 1 (1 line before) → forwarding.\n2. Line 3: none of its source registers is written by the two lines before it → no conflict.\n3. Line 4 reads $s2, written by line 2 (2 lines before) → forwarding.\n4. Without pipelining: 4 instructions · 6 ns = 24 ns.\n5. Pipelined: 4 + 4 (fill) + 0 (stalls) = 8 cycles · 1 ns = 8 ns.\n6. Line 3 in EX: ForwardA = 00, ForwardB = 00 (from the register file), (from the register file).\n7. Line 4 in EX: ForwardA = 01, ForwardB = 00 (from MEM/WB: line 2 writes $s2|}), (from the register file).\n\n**Watch out:** Only the two previous instructions can conflict; three lines apart the register file already has the value."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "For each line from 2 on: is there a conflict with an earlier line, on which register, and how is it resolved? Then time the code. The pipeline has 5 stages (IF, ID, EX, MEM, WB) and a forwarding unit; the register file is written in the first half of a cycle and read in the second. \"stall\" means the conflict needs a stall cycle (a load followed directly by a use of its register; forwarding is used after the stall). The forwarding unit's mux inputs are 00 = register file, 10 = EX/MEM, 01 = MEM/WB."
+      },
+      "points": 15,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "1  {?k==1|sub $t2, $t1, $s2\n2  sub $s2, $t2, $t0\n3  and $t1, $s3, $t2\n4  addi $t0, $s3, 5|}{?k==2|lw $t0, 0($s1)\n2  sub $t2, $s2, $t1\n3  lw $s2, 0($t0)\n4  lw $t0, 0($t2)|}{?k==3|add $s1, $s2, $s0\n2  addi $s0, $s1, 6\n3  sw $t0, 4($s1)\n4  lw $t1, 0($s1)|}{?k==4|addi $s1, $t1, 2\n2  addi $s2, $s1, 1\n3  and $t2, $s0, $s1\n4  addi $t1, $t2, 7|}{?k==5|sub $s2, $s0, $t2\n2  addi $t0, $s2, 4\n3  and $t1, $s3, $s1\n4  lw $t1, 8($t0)|}{?k==6|lw $s3, 8($s0)\n2  sw $s3, 4($t0)\n3  sub $s3, $t0, $s0\n4  slt $t0, $s3, $t2|}"
+        },
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/forwarding.png"
+          },
+          "alt": {
+            "en": "Forwarding unit: ForwardA and ForwardB select the ALU inputs"
+          },
+          "caption": {
+            "en": "Forwarding unit: ForwardA and ForwardB select the ALU inputs"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Line 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|data|}{?k==2|no|}{?k==3|data|}{?k==4|data|}{?k==5|data|}{?k==6|data|} conflict"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "data conflict"
+            },
+            {
+              "en": "control conflict"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|$t2|}{?k==2|none|}{?k==3|$s1|}{?k==4|$s1|}{?k==5|$s2|}{?k==6|$s3|}"
+          },
+          "choices": [
+            {
+              "en": "none"
+            },
+            {
+              "en": "$s0"
+            },
+            {
+              "en": "$s1"
+            },
+            {
+              "en": "$s2"
+            },
+            {
+              "en": "$s3"
+            },
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            },
+            {
+              "en": "$t2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "resolved by"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|forwarding|}{?k==2|no conflict|}{?k==3|forwarding|}{?k==4|forwarding|}{?k==5|forwarding|}{?k==6|stall|}"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "forwarding"
+            },
+            {
+              "en": "stall"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Line 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|data|}{?k==2|data|}{?k==3|data|}{?k==4|data|}{?k==5|no|}{?k==6|no|} conflict"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "data conflict"
+            },
+            {
+              "en": "control conflict"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|$t2|}{?k==2|$t0|}{?k==3|$s1|}{?k==4|$s1|}{?k==5|none|}{?k==6|none|}"
+          },
+          "choices": [
+            {
+              "en": "none"
+            },
+            {
+              "en": "$s0"
+            },
+            {
+              "en": "$s1"
+            },
+            {
+              "en": "$s2"
+            },
+            {
+              "en": "$s3"
+            },
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            },
+            {
+              "en": "$t2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "resolved by"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|forwarding|}{?k==2|forwarding|}{?k==3|forwarding|}{?k==4|forwarding|}{?k==5|no conflict|}{?k==6|no conflict|}"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "forwarding"
+            },
+            {
+              "en": "stall"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Line 4:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|no|}{?k==2|data|}{?k==3|no|}{?k==4|data|}{?k==5|data|}{?k==6|data|} conflict"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "data conflict"
+            },
+            {
+              "en": "control conflict"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "register"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|none|}{?k==2|$t2|}{?k==3|none|}{?k==4|$t2|}{?k==5|$t0|}{?k==6|$s3|}"
+          },
+          "choices": [
+            {
+              "en": "none"
+            },
+            {
+              "en": "$s0"
+            },
+            {
+              "en": "$s1"
+            },
+            {
+              "en": "$s2"
+            },
+            {
+              "en": "$s3"
+            },
+            {
+              "en": "$t0"
+            },
+            {
+              "en": "$t1"
+            },
+            {
+              "en": "$t2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "resolved by"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|no conflict|}{?k==2|forwarding|}{?k==3|no conflict|}{?k==4|forwarding|}{?k==5|forwarding|}{?k==6|forwarding|}"
+          },
+          "choices": [
+            {
+              "en": "no conflict"
+            },
+            {
+              "en": "forwarding"
+            },
+            {
+              "en": "stall"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Without pipelining, with a {?k==1|4|}{?k==2|6|}{?k==3|20|}{?k==4|6|}{?k==5|20|}{?k==6|10|} ns clock, the code takes"
+          },
+          "textAfter": {
+            "en": " ns."
+          },
+          "answer": "=c(16, 24, 80, 24, 80, 40)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "With the pipeline ({?k==1|1|}{?k==2|1|}{?k==3|2|}{?k==4|1|}{?k==5|1|}{?k==6|1|} ns per stage), counting stalls, it takes"
+          },
+          "textAfter": {
+            "en": " ns."
+          },
+          "answer": "=c(8, 8, 16, 8, 8, 9)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "When line 3 is in EX: ForwardA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0{?k==1|0|}{?k==2|1|}{?k==3|1|}{?k==4|0|}{?k==5|0|}{?k==6|0|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "ForwardB ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0{?k==1|1|}{?k==2|0|}{?k==3|0|}{?k==4|1|}{?k==5|0|}{?k==6|0|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "When line 4 is in EX: ForwardA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|00|}{?k==2|01|}{?k==3|00|}{?k==4|10|}{?k==5|01|}{?k==6|10|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "ForwardB ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|0|}{?k==2|0|}{?k==3|0|}{?k==4|0|}{?k==5|1|}{?k==6|0|}0"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Line 2{?k==1| reads $t2, written by line 1 (1 line before) → forwarding.\n2. Line 3 reads $t2, written by line 1 (2 lines before) → forwarding.\n3. Line 4: none of its source registers is written by the two lines before it → no conflict.\n4. Without pipelining: 4 instructions · 4 ns = 16 ns.\n5. Pipelined: 4 + 4 (fill) + 0 (stalls) = 8 cycles · 1 ns = 8 ns.\n6. Line 3 in EX: ForwardA = 00, ForwardB = 01 (from the register file), (from MEM/WB: line 1 writes $t2).\n7. Line 4 in EX: ForwardA = 00, ForwardB = 00 (from the register file), (from the register file|}{?k==2|: none of its source registers is written by the two lines before it → no conflict.\n2. Line 3 reads $t0, written by line 1 (2 lines before) → forwarding.\n3. Line 4 reads $t2, written by line 2 (2 lines before) → forwarding.\n4. Without pipelining: 4 instructions · 6 ns = 24 ns.\n5. Pipelined: 4 + 4 (fill) + 0 (stalls) = 8 cycles · 1 ns = 8 ns.\n6. Line 3 in EX: ForwardA = 01, ForwardB = 00 (from MEM/WB: line 1 writes $t0), (from the register file).\n7. Line 4 in EX: ForwardA = 01, ForwardB = 00 (from MEM/WB: line 2 writes $t2), (from the register file|}{?k==3| reads $s1, written by line 1 (1 line before) → forwarding.\n2. Line 3 reads $s1, written by line 1 (2 lines before) → forwarding.\n3. Line 4: none of its source registers is written by the two lines before it → no conflict.\n4. Without pipelining: 4 instructions · 20 ns = 80 ns.\n5. Pipelined: 4 + 4 (fill) + 0 (stalls) = 8 cycles · 2 ns = 16 ns.\n6. Line 3 in EX: ForwardA = 01, ForwardB = 00 (from MEM/WB: line 1 writes $s1), (from the register file).\n7. Line 4 in EX: ForwardA = 00, ForwardB = 00 (from the register file), (from the register file|}{?k==4| reads $s1, written by line 1 (1 line before) → forwarding.\n2. Line 3 reads $s1, written by line 1 (2 lines before) → forwarding.\n3. Line 4 reads $t2, written by line 3 (1 line before) → forwarding.\n4. Without pipelining: 4 instructions · 6 ns = 24 ns.\n5. Pipelined: 4 + 4 (fill) + 0 (stalls) = 8 cycles · 1 ns = 8 ns.\n6. Line 3 in EX: ForwardA = 00, ForwardB = 01 (from the register file), (from MEM/WB: line 1 writes $s1).\n7. Line 4 in EX: ForwardA = 10, ForwardB = 00 (from EX/MEM: line 3 writes $t2), (from the register file|}{?k==5| reads $s2, written by line 1 (1 line before) → forwarding.\n2. Line 3: none of its source registers is written by the two lines before it → no conflict.\n3. Line 4 reads $t0, written by line 2 (2 lines before) → forwarding.\n4. Without pipelining: 4 instructions · 20 ns = 80 ns.\n5. Pipelined: 4 + 4 (fill) + 0 (stalls) = 8 cycles · 1 ns = 8 ns.\n6. Line 3 in EX: ForwardA = 00, ForwardB = 00 (from the register file), (from the register file).\n7. Line 4 in EX: ForwardA = 01, ForwardB = 10 (from MEM/WB: line 2 writes $t0), (from EX/MEM: line 3 writes $t1|}{?k==6| reads $s3, written by line 1 (1 line before) which is a load: its data is ready only after MEM → one stall, then forwarding.\n2. Line 3: none of its source registers is written by the two lines before it → no conflict.\n3. Line 4 reads $s3, written by line 3 (1 line before) → forwarding.\n4. Without pipelining: 4 instructions · 10 ns = 40 ns.\n5. Pipelined: 4 + 4 (fill) + 1 (stall) = 9 cycles · 1 ns = 9 ns.\n6. Line 3 in EX: ForwardA = 00, ForwardB = 00 (from the register file), (from the register file).\n7. Line 4 in EX: ForwardA = 10, ForwardB = 00 (from EX/MEM: line 3 writes $s3), (from the register file|}).\n\n**Watch out:** Only the two previous instructions can conflict; three lines apart the register file already has the value."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The code runs on the 5-stage pipeline with the forwarding unit in the picture (mux inputs: 00 = register file, 10 = EX/MEM, 01 = MEM/WB). Give the forwarding signals."
+      },
+      "points": 4,
+      "content": [
+        {
+          "type": "code",
+          "language": "mips",
+          "code": "1  {?k==1|and $t1, $s1, $s0\n2  sub $t0, $s1, $t1\n3  lw $t2, 8($t0)|}{?k==2|lw $t1, 8($t0)\n2  slt $t0, $s1, $t1\n3  lw $s0, 0($t0)|}{?k==3|lw $s0, 4($t0)\n2  or $s3, $s1, $s0\n3  and $s1, $t1, $s3|}{?k==4|sub $t1, $s2, $t0\n2  addi $t1, $s3, 1\n3  lw $t1, 8($s1)|}{?k==5|addi $t2, $t1, 1\n2  addi $s0, $t2, 4\n3  lw $s1, 0($t2)|}{?k==6|and $t2, $s2, $s1\n2  lw $s3, 0($t2)\n3  sub $t1, $s3, $s2|}"
+        },
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/aok/forwarding.png"
+          },
+          "alt": {
+            "en": "Forwarding unit"
+          },
+          "caption": {
+            "en": "Forwarding unit"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "When line 2 is in EX: ForwardA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|0|}{?k==2|0|}{?k==3|0|}{?k==4|0|}{?k==5|1|}{?k==6|1|}0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "ForwardB ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|10|}{?k==2|01|}{?k==3|01|}{?k==4|10|}{?k==5|00|}{?k==6|00|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "When line 3 is in EX: ForwardA ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|10|}{?k==2|10|}{?k==3|00|}{?k==4|00|}{?k==5|01|}{?k==6|01|}"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "ForwardB ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|0|}{?k==2|0|}{?k==3|1|}{?k==4|1|}{?k==5|0|}{?k==6|0|}0"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** ForwardA selects the ALU's first operand (rs), ForwardB the second (rt). EX/MEM holds the result of the instruction just ahead, MEM/WB the one two ahead; if both match, the newer one (EX/MEM) wins. A load's data is not in EX/MEM yet, only in MEM/WB.\n\n**Steps:**\n1. Line 2 in EX: ForwardA = {?k==1|00, ForwardB = 10 (from the register file), (from EX/MEM: line 1 writes $t1).\n2. Line 3 in EX: ForwardA = 10, ForwardB = 00 (from EX/MEM: line 2 writes $t0), (from the register file|}{?k==2|00, ForwardB = 01 (from the register file), (from MEM/WB: line 1 writes $t1).\n2. Line 3 in EX: ForwardA = 10, ForwardB = 00 (from EX/MEM: line 2 writes $t0), (from the register file|}{?k==3|00, ForwardB = 01 (from the register file), (from MEM/WB: line 1 writes $s0).\n2. Line 3 in EX: ForwardA = 00, ForwardB = 10 (from the register file), (from EX/MEM: line 2 writes $s3|}{?k==4|00, ForwardB = 10 (from the register file), (from EX/MEM: line 1 writes $t1).\n2. Line 3 in EX: ForwardA = 00, ForwardB = 10 (from the register file), (from EX/MEM: line 2 writes $t1|}{?k==5|10, ForwardB = 00 (from EX/MEM: line 1 writes $t2), (from the register file).\n2. Line 3 in EX: ForwardA = 01, ForwardB = 00 (from MEM/WB: line 1 writes $t2), (from the register file|}{?k==6|10, ForwardB = 00 (from EX/MEM: line 1 writes $t2), (from the register file).\n2. Line 3 in EX: ForwardA = 01, ForwardB = 00 (from MEM/WB: line 2 writes $s3), (from the register file|})."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "5 independent instructions run on a 5-stage pipeline (no stalls). In which stage is each of them in clock cycle {?k==1|5|}{?k==2|3|}{?k==3|8|}{?k==4|4|}{?k==5|6|}{?k==6|7|}?"
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Instruction 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|WB|}{?k==2|EX|}{?k==3|finished|}{?k==4|MEM|}{?k==5|finished|}{?k==6|finished|}"
+          },
+          "choices": [
+            {
+              "en": "IF"
+            },
+            {
+              "en": "ID"
+            },
+            {
+              "en": "EX"
+            },
+            {
+              "en": "MEM"
+            },
+            {
+              "en": "WB"
+            },
+            {
+              "en": "not started"
+            },
+            {
+              "en": "finished"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Instruction 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|MEM|}{?k==2|ID|}{?k==3|finished|}{?k==4|EX|}{?k==5|WB|}{?k==6|finished|}"
+          },
+          "choices": [
+            {
+              "en": "IF"
+            },
+            {
+              "en": "ID"
+            },
+            {
+              "en": "EX"
+            },
+            {
+              "en": "MEM"
+            },
+            {
+              "en": "WB"
+            },
+            {
+              "en": "not started"
+            },
+            {
+              "en": "finished"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Instruction 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|EX|}{?k==2|IF|}{?k==3|finished|}{?k==4|ID|}{?k==5|MEM|}{?k==6|WB|}"
+          },
+          "choices": [
+            {
+              "en": "IF"
+            },
+            {
+              "en": "ID"
+            },
+            {
+              "en": "EX"
+            },
+            {
+              "en": "MEM"
+            },
+            {
+              "en": "WB"
+            },
+            {
+              "en": "not started"
+            },
+            {
+              "en": "finished"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Instruction 4:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|ID|}{?k==2|not started|}{?k==3|WB|}{?k==4|IF|}{?k==5|EX|}{?k==6|MEM|}"
+          },
+          "choices": [
+            {
+              "en": "IF"
+            },
+            {
+              "en": "ID"
+            },
+            {
+              "en": "EX"
+            },
+            {
+              "en": "MEM"
+            },
+            {
+              "en": "WB"
+            },
+            {
+              "en": "not started"
+            },
+            {
+              "en": "finished"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Instruction 5:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "{?k==1|IF|}{?k==2|not started|}{?k==3|MEM|}{?k==4|not started|}{?k==5|ID|}{?k==6|EX|}"
+          },
+          "choices": [
+            {
+              "en": "IF"
+            },
+            {
+              "en": "ID"
+            },
+            {
+              "en": "EX"
+            },
+            {
+              "en": "MEM"
+            },
+            {
+              "en": "WB"
+            },
+            {
+              "en": "not started"
+            },
+            {
+              "en": "finished"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Instruction i is in IF in cycle i, ID in i + 1, EX in i + 2, MEM in i + 3, WB in i + 4.\n\n**Steps:**\n1. Instruction 1 enters IF in cycle 1, so in cycle {?k==1|5 it is WB.\n2. Instruction 2 enters IF in cycle 2, so in cycle 5 it is MEM.\n3. Instruction 3 enters IF in cycle 3, so in cycle 5 it is EX.\n4. Instruction 4 enters IF in cycle 4, so in cycle 5 it is ID.\n5. Instruction 5 enters IF in cycle 5, so in cycle 5 it is IF|}{?k==2|3 it is EX.\n2. Instruction 2 enters IF in cycle 2, so in cycle 3 it is ID.\n3. Instruction 3 enters IF in cycle 3, so in cycle 3 it is IF.\n4. Instruction 4 enters IF in cycle 4, so in cycle 3 it is not started.\n5. Instruction 5 enters IF in cycle 5, so in cycle 3 it is not started|}{?k==3|8 it is finished.\n2. Instruction 2 enters IF in cycle 2, so in cycle 8 it is finished.\n3. Instruction 3 enters IF in cycle 3, so in cycle 8 it is finished.\n4. Instruction 4 enters IF in cycle 4, so in cycle 8 it is WB.\n5. Instruction 5 enters IF in cycle 5, so in cycle 8 it is MEM|}{?k==4|4 it is MEM.\n2. Instruction 2 enters IF in cycle 2, so in cycle 4 it is EX.\n3. Instruction 3 enters IF in cycle 3, so in cycle 4 it is ID.\n4. Instruction 4 enters IF in cycle 4, so in cycle 4 it is IF.\n5. Instruction 5 enters IF in cycle 5, so in cycle 4 it is not started|}{?k==5|6 it is finished.\n2. Instruction 2 enters IF in cycle 2, so in cycle 6 it is WB.\n3. Instruction 3 enters IF in cycle 3, so in cycle 6 it is MEM.\n4. Instruction 4 enters IF in cycle 4, so in cycle 6 it is EX.\n5. Instruction 5 enters IF in cycle 5, so in cycle 6 it is ID|}{?k==6|7 it is finished.\n2. Instruction 2 enters IF in cycle 2, so in cycle 7 it is finished.\n3. Instruction 3 enters IF in cycle 3, so in cycle 7 it is WB.\n4. Instruction 4 enters IF in cycle 4, so in cycle 7 it is MEM.\n5. Instruction 5 enters IF in cycle 5, so in cycle 7 it is EX|}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "{?k==1|8 independent instructions. Without pipelining each takes 4|}{?k==2|5 independent instructions. Without pipelining each takes 4|}{?k==3|5 independent instructions. Without pipelining each takes 6|}{?k==4|8 independent instructions. Without pipelining each takes 6|}{?k==5|5 independent instructions. Without pipelining each takes 5|}{?k==6|4 independent instructions. Without pipelining each takes 4|} cycles of 1 ns; the 5-stage pipeline takes 1 ns per stage."
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Without pipelining:"
+          },
+          "textAfter": {
+            "en": " cycles"
+          },
+          "answer": "=c(32, 20, 30, 48, 25, 16)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "with the pipeline:"
+          },
+          "textAfter": {
+            "en": " cycles;"
+          },
+          "answer": "=c(12, 9, 9, 12, 9, 8)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "the pipeline is"
+          },
+          "textAfter": {
+            "en": " times"
+          },
+          "answer": "=c(2.67, 2.22, 3.33, 4, 2.78, 2)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ","
+          },
+          "answer": {
+            "en": "faster"
+          },
+          "choices": [
+            {
+              "en": "faster"
+            },
+            {
+              "en": "slower"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "and its CPI over this code is"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1.5, 1.8, 1.8, 1.5, 1.8, 2)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. {?k==1|8 · 4 = 32 cycles without pipelining.\n2. 8 + 4 = 12 cycles with it (4 cycles to fill).\n3. 32 / 12 = 2.667; CPI = 12 / 8 = 1.5|}{?k==2|5 · 4 = 20 cycles without pipelining.\n2. 5 + 4 = 9 cycles with it (4 cycles to fill).\n3. 20 / 9 = 2.222; CPI = 9 / 5 = 1.8|}{?k==3|5 · 6 = 30 cycles without pipelining.\n2. 5 + 4 = 9 cycles with it (4 cycles to fill).\n3. 30 / 9 = 3.333; CPI = 9 / 5 = 1.8|}{?k==4|8 · 6 = 48 cycles without pipelining.\n2. 8 + 4 = 12 cycles with it (4 cycles to fill).\n3. 48 / 12 = 4; CPI = 12 / 8 = 1.5|}{?k==5|5 · 5 = 25 cycles without pipelining.\n2. 5 + 4 = 9 cycles with it (4 cycles to fill).\n3. 25 / 9 = 2.778; CPI = 9 / 5 = 1.8|}{?k==6|4 · 4 = 16 cycles without pipelining.\n2. 4 + 4 = 8 cycles with it (4 cycles to fill).\n3. 16 / 8 = 2; CPI = 8 / 4 = 2|}.\n\n**Watch out:** With many instructions the CPI tends to 1, but over a short piece of code the fill cycles count."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which of these are pipeline registers in the MIPS processor?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "IF/ID"
+          },
+          "correct": true,
+          "why": {
+            "en": "Between fetch and decode."
+          }
+        },
+        {
+          "text": {
+            "en": "ID/EX"
+          },
+          "correct": true,
+          "why": {
+            "en": "Between decode and execute."
+          }
+        },
+        {
+          "text": {
+            "en": "EX/MEM"
+          },
+          "correct": true,
+          "why": {
+            "en": "Between execute and memory."
+          }
+        },
+        {
+          "text": {
+            "en": "MEM/WB"
+          },
+          "correct": true,
+          "why": {
+            "en": "Between memory and write-back."
+          }
+        },
+        {
+          "text": {
+            "en": "ID/IF"
+          },
+          "correct": false,
+          "why": {
+            "en": "Wrong order."
+          }
+        },
+        {
+          "text": {
+            "en": "EX/WB"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not adjacent stages."
+          }
+        },
+        {
+          "text": {
+            "en": "IF/MEM"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not adjacent stages."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** IF/ID, ID/EX, EX/MEM, MEM/WB: one between each pair of neighbouring stages."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Number the stages in execution order; write 0 for something that is not a stage."
+      },
+      "points": 7,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "IF:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "ID:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "EX:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "MEM:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "WB:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "DEC:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "SW:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Answer:** IF 1, ID 2, EX 3, MEM 4, WB 5; DEC and SW aren't stages."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which unit does the ID stage use?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "the registers"
+          },
+          "correct": true,
+          "why": {
+            "en": "ID decodes and reads the register file."
+          }
+        },
+        {
+          "text": {
+            "en": "data memory"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's MEM."
+          }
+        },
+        {
+          "text": {
+            "en": "instruction memory"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's IF."
+          }
+        },
+        {
+          "text": {
+            "en": "the ALU"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's EX."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** the register file."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which unit does the WB stage use?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "the registers"
+          },
+          "correct": true,
+          "why": {
+            "en": "WB writes the result into the register file."
+          }
+        },
+        {
+          "text": {
+            "en": "data memory"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's MEM."
+          }
+        },
+        {
+          "text": {
+            "en": "instruction memory"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's IF."
+          }
+        },
+        {
+          "text": {
+            "en": "the ALU"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's EX."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** the register file."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which operations happen in the 4th stage (MEM)?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "read from data memory"
+          },
+          "correct": true,
+          "why": {
+            "en": "lw reads here."
+          }
+        },
+        {
+          "text": {
+            "en": "write to data memory"
+          },
+          "correct": true,
+          "why": {
+            "en": "sw writes here."
+          }
+        },
+        {
+          "text": {
+            "en": "read the EX/MEM register"
+          },
+          "correct": true,
+          "why": {
+            "en": "MEM takes its inputs from EX/MEM."
+          }
+        },
+        {
+          "text": {
+            "en": "update the PC"
+          },
+          "correct": false,
+          "why": {
+            "en": "IF does (or the branch logic)."
+          }
+        },
+        {
+          "text": {
+            "en": "generate control signals"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's ID."
+          }
+        },
+        {
+          "text": {
+            "en": "ALU operation"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's EX."
+          }
+        },
+        {
+          "text": {
+            "en": "write the destination register"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's WB."
+          }
+        },
+        {
+          "text": {
+            "en": "write the EX/MEM register"
+          },
+          "correct": false,
+          "why": {
+            "en": "EX writes it."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** memory read/write, reading EX/MEM (and writing MEM/WB)."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which operations happen in the 5th stage (WB)?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "write the destination register"
+          },
+          "correct": true,
+          "why": {
+            "en": "That's write-back."
+          }
+        },
+        {
+          "text": {
+            "en": "read the MEM/WB register"
+          },
+          "correct": true,
+          "why": {
+            "en": "WB takes its inputs from MEM/WB."
+          }
+        },
+        {
+          "text": {
+            "en": "write the MEM/WB register"
+          },
+          "correct": false,
+          "why": {
+            "en": "MEM writes it."
+          }
+        },
+        {
+          "text": {
+            "en": "read or write memory"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's MEM."
+          }
+        },
+        {
+          "text": {
+            "en": "generate control signals"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's ID."
+          }
+        },
+        {
+          "text": {
+            "en": "ALU operation"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's EX."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** read MEM/WB, write the register file."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "One memory serves as both instruction and data memory in a pipelined processor. What conflict occurs when `sw` writes data?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "structural"
+          },
+          "correct": true,
+          "why": {
+            "en": "Two stages (IF and MEM) need the same unit in the same cycle."
+          }
+        },
+        {
+          "text": {
+            "en": "data"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's about a unit, not a value."
+          }
+        },
+        {
+          "text": {
+            "en": "control"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's about branches."
+          }
+        },
+        {
+          "text": {
+            "en": "none"
+          },
+          "correct": false,
+          "why": {
+            "en": "The memory can't serve both at once."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** structural hazard."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Forwarding solves:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "data hazards"
+          },
+          "correct": true,
+          "why": {
+            "en": "It sends a result to a later instruction before it's written back."
+          }
+        },
+        {
+          "text": {
+            "en": "control hazards"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those need prediction or flushing."
+          }
+        },
+        {
+          "text": {
+            "en": "structural hazards"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those need more hardware."
+          }
+        },
+        {
+          "text": {
+            "en": "cache misses"
+          },
+          "correct": false,
+          "why": {
+            "en": "Unrelated."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** data hazards (except load-use, which still needs one stall)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A branch is taken; the branch is resolved in ID. Which pipeline register has its control signals zeroed (flushed)?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "IF/ID"
+          },
+          "correct": true,
+          "why": {
+            "en": "The instruction fetched after the branch is turned into a nop."
+          }
+        },
+        {
+          "text": {
+            "en": "ID/EX"
+          },
+          "correct": false,
+          "why": {
+            "en": "The branch itself is there."
+          }
+        },
+        {
+          "text": {
+            "en": "EX/MEM"
+          },
+          "correct": false,
+          "why": {
+            "en": "Older instructions are correct."
+          }
+        },
+        {
+          "text": {
+            "en": "MEM/WB"
+          },
+          "correct": false,
+          "why": {
+            "en": "Older instructions are correct."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** IF/ID (IF.Flush)."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Exceptions in the pipeline:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "can occur in the EX stage (e.g. arithmetic overflow)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Overflow is detected in EX."
+          }
+        },
+        {
+          "text": {
+            "en": "are treated like control hazards"
+          },
+          "correct": true,
+          "why": {
+            "en": "The pipeline must be flushed and the PC changed."
+          }
+        },
+        {
+          "text": {
+            "en": "are treated like data hazards"
+          },
+          "correct": false,
+          "why": {
+            "en": "They change the control flow."
+          }
+        },
+        {
+          "text": {
+            "en": "only occur in IF"
+          },
+          "correct": false,
+          "why": {
+            "en": "They can occur in several stages."
+          }
+        },
+        {
+          "text": {
+            "en": "write the address of the faulting instruction into the PC"
+          },
+          "correct": false,
+          "why": {
+            "en": "It goes into EPC; the PC gets the handler's address."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** EX (among others) and handled like control hazards."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "On an overflow exception in EX:"
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "PC ←"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "80000180"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "IF/ID ←"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0"
+          },
+          "choices": [
+            {
+              "en": "0"
+            },
+            {
+              "en": "nothing"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "ID/EX ←"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0"
+          },
+          "choices": [
+            {
+              "en": "0"
+            },
+            {
+              "en": "nothing"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "EX/MEM ←"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0"
+          },
+          "choices": [
+            {
+              "en": "0"
+            },
+            {
+              "en": "nothing"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "MEM/WB ←"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "nothing"
+          },
+          "choices": [
+            {
+              "en": "0"
+            },
+            {
+              "en": "nothing"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. The PC gets the handler address 8000 0180 (hex).\n2. The faulting instruction (in EX) and the two after it are flushed: IF/ID, ID/EX and EX/MEM are zeroed.\n3. The instruction ahead of it (in MEM) completes normally, so MEM/WB is left alone."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Interrupts and exceptions make pipelining:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "harder"
+          },
+          "correct": true,
+          "why": {
+            "en": "The pipeline must be stopped cleanly and the right instruction identified."
+          }
+        },
+        {
+          "text": {
+            "en": "easier"
+          },
+          "correct": false,
+          "why": {
+            "en": "They complicate control."
+          }
+        },
+        {
+          "text": {
+            "en": "no different"
+          },
+          "correct": false,
+          "why": {
+            "en": "They need extra hardware."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** harder."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Instruction scheduling:"
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Static scheduling is done by the"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "compiler"
+          },
+          "choices": [
+            {
+              "en": "compiler"
+            },
+            {
+              "en": "hardware"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ", dynamic by the"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "hardware"
+          },
+          "choices": [
+            {
+              "en": "compiler"
+            },
+            {
+              "en": "hardware"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ". With static scheduling instructions run"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "in order"
+          },
+          "choices": [
+            {
+              "en": "in order"
+            },
+            {
+              "en": "out of order"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ", with dynamic scheduling"
+          },
+          "textAfter": {
+            "en": "."
+          },
+          "answer": {
+            "en": "out of order"
+          },
+          "choices": [
+            {
+              "en": "in order"
+            },
+            {
+              "en": "out of order"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Answer:** static: compiler, in order; dynamic: hardware, out of order."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "When can't the processor know the exact order of instructions at compile time?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "when it speculates branch outcomes with dynamic prediction"
+          },
+          "correct": true,
+          "why": {
+            "en": "The executed path depends on run-time predictions."
+          }
+        },
+        {
+          "text": {
+            "en": "when the pipeline latency and issue width change"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are known to the compiler."
+          }
+        },
+        {
+          "text": {
+            "en": "it always knows"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not with dynamic speculation."
+          }
+        },
+        {
+          "text": {
+            "en": "with static (non-dynamic) prediction"
+          },
+          "correct": false,
+          "why": {
+            "en": "Static prediction is known in advance."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** with dynamic branch prediction."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Tp is the time between instructions with pipelining, Tnp without, and Pd the number of stages. Ideally:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Tnp = Tp · Pd"
+          },
+          "correct": true,
+          "why": {
+            "en": "Ideal pipelining divides the time between instructions by the number of stages."
+          }
+        },
+        {
+          "text": {
+            "en": "Tp = Pd / Tnp"
+          },
+          "correct": false,
+          "why": {
+            "en": "Units don't work."
+          }
+        },
+        {
+          "text": {
+            "en": "Tnp = Tp / Pd"
+          },
+          "correct": false,
+          "why": {
+            "en": "Upside down."
+          }
+        },
+        {
+          "text": {
+            "en": "none of these"
+          },
+          "correct": false,
+          "why": {
+            "en": "The first one holds ideally."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** Tp = Tnp / Pd, i.e. Tnp = Tp · Pd."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A static dual-issue MIPS issues one ALU/branch and one load/store instruction per packet. What is the minimum number of packets for\n`sub $s2, $s2, 1` / `lw $s0, 0($s1)` / `addu $s0, $s0, $s2` / `sw $s0, 0($s1)` / `addi $s1, $s1, 4`?"
+      },
+      "points": 1,
+      "answer": 4,
+      "tolerance": {
+        "type": "strict"
+      },
+      "explanation": {
+        "en": "**Steps:**\n1. Packet 1: sub + lw (independent).\n2. Packet 2: addi $s1 (ALU) alone — addu must wait for the load.\n3. Packet 3: addu (needs $s0 from lw).\n4. Packet 4: sw (needs the new $s0; sw's offset is adjusted for the changed $s1).\n\n**Answer:** 4."
+      }
+    }
+  ]
+}

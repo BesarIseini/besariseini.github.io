@@ -1,0 +1,855 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-past-exam-2020-06",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "past-exams",
+  "category": "Exam",
+  "title": {
+    "en": "Exam, June 2020"
+  },
+  "description": {
+    "en": "June 2020 exam: performance, IEEE 754, two's complement, Amdahl and Gustafson, pipelining, addressing and a program to complete."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Computer X runs a program in 20 s, computer Y in 10 s. What is P_X / P_Y (performance of X divided by performance of Y)?"
+      },
+      "points": 1,
+      "answer": 0.5,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.01
+      },
+      "explanation": {
+        "en": "**Formula:** P = 1 / T, so P_X / P_Y = T_Y / T_X.\n\n**Numbers:** 10 / 20 = 0.5.\n\n**Answer:** 0.5.\n\n**Watch out:** Performance is the inverse of time: the faster computer (smaller T) has the bigger P."
+      },
+      "traps": [
+        {
+          "answer": 2.0,
+          "note": {
+            "en": "That's T_X / T_Y; performance is the inverse of time."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Write 12.25 in normalised binary form 1.xxx × 2^e."
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1.10001"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "× 2^"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 12.25 = 1100.01 (binary).\n2. Move the point 3 places left: 1.10001 × 2^3.\n\n**Answer:** 1.10001 × 2^3."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The instruction (R-format) has the fields 0, 2, 5, 2, 0, 34 (op, rs, rt, rd, shamt, funct). Which instruction is it, which register does it write, and what is the value written to the destination register?"
+      },
+      "points": 3,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Register</th><th>$0</th><th>$1</th><th>$2</th><th>$3</th><th>$4</th><th>$5</th></tr><tr><td>Value</td><td>0</td><td>10</td><td>14</td><td>16</td><td>18</td><td>20</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Instruction:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "sub"
+          },
+          "choices": [
+            {
+              "en": "add"
+            },
+            {
+              "en": "sub"
+            },
+            {
+              "en": "addi"
+            },
+            {
+              "en": "lw"
+            },
+            {
+              "en": "sll"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Destination register: $"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Value / address:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -6,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** op = 0 means R-format and the funct field names the operation (32 add, 34 sub, 0 sll); op 8 is addi, op 35 is lw.\n\n**Steps:**\n1. op 0, funct 34 = sub: $2 = $2 − $5 = 14 − 20 = -6\n\n**Answer:** sub, $2, -6.\n\n**Watch out:** In I-format the destination is rt (second field); in R-format it is rd (third register field)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A program runs for 240 s on one processor; 60 % of it can be parallelised. Round to 2 decimals."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The serial part runs for"
+          },
+          "textAfter": {
+            "en": " s."
+          },
+          "answer": 96.0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Speedup on 5 processors by Amdahl's law:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1.92,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": 3.4,
+              "note": {
+                "en": "That's Gustafson's (scaled) speedup."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Speedup on 5 processors by Gustafson's law:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 3.4,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": 1.92,
+              "note": {
+                "en": "That's Amdahl's speedup."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** Amdahl: the problem size is fixed, so the serial part limits the speedup. Gustafson: the parallel part grows with the processors (scaled speedup).\n\n**Formula:** serial = (1 − p)·T; S_Amdahl = 1 / ((1 − p) + p/N); S_Gustafson = (1 − p) + p·N.\n\n**Numbers:** p = 0.6, N = 5: serial = 0.4 · 240 = 96 s; S_A = 1 / (0.4 + 0.6/5) = 1.9231; S_G = 0.4 + 0.6·5 = 3.4.\n\n**Answer:** 96 s, 1.92, 3.4."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Use two's complement (RC) with n = 6 bits: x = 001001, y = 110110. Write results with 6 bits. Shifts follow the course rule: a left shift keeps the sign bit and shifts the other n − 1 bits (zeros come in from the right); a right shift is arithmetic (copies of the sign bit come in from the left)."
+      },
+      "points": 10,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "x in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 9,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "y in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -10,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "−x + y ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "101101"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "no overflow"
+          },
+          "choices": [
+            {
+              "en": "overflow"
+            },
+            {
+              "en": "no overflow"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x + y ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "111111"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "no overflow"
+          },
+          "choices": [
+            {
+              "en": "overflow"
+            },
+            {
+              "en": "no overflow"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x << 3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "001000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "y << 3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "110000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "x >> 3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "000001"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "y >> 3 ="
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "111110"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Idea:** Overflow happens only when both addends have the same sign and the result's sign is different.\n\n**Steps:**\n1. x = 001001 = 9, y = 110110 = -10.\n2. −x + y, −x = 110111: 110111 + 110110 = 1101101 → the carry out of the top bit is dropped → 101101; the result keeps the operands' sign → no overflow.\n3. x + y: 001001 + 110110 = 111111 → 111111; the operands have different signs, so no overflow is possible.\n4. << 3: keep the sign bit, shift the other bits: 001001 → 001000, 110110 → 110000.\n5. >> 3: copy the sign bit in from the left: 001001 → 000001, 110110 → 111110.\n\n**Watch out:** The left shift here is the course rule, not MIPS sll (which would shift the sign bit out too)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The 4-bit ALU control for subtraction is"
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0110"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Answer:** 0110 (AND 0000, OR 0001, add 0010, sub 0110, slt 0111, NOR 1100)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A single-precision IEEE 754 number is 0x40040000."
+      },
+      "points": 5,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Sign bit:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Exponent (8 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "10000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Mantissa (23 bits):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "00001000000000000000000"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The number in decimal:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 2.0625,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The number in hexadecimal (like -A.A):"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "2.1"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. 0x40040000 = 0 10000000 00001000000000000000000.\n2. Sign 0; exponent 10000000 = 128, minus 127 → 2^1; mantissa 00001000000000000000000.\n3. Value: 1.00001 × 2^1 = 10.0001 (binary) = 2.0625.\n4. In hex: group the binary digits by 4 around the point → 2.1.\n\n**Answer:** 0, 10000000, 00001000000000000000000, 2.0625 = 2.1 (hex)."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "$t0 = 1011 and $t1 = 1010 (binary). After `or $t2, $t0, $t1`, $t2 ="
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "1011"
+          },
+          "mistakes": 0
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. OR works bit by bit: 1 or 1 = 1, 0 or 0 = 0, 1 or 1 = 1, 1 or 0 = 1.\n\n**Answer:** 1011"
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Interrupts and exceptions make pipelining:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "harder"
+          },
+          "correct": true,
+          "why": {
+            "en": "The pipeline must be stopped cleanly and the right instruction identified."
+          }
+        },
+        {
+          "text": {
+            "en": "easier"
+          },
+          "correct": false,
+          "why": {
+            "en": "They complicate control."
+          }
+        },
+        {
+          "text": {
+            "en": "no different"
+          },
+          "correct": false,
+          "why": {
+            "en": "They need extra hardware."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** harder."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "`lw $t1, 32($s2)` is an example of which addressing mode?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "register"
+          },
+          "correct": false,
+          "why": {
+            "en": "all operands are registers."
+          }
+        },
+        {
+          "text": {
+            "en": "immediate"
+          },
+          "correct": false,
+          "why": {
+            "en": "a constant is in the instruction."
+          }
+        },
+        {
+          "text": {
+            "en": "base (displacement)"
+          },
+          "correct": true,
+          "why": {
+            "en": "address = register + constant ✓"
+          }
+        },
+        {
+          "text": {
+            "en": "PC-relative"
+          },
+          "correct": false,
+          "why": {
+            "en": "target = PC + 4 + 4·offset."
+          }
+        },
+        {
+          "text": {
+            "en": "pseudo-direct"
+          },
+          "correct": false,
+          "why": {
+            "en": "the target field replaces the low bits of the PC."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** base (displacement): address = register + constant."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "One memory serves as both instruction and data memory in a pipelined processor. What conflict occurs when `sw` writes data?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "structural"
+          },
+          "correct": true,
+          "why": {
+            "en": "Two stages (IF and MEM) need the same unit in the same cycle."
+          }
+        },
+        {
+          "text": {
+            "en": "data"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's about a unit, not a value."
+          }
+        },
+        {
+          "text": {
+            "en": "control"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's about branches."
+          }
+        },
+        {
+          "text": {
+            "en": "none"
+          },
+          "correct": false,
+          "why": {
+            "en": "The memory can't serve both at once."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** structural hazard."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which memories are non-volatile?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "flash and magnetic disk"
+          },
+          "correct": true,
+          "why": {
+            "en": "They keep data without power."
+          }
+        },
+        {
+          "text": {
+            "en": "RAM and cache"
+          },
+          "correct": false,
+          "why": {
+            "en": "Volatile."
+          }
+        },
+        {
+          "text": {
+            "en": "RAM and flash"
+          },
+          "correct": false,
+          "why": {
+            "en": "RAM is volatile."
+          }
+        },
+        {
+          "text": {
+            "en": "cache and magnetic disk"
+          },
+          "correct": false,
+          "why": {
+            "en": "Cache is volatile."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** flash and magnetic disk."
+      }
+    },
+    {
+      "type": "code_completion",
+      "question": {
+        "en": "Complete the program: the procedure soberi returns in $v0 the sum of the positive elements of the array whose address is in $a0 and length in $a1."
+      },
+      "points": 9,
+      "language": "mips",
+      "template": "main:  add  $a0, $s2, $zero        # array address\n       add  $a1, $s3, $zero        # length\n       jal  soberi\n       add  $a0, $zero, [[0]]    # print the result\n       addi $v0, $zero, 1\n       syscall\n       ...\nsoberi: addi $v0, $zero, 0\n       addi $s2, $zero, 0          # i = 0\njamka: beq  $s2, $a1, [[1]]\n       sll  $t7, [[2]], 2\n       add  $t7, $a0, [[3]]\n       lw   $s1, 0([[4]])\n       slt  [[5]], $zero, $s1    # 1 if $s1 > 0\n       beq  $t3, $zero, [[6]]\n       add  $v0, $v0, $s1\npreskokni: addi $s2, $s2, 1\n       j    [[7]]\nizlez: [[8]] $ra",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$v0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "izlez"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$s2"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t7"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t7"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "$t3"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "preskokni"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "jamka"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": ""
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "jr"
+          },
+          "mistakes": 0
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. Leave the loop when i = n.\n2. The element's address is $a0 + 4·i.\n3. slt $t3, $zero, $s1 sets $t3 = 1 when 0 < $s1; skip the add when it is 0.\n4. Return with jr $ra; the caller prints $v0.\n\n**Watch out:** The original paper wrote `slti $t3, $s1, 0x8FFFFFFF`, which doesn't fit a 16-bit immediate; this version uses slt."
+      }
+    }
+  ]
+}

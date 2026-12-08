@@ -1,0 +1,1047 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aok-performance",
+  "revision": 1,
+  "courseId": "AOK",
+  "topicId": "performance",
+  "category": "Practical",
+  "title": {
+    "en": "Performance and power"
+  },
+  "description": {
+    "en": "CPU time, clock rate and CPI, comparing computers, instruction mixes, Amdahl's and Gustafson's laws and dynamic power. New numbers on every attempt."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 4560,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Computer Architecture",
+    "practice"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Program 1 executes {?k==1|100 instructions with CPI = 1 on a clock with period 1 ps. Program 2 executes 50 instructions with CPI = 4 on a clock with period 1|}{?k==2|40 instructions with CPI = 3 on a clock with period 1 ps. Program 2 executes 100 instructions with CPI = 1.5 on a clock with period 2|}{?k==3|100 instructions with CPI = 2 on a clock with period 0.25 ps. Program 2 executes 80 instructions with CPI = 1 on a clock with period 0.5|}{?k==4|80 instructions with CPI = 2 on a clock with period 0.25 ps. Program 2 executes 50 instructions with CPI = 1 on a clock with period 2|}{?k==5|60 instructions with CPI = 1.5 on a clock with period 0.5 ps. Program 2 executes 100 instructions with CPI = 1 on a clock with period 0.25|}{?k==6|50 instructions with CPI = 1.5 on a clock with period 0.5 ps. Program 2 executes 60 instructions with CPI = 1.5 on a clock with period 0.25|} ps."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Execution time of program 1:"
+          },
+          "textAfter": {
+            "en": " ps"
+          },
+          "answer": "=c(100, 120, 50, 40, 45, 37.5)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Execution time of program 2:"
+          },
+          "textAfter": {
+            "en": " ps"
+          },
+          "answer": "=c(200, 300, 40, 100, 25, 22.5)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Program"
+          },
+          "textAfter": {
+            "en": " is the slower one,"
+          },
+          "answer": {
+            "en": "{?k==1|2|}{?k==2|2|}{?k==3|1|}{?k==4|2|}{?k==5|1|}{?k==6|1|}"
+          },
+          "choices": [
+            {
+              "en": "1"
+            },
+            {
+              "en": "2"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "it is"
+          },
+          "textAfter": {
+            "en": " times slower."
+          },
+          "answer": "=c(2, 2.5, 1.25, 2.5, 1.8, 1.67)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": "=c(0.5, 0.4, 0.8, 0.4, 0.56, 0.6)[k]",
+              "note": {
+                "en": "That's the faster program's time divided by the slower one's; slower means the bigger time on top."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**What's asked:** the CPU time of each program and how many times one is slower.\n\n**Formula:** CPU time = I · CPI · T (instructions × cycles per instruction × clock period).\n\n**Numbers:** program 1: {?k==1|100 · 1 · 1 = 100 ps; program 2: 50 · 4 · 1 = 200 ps.\n\n**Answer:** program 2 is slower: 200 / 100 = 2|}{?k==2|40 · 3 · 1 = 120 ps; program 2: 100 · 1.5 · 2 = 300 ps.\n\n**Answer:** program 2 is slower: 300 / 120 = 2.5|}{?k==3|100 · 2 · 0.25 = 50 ps; program 2: 80 · 1 · 0.5 = 40 ps.\n\n**Answer:** program 1 is slower: 50 / 40 = 1.25|}{?k==4|80 · 2 · 0.25 = 40 ps; program 2: 50 · 1 · 2 = 100 ps.\n\n**Answer:** program 2 is slower: 100 / 40 = 2.5|}{?k==5|60 · 1.5 · 0.5 = 45 ps; program 2: 100 · 1 · 0.25 = 25 ps.\n\n**Answer:** program 1 is slower: 45 / 25 = 1.8|}{?k==6|50 · 1.5 · 0.5 = 37.5 ps; program 2: 60 · 1.5 · 0.25 = 22.5 ps.\n\n**Answer:** program 1 is slower: 37.5 / 22.5 = 1.6667|} times."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A processor's clock period is {?k==1|250|}{?k==2|125|}{?k==3|800|}{?k==4|500|}{?k==5|400|}{?k==6|625|} ps. What is its clock frequency in MHz?"
+      },
+      "points": 1,
+      "answer": "=c(4000, 8000, 1250, 2000, 2500, 1600)[k]",
+      "tolerance": {
+        "type": "strict"
+      },
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**What's asked:** the clock frequency f from the period T.\n\n**Formula:** f = 1 / T.\n\n**Numbers:** T = {?k==1|250 ps = 250·10⁻¹² s, so f = 1 / (250·10⁻¹²) Hz = 10¹² / 250 Hz = 4 000 000 000 Hz.\n\n**Answer:** 400|}{?k==2|125 ps = 125·10⁻¹² s, so f = 1 / (125·10⁻¹²) Hz = 10¹² / 125 Hz = 8 000 000 000 Hz.\n\n**Answer:** 800|}{?k==3|800 ps = 800·10⁻¹² s, so f = 1 / (800·10⁻¹²) Hz = 10¹² / 800 Hz = 1 250 000 000 Hz.\n\n**Answer:** 125|}{?k==4|500 ps = 500·10⁻¹² s, so f = 1 / (500·10⁻¹²) Hz = 10¹² / 500 Hz = 2 000 000 000 Hz.\n\n**Answer:** 200|}{?k==5|400 ps = 400·10⁻¹² s, so f = 1 / (400·10⁻¹²) Hz = 10¹² / 400 Hz = 2 500 000 000 Hz.\n\n**Answer:** 250|}{?k==6|625 ps = 625·10⁻¹² s, so f = 1 / (625·10⁻¹²) Hz = 10¹² / 625 Hz = 1 600 000 000 Hz.\n\n**Answer:** 160|}0 MHz.\n\n**Watch out:** 10¹² / T gives Hz; divide by 10⁶ for MHz."
+      },
+      "traps": [
+        {
+          "answer": "=c(4, 8, 1.25, 2, 2.5, 1.6)[k]",
+          "note": {
+            "en": "That's GHz; the question asks for MHz."
+          }
+        },
+        {
+          "answer": "=c(4000000, 8000000, 1250000, 2000000, 2500000, 1600000)[k]",
+          "note": {
+            "en": "That's kHz; 1 MHz = 10⁶ Hz."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The same program runs on computers A and B. A runs it in {?k==1|8 s with a clock period of 400 ps, B in 5 s with a clock period of 125 ps|}{?k==2|10 s with a clock period of 250 ps, B in 5 s with a clock period of 100 ps|}{?k==3|10 s with a clock period of 400 ps, B in 8 s with a clock period of 100 ps|}{?k==4|12 s at 2 GHz, B in 6 s at 10 GHz|}{?k==5|8 s with a clock period of 400 ps, B in 8 s with a clock period of 250 ps|}{?k==6|10 s at 2 GHz, B in 8 s at 5 GHz|}."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Clock cycles on A: "
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(20000000000, 40000000000, 25000000000, 24000000000, 20000000000, 20000000000)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Clock cycles on B: "
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(40000000000, 50000000000, 80000000000, 60000000000, 32000000000, 40000000000)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "B needs"
+          },
+          "textAfter": {
+            "en": " % more clock cycles than A."
+          },
+          "answer": "=c(100, 25, 220, 150, 60, 100)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": "=c(50, 20, 68.75, 60, 37.5, 50)[k]",
+              "note": {
+                "en": "That compares with B's count; \"more than A\" means divide by A's cycles."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**What's asked:** the number of clock cycles on each computer and how much more B needs.\n\n**Formula:** cycles = time · frequency = time / period.\n\n**Numbers:** f_A = {?k==1|1/400 ps = 2.5 GHz, f_B = 1/125 ps = 8 GHz. A: 8 · 2 500 000 000 = 20 000 000 000; B: 5 · 8 000 000 000 = 40 000 000 000.\n\n**Answer:** B / A = 2, so B needs 100|}{?k==2|1/250 ps = 4 GHz, f_B = 1/100 ps = 10 GHz. A: 10 · 4 000 000 000 = 40 000 000 000; B: 5 · 10 000 000 000 = 50 000 000 000.\n\n**Answer:** B / A = 1.25, so B needs 25|}{?k==3|1/400 ps = 2.5 GHz, f_B = 1/100 ps = 10 GHz. A: 10 · 2 500 000 000 = 25 000 000 000; B: 8 · 10 000 000 000 = 80 000 000 000.\n\n**Answer:** B / A = 3.2, so B needs 220|}{?k==4|2 GHz, f_B = 10 GHz. A: 12 · 2 000 000 000 = 24 000 000 000; B: 6 · 10 000 000 000 = 60 000 000 000.\n\n**Answer:** B / A = 2.5, so B needs 150|}{?k==5|1/400 ps = 2.5 GHz, f_B = 1/250 ps = 4 GHz. A: 8 · 2 500 000 000 = 20 000 000 000; B: 8 · 4 000 000 000 = 32 000 000 000.\n\n**Answer:** B / A = 1.6, so B needs 60|}{?k==6|2 GHz, f_B = 5 GHz. A: 10 · 2 000 000 000 = 20 000 000 000; B: 8 · 5 000 000 000 = 40 000 000 000.\n\n**Answer:** B / A = 2, so B needs 100|} % more cycles.\n\n**Watch out:** Enter the cycle counts with all their digits, e.g. 20000000000."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Computer X runs a program in {?k==1|8 s, computer Y in 12|}{?k==2|15 s, computer Y in 6|}{?k==3|9 s, computer Y in 12|}{?k==4|25 s, computer Y in 10|}{?k==5|20 s, computer Y in 10|}{?k==6|4 s, computer Y in 10|} s. What is P_X / P_Y (performance of X divided by performance of Y)?"
+      },
+      "points": 1,
+      "answer": "=c(1.5, 0.4, 1.3333333333333333, 0.4, 0.5, 2.5)[k]",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.01
+      },
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** P = 1 / T, so P_X / P_Y = T_Y / T_X.\n\n**Numbers:** {?k==1|12 / 8 = 1.5.\n\n**Answer:** 1.5|}{?k==2|6 / 15 = 0.4.\n\n**Answer:** 0.4|}{?k==3|12 / 9 = 1.3333.\n\n**Answer:** 1.3333|}{?k==4|10 / 25 = 0.4.\n\n**Answer:** 0.4|}{?k==5|10 / 20 = 0.5.\n\n**Answer:** 0.5|}{?k==6|10 / 4 = 2.5.\n\n**Answer:** 2.5|}.\n\n**Watch out:** Performance is the inverse of time: the faster computer (smaller T) has the bigger P."
+      },
+      "traps": [
+        {
+          "answer": "=c(0.6666666666666666, 2.5, 0.75, 2.5, 2, 0.4)[k]",
+          "note": {
+            "en": "That's T_X / T_Y; performance is the inverse of time."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A program with I instructions runs on processors A and B with the same instruction set. CPI_A = {?k==1|2.5, CPI_B = 3, and B's clock frequency is 3|}{?k==2|1.5, CPI_B = 4, and B's clock frequency is 6|}{?k==3|2.5, CPI_B = 4, and B's clock frequency is 3|}{?k==4|1.5, CPI_B = 3, and B's clock frequency is 4|}{?k==5|1.5, CPI_B = 3, and B's clock frequency is 5|}{?k==6|1.5, CPI_B = 2.5, and B's clock frequency is 5|}0 % higher than A's. Round to 2 decimals."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Processor"
+          },
+          "textAfter": {
+            "en": " is faster,"
+          },
+          "answer": {
+            "en": "{?k==1|B|}{?k==2|A|}{?k==3|A|}{?k==4|A|}{?k==5|A|}{?k==6|A|}"
+          },
+          "choices": [
+            {
+              "en": "A"
+            },
+            {
+              "en": "B"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "by a factor of"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1.08, 1.67, 1.23, 1.43, 1.33, 1.11)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "For equal performance CPI_B would have to be"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(3.25, 2.4, 3.25, 2.1, 2.25, 2.25)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": "=c(1.92, 0.94, 1.92, 1.07, 1, 1)[k]",
+              "note": {
+                "en": "That divides by the faster clock; B may need MORE cycles per instruction because each cycle is shorter."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** T = I · CPI / f. Take f_A = f, f_B = 1.{?k==1|3 f; I cancels.\n\n**Numbers:** T_A ∝ 2.5, T_B ∝ 3 / 1.3 = 2.3077.\n\n**Answer:** B is faster by 2.5 / 2.3077 = 1.08. Equal times need CPI_B / 1.3 = 2.5, so CPI_B = 3.25.\n\n**Watch out:** \"30 % higher frequency\" means f_B = 1.3·f_A, so B's clock period is f_A's divided by 1.3|}{?k==2|6 f; I cancels.\n\n**Numbers:** T_A ∝ 1.5, T_B ∝ 4 / 1.6 = 2.5.\n\n**Answer:** A is faster by 2.5 / 1.5 = 1.67. Equal times need CPI_B / 1.6 = 1.5, so CPI_B = 2.4.\n\n**Watch out:** \"60 % higher frequency\" means f_B = 1.6·f_A, so B's clock period is f_A's divided by 1.6|}{?k==3|3 f; I cancels.\n\n**Numbers:** T_A ∝ 2.5, T_B ∝ 4 / 1.3 = 3.0769.\n\n**Answer:** A is faster by 3.0769 / 2.5 = 1.23. Equal times need CPI_B / 1.3 = 2.5, so CPI_B = 3.25.\n\n**Watch out:** \"30 % higher frequency\" means f_B = 1.3·f_A, so B's clock period is f_A's divided by 1.3|}{?k==4|4 f; I cancels.\n\n**Numbers:** T_A ∝ 1.5, T_B ∝ 3 / 1.4 = 2.1429.\n\n**Answer:** A is faster by 2.1429 / 1.5 = 1.43. Equal times need CPI_B / 1.4 = 1.5, so CPI_B = 2.1.\n\n**Watch out:** \"40 % higher frequency\" means f_B = 1.4·f_A, so B's clock period is f_A's divided by 1.4|}{?k==5|5 f; I cancels.\n\n**Numbers:** T_A ∝ 1.5, T_B ∝ 3 / 1.5 = 2.\n\n**Answer:** A is faster by 2 / 1.5 = 1.33. Equal times need CPI_B / 1.5 = 1.5, so CPI_B = 2.25.\n\n**Watch out:** \"50 % higher frequency\" means f_B = 1.5·f_A, so B's clock period is f_A's divided by 1.5|}{?k==6|5 f; I cancels.\n\n**Numbers:** T_A ∝ 1.5, T_B ∝ 2.5 / 1.5 = 1.6667.\n\n**Answer:** A is faster by 1.6667 / 1.5 = 1.11. Equal times need CPI_B / 1.5 = 1.5, so CPI_B = 2.25.\n\n**Watch out:** \"50 % higher frequency\" means f_B = 1.5·f_A, so B's clock period is f_A's divided by 1.5|}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A processor has the CPI per instruction class and the instruction mix in the table. Proposal 1 changes nothing; proposal 2: lw/sw CPI {?k==1|6 → 3; proposal 3: beq CPI 3|}{?k==2|4 → 2; proposal 3: beq CPI 4|}{?k==3|6 → 3; proposal 3: beq CPI 4|}{?k==4|4 → 2; proposal 3: beq CPI 4|}{?k==5|5 → 2; proposal 3: beq CPI 3|}{?k==6|5 → 2; proposal 3: beq CPI 4|} → 1. Compute the average CPI for every proposal, choose the best, and its speedup over proposal 1 (1 decimal)."
+      },
+      "points": 5,
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Class</th><th>CPI</th><th>Share</th></tr><tr><td>lw/sw</td><td>{?k==1|6</td><td>40 %</td></tr><tr><td>R-type</td><td>2</td><td>30 %</td></tr><tr><td>beq</td><td>3</td><td>20 %</td></tr><tr><td>j</td><td>1|}{?k==2|4</td><td>40 %</td></tr><tr><td>R-type</td><td>2</td><td>30 %</td></tr><tr><td>beq</td><td>4</td><td>20 %</td></tr><tr><td>j</td><td>1|}{?k==3|6</td><td>30 %</td></tr><tr><td>R-type</td><td>2</td><td>40 %</td></tr><tr><td>beq</td><td>4</td><td>20 %</td></tr><tr><td>j</td><td>2|}{?k==4|4</td><td>30 %</td></tr><tr><td>R-type</td><td>1</td><td>40 %</td></tr><tr><td>beq</td><td>4</td><td>20 %</td></tr><tr><td>j</td><td>2|}{?k==5|5</td><td>40 %</td></tr><tr><td>R-type</td><td>1</td><td>30 %</td></tr><tr><td>beq</td><td>3</td><td>20 %</td></tr><tr><td>j</td><td>1|}{?k==6|5</td><td>25 %</td></tr><tr><td>R-type</td><td>1</td><td>45 %</td></tr><tr><td>beq</td><td>4</td><td>20 %</td></tr><tr><td>j</td><td>1|}</td><td>10 %</td></tr></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "CPI with proposal 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(3.7, 3.1, 3.6, 2.6, 3, 2.6)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "CPI with proposal 2:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(2.5, 2.3, 2.7, 2, 1.8, 1.85)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "CPI with proposal 3:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(3.3, 2.5, 3, 2, 2.6, 2)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "The best is proposal"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "2"
+          },
+          "choices": [
+            {
+              "en": "2"
+            },
+            {
+              "en": "3"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Its speedup over proposal 1:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1.5, 1.3, 1.3, 1.3, 1.7, 1.4)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.05
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** CPI = Σ fraction_i · CPI_i; speedup = CPI_old / CPI_new (same instructions, same clock).\n\n**Numbers:** proposal 1: 0.{?k==1|4·6 + 0.3·2 + 0.2·3 + 0.1·1 = 3.7; proposal 2: 2.5; proposal 3: 3.3\n\n**Answer:** proposal 2 (smallest CPI), speedup 3.7 / 2.5 = 1.48 ≈ 1.5|}{?k==2|4·4 + 0.3·2 + 0.2·4 + 0.1·1 = 3.1; proposal 2: 2.3; proposal 3: 2.5\n\n**Answer:** proposal 2 (smallest CPI), speedup 3.1 / 2.3 = 1.348 ≈ 1.3|}{?k==3|3·6 + 0.4·2 + 0.2·4 + 0.1·2 = 3.6; proposal 2: 2.7; proposal 3: 3\n\n**Answer:** proposal 2 (smallest CPI), speedup 3.6 / 2.7 = 1.333 ≈ 1.3|}{?k==4|3·4 + 0.4·1 + 0.2·4 + 0.1·2 = 2.6; proposal 2: 2; proposal 3: 2\n\n**Answer:** proposal 2 (smallest CPI), speedup 2.6 / 2 = 1.3 ≈ 1.3|}{?k==5|4·5 + 0.3·1 + 0.2·3 + 0.1·1 = 3; proposal 2: 1.8; proposal 3: 2.6\n\n**Answer:** proposal 2 (smallest CPI), speedup 3 / 1.8 = 1.667 ≈ 1.7|}{?k==6|25·5 + 0.45·1 + 0.2·4 + 0.1·1 = 2.6; proposal 2: 1.85; proposal 3: 2\n\n**Answer:** proposal 2 (smallest CPI), speedup 2.6 / 1.85 = 1.405 ≈ 1.4|}."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A program runs for {?k==1|240 s on one processor; 50|}{?k==2|140 s on one processor; 75|}{?k==3|120 s on one processor; 75|}{?k==4|200 s on one processor; 60|}{?k==5|140 s on one processor; 60|}{?k==6|120 s on one processor; 50|} % of it can be parallelised. Round to 2 decimals."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The serial part runs for"
+          },
+          "textAfter": {
+            "en": " s."
+          },
+          "answer": "=c(120, 35, 30, 80, 56, 60)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Speedup on {?k==1|10|}{?k==2|10|}{?k==3|10|}{?k==4|5|}{?k==5|4|}{?k==6|8|} processors by Amdahl's law:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(1.82, 3.08, 3.08, 1.92, 1.82, 1.78)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": "=c(5.5, 7.75, 7.75, 3.4, 2.8, 4.5)[k]",
+              "note": {
+                "en": "That's Gustafson's (scaled) speedup."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Speedup on {?k==1|10|}{?k==2|10|}{?k==3|10|}{?k==4|5|}{?k==5|4|}{?k==6|8|} processors by Gustafson's law:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": "=c(5.5, 7.75, 7.75, 3.4, 2.8, 4.5)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": "=c(1.82, 3.08, 3.08, 1.92, 1.82, 1.78)[k]",
+              "note": {
+                "en": "That's Amdahl's speedup."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Idea:** Amdahl: the problem size is fixed, so the serial part limits the speedup. Gustafson: the parallel part grows with the processors (scaled speedup).\n\n**Formula:** serial = (1 − p)·T; S_Amdahl = 1 / ((1 − p) + p/N); S_Gustafson = (1 − p) + p·N.\n\n**Numbers:** p = 0.{?k==1|5, N = 10: serial = 0.5 · 240 = 120 s; S_A = 1 / (0.5 + 0.5/10) = 1.8182; S_G = 0.5 + 0.5·10 = 5.5.\n\n**Answer:** 120 s, 1.82, 5.5|}{?k==2|75, N = 10: serial = 0.25 · 140 = 35 s; S_A = 1 / (0.25 + 0.75/10) = 3.0769; S_G = 0.25 + 0.75·10 = 7.75.\n\n**Answer:** 35 s, 3.08, 7.75|}{?k==3|75, N = 10: serial = 0.25 · 120 = 30 s; S_A = 1 / (0.25 + 0.75/10) = 3.0769; S_G = 0.25 + 0.75·10 = 7.75.\n\n**Answer:** 30 s, 3.08, 7.75|}{?k==4|6, N = 5: serial = 0.4 · 200 = 80 s; S_A = 1 / (0.4 + 0.6/5) = 1.9231; S_G = 0.4 + 0.6·5 = 3.4.\n\n**Answer:** 80 s, 1.92, 3.4|}{?k==5|6, N = 4: serial = 0.4 · 140 = 56 s; S_A = 1 / (0.4 + 0.6/4) = 1.8182; S_G = 0.4 + 0.6·4 = 2.8.\n\n**Answer:** 56 s, 1.82, 2.8|}{?k==6|5, N = 8: serial = 0.5 · 120 = 60 s; S_A = 1 / (0.5 + 0.5/8) = 1.7778; S_G = 0.5 + 0.5·8 = 4.5.\n\n**Answer:** 60 s, 1.78, 4.5|}."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Dynamic power is P = C · V² · f. A new processor has {?k==1|85 % of the old capacitive load, 60 % of the old voltage and 75|}{?k==2|85 % of the old capacitive load, 85 % of the old voltage and 75|}{?k==3|85 % of the old capacitive load, 70 % of the old voltage and 100|}{?k==4|90 % of the old capacitive load, 50 % of the old voltage and 110|}{?k==5|100 % of the old capacitive load, 60 % of the old voltage and 80|}{?k==6|120 % of the old capacitive load, 60 % of the old voltage and 80|} % of the old clock frequency. What share of the old power does it use, in percent?"
+      },
+      "points": 1,
+      "answer": "=c(22.95, 46.06, 41.65, 24.75, 28.8, 34.56)[k]",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.01
+      },
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** P_new / P_old = (C_new/C_old) · (V_new/V_old)² · (f_new/f_old).\n\n**Numbers:** {?k==1|0.85 · 0.6² · 0.75 = 0.2295.\n\n**Answer:** 22.95|}{?k==2|0.85 · 0.85² · 0.75 = 0.4606.\n\n**Answer:** 46.06|}{?k==3|0.85 · 0.7² · 1 = 0.4165.\n\n**Answer:** 41.65|}{?k==4|0.9 · 0.5² · 1.1 = 0.2475.\n\n**Answer:** 24.75|}{?k==5|1 · 0.6² · 0.8 = 0.288.\n\n**Answer:** 28.8|}{?k==6|1.2 · 0.6² · 0.8 = 0.3456.\n\n**Answer:** 34.56|} %.\n\n**Watch out:** The voltage is squared."
+      },
+      "traps": [
+        {
+          "answer": "=c(38.25, 54.19, 59.5, 49.5, 48, 57.6)[k]",
+          "note": {
+            "en": "The voltage enters squared: V²."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A program of {?k==1|9 000 000 000 instructions runs in 5 s on a processor with a 18|}{?k==2|500 000 000 instructions runs in 1 s on a processor with a 15|}{?k==3|400 000 000 instructions runs in 1 s on a processor with a 12|}{?k==4|9 000 000 000 instructions runs in 5 s on a processor with a 18|}{?k==5|1 000 000 000 instructions runs in 1 s on a processor with a 20|}{?k==6|2 000 000 000 instructions runs in 2 s on a processor with a 20|}00 MHz clock."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "It takes"
+          },
+          "textAfter": {
+            "en": " clock cycles"
+          },
+          "answer": "=c(9000000000, 1500000000, 1200000000, 9000000000, 2000000000, 4000000000)[k]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "with CPI ="
+          },
+          "textAfter": {
+            "en": "."
+          },
+          "answer": "=c(1, 3, 3, 1, 2, 2)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "If the clock becomes {?k==1|2 times faster and the CPI 2|}{?k==2|6 times faster and the CPI 3|}{?k==3|3 times faster and the CPI 3|}{?k==4|3 times faster and the CPI 3|}{?k==5|4 times faster and the CPI 3|}{?k==6|2 times faster and the CPI 2|} times bigger, the program runs in"
+          },
+          "textAfter": {
+            "en": " s."
+          },
+          "answer": "=c(5, 0.5, 1, 5, 0.75, 2)[k]",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        }
+      ],
+      "layout": "ordered",
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** cycles = time · f; CPI = cycles / I; T = I · CPI / f.\n\n**Numbers:** {?k==1|5 · 1800·10⁶ = 9 000 000 000 cycles; CPI = 9 000 000 000 / 9 000 000 000 = 1.\n\n**Answer:** new time = 5 · 2 / 2 = 5|}{?k==2|1 · 1500·10⁶ = 1 500 000 000 cycles; CPI = 1 500 000 000 / 500 000 000 = 3.\n\n**Answer:** new time = 1 · 3 / 6 = 0.5|}{?k==3|1 · 1200·10⁶ = 1 200 000 000 cycles; CPI = 1 200 000 000 / 400 000 000 = 3.\n\n**Answer:** new time = 1 · 3 / 3 = 1|}{?k==4|5 · 1800·10⁶ = 9 000 000 000 cycles; CPI = 9 000 000 000 / 9 000 000 000 = 1.\n\n**Answer:** new time = 5 · 3 / 3 = 5|}{?k==5|1 · 2000·10⁶ = 2 000 000 000 cycles; CPI = 2 000 000 000 / 1 000 000 000 = 2.\n\n**Answer:** new time = 1 · 3 / 4 = 0.75|}{?k==6|2 · 2000·10⁶ = 4 000 000 000 cycles; CPI = 4 000 000 000 / 2 000 000 000 = 2.\n\n**Answer:** new time = 2 · 2 / 2 = 2|} s."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A program runs in {?k==1|20 s. A new compiler produces only 70 % of the instructions, but their average CPI is 1|}{?k==2|20 s. A new compiler produces only 40 % of the instructions, but their average CPI is 2|}{?k==3|20 s. A new compiler produces only 40 % of the instructions, but their average CPI is 1|}{?k==4|12 s. A new compiler produces only 60 % of the instructions, but their average CPI is 5|}{?k==5|10 s. A new compiler produces only 40 % of the instructions, but their average CPI is 1|}{?k==6|10 s. A new compiler produces only 70 % of the instructions, but their average CPI is 2|}0 % higher. How long does the program run now (same clock), in seconds?"
+      },
+      "points": 1,
+      "answer": "=c(15.4, 9.6, 8.8, 10.8, 4.4, 8.4)[k]",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.01
+      },
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** T = I · CPI · T_clk, so T_new = T · (I_new/I) · (CPI_new/CPI).\n\n**Numbers:** {?k==1|20 · 0.7 · 1.1 = 15.4.\n\n**Answer:** 15.4|}{?k==2|20 · 0.4 · 1.2 = 9.6.\n\n**Answer:** 9.6|}{?k==3|20 · 0.4 · 1.1 = 8.8.\n\n**Answer:** 8.8|}{?k==4|12 · 0.6 · 1.5 = 10.8.\n\n**Answer:** 10.8|}{?k==5|10 · 0.4 · 1.1 = 4.4.\n\n**Answer:** 4.4|}{?k==6|10 · 0.7 · 1.2 = 8.4.\n\n**Answer:** 8.4|} s."
+      },
+      "traps": [
+        {
+          "answer": "=c(14, 8, 8, 7.2, 4, 7)[k]",
+          "note": {
+            "en": "The CPI also changed: multiply by its factor too."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A program runs for {?k==1|10 s on computer A with a 2 GHz clock. A designer builds computer B that runs it in 8 s, but B needs 1.5|}{?k==2|10 s on computer A with a 2 GHz clock. A designer builds computer B that runs it in 10 s, but B needs 1.5|}{?k==3|20 s on computer A with a 3 GHz clock. A designer builds computer B that runs it in 11 s, but B needs 1.2|}{?k==4|10 s on computer A with a 3 GHz clock. A designer builds computer B that runs it in 8 s, but B needs 1.5|}{?k==5|20 s on computer A with a 3 GHz clock. A designer builds computer B that runs it in 12 s, but B needs 1.1|}{?k==6|20 s on computer A with a 3 GHz clock. A designer builds computer B that runs it in 10 s, but B needs 1.1|} times as many clock cycles as A. What clock frequency must B have, in GHz?"
+      },
+      "points": 1,
+      "answer": "=c(3.75, 3, 6.55, 5.62, 5.5, 6.6)[k]",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.01
+      },
+      "vars": {
+        "k": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      "explanation": {
+        "en": "**Formula:** cycles = T · f; f_B = cycles_B / T_B.\n\n**Numbers:** cycles_A = {?k==1|10 · 2·10⁹ = 20·10⁹; cycles_B = 1.5 · that = 30·10⁹.\n\n**Answer:** f_B = 30·10⁹ / 8 = 3.75|}{?k==2|10 · 2·10⁹ = 20·10⁹; cycles_B = 1.5 · that = 30·10⁹.\n\n**Answer:** f_B = 30·10⁹ / 10 = 3|}{?k==3|20 · 3·10⁹ = 60·10⁹; cycles_B = 1.2 · that = 72·10⁹.\n\n**Answer:** f_B = 72·10⁹ / 11 = 6.5455|}{?k==4|10 · 3·10⁹ = 30·10⁹; cycles_B = 1.5 · that = 45·10⁹.\n\n**Answer:** f_B = 45·10⁹ / 8 = 5.625|}{?k==5|20 · 3·10⁹ = 60·10⁹; cycles_B = 1.1 · that = 66·10⁹.\n\n**Answer:** f_B = 66·10⁹ / 12 = 5.5|}{?k==6|20 · 3·10⁹ = 60·10⁹; cycles_B = 1.1 · that = 66·10⁹.\n\n**Answer:** f_B = 66·10⁹ / 10 = 6.6|} GHz."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A computer X has performance P_X and runs a program in time T_X. Which relation is right?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "P_X = 1 / T_X"
+          },
+          "correct": true,
+          "why": {
+            "en": "Performance is the inverse of execution time: less time, more performance."
+          }
+        },
+        {
+          "text": {
+            "en": "P_X = T_X"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then a slower computer would have more performance."
+          }
+        },
+        {
+          "text": {
+            "en": "P_X = T_X²"
+          },
+          "correct": false,
+          "why": {
+            "en": "No such relation."
+          }
+        },
+        {
+          "text": {
+            "en": "P_X = 1 − T_X"
+          },
+          "correct": false,
+          "why": {
+            "en": "Time isn't a fraction of 1."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** P = 1/T."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "If T_X > T_Y (X needs more time for the same program), then:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "P_X < P_Y"
+          },
+          "correct": true,
+          "why": {
+            "en": "More time means less performance."
+          }
+        },
+        {
+          "text": {
+            "en": "P_X > P_Y"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the other way round."
+          }
+        },
+        {
+          "text": {
+            "en": "P_X = P_Y"
+          },
+          "correct": false,
+          "why": {
+            "en": "The times differ, so the performances do too."
+          }
+        },
+        {
+          "text": {
+            "en": "It can't be decided"
+          },
+          "correct": false,
+          "why": {
+            "en": "P = 1/T decides it."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Idea:** P = 1/T, so the bigger time gives the smaller performance.\n\n**Answer:** P_X < P_Y."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which of these should be INCREASED to increase a processor's performance (the rest unchanged)?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "the clock frequency f"
+          },
+          "correct": true,
+          "why": {
+            "en": "T = I · CPI / f: a bigger f gives a smaller time."
+          }
+        },
+        {
+          "text": {
+            "en": "IPC (instructions per cycle)"
+          },
+          "correct": true,
+          "why": {
+            "en": "IPC = 1/CPI: more instructions per cycle, less time."
+          }
+        },
+        {
+          "text": {
+            "en": "the clock period T"
+          },
+          "correct": false,
+          "why": {
+            "en": "A longer period makes every cycle slower."
+          }
+        },
+        {
+          "text": {
+            "en": "CPI"
+          },
+          "correct": false,
+          "why": {
+            "en": "More cycles per instruction take more time."
+          }
+        },
+        {
+          "text": {
+            "en": "the instruction count I"
+          },
+          "correct": false,
+          "why": {
+            "en": "More instructions take more time."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Formula:** T_CPU = I · CPI · T_clk = I / (IPC · f).\n\n**Answer:** f and IPC."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which of two computers is faster?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "the one that finishes the job faster"
+          },
+          "correct": true,
+          "why": {
+            "en": "Performance is measured by execution time."
+          }
+        },
+        {
+          "text": {
+            "en": "the one with the higher clock frequency"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not on its own: the CPI and the instruction count matter too."
+          }
+        },
+        {
+          "text": {
+            "en": "the one with more instructions"
+          },
+          "correct": false,
+          "why": {
+            "en": "More instructions don't make it faster."
+          }
+        },
+        {
+          "text": {
+            "en": "the one with the higher CPI"
+          },
+          "correct": false,
+          "why": {
+            "en": "A higher CPI is slower, all else being equal."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** the one with the shorter execution time.\n\n**Watch out:** Clock frequency alone is the classic \"megahertz myth\"."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Strong scaling means:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "speedup on a multiprocessor without increasing the problem size"
+          },
+          "correct": true,
+          "why": {
+            "en": "That's the definition (Amdahl's view)."
+          }
+        },
+        {
+          "text": {
+            "en": "speedup on a multiprocessor while the problem grows with the number of processors"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's weak scaling (Gustafson's view)."
+          }
+        },
+        {
+          "text": {
+            "en": "raising the clock frequency"
+          },
+          "correct": false,
+          "why": {
+            "en": "That isn't about processors."
+          }
+        },
+        {
+          "text": {
+            "en": "adding more cache"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not a scaling term."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** the problem size stays fixed."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Reliability is:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "a measure of continuous service accomplishment (the time to a failure)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Reliability is measured by MTTF."
+          }
+        },
+        {
+          "text": {
+            "en": "the state when the actual behaviour deviates from the specified behaviour"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a failure."
+          }
+        },
+        {
+          "text": {
+            "en": "the quality of the delivered service"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's dependability in general."
+          }
+        },
+        {
+          "text": {
+            "en": "service accomplishment with respect to the alternation between accomplishment and interruption"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's availability: MTTF / (MTTF + MTTR)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** continuous service accomplishment."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A system failure is:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "when the actual behaviour deviates from the specified behaviour"
+          },
+          "correct": true,
+          "why": {
+            "en": "That's the definition."
+          }
+        },
+        {
+          "text": {
+            "en": "a measure of continuous service accomplishment"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's reliability."
+          }
+        },
+        {
+          "text": {
+            "en": "the fraction of time a system works"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's availability."
+          }
+        },
+        {
+          "text": {
+            "en": "an interrupt from an I/O device"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's an interrupt, an expected event."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Answer:** actual behaviour ≠ specified behaviour."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Units in this course use powers of ten for capacities: 1 GB ="
+      },
+      "points": 2,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "10^"
+          },
+          "textAfter": {
+            "en": " bytes"
+          },
+          "answer": 9,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 30,
+              "note": {
+                "en": "2³⁰ is a GiB; here 1 GB = 10⁹ B."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "that is 10^"
+          },
+          "textAfter": {
+            "en": " MB."
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 6,
+              "note": {
+                "en": "10⁶ MB is a terabyte; 1 GB = 1000 MB."
+              }
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Numbers:** 1 GB = 10⁹ B, 1 MB = 10⁶ B, so 1 GB = 10⁹ / 10⁶ = 10³ MB.\n\n**Answer:** 9 and 3."
+      }
+    }
+  ]
+}

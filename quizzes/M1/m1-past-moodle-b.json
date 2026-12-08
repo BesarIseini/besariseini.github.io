@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "m1-past-moodle-b",
+  "revision": 1,
+  "courseId": "M1",
+  "topicId": "past-exams",
+  "category": "Exam",
+  "title": {
+    "en": "Moodle practical B"
+  },
+  "description": {
+    "en": "Moodle practical: limits and continuity, a second derivative by implicit differentiation, total area and an improper integral."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-08",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Mathematics 1",
+    "GeoGebra",
+    "past papers"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = \\dfrac{x^2 + 20}{10x^2 + 10}$ for $x > 1$, $\\sin(x^3 + 2)$ for $x < 1$, and $f(1) = 2$."
+      },
+      "points": 4,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to +\\infty} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.1,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$\\lim_{x \\to -\\infty} f(x)$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "does not exist"
+          },
+          "choices": [
+            {
+              "en": "does not exist"
+            },
+            {
+              "en": "is 0"
+            },
+            {
+              "en": "is −∞"
+            },
+            {
+              "en": "is 0.1"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\lim_{x \\to 1^-} f(x) =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 0.14,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$f$ at $x = 1$ is"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "not continuous"
+          },
+          "choices": [
+            {
+              "en": "continuous"
+            },
+            {
+              "en": "not continuous"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. Leading terms: $x^2/(10x^2) = 0.1$.\n2. $\\sin(x^3 + 2)$ keeps oscillating as $x \\to -\\infty$.\n3. Left of 1: $\\sin 3 \\approx 0.14$; right: $21/20 = 1.05$; $f(1) = 2$ — all different."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Let $e^y\\ln(3xy^2 + \\ln x) = \\dfrac{y+1}{x}$. Evaluate the formula for $y''$ at $(19, 1)$."
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "0.0006"
+          },
+          "correct": true,
+          "why": {
+            "en": "Correct."
+          }
+        },
+        {
+          "text": {
+            "en": "8.35"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's what you get by applying `ImplicitDerivative` to the first derivative: GeoGebra treats $y'(x, y) = 0$ as a NEW curve, which isn't $y''$."
+          }
+        },
+        {
+          "text": {
+            "en": "-0.0089"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's $y'$, the first derivative."
+          }
+        },
+        {
+          "text": {
+            "en": "12.73"
+          },
+          "correct": false,
+          "why": {
+            "en": "No."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**Steps:**\n1. $y' = -F_x/F_y$; $y'' = \\dfrac{d}{dx}y' = \\partial_x y' + \\partial_y y' \\cdot y'$.\n2. At $(19, 1)$: $y' \\approx -0.0089$, $y'' \\approx 0.0006$.\n\n**Watch out:** The Moodle key was 8.35, from `ImplicitDerivative(ImplicitDerivative(…))`, which is not the second derivative. Also $(19, 1)$ isn't on the curve, so these are just values of the formulas."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Let $f(x) = x^2\\sin(x + 1)$."
+      },
+      "points": 3,
+      "fixedOrder": true,
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The total area between $f$ and the $x$-axis on $[-2, 0]$:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": 1.37,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "$\\int_{-2}^{1} f(x)dx =$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": -0.88,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          }
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "$\\int_0^{+\\infty} f(x)dx$"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "diverges"
+          },
+          "choices": [
+            {
+              "en": "converges"
+            },
+            {
+              "en": "diverges"
+            }
+          ]
+        }
+      ],
+      "layout": "ordered",
+      "explanation": {
+        "en": "**Steps:**\n1. $f$ changes sign at $x = -1$ (and touches 0 at $x = 0$): area $= |{-1.29}| + 0.08 \\approx 1.37$.\n2. `Integral(f, -2, 1)` ≈ −0.88.\n3. $x^2\\sin(x+1)$ oscillates with growing amplitude: no limit, the integral diverges."
+      }
+    }
+  ]
+}

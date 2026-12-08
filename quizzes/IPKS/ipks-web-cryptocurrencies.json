@@ -1,0 +1,667 @@
+{
+  "$schema": "../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "ipks-web-cryptocurrencies",
+  "revision": 1,
+  "courseId": "IPKS",
+  "topicId": "web-tasks-ipks",
+  "category": "Midterm",
+  "title": {
+    "en": "2nd midterm task: Cryptocurrencies"
+  },
+  "description": {
+    "en": "Practical exam task (second midterm): fetch cryptocurrency data, sort by a criterion, animate badges, draw Plotly charts and compare two coins."
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "date": "2026-12-07",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "web",
+    "html",
+    "javascript",
+    "dom",
+    "anime.js",
+    "plotly"
+  ],
+  "questions": [
+    {
+      "type": "web",
+      "question": {
+        "en": "Make a web page that visualizes cryptocurrency data (one HTML file, as at the exam). Use **anime.js** for the\nanimations and **Plotly** for the charts. The data is fetched from\n`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd` (a list of coins with `name`, `image`, `current_price`,\n`market_cap`, `total_volume`, `price_change_percentage_24h`, …).\n\n- A dropdown labeled **Sort by** offers the criteria **Market cap**, **Current price**, **Volume** and **Change (24h)**.\n  The page shows the **top 30** coins by the chosen criterion, from the largest; at first by market cap (10 points).\n- Every coin is a **badge** with its image and name; the badges **appear one after another**, fading in and growing (10 points).\n- Under them, two charts of the shown coins:\n  1. a **line chart** of the **current price** (10 points);\n  2. a **bar chart** of the **price change in the last 24 hours** (%) (10 points).\n- Choosing another criterion shows the new top 30 and **updates both charts** (10 points).\n- Clicking a badge shows a card with that coin's **current price, market cap, volume and 24h change** (10 points).\n- After the **first** choice, a text asks to **select another cryptocurrency**, and all badges **pulse** (grow and shrink)\n  for **5 seconds** to draw attention (10 points).\n- After the **second** choice (its card is shown too), two buttons appear. **Remove cards** removes both cards with an\n  animation (5 points). **Show difference** shows the difference in **price** and **market cap**, computed as\n  `((coin2.attribute - coin1.attribute) / coin1.attribute) * 100` and written with **2 decimals** and `%` (5 points).\n\n**How it is checked.** The tests use your page like a person: fields are found by the text of their label (the texts in the picture, in Macedonian or English), buttons by their text, and the rows, list items or cards your page adds after a click are the *items*. An error message can be an `alert` or text on the page. How the page looks is ticked by you after the check.\n\nThe tests don't go to the internet: `fetch` of the API address (or of a local `data.json`) answers with a fixed copy of the data. A planet, coin or button is clicked by its text; the charts are read from Plotly (the type of each chart and its values), and an animation counts when anime.js, `element.animate()`, a CSS animation/transition or a timer that keeps changing an element is used."
+      },
+      "content": [
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/ipks/crypto.png"
+          },
+          "alt": {
+            "en": "How the page should look"
+          },
+          "caption": {
+            "en": "How the page should look"
+          }
+        },
+        {
+          "type": "image",
+          "src": {
+            "en": "/images/ipks/crypto-compare.png"
+          },
+          "alt": {
+            "en": "How the page should look"
+          },
+          "caption": {
+            "en": "How the page should look"
+          }
+        }
+      ],
+      "solution": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Cryptocurrencies</title>\n    <script src=\"https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js\"></script>\n    <script src=\"https://cdn.plot.ly/plotly-2.35.2.min.js\"></script>\n    <style>\n        body { font-family: sans-serif; margin: 20px; }\n        #badges { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }\n        .badge { width: 90px; text-align: center; cursor: pointer; opacity: 0; }\n        .badge img { width: 44px; height: 44px; }\n        .badge p { margin: 4px 0 0; font-size: 13px; }\n        #hint { color: #b45309; font-weight: bold; min-height: 1.2em; }\n        #cards { display: flex; gap: 16px; flex-wrap: wrap; }\n        .card { background: #f3f4f6; border-radius: 8px; padding: 12px 18px; min-width: 220px; }\n        #charts { display: flex; gap: 10px; }\n        #charts > div { width: 50%; height: 340px; }\n    </style>\n    <script>\n        const URL = \"https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd\";\n        let coins = [];\n        let shown = [];\n        let selected = [];\n\n        async function load() {\n            const response = await fetch(URL);\n            coins = await response.json();\n            show();\n        }\n\n        function show() {\n            const key = document.getElementById(\"criterion\").value;\n            shown = [...coins].sort((a, b) => b[key] - a[key]).slice(0, 30);\n            const box = document.getElementById(\"badges\");\n            box.innerHTML = \"\";\n            for (const coin of shown) {\n                const badge = document.createElement(\"div\");\n                badge.className = \"badge\";\n                badge.innerHTML = `<img src=\"${coin.image}\" alt=\"\"><p>${coin.name}</p>`;\n                badge.onclick = () => choose(coin);\n                box.appendChild(badge);\n            }\n            anime({targets: \".badge\", opacity: [0, 1], scale: [0.3, 1], delay: anime.stagger(40), duration: 500, easing: \"easeOutBack\"});\n            const names = shown.map(c => c.name);\n            Plotly.newPlot(\"priceChart\", [{type: \"scatter\", mode: \"lines+markers\", x: names, y: shown.map(c => c.current_price)}],\n                {title: \"Current price (USD)\"});\n            Plotly.newPlot(\"changeChart\", [{type: \"bar\", x: names, y: shown.map(c => c.price_change_percentage_24h)}],\n                {title: \"Price change in 24h (%)\"});\n        }\n\n        function card(coin) {\n            const el = document.createElement(\"div\");\n            el.className = \"card\";\n            el.innerHTML = `<h3>${coin.name}</h3>\n                <p>Current price: $${coin.current_price}</p>\n                <p>Market cap: $${coin.market_cap}</p>\n                <p>Volume: $${coin.total_volume}</p>\n                <p>Change in 24h: ${coin.price_change_percentage_24h}%</p>`;\n            return el;\n        }\n\n        function choose(coin) {\n            if (selected.length === 2) return;\n            selected.push(coin);\n            const cards = document.getElementById(\"cards\");\n            cards.appendChild(card(coin));\n            anime({targets: cards.lastElementChild, opacity: [0, 1], translateY: [20, 0], duration: 400, easing: \"easeOutQuad\"});\n            const hint = document.getElementById(\"hint\");\n            if (selected.length === 1) {\n                hint.textContent = \"Select another cryptocurrency to compare.\";\n                // Pulse every badge for 5 seconds (20 × 250 ms, growing and shrinking).\n                anime({targets: \".badge\", scale: [1, 1.2], direction: \"alternate\", duration: 250, loop: 20, easing: \"easeInOutSine\"});\n            } else {\n                hint.textContent = \"\";\n                document.getElementById(\"actions\").style.display = \"block\";\n            }\n        }\n\n        function removeCards() {\n            anime({targets: \".card\", opacity: [1, 0], scale: [1, 0.5], duration: 500, easing: \"easeInQuad\",\n                complete: () => { document.getElementById(\"cards\").innerHTML = \"\"; }});\n            document.getElementById(\"actions\").style.display = \"none\";\n            document.getElementById(\"difference\").innerHTML = \"\";\n            selected = [];\n        }\n\n        function showDifference() {\n            const [coin1, coin2] = selected;\n            const diff = key => ((coin2[key] - coin1[key]) / coin1[key] * 100).toFixed(2);\n            document.getElementById(\"difference\").innerHTML = `<h3>${coin2.name} compared to ${coin1.name}</h3>\n                <p>Price difference: ${diff(\"current_price\")}%</p>\n                <p>Market cap difference: ${diff(\"market_cap\")}%</p>`;\n        }\n\n        window.addEventListener(\"load\", load);\n    </script>\n</head>\n<body>\n<h1>Cryptocurrencies</h1>\n<label for=\"criterion\">Sort by</label>\n<select id=\"criterion\" onchange=\"show()\">\n    <option value=\"market_cap\">Market cap</option>\n    <option value=\"current_price\">Current price</option>\n    <option value=\"total_volume\">Volume</option>\n    <option value=\"price_change_percentage_24h\">Change (24h)</option>\n</select>\n<div id=\"badges\"></div>\n<p id=\"hint\"></p>\n<div id=\"cards\"></div>\n<div id=\"actions\" style=\"display: none\">\n    <button onclick=\"removeCards()\">Remove cards</button>\n    <button onclick=\"showDifference()\">Show difference</button>\n</div>\n<div id=\"difference\"></div>\n<div id=\"charts\">\n    <div id=\"priceChart\"></div>\n    <div id=\"changeChart\"></div>\n</div>\n</body>\n</html>\n",
+      "tests": [
+        {
+          "name": {
+            "en": "The top 30 cryptocurrencies by market cap are shown, from the largest"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "expect": {
+                "order": [
+                  "Bitcoin",
+                  "Ethereum",
+                  "Tether",
+                  "BNB",
+                  "Solana",
+                  "XRP"
+                ]
+              }
+            },
+            {
+              "expect": {
+                "text": "VeChain",
+                "present": true
+              }
+            },
+            {
+              "expect": {
+                "text": "Optimism",
+                "present": false
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The badges appear one after another with an animation"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "expect": {
+                "animation": true
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Line chart: the current price of each cryptocurrency"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "expect": {
+                "chart": {
+                  "type": "line",
+                  "x": [
+                    "Bitcoin",
+                    "Ethereum",
+                    "Tether",
+                    "BNB",
+                    "Solana",
+                    "XRP",
+                    "USDC",
+                    "Cardano",
+                    "Dogecoin",
+                    "TRON",
+                    "Avalanche",
+                    "Chainlink",
+                    "Polkadot",
+                    "Toncoin",
+                    "Polygon",
+                    "Shiba Inu",
+                    "Litecoin",
+                    "Bitcoin Cash",
+                    "Uniswap",
+                    "Stellar",
+                    "Cosmos",
+                    "Ethereum Classic",
+                    "Monero",
+                    "OKB",
+                    "Filecoin",
+                    "Hedera",
+                    "Aptos",
+                    "Arbitrum",
+                    "NEAR Protocol",
+                    "VeChain"
+                  ],
+                  "y": [
+                    612.35,
+                    438.8,
+                    14.45,
+                    602.33,
+                    589.24,
+                    233.7,
+                    871.16,
+                    513.75,
+                    59.31,
+                    211.01,
+                    732.15,
+                    437.48,
+                    612.62,
+                    33.16,
+                    436.22,
+                    470.84,
+                    614.75,
+                    305.99,
+                    678.78,
+                    641.57,
+                    884.51,
+                    494.93,
+                    822.56,
+                    685.47,
+                    616.73,
+                    586.01,
+                    581.61,
+                    286.57,
+                    867.83,
+                    452.93
+                  ],
+                  "ordered": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Bar chart: the price change in the last 24 hours"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "expect": {
+                "chart": {
+                  "type": "bar",
+                  "x": [
+                    "Bitcoin",
+                    "Ethereum",
+                    "Tether",
+                    "BNB",
+                    "Solana",
+                    "XRP",
+                    "USDC",
+                    "Cardano",
+                    "Dogecoin",
+                    "TRON",
+                    "Avalanche",
+                    "Chainlink",
+                    "Polkadot",
+                    "Toncoin",
+                    "Polygon",
+                    "Shiba Inu",
+                    "Litecoin",
+                    "Bitcoin Cash",
+                    "Uniswap",
+                    "Stellar",
+                    "Cosmos",
+                    "Ethereum Classic",
+                    "Monero",
+                    "OKB",
+                    "Filecoin",
+                    "Hedera",
+                    "Aptos",
+                    "Arbitrum",
+                    "NEAR Protocol",
+                    "VeChain"
+                  ],
+                  "y": [
+                    0.952,
+                    -6.946,
+                    -6.558,
+                    -1.792,
+                    4.795,
+                    11.819,
+                    10.769,
+                    -0.475,
+                    -1.116,
+                    -5.456,
+                    7.425,
+                    -8.372,
+                    -2.512,
+                    -6.897,
+                    -1.713,
+                    9.102,
+                    1.363,
+                    5.969,
+                    -6.155,
+                    5.654,
+                    3.428,
+                    3.522,
+                    5.46,
+                    6.576,
+                    -5.446,
+                    -4.184,
+                    6.892,
+                    -2.374,
+                    -6.128,
+                    9.1
+                  ],
+                  "ordered": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Changing the criterion shows the new top 30 and updates both charts"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "select": [
+                "Sort by",
+                "Sort",
+                "Criterion",
+                "Order by",
+                "Сортирај"
+              ],
+              "value": [
+                "Current price",
+                "Price"
+              ]
+            },
+            {
+              "wait": 500
+            },
+            {
+              "expect": {
+                "order": [
+                  "Aave",
+                  "Cosmos",
+                  "USDC",
+                  "NEAR Protocol"
+                ]
+              }
+            },
+            {
+              "expect": {
+                "chart": {
+                  "type": "line",
+                  "x": [
+                    "Aave",
+                    "Cosmos",
+                    "USDC",
+                    "NEAR Protocol",
+                    "The Graph",
+                    "Monero",
+                    "Avalanche",
+                    "OKB",
+                    "Uniswap",
+                    "Stellar",
+                    "Optimism",
+                    "Filecoin",
+                    "Litecoin",
+                    "Polkadot",
+                    "Bitcoin",
+                    "BNB",
+                    "Solana",
+                    "Hedera",
+                    "Aptos",
+                    "Cardano",
+                    "Ethereum Classic",
+                    "Shiba Inu",
+                    "Maker",
+                    "VeChain",
+                    "Ethereum",
+                    "Chainlink",
+                    "Polygon",
+                    "Bitcoin Cash",
+                    "Quant",
+                    "Arbitrum"
+                  ],
+                  "y": [
+                    899.45,
+                    884.51,
+                    871.16,
+                    867.83,
+                    849.16,
+                    822.56,
+                    732.15,
+                    685.47,
+                    678.78,
+                    641.57,
+                    641.17,
+                    616.73,
+                    614.75,
+                    612.62,
+                    612.35,
+                    602.33,
+                    589.24,
+                    586.01,
+                    581.61,
+                    513.75,
+                    494.93,
+                    470.84,
+                    470.67,
+                    452.93,
+                    438.8,
+                    437.48,
+                    436.22,
+                    305.99,
+                    305.77,
+                    286.57
+                  ],
+                  "ordered": false
+                }
+              }
+            },
+            {
+              "expect": {
+                "chart": {
+                  "type": "bar",
+                  "x": [
+                    "Aave",
+                    "Cosmos",
+                    "USDC",
+                    "NEAR Protocol",
+                    "The Graph",
+                    "Monero",
+                    "Avalanche",
+                    "OKB",
+                    "Uniswap",
+                    "Stellar",
+                    "Optimism",
+                    "Filecoin",
+                    "Litecoin",
+                    "Polkadot",
+                    "Bitcoin",
+                    "BNB",
+                    "Solana",
+                    "Hedera",
+                    "Aptos",
+                    "Cardano",
+                    "Ethereum Classic",
+                    "Shiba Inu",
+                    "Maker",
+                    "VeChain",
+                    "Ethereum",
+                    "Chainlink",
+                    "Polygon",
+                    "Bitcoin Cash",
+                    "Quant",
+                    "Arbitrum"
+                  ],
+                  "y": [
+                    -8.084,
+                    3.428,
+                    10.769,
+                    -6.128,
+                    11.817,
+                    5.46,
+                    7.425,
+                    6.576,
+                    -6.155,
+                    5.654,
+                    -6.615,
+                    -5.446,
+                    1.363,
+                    -2.512,
+                    0.952,
+                    -1.792,
+                    4.795,
+                    -4.184,
+                    6.892,
+                    -0.475,
+                    3.522,
+                    9.102,
+                    2.463,
+                    9.1,
+                    -6.946,
+                    -8.372,
+                    -1.713,
+                    5.969,
+                    9.561,
+                    -2.374
+                  ],
+                  "ordered": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Clicking a badge shows the price, market cap, volume and 24h change"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "click": "Bitcoin"
+            },
+            {
+              "wait": 500
+            },
+            {
+              "expect": {
+                "text": [
+                  "612.35",
+                  "612.35",
+                  "612.35",
+                  "612.35"
+                ],
+                "present": true
+              }
+            },
+            {
+              "expect": {
+                "text": [
+                  "897922017047",
+                  "897,922,017,047"
+                ],
+                "present": true
+              }
+            },
+            {
+              "expect": {
+                "text": [
+                  "27246786580",
+                  "27,246,786,580"
+                ],
+                "present": true
+              }
+            },
+            {
+              "expect": {
+                "text": [
+                  "0.952",
+                  "0.952",
+                  "0.95",
+                  "0.95"
+                ],
+                "present": true
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "After the first choice a text asks for a second one and the badges pulse"
+          },
+          "points": 10,
+          "steps": [
+            {
+              "click": "Bitcoin"
+            },
+            {
+              "expect": {
+                "text": [
+                  "select another",
+                  "select one more",
+                  "another cryptocurrency",
+                  "second cryptocurrency",
+                  "choose another",
+                  "pick another",
+                  "уште една",
+                  "друга криптовалута"
+                ],
+                "present": true
+              }
+            },
+            {
+              "wait": 1000
+            },
+            {
+              "expect": {
+                "animation": "running"
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "After the second choice: two buttons; the first removes the cards with an animation"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "click": "Bitcoin"
+            },
+            {
+              "wait": 5000
+            },
+            {
+              "wait": 500
+            },
+            {
+              "click": "Ethereum"
+            },
+            {
+              "wait": 500
+            },
+            {
+              "expect": {
+                "button": [
+                  "Remove cards",
+                  "Remove",
+                  "Отстрани"
+                ],
+                "present": true
+              }
+            },
+            {
+              "expect": {
+                "button": [
+                  "Show difference",
+                  "Difference",
+                  "Разлика"
+                ],
+                "present": true
+              }
+            },
+            {
+              "click": [
+                "Remove cards",
+                "Remove",
+                "Отстрани"
+              ]
+            },
+            {
+              "expect": {
+                "animation": true
+              }
+            },
+            {
+              "wait": 1500
+            },
+            {
+              "expect": {
+                "text": [
+                  "612.35",
+                  "612.35",
+                  "612.35",
+                  "612.35"
+                ],
+                "present": false
+              }
+            },
+            {
+              "expect": {
+                "text": [
+                  "438.8",
+                  "438.8",
+                  "438.80",
+                  "438.80"
+                ],
+                "present": false
+              }
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "The second button shows the difference in price and market cap"
+          },
+          "points": 5,
+          "steps": [
+            {
+              "click": "Bitcoin"
+            },
+            {
+              "wait": 5000
+            },
+            {
+              "wait": 500
+            },
+            {
+              "click": "Ethereum"
+            },
+            {
+              "wait": 500
+            },
+            {
+              "click": [
+                "Show difference",
+                "Difference",
+                "Разлика"
+              ]
+            },
+            {
+              "expect": {
+                "text": "-28.34",
+                "present": true
+              }
+            },
+            {
+              "expect": {
+                "text": "-12.32",
+                "present": true
+              }
+            }
+          ]
+        }
+      ],
+      "rubric": [],
+      "fetch": [{"url":["api.coingecko.com/api/v3/coins/markets","data.json"],"json":[{"id":"bitcoin","symbol":"btc","name":"Bitcoin","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23f7931a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EBTC%3C/text%3E%3C/svg%3E","current_price":612.35,"market_cap":897922017047,"market_cap_rank":1,"total_volume":27246786580,"price_change_percentage_24h":0.952},{"id":"ethereum","symbol":"eth","name":"Ethereum","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23627eea%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EETH%3C/text%3E%3C/svg%3E","current_price":438.8,"market_cap":787292191203,"market_cap_rank":2,"total_volume":6526452279,"price_change_percentage_24h":-6.946},{"id":"tether","symbol":"usdt","name":"Tether","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%2326a17b%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EUSDT%3C/text%3E%3C/svg%3E","current_price":14.45,"market_cap":761297826783,"market_cap_rank":3,"total_volume":32829101972,"price_change_percentage_24h":-6.558},{"id":"bnb","symbol":"bnb","name":"BNB","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23f3ba2f%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EBNB%3C/text%3E%3C/svg%3E","current_price":602.33,"market_cap":738695264306,"market_cap_rank":4,"total_volume":23760942179,"price_change_percentage_24h":-1.792},{"id":"solana","symbol":"sol","name":"Solana","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%239945ff%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESOL%3C/text%3E%3C/svg%3E","current_price":589.24,"market_cap":711604075146,"market_cap_rank":5,"total_volume":6055878775,"price_change_percentage_24h":4.795},{"id":"xrp","symbol":"xrp","name":"XRP","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%2323292f%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EXRP%3C/text%3E%3C/svg%3E","current_price":233.7,"market_cap":709506366329,"market_cap_rank":6,"total_volume":30032549722,"price_change_percentage_24h":11.819},{"id":"usdc","symbol":"usdc","name":"USDC","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%232775ca%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EUSDC%3C/text%3E%3C/svg%3E","current_price":871.16,"market_cap":704711426070,"market_cap_rank":7,"total_volume":34070579717,"price_change_percentage_24h":10.769},{"id":"cardano","symbol":"ada","name":"Cardano","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%230033ad%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EADA%3C/text%3E%3C/svg%3E","current_price":513.75,"market_cap":673377371236,"market_cap_rank":8,"total_volume":3602570889,"price_change_percentage_24h":-0.475},{"id":"dogecoin","symbol":"doge","name":"Dogecoin","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23c2a633%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDOGE%3C/text%3E%3C/svg%3E","current_price":59.31,"market_cap":667367442840,"market_cap_rank":9,"total_volume":26882530573,"price_change_percentage_24h":-1.116},{"id":"tron","symbol":"trx","name":"TRON","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23ff060a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ETRX%3C/text%3E%3C/svg%3E","current_price":211.01,"market_cap":658272747917,"market_cap_rank":10,"total_volume":11657465949,"price_change_percentage_24h":-5.456},{"id":"avalanche","symbol":"avax","name":"Avalanche","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23f7931a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EAVAX%3C/text%3E%3C/svg%3E","current_price":732.15,"market_cap":635745885948,"market_cap_rank":11,"total_volume":23211674767,"price_change_percentage_24h":7.425},{"id":"chainlink","symbol":"link","name":"Chainlink","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23627eea%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ELINK%3C/text%3E%3C/svg%3E","current_price":437.48,"market_cap":625640453247,"market_cap_rank":12,"total_volume":596338291,"price_change_percentage_24h":-8.372},{"id":"polkadot","symbol":"dot","name":"Polkadot","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%2326a17b%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDOT%3C/text%3E%3C/svg%3E","current_price":612.62,"market_cap":599114444942,"market_cap_rank":13,"total_volume":15476014431,"price_change_percentage_24h":-2.512},{"id":"toncoin","symbol":"ton","name":"Toncoin","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23f3ba2f%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ETON%3C/text%3E%3C/svg%3E","current_price":33.16,"market_cap":541160531922,"market_cap_rank":14,"total_volume":19813729268,"price_change_percentage_24h":-6.897},{"id":"polygon","symbol":"matic","name":"Polygon","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%239945ff%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EMATI%3C/text%3E%3C/svg%3E","current_price":436.22,"market_cap":517825670730,"market_cap_rank":15,"total_volume":29798646074,"price_change_percentage_24h":-1.713},{"id":"shiba-inu","symbol":"shib","name":"Shiba Inu","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%2323292f%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESHIB%3C/text%3E%3C/svg%3E","current_price":470.84,"market_cap":495889999950,"market_cap_rank":16,"total_volume":35069278375,"price_change_percentage_24h":9.102},{"id":"litecoin","symbol":"ltc","name":"Litecoin","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%232775ca%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ELTC%3C/text%3E%3C/svg%3E","current_price":614.75,"market_cap":492370470327,"market_cap_rank":17,"total_volume":19465117150,"price_change_percentage_24h":1.363},{"id":"bitcoin-cash","symbol":"bch","name":"Bitcoin Cash","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%230033ad%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EBCH%3C/text%3E%3C/svg%3E","current_price":305.99,"market_cap":436841677079,"market_cap_rank":18,"total_volume":12973955226,"price_change_percentage_24h":5.969},{"id":"uniswap","symbol":"uni","name":"Uniswap","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23c2a633%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EUNI%3C/text%3E%3C/svg%3E","current_price":678.78,"market_cap":397008628177,"market_cap_rank":19,"total_volume":25896003247,"price_change_percentage_24h":-6.155},{"id":"stellar","symbol":"xlm","name":"Stellar","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23ff060a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EXLM%3C/text%3E%3C/svg%3E","current_price":641.57,"market_cap":357220643440,"market_cap_rank":20,"total_volume":26381705021,"price_change_percentage_24h":5.654},{"id":"cosmos","symbol":"atom","name":"Cosmos","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23f7931a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EATOM%3C/text%3E%3C/svg%3E","current_price":884.51,"market_cap":341698511291,"market_cap_rank":21,"total_volume":10113755513,"price_change_percentage_24h":3.428},{"id":"ethereum-classic","symbol":"etc","name":"Ethereum Classic","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23627eea%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EETC%3C/text%3E%3C/svg%3E","current_price":494.93,"market_cap":335359984760,"market_cap_rank":22,"total_volume":23869343136,"price_change_percentage_24h":3.522},{"id":"monero","symbol":"xmr","name":"Monero","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%2326a17b%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EXMR%3C/text%3E%3C/svg%3E","current_price":822.56,"market_cap":287995961893,"market_cap_rank":23,"total_volume":38177557837,"price_change_percentage_24h":5.46},{"id":"okb","symbol":"okb","name":"OKB","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23f3ba2f%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EOKB%3C/text%3E%3C/svg%3E","current_price":685.47,"market_cap":259930894386,"market_cap_rank":24,"total_volume":24726921140,"price_change_percentage_24h":6.576},{"id":"filecoin","symbol":"fil","name":"Filecoin","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%239945ff%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EFIL%3C/text%3E%3C/svg%3E","current_price":616.73,"market_cap":223079328772,"market_cap_rank":25,"total_volume":17436145670,"price_change_percentage_24h":-5.446},{"id":"hedera","symbol":"hbar","name":"Hedera","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%2323292f%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EHBAR%3C/text%3E%3C/svg%3E","current_price":586.01,"market_cap":221930694285,"market_cap_rank":26,"total_volume":19002404788,"price_change_percentage_24h":-4.184},{"id":"aptos","symbol":"apt","name":"Aptos","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%232775ca%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EAPT%3C/text%3E%3C/svg%3E","current_price":581.61,"market_cap":212054397049,"market_cap_rank":27,"total_volume":872932413,"price_change_percentage_24h":6.892},{"id":"arbitrum","symbol":"arb","name":"Arbitrum","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%230033ad%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EARB%3C/text%3E%3C/svg%3E","current_price":286.57,"market_cap":204445526514,"market_cap_rank":28,"total_volume":3940235697,"price_change_percentage_24h":-2.374},{"id":"near-protocol","symbol":"near","name":"NEAR Protocol","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23c2a633%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ENEAR%3C/text%3E%3C/svg%3E","current_price":867.83,"market_cap":186611630179,"market_cap_rank":29,"total_volume":3366189769,"price_change_percentage_24h":-6.128},{"id":"vechain","symbol":"vet","name":"VeChain","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23ff060a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EVET%3C/text%3E%3C/svg%3E","current_price":452.93,"market_cap":176049897502,"market_cap_rank":30,"total_volume":18718833648,"price_change_percentage_24h":9.1},{"id":"optimism","symbol":"op","name":"Optimism","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23f7931a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EOP%3C/text%3E%3C/svg%3E","current_price":641.17,"market_cap":159372575924,"market_cap_rank":31,"total_volume":11045959290,"price_change_percentage_24h":-6.615},{"id":"maker","symbol":"mkr","name":"Maker","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23627eea%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EMKR%3C/text%3E%3C/svg%3E","current_price":470.67,"market_cap":156493129933,"market_cap_rank":32,"total_volume":24499560915,"price_change_percentage_24h":2.463},{"id":"aave","symbol":"aave","name":"Aave","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%2326a17b%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EAAVE%3C/text%3E%3C/svg%3E","current_price":899.45,"market_cap":151794373930,"market_cap_rank":33,"total_volume":29394568172,"price_change_percentage_24h":-8.084},{"id":"the-graph","symbol":"grt","name":"The Graph","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23f3ba2f%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EGRT%3C/text%3E%3C/svg%3E","current_price":849.16,"market_cap":69862621577,"market_cap_rank":34,"total_volume":2282274754,"price_change_percentage_24h":11.817},{"id":"algorand","symbol":"algo","name":"Algorand","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%239945ff%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EALGO%3C/text%3E%3C/svg%3E","current_price":277.16,"market_cap":33607509578,"market_cap_rank":35,"total_volume":6044084087,"price_change_percentage_24h":-1.936},{"id":"quant","symbol":"qnt","name":"Quant","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%2323292f%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EQNT%3C/text%3E%3C/svg%3E","current_price":305.77,"market_cap":30992011243,"market_cap_rank":36,"total_volume":23630248358,"price_change_percentage_24h":9.561},{"id":"multiversx","symbol":"egld","name":"MultiversX","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%232775ca%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EEGLD%3C/text%3E%3C/svg%3E","current_price":221.91,"market_cap":19996987612,"market_cap_rank":37,"total_volume":31105921098,"price_change_percentage_24h":-2.924},{"id":"the-sandbox","symbol":"sand","name":"The Sandbox","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%230033ad%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESAND%3C/text%3E%3C/svg%3E","current_price":3.98,"market_cap":19807783904,"market_cap_rank":38,"total_volume":8998657594,"price_change_percentage_24h":1.872},{"id":"axie-infinity","symbol":"axs","name":"Axie Infinity","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23c2a633%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EAXS%3C/text%3E%3C/svg%3E","current_price":78.64,"market_cap":17347937096,"market_cap_rank":39,"total_volume":867363112,"price_change_percentage_24h":-5.797},{"id":"theta-network","symbol":"theta","name":"Theta Network","image":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23ff060a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-size%3D%2216%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ETHET%3C/text%3E%3C/svg%3E","current_price":55.55,"market_cap":5388715268,"market_cap_rank":40,"total_volume":17973967989,"price_change_percentage_24h":8.828}]}],
+      "explanation": {
+        "en": "**Top 30 by a criterion:** sort a copy, largest first, then cut: `[...coins].sort((a, b) => b[key] - a[key]).slice(0, 30)`,\nwhere `key` is the dropdown's value (`market_cap`, `current_price`, …). Redraw the badges *and* both charts in the same\nfunction, and call it from the dropdown's `change` event.\n\n**The pulse:** an anime.js animation that alternates and repeats for 5 seconds, e.g.\n`anime({targets: \".badge\", scale: [1, 1.2], direction: \"alternate\", duration: 250, loop: 20})` (20 × 250 ms = 5 s).\n`loop` counts single runs, so `loop: 10` with 250 ms lasts only 2.5 s.\n\n**Two choices.** Keep the chosen coins in an array; on the second one show the buttons and ignore further clicks until\nthe cards are removed (then empty the array).\n\n**Difference:** `((c2.current_price - c1.current_price) / c1.current_price * 100).toFixed(2) + \"%\"`; the order matters\n(the second coin compared to the first)."
+      }
+    }
+  ]
+}
