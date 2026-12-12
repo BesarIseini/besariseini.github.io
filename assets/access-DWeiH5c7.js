@@ -1,0 +1,1 @@
+import{c as e}from"./accountUi-l2R2Wnvw.js";import{r as c,q as o,e as r}from"./Courses-F4jSPHSE.js";function a(s){return c(r(s.courseId),s,o.get(s.key))}const n=s=>a(s).access==="login",d=s=>!e()&&n(s);export{d as l};
