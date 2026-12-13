@@ -54,6 +54,29 @@
         <h1>Versions</h1>
         <div>
             <section class="changelog">
+                <h3>Release v7.0.0 - 13/12/2026</h3>
+
+                <h4>✨ Added</h4>
+                <ul>
+                    <li>SeisCode helpers: small helpers you add to your own code on CodeRunner problems to see what it does with the Visualize button. They only work on SeisHub, and "Copy without Seis lines" gives you the code without them, ready for Moodle.</li>
+                    <li>Visualize now works for Python and C++ as well as Java. <code>SeisViz.show</code>, <code>SeisViz.at</code> and <code>SeisViz.cell(i, j)</code> draw your variables, arrays, lists, maps, matrices and objects step by step; in C++ add <code>SEIS_FIELDS(...)</code> to a struct or class to show its fields.</li>
+                    <li>Steps tab: the lines your program ran, in order, with the values that changed on each step.</li>
+                    <li>SeisTrace: put <code>@SeisTrace</code> on a function (Java or Python) to see every call and return as a tree in the Calls tab, which is good for recursion.</li>
+                    <li>SeisTime: put <code>@SeisTime</code> on a function that takes a size n and SeisHub times it for growing n, draws the times and says which growth fits best (constant, log n, n, n log n, n², n³ or exponential). <code>SeisTime.tick()</code> counts steps instead of time, and <code>SeisTime.randomArray(n)</code> / <code>SeisTime.random_list(n)</code> make test data.</li>
+                    <li>Class diagram button (Java and Python): a UML class diagram of your code with fields, methods, inheritance, interfaces and associations, without running it, which you can download for draw.io.</li>
+                    <li>SeisThreads (Java and Python): threads, semaphores, locks, queues, thread pools and join are drawn on a timeline, one lane per thread, with waits, deadlocks and an option for real time.</li>
+                    <li>SeisStreams (Java): every stream pipeline is drawn stage by stage (filter, map, sorted, collect…) with what each element became, including streams over file lines and streams inside other streams.</li>
+                </ul>
+
+                <h4>🔧 Changed</h4>
+                <ul>
+                    <li>Visualize shows its results in tabs (Data, Steps, Calls, Timing, Threads, Streams), and only the tabs your program used.</li>
+                    <li>Error messages from Visualize point to the lines of your own code.</li>
+                </ul>
+            </section>
+        </div>
+        <div>
+            <section class="changelog">
                 <h3>Release v6.3.1 - 12/12/2026</h3>
 
                 <h4>🐛 Fixed</h4>
