@@ -54,6 +54,62 @@
         <h1>Versions</h1>
         <div>
             <section class="changelog">
+                <h3>Release v7.1.0 - 15/12/2026</h3>
+
+                <h4>✨ Added</h4>
+                <ul>
+                    <li><strong>Playground</strong> (Code page → Playground): write any program in Java, Python, C++ or C, then run it, visualize it or draw its class diagram, without a problem or a quiz. Each language keeps its own code in your browser. <strong>Examples…</strong> has a program for every SeisCode feature, and <strong>Copy share link</strong> puts the program and its input inside the link itself (nothing is stored on SeisHub).</li>
+                    <li><strong>Present</strong>: any Visualize result full screen with bigger drawings, for a projector or a shared screen. Space plays and pauses, the arrows step, Esc ends.</li>
+                    <li><strong>New SeisViz helpers</strong> (Java, Python, C++):
+                        <ul>
+                            <li><code>SeisViz.range(lo, hi)</code> shades a span of an array.</li>
+                            <li><code>SeisViz.watch("a[mid]", a[mid])</code> shows a value in a chip above the drawing.</li>
+                            <li><code>SeisViz.visit(x)</code> keeps nodes and vertices green as visited.</li>
+                            <li><code>SeisViz.emit(x)</code> builds an Output strip, like a traversal order.</li>
+                            <li><code>SeisViz.showIf(cond, …)</code> takes a snapshot only when the condition holds.</li>
+                        </ul>
+                    </li>
+                    <li><strong>What changed, more clearly</strong>: a link that changed is also drawn dashed where it pointed before (<em>Show previous links</em>). Hovering a cell lights up the same object or value wherever else it's drawn, such as a queue cell and its node in the tree.</li>
+                    <li><strong>Checks</strong>: <code>SeisViz.checkBST</code>, <code>checkAVL</code>, <code>checkHeap</code>, <code>checkMinHeap</code> and <code>checkList</code> say whether your structure is still correct and mark what's wrong in red, like "20 is out of balance: left height 0, right height 2" or "the list loops back to 3 after 4 nodes".</li>
+                    <li><strong>New drawings</strong>: CBHT and OBHT hash tables (n, m, load factor, longest chain, <code>former</code> buckets), circular queues as a ring, and union-find parent arrays as a forest.</li>
+                    <li><strong><code>SeisViz.simulate(data, "algorithm", …)</code></strong>: the course's own algorithms, step by step on a copy of your data, with the course's Java code next to the drawing and the running line marked:
+                        <ul>
+                            <li>sorts and searches on arrays;</li>
+                            <li>SLL/DLL operations;</li>
+                            <li>stacks (including postfix, brackets and infix to postfix), queues and deques;</li>
+                            <li>max- and min-heaps;</li>
+                            <li>CBHT/OBHT insert, search and delete;</li>
+                            <li>BST and AVL insert and remove with rotations, and every traversal;</li>
+                            <li>SLLTree;</li>
+                            <li>DFS, BFS, shortest path, topological sort, Dijkstra, Prim and Kruskal.</li>
+                        </ul>
+                        Each call is a chip in the new <strong>Simulate</strong> tab. Your program's data never changes.</li>
+                    <li><strong>Playback</strong>:
+                        <ul>
+                            <li>Hover the slider to see each step's caption.</li>
+                            <li><kbd>Shift</kbd>+<kbd>→</kbd> and « » jump to the next step where something changed.</li>
+                            <li>Your code is shown next to the drawing, with the step's line marked and ×n per line. Click a line to jump to its next snapshot.</li>
+                            <li><strong>SVG</strong> and <strong>PNG</strong> save the current picture.</li>
+                        </ul>
+                    </li>
+                    <li><strong>SeisTrace</strong>:
+                        <ul>
+                            <li>Repeated calls are compared by value, so arrays and lists with the same contents count as the same call. The first one gets a ×N badge, and hovering lights up all of them.</li>
+                            <li>Click a call to fold everything it called.</li>
+                            <li>C++ support with <code>SEIS_TRACE(args);</code> as a function's first line.</li>
+                        </ul>
+                    </li>
+                    <li>Docs: new pages for the <a href="https://docs.seishub.dev/guide/playground">Playground</a>, <a href="https://docs.seishub.dev/seiscode/simulate">Simulate</a> and <a href="https://docs.seishub.dev/seiscode/playback">Stepping and playback</a>, an updated SeisViz and SeisTrace, and two tutorials: <a href="https://docs.seishub.dev/tutorials/avl-rotation">Fix an AVL tree that never rotates</a> and <a href="https://docs.seishub.dev/tutorials/dijkstra">BFS, Dijkstra and Prim on your graph</a>.</li>
+                </ul>
+
+                <h4>🔧 Changed</h4>
+                <ul>
+                    <li>Python's Visualize runs with a fixed hash seed, so sets and dicts of strings come out in the same order every time.</li>
+                </ul>
+            </section>
+        </div>
+        <div>
+            <section class="changelog">
                 <h3>Release v7.0.1 - 13/12/2026</h3>
 
                 <h4>✨ Added</h4>

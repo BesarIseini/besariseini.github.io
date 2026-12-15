@@ -1,0 +1,1 @@
+import{a as e}from"./accountUi-QNm4TMPd.js";import{l as a}from"./Courses-DVL2N6DV.js";function r(t){return a(t.title,e(),t.defaultLanguage)}function o(t){return a(t.description,e(),t.defaultLanguage)}export{o as a,r as q};
