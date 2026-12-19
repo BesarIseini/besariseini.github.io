@@ -1,0 +1,1 @@
+import{c as e}from"./accountUi-nUwpIhSE.js";import{r as c,q as o,e as r}from"./Courses-CC3KRX02.js";function a(s){return c(r(s.courseId),s,o.get(s.key))}const n=s=>a(s).access==="login",d=s=>!e()&&n(s);export{d as l};

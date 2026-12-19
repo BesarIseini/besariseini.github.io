@@ -54,6 +54,44 @@
         <h1>Versions</h1>
         <div>
             <section class="changelog">
+                <h3>Release v7.2.0 - 19/12/2026</h3>
+
+                <h4>✨ Added</h4>
+                <ul>
+                    <li><strong>Exceptions tab</strong> in Visualize, for Java and Python, with nothing added to the code: every exception, caught or not, drawn as the path it took, from where it was thrown, through the methods it left without finishing, to the <code>catch</code> that caught it (or "not caught: the program stops"). Causes, exceptions thrown on, and exceptions in other threads included.</li>
+                    <li><strong>Input panel</strong> under the output of Run and Visualize (Java and Python): your output with the input put where the program read it, as if typed, and the input it never read crossed out. It sums up what happened ("read 3 of 4 line(s): from line 4 on, nothing was read", "the program asked for more: there was no more input") and opens by itself when something looks wrong.</li>
+                    <li><strong>equals and hashCode</strong>:
+                        <ul>
+                            <li>A note when a class overrides <code>equals</code> but not <code>hashCode</code> (or the other way round), or writes <code>equals(Point p)</code> instead of <code>equals(Object o)</code>. In Python, <code>__eq__</code> without <code>__hash__</code> and the other way round.</li>
+                            <li>Every <code>HashSet</code> and <code>HashMap</code> you show (Python sets and dict keys) is checked for two equal elements that are both kept, marked red, with why: different hash codes, or one was changed after it was put in.</li>
+                        </ul>
+                    </li>
+                    <li><strong>SeisTrace on objects and comparators</strong>:
+                        <ul>
+                            <li>Calls of a method show the object they were called on: <code>Besar 95.compareTo(John 80)</code>, and <code>this</code> in the inspector. Put <code>@SeisTrace</code> on <code>compareTo</code> to see every comparison a <code>TreeSet</code> or a sort makes.</li>
+                            <li><code>SeisTrace.comparator(...)</code> wraps a lambda or <code>Comparator.comparing(...)</code> so its comparisons are traced too (Python: <code>SeisTrace.comparator</code> and <code>SeisTrace.key</code>).</li>
+                            <li>Sorted collections say how they're ordered: <code>TreeSet (3) · compareTo</code>, <code>· natural order</code>, or their comparator. Lambdas are written <code>λ Comparator</code> instead of <code>Main$$Lambda$14/0x…</code>.</li>
+                        </ul>
+                    </li>
+                    <li><strong>SeisStreams: groups and Optional</strong>:
+                        <ul>
+                            <li><code>groupingBy</code>, <code>partitioningBy</code> and <code>toMap</code> (with <code>counting()</code>, <code>mapping(...)</code>, <code>joining()</code>…) draw a box per group. Step by step, each element goes into its box, and at the end each box shows what its group became.</li>
+                            <li>After <code>findFirst</code>, <code>max</code>, <code>min</code>, <code>reduce</code> or <code>average</code>, each Optional method (<code>map</code>, <code>filter</code>, <code>orElse</code>, <code>get</code>…) gets a column with its value. An empty Optional is shown as a dashed "empty".</li>
+                        </ul>
+                    </li>
+                    <li><strong>Design patterns on the Class diagram</strong> (Java and Python): classes that look like a pattern get a label such as "≈ Strategy · context", and a list under the diagram explains each match with your own names. It looks for Singleton, Builder, Prototype, Factory Method, Simple Factory, Abstract Factory, Adapter, Decorator, Proxy, Composite, Strategy, State, Observer, Command, Template Method, Iterator and Visitor. When the code can't tell them apart it says "Strategy or State" or "Decorator or Proxy", and what decides it. A <strong>Patterns</strong> button shows or hides it, and the .drawio download keeps the labels.</li>
+                    <li><strong>Docs</strong>: a new <a href="https://docs.seishub.dev/seiscode/exceptions">Exceptions</a> page, the Input panel, groups and Optional in SeisStreams, design patterns, and four new tutorials: reading the input, HashSet duplicates, grouping with streams, and Strategy or State.</li>
+                </ul>
+
+                <h4>🐛 Fixed</h4>
+                <ul>
+                    <li>SeisStreams: a pipeline whose chain went on after the terminal operation (like <code>.findFirst().orElse(0)</code>) got an extra empty column.</li>
+                </ul>
+            </section>
+
+        </div>
+        <div>
+            <section class="changelog">
                 <h3>Release v7.1.2 - 17/12/2026</h3>
 
                 <h4>✨ Added</h4>
