@@ -54,6 +54,17 @@
         <h1>Versions</h1>
         <div>
             <section class="changelog">
+                <h3>Release v7.2.1 - 19/12/2026</h3>
+
+                <h4>🐛 Fixed</h4>
+                <ul>
+                    <li>SeisStreams: a stream made inside a <code>flatMap</code> (like <code>orders.stream().flatMap(o -&gt; o.getItems().stream())</code>) going into <code>groupingBy</code> lost track of which element it was made for after the first one, so it showed an empty element.</li>
+                    <li>SeisStreams: with <code>collectingAndThen(groupingBy(...), Map::size)</code> (a finisher that turns the groups into something else), the result wasn't drawn. It's now a chip under the group boxes.</li>
+                </ul>
+            </section>
+        </div>
+        <div>
+            <section class="changelog">
                 <h3>Release v7.2.0 - 19/12/2026</h3>
 
                 <h4>✨ Added</h4>
