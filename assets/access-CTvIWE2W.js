@@ -1,0 +1,1 @@
+import{c as e}from"./accountUi-1ELcMP9r.js";import{r as c,q as o,e as r}from"./Courses-COm4Bax0.js";function a(s){return c(r(s.courseId),s,o.get(s.key))}const n=s=>a(s).access==="login",d=s=>!e()&&n(s);export{d as l};
