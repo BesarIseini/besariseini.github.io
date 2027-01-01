@@ -1,0 +1,1577 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-midterm-2-network-layer-tasks",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "past-midterm-2",
+  "category": "Midterm",
+  "title": {
+    "en": "KMiB – Midterm tasks: network layer (11 tasks)",
+    "mk": "КМиБ – Колоквиумски задачи: мрежен слој (11 задачи)"
+  },
+  "description": {
+    "en": "The collection of 11 network layer tasks for the second midterm, with new numbers and worked solutions.",
+    "mk": "Збирката од 11 колоквиумски задачи за мрежен слој, со нови броеви и решенија."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Midterm 2",
+    "network-layer"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Which class is the address 172.12.{=x}.42 and what is its default mask?",
+        "mk": "Од која класа е адресата 172.12.{=x}.42 и која е нејзината стандардна маска?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the class of 172.12.{=x}.42.\n\n**Formula:** first octet 128–191 → class B → /16.\n\n**Answer:** B, 255.255.0.0.\n\n**Watch out:** only the first octet decides.",
+        "mk": "**Што се бара:** класата на 172.12.{=x}.42.\n\n**Формула:** прв октет 128–191 → класа B → /16.\n\n**Одговор:** B, 255.255.0.0.\n\n**Внимавај:** одлучува само првиот октет."
+      },
+      "vars": {
+        "x": {
+          "from": 1,
+          "to": 250
+        }
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Class",
+            "mk": "Класа"
+          },
+          "textAfter": {
+            "en": ",",
+            "mk": ","
+          },
+          "answer": {
+            "en": "B",
+            "mk": "B"
+          },
+          "choices": [
+            {
+              "en": "A",
+              "mk": "A"
+            },
+            {
+              "en": "B",
+              "mk": "B"
+            },
+            {
+              "en": "C",
+              "mk": "C"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "mask",
+            "mk": "маска"
+          },
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": {
+            "en": "255.255.0.0",
+            "mk": "255.255.0.0"
+          },
+          "choices": [
+            {
+              "en": "255.0.0.0",
+              "mk": "255.0.0.0"
+            },
+            {
+              "en": "255.255.0.0",
+              "mk": "255.255.0.0"
+            },
+            {
+              "en": "255.255.255.0",
+              "mk": "255.255.255.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Broadcast address of the network 172.14.{=oc}.{=16*m}/28:",
+        "mk": "Адресата за broadcast во мрежата 172.14.{=oc}.{=16*m}/28:"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the last address of a /28.\n\n**Numbers:** {=16*m} + 16 − 1 = {=16*m+15}.\n\n**Answer:** 172.14.{=oc}.{=16*m+15}.\n\n**Watch out:** all host bits are 1.",
+        "mk": "**Што се бара:** последната адреса во /28.\n\n**Бројки:** {=16*m} + 16 − 1 = {=16*m+15}.\n\n**Одговор:** 172.14.{=oc}.{=16*m+15}.\n\n**Внимавај:** сите битови за хост се 1."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "172.14.{=oc}.",
+            "mk": "172.14.{=oc}."
+          },
+          "textAfter": "",
+          "answer": "=16*m+15",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=16*m+16",
+              "note": {
+                "en": "That's the next network.",
+                "mk": "Тоа е следната мрежа."
+              }
+            }
+          ]
+        }
+      ],
+      "vars": {
+        "oc": {
+          "from": 1,
+          "to": 250
+        },
+        "m": {
+          "from": 1,
+          "to": 14
+        }
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "To which network does the address 87.12.{=oc}.{=d}/27 belong?",
+        "mk": "Во која мрежа припаѓа адресата 87.12.{=oc}.{=d}/27?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the network of a /27 address.\n\n**Numbers:** blocks of 32; the multiple at or below {=d} is {=d - d %% 32}.\n\n**Answer:** 87.12.{=oc}.{=d - d %% 32}/27.\n\n**Watch out:** for addresses below 32 the answer is 0.",
+        "mk": "**Што се бара:** мрежата на /27 адреса.\n\n**Бројки:** блокови од 32; содржателот што е ≤ {=d} е {=d - d %% 32}.\n\n**Одговор:** 87.12.{=oc}.{=d - d %% 32}/27.\n\n**Внимавај:** за адреси под 32 одговорот е 0."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "87.12.{=oc}.",
+            "mk": "87.12.{=oc}."
+          },
+          "textAfter": {
+            "en": "/27",
+            "mk": "/27"
+          },
+          "answer": "=d - d %% 32",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ],
+      "vars": {
+        "oc": {
+          "from": 1,
+          "to": 250
+        },
+        "d": {
+          "from": 1,
+          "to": 250
+        }
+      },
+      "where": [
+        "d %% 32 != 0"
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A network with a /18 mask is divided into 31 subnets of the same size. What is the CIDR prefix of the subnets?",
+        "mk": "Мрежа со маска /18 се дели на 31 подмрежа со иста големина. Кој е CIDR префиксот на подмрежите?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the prefix for 31 subnets.\n\n**Numbers:** 2⁵ = 32 ≥ 31; 18 + 5 = 23.\n\n**Answer:** /23.\n\n**Watch out:** one of the 32 subnets stays free.",
+        "mk": "**Што се бара:** префиксот за 31 подмрежа.\n\n**Бројки:** 2⁵ = 32 ≥ 31; 18 + 5 = 23.\n\n**Одговор:** /23.\n\n**Внимавај:** една од 32-те подмрежи останува слободна."
+      },
+      "answer": 23,
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": 13,
+          "note": {
+            "en": "The prefix gets longer, not shorter.",
+            "mk": "Префиксот станува подолг, не пократок."
+          }
+        },
+        {
+          "answer": 22,
+          "note": {
+            "en": "2⁴ = 16 is too few.",
+            "mk": "2⁴ = 16 е премалку."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A host has the address 23.116.55.126/20. Write the network, the broadcast and the range of valid hosts.",
+        "mk": "Хост има адреса 23.116.55.126/20. Напиши ја мрежата, broadcast адресата и опсегот на валидни хостови."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** all characteristics of 23.116.55.126/20.\n\n**Numbers:** step in the third octet 2^(24 − 20) = 16; 55 → 48; next network 64.\n\n**Answer:** 23.116.48.0; 23.116.63.255; 23.116.48.1 – 23.116.63.254.\n\n**Watch out:** addresses like 23.116.50.255 are normal hosts here.",
+        "mk": "**Што се бара:** сите карактеристики на 23.116.55.126/20.\n\n**Бројки:** чекор во третиот октет 2^(24 − 20) = 16; 55 → 48; следна мрежа 64.\n\n**Одговор:** 23.116.48.0; 23.116.63.255; 23.116.48.1 – 23.116.63.254.\n\n**Внимавај:** адреси како 23.116.50.255 овде се обични хостови."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Network:",
+            "mk": "Мрежа:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "23.116.48.0",
+            "mk": "23.116.48.0"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "broadcast:",
+            "mk": "broadcast:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "23.116.63.255",
+            "mk": "23.116.63.255"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "first host:",
+            "mk": "прв хост:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "23.116.48.1",
+            "mk": "23.116.48.1"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "last host:",
+            "mk": "последен хост:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "23.116.63.254",
+            "mk": "23.116.63.254"
+          },
+          "mistakes": 0
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "R1 and R2 are connected by a serial link, and R1's interface is 152.12.49.{=4*m+e}/30.",
+        "mk": "R1 и R2 се поврзани сериски, а интерфејсот на R1 е 152.12.49.{=4*m+e}/30."
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the other end of a /30 link.\n\n**Numbers:** hosts of the block: {=4*m+1} and {=4*m+2}.\n\n**Answer:** 152.12.49.{=4*m+3-e}.\n\n**Watch out:** {=4*m} is the network and {=4*m+3} the broadcast.",
+        "mk": "**Што се бара:** другиот крај на /30 линк.\n\n**Бројки:** хостови во блокот: {=4*m+1} и {=4*m+2}.\n\n**Одговор:** 152.12.49.{=4*m+3-e}.\n\n**Внимавај:** {=4*m} е мрежата, а {=4*m+3} broadcast."
+      },
+      "vars": {
+        "m": {
+          "from": 1,
+          "to": 60
+        },
+        "e": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R2's interface: 152.12.49.",
+            "mk": "Интерфејсот на R2: 152.12.49."
+          },
+          "textAfter": "",
+          "answer": "=4*m+3-e",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Write the next hop for the packets with these destination addresses (– = directly connected).",
+        "mk": "Одреди го следниот скок за пакетите со дадените дестинациски адреси (– = директно поврзана)."
+      },
+      "points": 5,
+      "explanation": {
+        "en": "**What's asked:** five lookups.\n\n**Steps:**\n\n1. 200 ≥ 128 → /25 → 190.1.2.1\n2. 201.32.0.0/16 → 190.1.1.1\n3. no match → default 19.1.1.2\n4. 100 < 128 → /24 → 19.1.1.1\n5. 19.1.1.0/24 is directly connected\n\n**Watch out:** longest prefix first, default last.",
+        "mk": "**Што се бара:** пет пребарувања.\n\n**Чекори:**\n\n1. 200 ≥ 128 → /25 → 190.1.2.1\n2. 201.32.0.0/16 → 190.1.1.1\n3. нема совпаѓање → default 19.1.1.2\n4. 100 < 128 → /24 → 19.1.1.1\n5. 19.1.1.0/24 е директно поврзана\n\n**Внимавај:** прво најдолгиот префикс, default последен."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Network</th><th>Route</th></tr></thead><tbody><tr><td>190.1.1.0/30</td><td>directly connected</td></tr><tr><td>190.1.2.0/30</td><td>directly connected</td></tr><tr><td>19.1.1.0/24</td><td>directly connected</td></tr><tr><td>164.10.10.128/25</td><td>via 190.1.2.1</td></tr><tr><td>164.10.10.0/24</td><td>via 19.1.1.1</td></tr><tr><td>201.32.0.0/16</td><td>via 190.1.1.1</td></tr><tr><td>0.0.0.0/0</td><td>via 19.1.1.2</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Мрежа</th><th>Рута</th></tr></thead><tbody><tr><td>190.1.1.0/30</td><td>директно поврзана</td></tr><tr><td>190.1.2.0/30</td><td>директно поврзана</td></tr><tr><td>19.1.1.0/24</td><td>директно поврзана</td></tr><tr><td>164.10.10.128/25</td><td>via 190.1.2.1</td></tr><tr><td>164.10.10.0/24</td><td>via 19.1.1.1</td></tr><tr><td>201.32.0.0/16</td><td>via 190.1.1.1</td></tr><tr><td>0.0.0.0/0</td><td>via 19.1.1.2</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "tableVoneEnd-Destination,Next hop",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "164.10.10.200",
+            "mk": "164.10.10.200"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "190.1.2.1",
+            "mk": "190.1.2.1"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "190.1.1.1",
+              "mk": "190.1.1.1"
+            },
+            {
+              "en": "190.1.2.1",
+              "mk": "190.1.2.1"
+            },
+            {
+              "en": "19.1.1.1",
+              "mk": "19.1.1.1"
+            },
+            {
+              "en": "19.1.1.2",
+              "mk": "19.1.1.2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "201.32.40.37",
+            "mk": "201.32.40.37"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "190.1.1.1",
+            "mk": "190.1.1.1"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "190.1.1.1",
+              "mk": "190.1.1.1"
+            },
+            {
+              "en": "190.1.2.1",
+              "mk": "190.1.2.1"
+            },
+            {
+              "en": "19.1.1.1",
+              "mk": "19.1.1.1"
+            },
+            {
+              "en": "19.1.1.2",
+              "mk": "19.1.1.2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "15.10.10.1",
+            "mk": "15.10.10.1"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "19.1.1.2",
+            "mk": "19.1.1.2"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "190.1.1.1",
+              "mk": "190.1.1.1"
+            },
+            {
+              "en": "190.1.2.1",
+              "mk": "190.1.2.1"
+            },
+            {
+              "en": "19.1.1.1",
+              "mk": "19.1.1.1"
+            },
+            {
+              "en": "19.1.1.2",
+              "mk": "19.1.1.2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "164.10.10.100",
+            "mk": "164.10.10.100"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "19.1.1.1",
+            "mk": "19.1.1.1"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "190.1.1.1",
+              "mk": "190.1.1.1"
+            },
+            {
+              "en": "190.1.2.1",
+              "mk": "190.1.2.1"
+            },
+            {
+              "en": "19.1.1.1",
+              "mk": "19.1.1.1"
+            },
+            {
+              "en": "19.1.1.2",
+              "mk": "19.1.1.2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "19.1.1.10",
+            "mk": "19.1.1.10"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "–",
+            "mk": "–"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "190.1.1.1",
+              "mk": "190.1.1.1"
+            },
+            {
+              "en": "190.1.2.1",
+              "mk": "190.1.2.1"
+            },
+            {
+              "en": "19.1.1.1",
+              "mk": "19.1.1.1"
+            },
+            {
+              "en": "19.1.1.2",
+              "mk": "19.1.1.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Host A sends an IP packet of 1800 B to host B. The links have MTU 820 B, 850 B and 1000 B, in order from A to B. The IP header is 20 B. Fill in the fragments that B gets; write / where there is no fragment.",
+        "mk": "Хостот A праќа IP пакет од 1800 B до хостот B. Линковите имаат MTU 820 B, 850 B и 1000 B, подредени од A до B. IP заглавјето е 20 B. Пополни ги фрагментите што ги добива B; стави / каде што нема фрагмент."
+      },
+      "points": 5,
+      "explanation": {
+        "en": "**What's asked:** fragments of 1800 B over 820, 850, 1000.\n\n**Numbers:** 1780 B of data = 800 + 800 + 180; offsets 0, 800/8 = 100, 1600/8 = 200.\n\n**Answer:** (820, 1, 0), (820, 1, 100), (200, 0, 200); the fourth doesn't exist.\n\n**Watch out:** the later links are wider, but the fragments aren't joined again before B.",
+        "mk": "**Што се бара:** фрагменти од 1800 B преку 820, 850, 1000.\n\n**Бројки:** 1780 B податоци = 800 + 800 + 180; offset 0, 800/8 = 100, 1600/8 = 200.\n\n**Одговор:** (820, 1, 0), (820, 1, 100), (200, 0, 200); четврти нема.\n\n**Внимавај:** следните линкови се пошироки, но фрагментите не се спојуваат пред B."
+      },
+      "fixedOrder": true,
+      "layout": "tableN|Length,Frag flag,Offset|1,2,3,4",
+      "tableN": {
+        "rows": 4,
+        "columns": 3
+      },
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 820,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 820,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 100,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 200,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 200,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "/",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "/",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "/",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Summarise into as few networks as possible, **without covering any other address space**:\n\n- 10.20.164.0/23\n- 10.20.165.0/24\n- 10.20.166.0/23\n- 10.20.167.0/24\n- 10.20.168.0/24\n- 10.20.169.0/24\n\nWhich summary routes are advertised?",
+        "mk": "Сумаризирај во што помалку мрежи, **без да се покрие друг адресен простор**:\n\n- 10.20.164.0/23\n- 10.20.165.0/24\n- 10.20.166.0/23\n- 10.20.167.0/24\n- 10.20.168.0/24\n- 10.20.169.0/24\n\nКои сумарни рути се рекламираат?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the smallest exact set of summary routes.\n\n**Idea:** two neighbouring blocks of the same size join only if the lower one starts at a multiple of the **double** size.\n\n**Steps:**\n\n1. 165.0/24 is already inside 164.0/23, and 167.0/24 inside 166.0/23\n2. 164.0/23 + 166.0/23 → 10.20.164.0/22\n3. 168.0/24 + 169.0/24 → 10.20.168.0/23\n\n**Answer:** 10.20.164.0/22, 10.20.168.0/23.\n\n**Watch out:** a shorter mask that also covers missing networks is over-summarisation.",
+        "mk": "**Што се бара:** најмалиот точен збир сумарни рути.\n\n**Идеја:** два соседни блока со иста големина се спојуваат само ако понискиот почнува на содржател на **двојната** големина.\n\n**Чекори:**\n\n1. 165.0/24 е веќе во 164.0/23, а 167.0/24 во 166.0/23\n2. 164.0/23 + 166.0/23 → 10.20.164.0/22\n3. 168.0/24 + 169.0/24 → 10.20.168.0/23\n\n**Одговор:** 10.20.164.0/22, 10.20.168.0/23.\n\n**Внимавај:** пократка маска што покрива и мрежи што ги нема е надсумаризација."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "10.20.164.0/22",
+            "mk": "10.20.164.0/22"
+          },
+          "correct": true,
+          "why": {
+            "en": "Exactly covers 10.20.164.0/23, 10.20.165.0/24, 10.20.166.0/23, 10.20.167.0/24.",
+            "mk": "Точно ги покрива 10.20.164.0/23, 10.20.165.0/24, 10.20.166.0/23, 10.20.167.0/24."
+          }
+        },
+        {
+          "text": {
+            "en": "10.20.168.0/22",
+            "mk": "10.20.168.0/22"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 10.20.170.0/23.",
+            "mk": "Надсумаризација: ја покрива и 10.20.170.0/23."
+          }
+        },
+        {
+          "text": {
+            "en": "10.20.166.0/23",
+            "mk": "10.20.166.0/23"
+          },
+          "correct": false,
+          "why": {
+            "en": "Correct, but it can still be joined with its neighbour.",
+            "mk": "Точно, но сѐ уште може да се спои со соседот."
+          }
+        },
+        {
+          "text": {
+            "en": "10.20.164.0/21",
+            "mk": "10.20.164.0/21"
+          },
+          "correct": false,
+          "why": {
+            "en": "164 isn't a multiple of 8, so a /21 can't start there.",
+            "mk": "164 не е содржател на 8, па /21 не може да почне таму."
+          }
+        },
+        {
+          "text": {
+            "en": "10.20.168.0/23",
+            "mk": "10.20.168.0/23"
+          },
+          "correct": true,
+          "why": {
+            "en": "Exactly covers 10.20.168.0/24, 10.20.169.0/24.",
+            "mk": "Точно ги покрива 10.20.168.0/24, 10.20.169.0/24."
+          }
+        },
+        {
+          "text": {
+            "en": "10.20.160.0/20",
+            "mk": "10.20.160.0/20"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 10.20.160.0/22 and 10.20.170.0–10.20.175.255.",
+            "mk": "Надсумаризација: ја покрива и 10.20.160.0/22 и 10.20.170.0–10.20.175.255."
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Router **R1** uses RIPv2 with **poison reverse** and is connected to R2 (172.12.15.1/30) and R3 (194.149.138.17/30). It receives these advertisements (cost in brackets):\n\nFrom **R2** (172.12.15.1):\n\n- 172.12.16.16/28 (2)\n- 182.19.0.0/16 (3)\n- 194.149.139.0/28 (4)\n- 10.5.0.0/16 (1)\n\nFrom **R3** (194.149.138.17):\n\n- 172.12.16.16/28 (1)\n- 182.19.0.0/16 (5)\n- 182.168.1.0/24 (2)\n- 194.149.139.0/28 (1)\n\nThe cost of directly connected networks is 0. A learned network keeps the advertised cost; when advertising, the router adds 1.",
+        "mk": "Рутерот **R1** користи RIPv2 со **poison reverse** и е поврзан со R2 (172.12.15.1/30) и R3 (194.149.138.17/30). Ги добива следните реклами (цената е во загради):\n\nОд **R2** (172.12.15.1):\n\n- 172.12.16.16/28 (2)\n- 182.19.0.0/16 (3)\n- 194.149.139.0/28 (4)\n- 10.5.0.0/16 (1)\n\nОд **R3** (194.149.138.17):\n\n- 172.12.16.16/28 (1)\n- 182.19.0.0/16 (5)\n- 182.168.1.0/24 (2)\n- 194.149.139.0/28 (1)\n\nЦената до директно поврзаните мрежи е 0. Научената мрежа ја задржува рекламираната цена; при рекламирање рутерот додава 1."
+      },
+      "explanation": {
+        "en": "**Setting:** two neighbours advertise some of the same networks.\n\n**Plan:** build the table first, then derive the advertisement from it.",
+        "mk": "**Поставка:** два соседа рекламираат некои исти мрежи.\n\n**План:** прво состави ја табелата, па од неа изведи ја рекламата."
+      },
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Fill in the routing table of R1 (\"–\" = directly connected).",
+            "mk": "Пополни ја рутирачката табела на R1 (\"–\" = директно поврзана)."
+          },
+          "points": 7,
+          "explanation": {
+            "en": "**What's asked:** the routes R1 chooses.\n\n**Idea:** for every network take the neighbour with the **smaller** cost.\n\n**Steps:**\n\n- 10.5.0.0/16: 1, from R2\n- 172.12.16.16/28: 1, from R3\n- 182.168.1.0/24: 2, from R3\n- 182.19.0.0/16: 3, from R2\n- 194.149.139.0/28: 1, from R3\n- 172.12.15.0/30: 0, directly connected\n- 194.149.138.16/30: 0, directly connected\n\n**Watch out:** a directly connected network always wins, even if a neighbour advertises it.",
+            "mk": "**Што се бара:** рутите што ги избира R1.\n\n**Идеја:** за секоја мрежа земи го соседот со **помала** цена.\n\n**Чекори:**\n\n- 10.5.0.0/16: 1, од R2\n- 172.12.16.16/28: 1, од R3\n- 182.168.1.0/24: 2, од R3\n- 182.19.0.0/16: 3, од R2\n- 194.149.139.0/28: 1, од R3\n- 172.12.15.0/30: 0, директно поврзана\n- 194.149.138.16/30: 0, директно поврзана\n\n**Внимавај:** директно поврзаната мрежа секогаш победува, дури и ако ја рекламира сосед."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Cost,Next hop|10.5.0.0/16,172.12.16.16/28,182.168.1.0/24,182.19.0.0/16,194.149.139.0/28,172.12.15.0/30,194.149.138.16/30",
+          "tableN": {
+            "rows": 7,
+            "columns": 2
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "172.12.15.1",
+                "mk": "172.12.15.1"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "172.12.15.1",
+                  "mk": "172.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "194.149.138.17",
+                "mk": "194.149.138.17"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "172.12.15.1",
+                  "mk": "172.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "194.149.138.17",
+                "mk": "194.149.138.17"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "172.12.15.1",
+                  "mk": "172.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 3,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "172.12.15.1",
+                "mk": "172.12.15.1"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "172.12.15.1",
+                  "mk": "172.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "194.149.138.17",
+                "mk": "194.149.138.17"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "172.12.15.1",
+                  "mk": "172.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "–",
+                "mk": "–"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "172.12.15.1",
+                  "mk": "172.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "–",
+                "mk": "–"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "172.12.15.1",
+                  "mk": "172.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Which costs does R1 advertise to **R3**?",
+            "mk": "Кои цени ги рекламира R1 кон **R3**?"
+          },
+          "points": 4,
+          "explanation": {
+            "en": "**What's asked:** the advertisement R1 → R3.\n\n**Idea:** networks learned from R3 are sent back with cost 16; everything else with cost + 1.\n\n**Steps:**\n\n- 10.5.0.0/16: 1 + 1 = 2\n- 172.12.16.16/28: 16\n- 182.168.1.0/24: 16\n- 182.19.0.0/16: 3 + 1 = 4\n- 194.149.139.0/28: 16\n- 172.12.15.0/30: 0 + 1 = 1\n- 194.149.138.16/30: 0 + 1 = 1\n\n**Watch out:** 16 goes only to the neighbour the route came from; the other neighbour gets the real cost.",
+            "mk": "**Што се бара:** рекламата R1 → R3.\n\n**Идеја:** мрежите научени од R3 се враќаат со цена 16; сѐ друго со цена + 1.\n\n**Чекори:**\n\n- 10.5.0.0/16: 1 + 1 = 2\n- 172.12.16.16/28: 16\n- 182.168.1.0/24: 16\n- 182.19.0.0/16: 3 + 1 = 4\n- 194.149.139.0/28: 16\n- 172.12.15.0/30: 0 + 1 = 1\n- 194.149.138.16/30: 0 + 1 = 1\n\n**Внимавај:** 16 оди само до соседот од кого е рутата; другиот сосед ја добива вистинската цена."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Cost|10.5.0.0/16,172.12.16.16/28,182.168.1.0/24,182.19.0.0/16,194.149.139.0/28,172.12.15.0/30,194.149.138.16/30",
+          "tableN": {
+            "rows": 7,
+            "columns": 1
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 1,
+                  "note": {
+                    "en": "Add 1 when advertising.",
+                    "mk": "При рекламирање додај 1."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 2,
+                  "note": {
+                    "en": "R1 reaches this network through R3, so poison reverse advertises infinity (16).",
+                    "mk": "R1 стигнува до оваа мрежа преку R3, па poison reverse рекламира бесконечност (16)."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 3,
+                  "note": {
+                    "en": "R1 reaches this network through R3, so poison reverse advertises infinity (16).",
+                    "mk": "R1 стигнува до оваа мрежа преку R3, па poison reverse рекламира бесконечност (16)."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 4,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 3,
+                  "note": {
+                    "en": "Add 1 when advertising.",
+                    "mk": "При рекламирање додај 1."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 2,
+                  "note": {
+                    "en": "R1 reaches this network through R3, so poison reverse advertises infinity (16).",
+                    "mk": "R1 стигнува до оваа мрежа преку R3, па poison reverse рекламира бесконечност (16)."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 0,
+                  "note": {
+                    "en": "Add 1 when advertising.",
+                    "mk": "При рекламирање додај 1."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 0,
+                  "note": {
+                    "en": "Add 1 when advertising.",
+                    "mk": "При рекламирање додај 1."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A company has the block **19.11.{=z}.128/25** for eight host networks A–H. Needed hosts: A = {=s[1]}, B = {=s[2]}, C = {=s[3]}, D = {=s[4]}, E = {=s[5]}, F = {=s[6]}, G = {=s[7]}, H = {=s[8]}. An interface of the router in network **D** must have the address 19.11.{=z}.{=s[9]}.\n\nGive out the blocks like this: **first** the network with the required address, **then** the others from the biggest block to the smallest (equal blocks in alphabetical order), each at the **lowest free** address.\n\nIn the table: block size, last octet of the network address, prefix length.",
+        "mk": "Компанија го има адресниот блок **19.11.{=z}.128/25** за осум мрежи со хостови A–H. Потребни хостови: A = {=s[1]}, B = {=s[2]}, C = {=s[3]}, D = {=s[4]}, E = {=s[5]}, F = {=s[6]}, G = {=s[7]}, H = {=s[8]}. Интерфејс на рутерот од мрежата **D** мора да има адреса 19.11.{=z}.{=s[9]}.\n\nБлоковите доделувај ги вака: **прво** мрежата со бараната адреса, **потоа** другите од најголем кон најмал блок (еднаквите по азбучен ред), секој на **најниската слободна** адреса.\n\nВо табелата: големина на блокот, последен октет од мрежната адреса, должина на префиксот."
+      },
+      "points": 12,
+      "explanation": {
+        "en": "**What's asked:** blocks, network addresses and masks for all networks.\n\n**Formula:** block = the smallest power of two ≥ hosts + 2; mask = 32 − log₂(block).\n\n**Steps:**\n\n- A: {=s[1]} hosts + 2 → block {=s[10]} → .{=s[11]}/{=s[12]}\n- B: {=s[2]} hosts + 2 → block {=s[13]} → .{=s[14]}/{=s[15]}\n- C: {=s[3]} hosts + 2 → block {=s[16]} → .{=s[17]}/{=s[18]}\n- D: {=s[4]} hosts + 2 → block {=s[19]} → .{=s[20]}/{=s[21]}\n- E: {=s[5]} hosts + 2 → block {=s[22]} → .{=s[23]}/{=s[24]}\n- F: {=s[6]} hosts + 2 → block {=s[25]} → .{=s[26]}/{=s[27]}\n- G: {=s[7]} hosts + 2 → block {=s[28]} → .{=s[29]}/{=s[30]}\n- H: {=s[8]} hosts + 2 → block {=s[31]} → .{=s[32]}/{=s[33]}\n\n**Watch out:** the block starts at .128, so all network addresses are between 128 and 255.",
+        "mk": "**Што се бара:** блокови, мрежни адреси и маски за сите мрежи.\n\n**Формула:** блок = најмалиот степен на два ≥ хостови + 2; маска = 32 − log₂(блок).\n\n**Чекори:**\n\n- A: {=s[1]} хостови + 2 → блок {=s[10]} → .{=s[11]}/{=s[12]}\n- B: {=s[2]} хостови + 2 → блок {=s[13]} → .{=s[14]}/{=s[15]}\n- C: {=s[3]} хостови + 2 → блок {=s[16]} → .{=s[17]}/{=s[18]}\n- D: {=s[4]} хостови + 2 → блок {=s[19]} → .{=s[20]}/{=s[21]}\n- E: {=s[5]} хостови + 2 → блок {=s[22]} → .{=s[23]}/{=s[24]}\n- F: {=s[6]} хостови + 2 → блок {=s[25]} → .{=s[26]}/{=s[27]}\n- G: {=s[7]} хостови + 2 → блок {=s[28]} → .{=s[29]}/{=s[30]}\n- H: {=s[8]} хостови + 2 → блок {=s[31]} → .{=s[32]}/{=s[33]}\n\n**Внимавај:** блокот почнува од .128, па сите мрежни адреси се меѓу 128 и 255."
+      },
+      "vars": {
+        "s": {
+          "pick": [
+            [
+              6,
+              3,
+              24,
+              6,
+              15,
+              14,
+              2,
+              7,
+              181,
+              8,
+              184,
+              29,
+              8,
+              240,
+              29,
+              32,
+              128,
+              27,
+              8,
+              176,
+              29,
+              32,
+              192,
+              27,
+              16,
+              160,
+              28,
+              4,
+              248,
+              30,
+              16,
+              224,
+              28
+            ],
+            [
+              3,
+              3,
+              9,
+              14,
+              6,
+              2,
+              15,
+              15,
+              163,
+              8,
+              224,
+              29,
+              8,
+              232,
+              29,
+              16,
+              176,
+              28,
+              16,
+              160,
+              28,
+              8,
+              240,
+              29,
+              4,
+              248,
+              30,
+              32,
+              128,
+              27,
+              32,
+              192,
+              27
+            ],
+            [
+              2,
+              3,
+              11,
+              6,
+              30,
+              14,
+              3,
+              15,
+              252,
+              4,
+              240,
+              30,
+              8,
+              224,
+              29,
+              16,
+              192,
+              28,
+              8,
+              248,
+              29,
+              32,
+              128,
+              27,
+              16,
+              208,
+              28,
+              8,
+              232,
+              29,
+              32,
+              160,
+              27
+            ],
+            [
+              30,
+              6,
+              3,
+              14,
+              14,
+              4,
+              18,
+              2,
+              200,
+              32,
+              128,
+              27,
+              8,
+              224,
+              29,
+              8,
+              232,
+              29,
+              16,
+              192,
+              28,
+              16,
+              208,
+              28,
+              8,
+              240,
+              29,
+              32,
+              160,
+              27,
+              4,
+              248,
+              30
+            ],
+            [
+              5,
+              6,
+              14,
+              7,
+              3,
+              30,
+              30,
+              2,
+              165,
+              8,
+              224,
+              29,
+              8,
+              232,
+              29,
+              16,
+              176,
+              28,
+              16,
+              160,
+              28,
+              8,
+              240,
+              29,
+              32,
+              128,
+              27,
+              32,
+              192,
+              27,
+              4,
+              248,
+              30
+            ]
+          ]
+        },
+        "hA": "s[1]",
+        "hB": "s[2]",
+        "hC": "s[3]",
+        "hD": "s[4]",
+        "hE": "s[5]",
+        "hF": "s[6]",
+        "hG": "s[7]",
+        "hH": "s[8]",
+        "z": {
+          "from": 1,
+          "to": 250
+        }
+      },
+      "fixedOrder": true,
+      "layout": "tableN|Block,Net .x,Mask /|A ({=hA}),B ({=hB}),C ({=hC}),D ({=hD}),E ({=hE}),F ({=hF}),G ({=hG}),H ({=hH})",
+      "tableN": {
+        "rows": 8,
+        "columns": 3
+      },
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[10]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[11]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[12]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[13]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[14]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[15]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[16]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[17]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[18]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[19]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[20]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[21]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[22]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[23]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[24]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[25]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[26]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[27]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[28]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[29]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[30]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[31]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[32]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[33]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    }
+  ]
+}

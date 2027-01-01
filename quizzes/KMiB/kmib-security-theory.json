@@ -1,0 +1,1461 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-security-theory",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "security",
+  "category": "Lecture",
+  "title": {
+    "en": "KMiB – Network security: theory",
+    "mk": "КМиБ – Мрежна безбедност: теорија"
+  },
+  "description": {
+    "en": "Goals, symmetric and public-key cryptography, signatures, certificates, TLS, IPsec, VPNs and firewalls, based on second midterms.",
+    "mk": "Цели, симетрична криптографија и јавен клуч, потписи, сертификати, TLS, IPsec, VPN и заштитни ѕидови, според втори колоквиуми."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 2100,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "security",
+    "cryptography",
+    "ipsec",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "matching",
+      "question": {
+        "en": "Match the security goal with its meaning.",
+        "mk": "Поврзи ја безбедносната цел со нејзиното значење."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** four goals of network security.\n\n**Answer:** confidentiality, integrity, authentication, availability.\n\n**Watch out:** encrypting gives confidentiality; it doesn't by itself prove who wrote the message.",
+        "mk": "**Што се бара:** четирите цели на мрежната безбедност.\n\n**Одговор:** доверливост, интегритет, автентикација, достапност.\n\n**Внимавај:** шифрирањето дава доверливост; само по себе не докажува кој ја напишал пораката."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "Only the sender and the intended receiver can understand the message:",
+            "mk": "Само испраќачот и наменетиот примач може да ја разберат пораката:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "confidentiality",
+            "mk": "доверливост"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "The receiver can be sure that the message wasn't changed:",
+            "mk": "Примачот може да биде сигурен дека пораката не е променета:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "integrity",
+            "mk": "интегритет"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Both sides can confirm each other's identity:",
+            "mk": "Двете страни може взаемно да си го потврдат идентитетот:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "authentication",
+            "mk": "автентикација"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "The service can be used when it is needed:",
+            "mk": "Услугата може да се користи кога е потребна:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "availability",
+            "mk": "достапност"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "authentication",
+          "mk": "автентикација"
+        },
+        {
+          "en": "availability",
+          "mk": "достапност"
+        },
+        {
+          "en": "confidentiality",
+          "mk": "доверливост"
+        },
+        {
+          "en": "encapsulation",
+          "mk": "енкапсулација"
+        },
+        {
+          "en": "integrity",
+          "mk": "интегритет"
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Confidentiality is achieved by encrypting messages. Which of these are algorithms that can provide it?",
+        "mk": "Доверливоста се постигнува со шифрирање на пораките. Кои од овие алгоритми може да ја обезбедат?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** ciphers and hash functions.\n\n**Answer:** AES, DES, RSA.\n\n**Watch out:** a hash has no key and no way back; it helps with integrity.",
+        "mk": "**Што се бара:** шифри и хеш функции.\n\n**Одговор:** AES, DES, RSA.\n\n**Внимавај:** хешот нема клуч ни пат назад; помага за интегритет."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "MD5",
+            "mk": "MD5"
+          },
+          "correct": false,
+          "why": {
+            "en": "A hash; it can't be decrypted, so it isn't for hiding content.",
+            "mk": "Хеш; не може да се дешифрира, па не служи за криење содржина."
+          }
+        },
+        {
+          "text": {
+            "en": "DES",
+            "mk": "DES"
+          },
+          "correct": true,
+          "why": {
+            "en": "An older symmetric cipher (56-bit key, now broken).",
+            "mk": "Постара симетрична шифра (клуч од 56 бита, денес пробиена)."
+          }
+        },
+        {
+          "text": {
+            "en": "RSA",
+            "mk": "RSA"
+          },
+          "correct": true,
+          "why": {
+            "en": "Encryption with the receiver's public key.",
+            "mk": "Шифрирање со јавниот клуч на примачот."
+          }
+        },
+        {
+          "text": {
+            "en": "SHA-1",
+            "mk": "SHA-1"
+          },
+          "correct": false,
+          "why": {
+            "en": "Also a hash function.",
+            "mk": "И тоа е хеш функција."
+          }
+        },
+        {
+          "text": {
+            "en": "AES",
+            "mk": "AES"
+          },
+          "correct": true,
+          "why": {
+            "en": "A symmetric block cipher.",
+            "mk": "Симетрична блок шифра."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the features of symmetric and public-key cryptography.",
+        "mk": "Избери ги карактеристиките на симетричната и на криптографијата со јавен клуч."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** two kinds of cryptography.\n\n**Idea:** public-key cryptography solves the key exchange, symmetric does the heavy work because it is 100 or more times faster.\n\n**Answer:** AES / fast / one key / data; RSA / slow / two keys / session key.\n\n**Watch out:** TLS uses **both**.",
+        "mk": "**Што се бара:** два вида криптографија.\n\n**Идеја:** криптографијата со јавен клуч ја решава размената на клучеви, а симетричната ја врши главната работа бидејќи е 100 и повеќе пати побрза.\n\n**Одговор:** AES / брзо / еден клуч / податоци; RSA / бавно / два клуча / клуч за сесија.\n\n**Внимавај:** TLS ги користи **двете**."
+      },
+      "fixedOrder": true,
+      "layout": "tableN|Symmetric,Public key|Algorithm,Speed,Keys,Use",
+      "tableN": {
+        "rows": 4,
+        "columns": 2
+      },
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "AES",
+            "mk": "AES"
+          },
+          "choices": [
+            {
+              "en": "AES",
+              "mk": "AES"
+            },
+            {
+              "en": "RSA",
+              "mk": "RSA"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "RSA",
+            "mk": "RSA"
+          },
+          "choices": [
+            {
+              "en": "AES",
+              "mk": "AES"
+            },
+            {
+              "en": "RSA",
+              "mk": "RSA"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "fast",
+            "mk": "брзо"
+          },
+          "choices": [
+            {
+              "en": "fast",
+              "mk": "брзо"
+            },
+            {
+              "en": "slow",
+              "mk": "бавно"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "slow",
+            "mk": "бавно"
+          },
+          "choices": [
+            {
+              "en": "fast",
+              "mk": "брзо"
+            },
+            {
+              "en": "slow",
+              "mk": "бавно"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "one shared key",
+            "mk": "еден заеднички клуч"
+          },
+          "choices": [
+            {
+              "en": "one shared key",
+              "mk": "еден заеднички клуч"
+            },
+            {
+              "en": "a public and a private key",
+              "mk": "јавен и приватен клуч"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "a public and a private key",
+            "mk": "јавен и приватен клуч"
+          },
+          "choices": [
+            {
+              "en": "one shared key",
+              "mk": "еден заеднички клуч"
+            },
+            {
+              "en": "a public and a private key",
+              "mk": "јавен и приватен клуч"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "data exchange in TLS",
+            "mk": "размена на податоци кај TLS"
+          },
+          "choices": [
+            {
+              "en": "data exchange in TLS",
+              "mk": "размена на податоци кај TLS"
+            },
+            {
+              "en": "exchange of the session key",
+              "mk": "размена на клучот за сесија"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "exchange of the session key",
+            "mk": "размена на клучот за сесија"
+          },
+          "choices": [
+            {
+              "en": "data exchange in TLS",
+              "mk": "размена на податоци кај TLS"
+            },
+            {
+              "en": "exchange of the session key",
+              "mk": "размена на клучот за сесија"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements about **symmetric** encryption are true?",
+        "mk": "Кои искази за **симетричната** енкрипција се вистинити?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** features of symmetric encryption.\n\n**Answer:** one key, a key-exchange problem, AES.\n\n**Watch out:** *symmetric* = the same key on both sides.",
+        "mk": "**Што се бара:** одлики на симетричната енкрипција.\n\n**Одговор:** еден клуч, проблем со размена, AES.\n\n**Внимавај:** *симетрична* = ист клуч на двете страни."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "AES is a commonly used algorithm.",
+            "mk": "AES е често користен алгоритам."
+          },
+          "correct": true,
+          "why": {
+            "en": "It replaced DES in 2001.",
+            "mk": "Го замени DES во 2001."
+          }
+        },
+        {
+          "text": {
+            "en": "RSA is a commonly used algorithm.",
+            "mk": "RSA е често користен алгоритам."
+          },
+          "correct": false,
+          "why": {
+            "en": "RSA is asymmetric.",
+            "mk": "RSA е асиметричен."
+          }
+        },
+        {
+          "text": {
+            "en": "One of the sender's keys is publicly known.",
+            "mk": "Еден од клучевите на испраќачот е јавно познат."
+          },
+          "correct": false,
+          "why": {
+            "en": "That's public-key cryptography.",
+            "mk": "Тоа е криптографија со јавен клуч."
+          }
+        },
+        {
+          "text": {
+            "en": "Both sides use the same key.",
+            "mk": "Двете страни користат ист клуч."
+          },
+          "correct": true,
+          "why": {
+            "en": "That's why it is called symmetric.",
+            "mk": "Затоа се вика симетрична."
+          }
+        },
+        {
+          "text": {
+            "en": "Exchanging the key is a serious problem.",
+            "mk": "Размената на клучот е сериозен проблем."
+          },
+          "correct": true,
+          "why": {
+            "en": "Over an open network someone could copy it.",
+            "mk": "Преку отворена мрежа некој може да го копира."
+          }
+        },
+        {
+          "text": {
+            "en": "It needs much more processing time than asymmetric encryption.",
+            "mk": "Бара многу повеќе процесирачко време од асиметричната."
+          },
+          "correct": false,
+          "why": {
+            "en": "It's the other way round.",
+            "mk": "Обратно е."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Which key is used? (Alice sends to Bob)",
+        "mk": "Кој клуч се користи? (Алис праќа до Боб)"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the right key for four operations.\n\n**Idea:** **reading** is limited to one person → the receiver's keys; **writing** is limited to one person → the sender's keys.\n\n**Answer:** Bob's public, Bob's private, Alice's private, Alice's public.\n\n**Watch out:** nobody ever uses someone else's private key.",
+        "mk": "**Што се бара:** вистинскиот клуч за четири операции.\n\n**Идеја:** **читањето** е ограничено на едно лице → клучевите на примачот; **пишувањето** е ограничено на едно лице → клучевите на испраќачот.\n\n**Одговор:** јавниот на Боб, приватниот на Боб, приватниот на Алис, јавниот на Алис.\n\n**Внимавај:** никој никогаш не користи туѓ приватен клуч."
+      },
+      "fixedOrder": true,
+      "layout": "tableVoneEnd-Operation,Key",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Alice encrypts so that only Bob can read it:",
+            "mk": "Алис шифрира така што само Боб може да прочита:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Bob's public key",
+            "mk": "јавниот клуч на Боб"
+          },
+          "choices": [
+            {
+              "en": "Alice's public key",
+              "mk": "јавниот клуч на Алис"
+            },
+            {
+              "en": "Alice's private key",
+              "mk": "приватниот клуч на Алис"
+            },
+            {
+              "en": "Bob's public key",
+              "mk": "јавниот клуч на Боб"
+            },
+            {
+              "en": "Bob's private key",
+              "mk": "приватниот клуч на Боб"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Bob decrypts that message:",
+            "mk": "Боб ја дешифрира таа порака:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Bob's private key",
+            "mk": "приватниот клуч на Боб"
+          },
+          "choices": [
+            {
+              "en": "Alice's public key",
+              "mk": "јавниот клуч на Алис"
+            },
+            {
+              "en": "Alice's private key",
+              "mk": "приватниот клуч на Алис"
+            },
+            {
+              "en": "Bob's public key",
+              "mk": "јавниот клуч на Боб"
+            },
+            {
+              "en": "Bob's private key",
+              "mk": "приватниот клуч на Боб"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Alice signs a message:",
+            "mk": "Алис потпишува порака:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Alice's private key",
+            "mk": "приватниот клуч на Алис"
+          },
+          "choices": [
+            {
+              "en": "Alice's public key",
+              "mk": "јавниот клуч на Алис"
+            },
+            {
+              "en": "Alice's private key",
+              "mk": "приватниот клуч на Алис"
+            },
+            {
+              "en": "Bob's public key",
+              "mk": "јавниот клуч на Боб"
+            },
+            {
+              "en": "Bob's private key",
+              "mk": "приватниот клуч на Боб"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Bob checks Alice's signature:",
+            "mk": "Боб го проверува потписот на Алис:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Alice's public key",
+            "mk": "јавниот клуч на Алис"
+          },
+          "choices": [
+            {
+              "en": "Alice's public key",
+              "mk": "јавниот клуч на Алис"
+            },
+            {
+              "en": "Alice's private key",
+              "mk": "приватниот клуч на Алис"
+            },
+            {
+              "en": "Bob's public key",
+              "mk": "јавниот клуч на Боб"
+            },
+            {
+              "en": "Bob's private key",
+              "mk": "приватниот клуч на Боб"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements about digital signatures are true?",
+        "mk": "Кои тврдења за дигиталните потписи се вистинити?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** how a digital signature works.\n\n**Answer:** hash → encrypt with the private key → check with the public key.\n\n**Watch out:** signature = authentication + integrity + non-repudiation, **not** confidentiality.",
+        "mk": "**Што се бара:** како работи дигиталниот потпис.\n\n**Одговор:** хеш → шифрирај со приватниот клуч → провери со јавниот клуч.\n\n**Внимавај:** потпис = автентикација + интегритет + непорекливост, **не** доверливост."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The sender uses their private key.",
+            "mk": "Испраќачот го користи својот приватен клуч."
+          },
+          "correct": true,
+          "why": {
+            "en": "Only the sender has it, so only they can sign.",
+            "mk": "Само испраќачот го има, па само тој може да потпише."
+          }
+        },
+        {
+          "text": {
+            "en": "The receiver decrypts the signature and compares it with their own hash of the message.",
+            "mk": "Примачот го дешифрира потписот и го споредува со сопствен хеш од пораката."
+          },
+          "correct": true,
+          "why": {
+            "en": "Equal values = valid.",
+            "mk": "Исти вредности = валиден."
+          }
+        },
+        {
+          "text": {
+            "en": "The receiver encrypts the original message to compare it with the signature.",
+            "mk": "Примачот ја шифрира оригиналната порака за споредба со потписот."
+          },
+          "correct": false,
+          "why": {
+            "en": "The receiver hashes it; they don't have the private key.",
+            "mk": "Примачот прави хеш; го нема приватниот клуч."
+          }
+        },
+        {
+          "text": {
+            "en": "They prove that the sender is who they claim to be.",
+            "mk": "Гарантираат дека испраќачот е навистина тој што тврди дека е."
+          },
+          "correct": true,
+          "why": {
+            "en": "And that the message wasn't changed.",
+            "mk": "И дека пораката не е променета."
+          }
+        },
+        {
+          "text": {
+            "en": "The message is hashed first, and then the result is encrypted.",
+            "mk": "Прво се прави хеш на пораката, а потоа резултатот се шифрира."
+          },
+          "correct": true,
+          "why": {
+            "en": "Signing a short digest is much faster than a long message.",
+            "mk": "Потпишување краток хеш е многу побрзо од долга порака."
+          }
+        },
+        {
+          "text": {
+            "en": "They hide the content of the message.",
+            "mk": "Ја кријат содржината на пораката."
+          },
+          "correct": false,
+          "why": {
+            "en": "A signed message can still be read by anyone.",
+            "mk": "Потпишана порака сепак може да ја прочита секој."
+          }
+        }
+      ]
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "Bob receives a message with Alice's digital signature. Order the steps of the check. One of the steps doesn't belong.",
+        "mk": "Боб прима порака со дигитален потпис од Алис. Подреди ги чекорите на проверката. Еден од чекорите не припаѓа."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** verifying a signature.\n\n**Answer:** key → decrypt the signature → own hash → compare.\n\n**Watch out:** without the certificate Bob can't be sure that the public key is really Alice's.",
+        "mk": "**Што се бара:** проверка на потпис.\n\n**Одговор:** клуч → дешифрирај потпис → свој хеш → споредба.\n\n**Внимавај:** без сертификатот Боб не може да биде сигурен дека јавниот клуч навистина е на Алис."
+      },
+      "layout": "verticalNumbered",
+      "items": [
+        {
+          "en": "Compare the two hashes",
+          "mk": "Спореди ги двата хеша"
+        },
+        {
+          "en": "Decrypt the message with Alice's private key",
+          "mk": "Дешифрирај ја пораката со приватниот клуч на Алис"
+        },
+        {
+          "en": "Compute the hash of the received message",
+          "mk": "Пресметај го хешот на примената порака"
+        },
+        {
+          "en": "Get Alice's public key from her certificate",
+          "mk": "Земи го јавниот клуч на Алис од нејзиниот сертификат"
+        },
+        {
+          "en": "Decrypt the signature with that key to get the sent hash",
+          "mk": "Дешифрирај го потписот со тој клуч за да го добиеш пратениот хеш"
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "Get Alice's public key from her certificate",
+          "mk": "Земи го јавниот клуч на Алис од нејзиниот сертификат"
+        },
+        {
+          "en": "Decrypt the signature with that key to get the sent hash",
+          "mk": "Дешифрирај го потписот со тој клуч за да го добиеш пратениот хеш"
+        },
+        {
+          "en": "Compute the hash of the received message",
+          "mk": "Пресметај го хешот на примената порака"
+        },
+        {
+          "en": "Compare the two hashes",
+          "mk": "Спореди ги двата хеша"
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What must a cryptographic hash function satisfy?",
+        "mk": "Што мора да исполнува криптографска хеш функција?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** properties of hash functions.\n\n**Answer:** fixed length, one-way, collision-resistant.\n\n**Watch out:** the Internet checksum is a poor hash: it is easy to make another message with the same sum.",
+        "mk": "**Што се бара:** својства на хеш функциите.\n\n**Одговор:** фиксна должина, еднонасочна, отпорна на колизии.\n\n**Внимавај:** Internet checksum е лош хеш: лесно се прави друга порака со ист збир."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it is practically impossible to find two messages with the same hash",
+            "mk": "практично е невозможно да се најдат две пораки со ист хеш"
+          },
+          "correct": true,
+          "why": {
+            "en": "Collision resistance.",
+            "mk": "Отпорност на колизии."
+          }
+        },
+        {
+          "text": {
+            "en": "two different messages can never have the same hash",
+            "mk": "две различни пораки никогаш не може да имаат ист хеш"
+          },
+          "correct": false,
+          "why": {
+            "en": "Collisions exist (infinitely many messages), they are just too hard to find.",
+            "mk": "Колизии постојат (пораките се бесконечно многу), само се претешки за наоѓање."
+          }
+        },
+        {
+          "text": {
+            "en": "output of fixed length for any message",
+            "mk": "излез со фиксна должина за која било порака"
+          },
+          "correct": true,
+          "why": {
+            "en": "E.g. 256 bits for SHA-256.",
+            "mk": "На пр. 256 бита кај SHA-256."
+          }
+        },
+        {
+          "text": {
+            "en": "the message can be recovered from the hash with a key",
+            "mk": "пораката може да се врати од хешот со клуч"
+          },
+          "correct": false,
+          "why": {
+            "en": "There is no way back.",
+            "mk": "Нема пат назад."
+          }
+        },
+        {
+          "text": {
+            "en": "it is practically impossible to find a message with a given hash",
+            "mk": "практично е невозможно да се најде порака со даден хеш"
+          },
+          "correct": true,
+          "why": {
+            "en": "It is a one-way function.",
+            "mk": "Еднонасочна функција."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What is true about digital certificates?",
+        "mk": "Што е точно за дигиталните сертификати?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the contents and role of a certificate.\n\n**Answer:** owner + public key + signature of the CA.\n\n**Watch out:** certificates prevent a man in the middle from offering his own public key.",
+        "mk": "**Што се бара:** содржината и улогата на сертификатот.\n\n**Одговор:** сопственик + јавен клуч + потпис на CA.\n\n**Внимавај:** сертификатите спречуваат некој во средина да подметне свој јавен клуч."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "They encrypt all traffic of the site.",
+            "mk": "Го шифрираат целиот сообраќај на сајтот."
+          },
+          "correct": false,
+          "why": {
+            "en": "Session keys do that.",
+            "mk": "Тоа го прават клучевите за сесија."
+          }
+        },
+        {
+          "text": {
+            "en": "They are checked with the CA's public key.",
+            "mk": "Се проверуваат со јавниот клуч на CA."
+          },
+          "correct": true,
+          "why": {
+            "en": "Browsers have a list of trusted CAs.",
+            "mk": "Прелистувачите имаат листа на доверливи CA."
+          }
+        },
+        {
+          "text": {
+            "en": "They contain the owner's private key.",
+            "mk": "Го содржат приватниот клуч на сопственикот."
+          },
+          "correct": false,
+          "why": {
+            "en": "A private key is never shared.",
+            "mk": "Приватниот клуч никогаш не се споделува."
+          }
+        },
+        {
+          "text": {
+            "en": "They bind a public key to its owner.",
+            "mk": "Поврзуваат јавен клуч со неговиот сопственик."
+          },
+          "correct": true,
+          "why": {
+            "en": "That's their purpose.",
+            "mk": "Тоа е нивната намена."
+          }
+        },
+        {
+          "text": {
+            "en": "They are digitally signed by a certification authority (CA).",
+            "mk": "Дигитално се потпишани од сертификациско тело (CA)."
+          },
+          "correct": true,
+          "why": {
+            "en": "With the CA's private key.",
+            "mk": "Со приватниот клуч на CA."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "A and B have established a **TLS** session. What is true?",
+        "mk": "A и B воспоставиле **TLS** сесија. Што е точно?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** what TLS protects.\n\n**Answer:** content, integrity and the server's identity.\n\n**Watch out:** TLS hides *what* you say, not *to whom*.",
+        "mk": "**Што се бара:** што заштитува TLS.\n\n**Одговор:** содржина, интегритет и идентитет на серверот.\n\n**Внимавај:** TLS крие *што* зборуваш, не *со кого*."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The data is encrypted with symmetric keys.",
+            "mk": "Податоците се шифрираат со симетрични клучеви."
+          },
+          "correct": true,
+          "why": {
+            "en": "They are agreed during the handshake.",
+            "mk": "Се договараат при ракувањето (handshake)."
+          }
+        },
+        {
+          "text": {
+            "en": "Changes to the data on the way would be detected.",
+            "mk": "Промени на податоците по патот би биле откриени."
+          },
+          "correct": true,
+          "why": {
+            "en": "Every record has a message authentication code.",
+            "mk": "Секој запис има код за автентикација (MAC)."
+          }
+        },
+        {
+          "text": {
+            "en": "The IP addresses of A and B aren't visible on the Internet.",
+            "mk": "IP адресите на A и B не се видливи на Интернет."
+          },
+          "correct": false,
+          "why": {
+            "en": "TLS is above TCP; the IP header stays readable. A VPN tunnel hides them.",
+            "mk": "TLS е над TCP; IP заглавјето останува читливо. Нив ги крие VPN тунел."
+          }
+        },
+        {
+          "text": {
+            "en": "The server proves its identity with a certificate.",
+            "mk": "Серверот го докажува идентитетот со сертификат."
+          },
+          "correct": true,
+          "why": {
+            "en": "The client usually doesn't need one.",
+            "mk": "На клиентот обично не му треба."
+          }
+        },
+        {
+          "text": {
+            "en": "All data is encrypted with RSA.",
+            "mk": "Сите податоци се шифрираат со RSA."
+          },
+          "correct": false,
+          "why": {
+            "en": "Too slow; public keys are used only at the start.",
+            "mk": "Премногу бавно; јавните клучеви се користат само на почеток."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements about **IPsec** are true?",
+        "mk": "Кои искази за **IPsec** се вистинити?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the features of IPsec.\n\n**Answer:** layer 3, tunnel with a new header, everything inside encrypted.\n\n**Watch out:** in **transport** mode the original IP header stays visible.",
+        "mk": "**Што се бара:** одликите на IPsec.\n\n**Одговор:** слој 3, тунел со ново заглавје, сѐ внатре е шифрирано.\n\n**Внимавај:** во **транспортен** режим оригиналното IP заглавје останува видливо."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It can offer only confidentiality.",
+            "mk": "Може да нуди само доверливост."
+          },
+          "correct": false,
+          "why": {
+            "en": "Also integrity and source authentication.",
+            "mk": "И интегритет и автентикација на изворот."
+          }
+        },
+        {
+          "text": {
+            "en": "ESP also encrypts the transport header.",
+            "mk": "ESP го шифрира и транспортното заглавје."
+          },
+          "correct": true,
+          "why": {
+            "en": "Ports can't be seen either.",
+            "mk": "Не се гледаат ни портите."
+          }
+        },
+        {
+          "text": {
+            "en": "In tunnel mode with ESP an attacker on the Internet can't see the IP addresses of the communicating hosts.",
+            "mk": "Кај тунелирачки режим со ESP напаѓач на Интернет не може да ги открие IP адресите на хостовите што комуницираат."
+          },
+          "correct": true,
+          "why": {
+            "en": "The whole original datagram is encrypted; only the tunnel ends are visible.",
+            "mk": "Целиот оригинален датаграм е шифриран; се гледаат само краевите на тунелот."
+          }
+        },
+        {
+          "text": {
+            "en": "It protects only one link.",
+            "mk": "Штити само еден линк."
+          },
+          "correct": false,
+          "why": {
+            "en": "It works across the whole Internet, between two ends.",
+            "mk": "Работи низ целиот Интернет, меѓу два краја."
+          }
+        },
+        {
+          "text": {
+            "en": "Packets entering the tunnel get a new IP header.",
+            "mk": "Пакетите што влегуваат во тунелот добиваат ново IP заглавје."
+          },
+          "correct": true,
+          "why": {
+            "en": "With the addresses of the two gateways.",
+            "mk": "Со адресите на двата излезни рутера."
+          }
+        },
+        {
+          "text": {
+            "en": "It protects at the network layer.",
+            "mk": "Претставува механизам за заштита на мрежно ниво."
+          },
+          "correct": true,
+          "why": {
+            "en": "It works on IP datagrams.",
+            "mk": "Работи со IP датаграми."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "IPsec has two protocols. Which services does each one offer?",
+        "mk": "IPsec има два протокола. Кои услуги ги нуди секој од нив?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** AH against ESP.\n\n**Answer:** AH doesn't encrypt; ESP does everything.\n\n**Watch out:** that is why ESP is used much more often, and always for VPNs.",
+        "mk": "**Што се бара:** AH наспроти ESP.\n\n**Одговор:** AH не шифрира; ESP прави сѐ.\n\n**Внимавај:** затоа ESP се користи многу почесто, а за VPN секогаш."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "AH: authentication and integrity",
+            "mk": "AH: автентикација и интегритет"
+          },
+          "textAfter": {
+            "en": ",",
+            "mk": ","
+          },
+          "answer": {
+            "en": "yes",
+            "mk": "да"
+          },
+          "choices": [
+            {
+              "en": "yes",
+              "mk": "да"
+            },
+            {
+              "en": "no",
+              "mk": "не"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "confidentiality",
+            "mk": "доверливост"
+          },
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": {
+            "en": "no",
+            "mk": "не"
+          },
+          "choices": [
+            {
+              "en": "yes",
+              "mk": "да"
+            },
+            {
+              "en": "no",
+              "mk": "не"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "ESP: authentication and integrity",
+            "mk": "ESP: автентикација и интегритет"
+          },
+          "textAfter": {
+            "en": ",",
+            "mk": ","
+          },
+          "answer": {
+            "en": "yes",
+            "mk": "да"
+          },
+          "choices": [
+            {
+              "en": "yes",
+              "mk": "да"
+            },
+            {
+              "en": "no",
+              "mk": "не"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "confidentiality",
+            "mk": "доверливост"
+          },
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": {
+            "en": "yes",
+            "mk": "да"
+          },
+          "choices": [
+            {
+              "en": "yes",
+              "mk": "да"
+            },
+            {
+              "en": "no",
+              "mk": "не"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "Match the kind of firewall with its work.",
+        "mk": "Поврзи го видот заштитен ѕид со неговата работа."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** three kinds of firewall.\n\n**Answer:** stateless, stateful, application gateway.\n\n**Watch out:** a stateless filter would also let in a faked packet with ACK = 1; a stateful one wouldn't, because there is no such connection.",
+        "mk": "**Што се бара:** три вида заштитен ѕид.\n\n**Одговор:** stateless, stateful, апликациска капија.\n\n**Внимавај:** stateless филтер би пропуштил и лажен пакет со ACK = 1; stateful не би, бидејќи таква конекција нема."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "Decides for every packet separately, by addresses, ports and flags:",
+            "mk": "Одлучува за секој пакет посебно, по адреси, порти и знаменца:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "stateless packet filter",
+            "mk": "stateless филтер на пакети"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Remembers open TCP connections and lets in only packets that belong to them:",
+            "mk": "Памети отворени TCP конекции и пропушта само пакети што им припаѓаат:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "stateful packet filter",
+            "mk": "stateful филтер на пакети"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Looks at application data and users, and relays the connection itself:",
+            "mk": "Ги гледа апликациските податоци и корисниците и самиот ја посредува конекцијата:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "application gateway",
+            "mk": "апликациска капија (gateway)"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "application gateway",
+          "mk": "апликациска капија (gateway)"
+        },
+        {
+          "en": "learning switch",
+          "mk": "преклопник што учи"
+        },
+        {
+          "en": "stateful packet filter",
+          "mk": "stateful филтер на пакети"
+        },
+        {
+          "en": "stateless packet filter",
+          "mk": "stateless филтер на пакети"
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How can a **stateless** filter stop outside hosts from opening TCP connections to inside hosts, while inside hosts can still open connections to the outside?",
+        "mk": "Како **stateless** филтер може да спречи надворешни хостови да отвораат TCP конекции кон внатрешни, а внатрешните сепак да отвораат конекции надвор?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** one-way opening of connections.\n\n**Answer:** ACK = 0.\n\n**Watch out:** the second step of the handshake (SYN-ACK) already has ACK = 1, so it passes.",
+        "mk": "**Што се бара:** еднонасочно отворање конекции.\n\n**Одговор:** ACK = 0.\n\n**Внимавај:** вториот чекор од ракувањето (SYN-ACK) веќе има ACK = 1, па минува."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "drop incoming segments with ACK = 0",
+            "mk": "отфрли ги дојдовните сегменти со ACK = 0"
+          },
+          "correct": true,
+          "why": {
+            "en": "The first segment of a connection (SYN) is the only one with ACK = 0.",
+            "mk": "Првиот сегмент од конекцијата (SYN) е единствениот со ACK = 0."
+          }
+        },
+        {
+          "text": {
+            "en": "drop all incoming UDP packets",
+            "mk": "отфрли ги сите дојдовни UDP пакети"
+          },
+          "correct": false,
+          "why": {
+            "en": "It doesn't touch TCP.",
+            "mk": "Тоа не го допира TCP."
+          }
+        },
+        {
+          "text": {
+            "en": "drop incoming segments with ACK = 1",
+            "mk": "отфрли ги дојдовните сегменти со ACK = 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then replies to our own connections would be lost.",
+            "mk": "Тогаш би се губеле одговорите на нашите конекции."
+          }
+        },
+        {
+          "text": {
+            "en": "drop all outgoing segments with SYN = 1",
+            "mk": "отфрли ги сите појдовни сегменти со SYN = 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "That forbids **our** connections.",
+            "mk": "Тоа ги забранува **нашите** конекции."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is a DMZ?",
+        "mk": "Што е DMZ?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the meaning of DMZ.\n\n**Answer:** the zone for web, mail and DNS servers.\n\n**Watch out:** on the exam it was described as a *private part with increased security*, which is false.",
+        "mk": "**Што се бара:** значењето на DMZ.\n\n**Одговор:** зоната за веб, мејл и DNS сервери.\n\n**Внимавај:** на испитот беше опишана како *приватен дел со зголемена безбедност*, што е неточно."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the most protected private part, where databases are kept",
+            "mk": "најзаштитениот приватен дел, каде што се базите"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's the opposite: the DMZ is reachable from outside.",
+            "mk": "Обратно: DMZ е достапна однадвор."
+          }
+        },
+        {
+          "text": {
+            "en": "an encrypted tunnel between two offices",
+            "mk": "шифриран тунел меѓу две канцеларии"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a VPN.",
+            "mk": "Тоа е VPN."
+          }
+        },
+        {
+          "text": {
+            "en": "a list of blocked IP addresses",
+            "mk": "листа на блокирани IP адреси"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's an ACL rule.",
+            "mk": "Тоа е правило во ACL."
+          }
+        },
+        {
+          "text": {
+            "en": "a separate part of the network for public servers, between the Internet and the internal network",
+            "mk": "посебен дел од мрежата за јавни сервери, меѓу Интернет и внатрешната мрежа"
+          },
+          "correct": true,
+          "why": {
+            "en": "A broken web server there doesn't open the way to internal computers.",
+            "mk": "Пробиен веб сервер таму не го отвора патот до внатрешните компјутери."
+          }
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "Match the attack with its description.",
+        "mk": "Поврзи го нападот со описот."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** names of common attacks.\n\n**Answer:** spoofing, sniffing, DoS, replay, man in the middle.\n\n**Watch out:** encryption stops sniffing, but not replay; a **nonce** is used against that.",
+        "mk": "**Што се бара:** имиња на чести напади.\n\n**Одговор:** spoofing, sniffing, DoS, replay, man in the middle.\n\n**Внимавај:** шифрирањето го спречува sniffing, но не и replay; против него се користи **nonce**."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "Sending packets with a false source address:",
+            "mk": "Праќање пакети со лажна изворна адреса:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "IP spoofing",
+            "mk": "IP spoofing"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Reading other people's packets on a shared medium:",
+            "mk": "Читање туѓи пакети на заеднички медиум:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "packet sniffing",
+            "mk": "packet sniffing"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Overloading a server so that real users can't reach it:",
+            "mk": "Преоптоварување на сервер за вистинските корисници да не стигнат до него:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "denial of service (DoS)",
+            "mk": "denial of service (DoS)"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Recording a message and sending it again later:",
+            "mk": "Снимање порака и нејзино повторно праќање подоцна:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "replay attack",
+            "mk": "replay attack"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Secretly sitting between two sides and changing keys or messages:",
+            "mk": "Тајно застанување меѓу две страни и менување клучеви или пораки:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "man in the middle",
+            "mk": "man in the middle"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "denial of service (DoS)",
+          "mk": "denial of service (DoS)"
+        },
+        {
+          "en": "packet sniffing",
+          "mk": "packet sniffing"
+        },
+        {
+          "en": "IP spoofing",
+          "mk": "IP spoofing"
+        },
+        {
+          "en": "man in the middle",
+          "mk": "man in the middle"
+        },
+        {
+          "en": "port forwarding",
+          "mk": "port forwarding"
+        },
+        {
+          "en": "replay attack",
+          "mk": "replay attack"
+        }
+      ]
+    },
+    {
+      "type": "short_text",
+      "question": {
+        "en": "What is the name of a number used only once in a protocol, to prove that the other side is \"live\" and prevent replay?",
+        "mk": "Како се вика број што се користи само еднаш во протокол, за да се докаже дека другата страна е \"во живо\" и да се спречи повторување?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the one-time number.\n\n**Answer:** nonce: Bob sends R, Alice returns R encrypted with their shared key.\n\n**Watch out:** a timestamp can have a similar role, but needs synchronised clocks.",
+        "mk": "**Што се бара:** еднократниот број.\n\n**Одговор:** nonce: Боб праќа R, Алис го враќа R шифрирано со заедничкиот клуч.\n\n**Внимавај:** временска ознака може да има слична улога, но бара синхронизирани часовници."
+      },
+      "answers": {
+        "en": [
+          "nonce",
+          "нонс",
+          "a nonce"
+        ],
+        "mk": [
+          "nonce",
+          "нонс",
+          "a nonce"
+        ]
+      },
+      "mistakes": 1
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "With an IDS (intrusion detection system) it is possible to look for known attack patterns inside the data of packets, which a simple packet filter doesn't do.",
+        "mk": "Со IDS (систем за откривање упади) може да се бараат познати обрасци на напад во податоците на пакетите, што едноставен филтер на пакети не го прави."
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** IDS against a packet filter.\n\n**Answer:** true: an IDS does deep packet inspection and compares several packets (e.g. a port scan).\n\n**Watch out:** an IDS only raises an alarm; a system that also blocks is an IPS.",
+        "mk": "**Што се бара:** IDS наспроти филтер на пакети.\n\n**Одговор:** точно: IDS прави длабинска анализа и споредува повеќе пакети (на пр. скенирање порти).\n\n**Внимавај:** IDS само алармира; систем што и блокира е IPS."
+      },
+      "answer": true
+    }
+  ]
+}

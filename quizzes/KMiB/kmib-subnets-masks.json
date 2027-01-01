@@ -1,0 +1,824 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-subnets-masks",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "ip-addressing",
+  "category": "Practical",
+  "title": {
+    "en": "KMiB – Practice: subnets and masks",
+    "mk": "КМиБ – Вежби: подмрежи и маски"
+  },
+  "description": {
+    "en": "Network and broadcast addresses, hosts, masks and equal subnets. New numbers in every attempt.",
+    "mk": "Мрежни и broadcast адреси, хостови, маски и еднакви подмрежи. Нови броеви во секој обид."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 1200,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "subnetting",
+    "ip",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A host has the address **{=a}.{=b}.{=oc}.{=d}/{=p}**. Write the last octet of each address.",
+        "mk": "Хост има адреса **{=a}.{=b}.{=oc}.{=d}/{=p}**. Напиши го последниот октет на секоја адреса."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the network of {=a}.{=b}.{=oc}.{=d}/{=p} and its special addresses.\n\n**Formula:** block size = 2^(32 − prefix); networks start at its multiples.\n\n**Numbers:** 2^(32 − {=p}) = {=k}; the multiple of {=k} at or below {=d} is {=net}.\n\n**Answer:** network .{=net}, hosts .{=net+1} to .{=net+k-2}, broadcast .{=net+k-1}.\n\n**Watch out:** the next network starts at {=net} + {=k}; the broadcast is one less.",
+        "mk": "**Што се бара:** мрежата на {=a}.{=b}.{=oc}.{=d}/{=p} и нејзините посебни адреси.\n\n**Формула:** големина на блок = 2^(32 − префикс); мрежите почнуваат на нејзините содржатели.\n\n**Бројки:** 2^(32 − {=p}) = {=k}; содржателот на {=k} што е ≤ {=d} е {=net}.\n\n**Одговор:** мрежа .{=net}, хостови од .{=net+1} до .{=net+k-2}, broadcast .{=net+k-1}.\n\n**Внимавај:** следната мрежа почнува на {=net} + {=k}; broadcast е за еден помалку."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Network address: {=a}.{=b}.{=oc}.",
+            "mk": "Мрежна адреса: {=a}.{=b}.{=oc}."
+          },
+          "textAfter": "",
+          "answer": "=net",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=net+1",
+              "note": {
+                "en": "That's the first host, one above the network address.",
+                "mk": "Тоа е првиот хост, еден над мрежната адреса."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "first host: {=a}.{=b}.{=oc}.",
+            "mk": "прв хост: {=a}.{=b}.{=oc}."
+          },
+          "textAfter": "",
+          "answer": "=net+1",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "last host: {=a}.{=b}.{=oc}.",
+            "mk": "последен хост: {=a}.{=b}.{=oc}."
+          },
+          "textAfter": "",
+          "answer": "=net+k-2",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=net+k-1",
+              "note": {
+                "en": "That's the broadcast address; hosts can't use it.",
+                "mk": "Тоа е broadcast адресата; хостовите не можат да ја користат."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "broadcast: {=a}.{=b}.{=oc}.",
+            "mk": "broadcast: {=a}.{=b}.{=oc}."
+          },
+          "textAfter": "",
+          "answer": "=net+k-1",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=net+k",
+              "note": {
+                "en": "That's already the next network.",
+                "mk": "Тоа е веќе следната мрежа."
+              }
+            }
+          ]
+        }
+      ],
+      "vars": {
+        "a": {
+          "pick": [
+            10,
+            87,
+            130,
+            147,
+            172,
+            191,
+            193,
+            205
+          ]
+        },
+        "b": {
+          "from": 1,
+          "to": 250
+        },
+        "oc": {
+          "from": 1,
+          "to": 250
+        },
+        "d": {
+          "from": 2,
+          "to": 253
+        },
+        "p": {
+          "from": 25,
+          "to": 30
+        },
+        "k": "2^(32-p)",
+        "net": "d - d %% k"
+      },
+      "where": [
+        "d %% k != 0",
+        "d %% k != k - 1",
+        "net > 0",
+        "d != net + 1",
+        "d != net + k - 2"
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Now the mask ends in the third octet: a host has the address **{=a}.{=b}.{=oc}.{=d}/{=p}**.",
+        "mk": "Сега маската завршува во третиот октет: хост има адреса **{=a}.{=b}.{=oc}.{=d}/{=p}**."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the same for a prefix shorter than /24.\n\n**Formula:** step in the third octet = 2^(24 − prefix).\n\n**Numbers:** 2^(24 − {=p}) = {=k}; the multiple of {=k} at or below {=oc} is {=net}.\n\n**Answer:** {=a}.{=b}.{=net}.0 to {=a}.{=b}.{=net+k-1}.255; 2^{=32-p} − 2 = {=2^(32-p)-2} hosts.\n\n**Watch out:** in the broadcast address **all** host bits are 1, so the fourth octet is 255.",
+        "mk": "**Што се бара:** истото за префикс пократок од /24.\n\n**Формула:** чекор во третиот октет = 2^(24 − префикс).\n\n**Бројки:** 2^(24 − {=p}) = {=k}; содржателот на {=k} што е ≤ {=oc} е {=net}.\n\n**Одговор:** од {=a}.{=b}.{=net}.0 до {=a}.{=b}.{=net+k-1}.255; 2^{=32-p} − 2 = {=2^(32-p)-2} хостови.\n\n**Внимавај:** во broadcast адресата **сите** битови за хост се 1, па четвртиот октет е 255."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Network address: {=a}.{=b}.",
+            "mk": "Мрежна адреса: {=a}.{=b}."
+          },
+          "textAfter": {
+            "en": ".0",
+            "mk": ".0"
+          },
+          "answer": "=net",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=oc",
+              "note": {
+                "en": "Only for /24. Here the third octet has host bits too.",
+                "mk": "Само за /24. Овде и третиот октет има битови за хост."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "broadcast address: {=a}.{=b}.",
+            "mk": "broadcast адреса: {=a}.{=b}."
+          },
+          "textAfter": {
+            "en": ".255",
+            "mk": ".255"
+          },
+          "answer": "=net+k-1",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "valid host addresses:",
+            "mk": "валидни адреси за хостови:"
+          },
+          "textAfter": "",
+          "answer": "=2^(32-p)-2",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=2^(32-p)",
+              "note": {
+                "en": "Two addresses are reserved: network and broadcast.",
+                "mk": "Две адреси се резервирани: мрежната и broadcast."
+              }
+            }
+          ]
+        }
+      ],
+      "vars": {
+        "a": {
+          "pick": [
+            10,
+            87,
+            130,
+            147,
+            172,
+            191,
+            193,
+            205
+          ]
+        },
+        "b": {
+          "from": 1,
+          "to": 250
+        },
+        "oc": {
+          "from": 17,
+          "to": 250
+        },
+        "d": {
+          "from": 1,
+          "to": 250
+        },
+        "p": {
+          "from": 18,
+          "to": 23
+        },
+        "k": "2^(24-p)",
+        "net": "oc - oc %% k"
+      },
+      "where": [
+        "oc %% k != 0"
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A subnet has the mask **/{=p}**.",
+        "mk": "Подмрежа има маска **/{=p}**."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** mask, block and hosts of a /{=p}.\n\n**Formula:** 2^(32 − {=p}) = {=2^(32-p)}; 256 − {=2^(32-p)} = {=256-2^(32-p)}.\n\n**Answer:** 255.255.255.{=256-2^(32-p)}, {=2^(32-p)} addresses, {=2^(32-p)-2} hosts.\n\n**Watch out:** mask octet + block size = 256, a quick check.",
+        "mk": "**Што се бара:** маска, блок и хостови за /{=p}.\n\n**Формула:** 2^(32 − {=p}) = {=2^(32-p)}; 256 − {=2^(32-p)} = {=256-2^(32-p)}.\n\n**Одговор:** 255.255.255.{=256-2^(32-p)}, {=2^(32-p)} адреси, {=2^(32-p)-2} хостови.\n\n**Внимавај:** октет од маската + големина на блок = 256, брза проверка."
+      },
+      "vars": {
+        "p": {
+          "from": 26,
+          "to": 30
+        }
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "In dotted notation the mask is 255.255.255.",
+            "mk": "Во децимален запис маската е 255.255.255."
+          },
+          "textAfter": "",
+          "answer": "=256-2^(32-p)",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=2^(32-p)",
+              "note": {
+                "en": "That's the block size; the mask octet is 256 minus it.",
+                "mk": "Тоа е големината на блокот; октетот од маската е 256 минус таа."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "the block has",
+            "mk": "блокот има"
+          },
+          "textAfter": {
+            "en": "addresses",
+            "mk": "адреси"
+          },
+          "answer": "=2^(32-p)",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "and at most",
+            "mk": "и најмногу"
+          },
+          "textAfter": {
+            "en": "hosts.",
+            "mk": "хостови."
+          },
+          "answer": "=2^(32-p)-2",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=2^(32-p)-1",
+              "note": {
+                "en": "Both the network and the broadcast address are reserved.",
+                "mk": "Резервирани се и мрежната и broadcast адресата."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "What is the largest number of hosts in a subnet with the mask 255.255.255.{=m}?",
+        "mk": "Кој е најголемиот број хостови во подмрежа со маска 255.255.255.{=m}?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** hosts for a mask in dotted notation.\n\n**Numbers:** 256 − {=m} = {=256-m}; {=256-m} − 2 = {=254-m}.\n\n**Answer:** {=254-m}.\n\n**Watch out:** minus 2: the network and broadcast address.",
+        "mk": "**Што се бара:** хостови за маска во децимален запис.\n\n**Бројки:** 256 − {=m} = {=256-m}; {=256-m} − 2 = {=254-m}.\n\n**Одговор:** {=254-m}.\n\n**Внимавај:** минус 2: мрежната и broadcast адресата."
+      },
+      "vars": {
+        "m": {
+          "pick": [
+            128,
+            192,
+            224,
+            240,
+            248,
+            252
+          ]
+        }
+      },
+      "answer": "=254-m",
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": "=256-m",
+          "note": {
+            "en": "Subtract the network and broadcast address.",
+            "mk": "Одземи ги мрежната и broadcast адресата."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A network with a /{=p} mask is divided into subnets of equal size, and **at least {=n}** of them are needed. What is the prefix length of the subnets?",
+        "mk": "Мрежа со маска /{=p} се дели на подмрежи со иста големина, а потребни се **барем {=n}**. Колку е долг префиксот на подмрежите?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the prefix of {=n} equal subnets of a /{=p}.\n\n**Formula:** borrow s bits so that 2^s ≥ {=n}; the new prefix is /(p + s).\n\n**Numbers:** 2^{=ceiling(log2(n))} = {=2^ceiling(log2(n))} ≥ {=n}, so s = {=ceiling(log2(n))}: {=p} + {=ceiling(log2(n))}.\n\n**Answer:** /{=p+ceiling(log2(n))}.\n\n**Watch out:** longer prefix = smaller subnets; you add bits, never subtract.",
+        "mk": "**Што се бара:** префиксот на {=n} еднакви подмрежи од /{=p}.\n\n**Формула:** позајми s битови така што 2^s ≥ {=n}; новиот префикс е /(p + s).\n\n**Бројки:** 2^{=ceiling(log2(n))} = {=2^ceiling(log2(n))} ≥ {=n}, значи s = {=ceiling(log2(n))}: {=p} + {=ceiling(log2(n))}.\n\n**Одговор:** /{=p+ceiling(log2(n))}.\n\n**Внимавај:** подолг префикс = помали подмрежи; битовите се додаваат, не се одземаат."
+      },
+      "vars": {
+        "p": {
+          "from": 16,
+          "to": 20
+        },
+        "n": {
+          "pick": [
+            5,
+            7,
+            13,
+            15,
+            29,
+            31,
+            60
+          ]
+        }
+      },
+      "answer": "=p+ceiling(log2(n))",
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": "=p+ceiling(log2(n))-1",
+          "note": {
+            "en": "One bit too few: that gives only half of the needed subnets.",
+            "mk": "Еден бит помалку: така се добива само половина од потребните подмрежи."
+          }
+        },
+        {
+          "answer": "=p-ceiling(log2(n))",
+          "note": {
+            "en": "Borrowing bits makes the prefix longer.",
+            "mk": "Со позајмување битови префиксот станува подолг."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Routers R1 and R2 are connected by a serial link. R1's interface has the address **152.12.{=oc}.{=4*m+e}/30**.",
+        "mk": "Рутерите R1 и R2 се поврзани со сериски линк. Интерфејсот на R1 има адреса **152.12.{=oc}.{=4*m+e}/30**."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the other address of a /30.\n\n**Idea:** a /30 has 4 addresses: network, two hosts, broadcast.\n\n**Numbers:** the block is .{=4*m} – .{=4*m+3}; hosts: .{=4*m+1} and .{=4*m+2}.\n\n**Answer:** 152.12.{=oc}.{=4*m+3-e}.\n\n**Watch out:** \"the next number\" isn't always right: it may be the broadcast.",
+        "mk": "**Што се бара:** другата адреса во /30.\n\n**Идеја:** /30 има 4 адреси: мрежна, две за хостови, broadcast.\n\n**Бројки:** блокот е .{=4*m} – .{=4*m+3}; хостови: .{=4*m+1} и .{=4*m+2}.\n\n**Одговор:** 152.12.{=oc}.{=4*m+3-e}.\n\n**Внимавај:** \"следниот број\" не е секогаш точен: може да е broadcast."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "R2's interface is 152.12.{=oc}.",
+            "mk": "Интерфејсот на R2 е 152.12.{=oc}."
+          },
+          "textAfter": "",
+          "answer": "=4*m+3-e",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=4*m",
+              "note": {
+                "en": "That's the network address.",
+                "mk": "Тоа е мрежната адреса."
+              }
+            },
+            {
+              "answer": "=4*m+3",
+              "note": {
+                "en": "That's the broadcast address.",
+                "mk": "Тоа е broadcast адресата."
+              }
+            }
+          ]
+        }
+      ],
+      "vars": {
+        "oc": {
+          "from": 1,
+          "to": 250
+        },
+        "m": {
+          "from": 1,
+          "to": 62
+        },
+        "e": {
+          "from": 1,
+          "to": 2
+        }
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Classful addressing: choose the class and the default mask.",
+        "mk": "Класно адресирање: избери ја класата и стандардната маска."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the class by the first octet.\n\n**Formula:** A: 1–126 (/8), B: 128–191 (/16), C: 192–223 (/24).\n\n**Answer:** 191 → B, 192 → C, 87 → A.\n\n**Watch out:** 191 is the last class B value and 192 the first class C one, a favourite exam trap.",
+        "mk": "**Што се бара:** класата според првиот октет.\n\n**Формула:** A: 1–126 (/8), B: 128–191 (/16), C: 192–223 (/24).\n\n**Одговор:** 191 → B, 192 → C, 87 → A.\n\n**Внимавај:** 191 е последната вредност за класа B, а 192 првата за класа C, омилена испитна замка."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "191.12.5.42: class",
+            "mk": "191.12.5.42: класа"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "B",
+            "mk": "B"
+          },
+          "choices": [
+            {
+              "en": "A",
+              "mk": "A"
+            },
+            {
+              "en": "B",
+              "mk": "B"
+            },
+            {
+              "en": "C",
+              "mk": "C"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ", ",
+            "mk": ", "
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "255.255.0.0",
+            "mk": "255.255.0.0"
+          },
+          "choices": [
+            {
+              "en": "255.0.0.0",
+              "mk": "255.0.0.0"
+            },
+            {
+              "en": "255.255.0.0",
+              "mk": "255.255.0.0"
+            },
+            {
+              "en": "255.255.255.0",
+              "mk": "255.255.255.0"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "192.12.5.42: class",
+            "mk": "192.12.5.42: класа"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "C",
+            "mk": "C"
+          },
+          "choices": [
+            {
+              "en": "A",
+              "mk": "A"
+            },
+            {
+              "en": "B",
+              "mk": "B"
+            },
+            {
+              "en": "C",
+              "mk": "C"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ", ",
+            "mk": ", "
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "255.255.255.0",
+            "mk": "255.255.255.0"
+          },
+          "choices": [
+            {
+              "en": "255.0.0.0",
+              "mk": "255.0.0.0"
+            },
+            {
+              "en": "255.255.0.0",
+              "mk": "255.255.0.0"
+            },
+            {
+              "en": "255.255.255.0",
+              "mk": "255.255.255.0"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "87.12.5.42: class",
+            "mk": "87.12.5.42: класа"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "A",
+            "mk": "A"
+          },
+          "choices": [
+            {
+              "en": "A",
+              "mk": "A"
+            },
+            {
+              "en": "B",
+              "mk": "B"
+            },
+            {
+              "en": "C",
+              "mk": "C"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": ", ",
+            "mk": ", "
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "255.0.0.0",
+            "mk": "255.0.0.0"
+          },
+          "choices": [
+            {
+              "en": "255.0.0.0",
+              "mk": "255.0.0.0"
+            },
+            {
+              "en": "255.255.0.0",
+              "mk": "255.255.0.0"
+            },
+            {
+              "en": "255.255.255.0",
+              "mk": "255.255.255.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which addresses can be given to a host in the network 172.14.55.32/28?",
+        "mk": "Кои адреси може да му се доделат на хост во мрежата 172.14.55.32/28?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** valid hosts of a /28.\n\n**Numbers:** 2^(32 − 28) = 16: .32 – .47, hosts .33 – .46.\n\n**Watch out:** exclude both ends of the block.",
+        "mk": "**Што се бара:** валидни хостови во /28.\n\n**Бројки:** 2^(32 − 28) = 16: .32 – .47, хостови .33 – .46.\n\n**Внимавај:** исклучи ги двата краја на блокот."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "172.14.55.33",
+            "mk": "172.14.55.33"
+          },
+          "correct": true,
+          "why": {
+            "en": "The first host address.",
+            "mk": "Првата адреса за хост."
+          }
+        },
+        {
+          "text": {
+            "en": "172.14.55.32",
+            "mk": "172.14.55.32"
+          },
+          "correct": false,
+          "why": {
+            "en": "The network address.",
+            "mk": "Мрежната адреса."
+          }
+        },
+        {
+          "text": {
+            "en": "172.14.55.40",
+            "mk": "172.14.55.40"
+          },
+          "correct": true,
+          "why": {
+            "en": "Inside .33 – .46.",
+            "mk": "Меѓу .33 и .46."
+          }
+        },
+        {
+          "text": {
+            "en": "172.14.55.47",
+            "mk": "172.14.55.47"
+          },
+          "correct": false,
+          "why": {
+            "en": "The broadcast address.",
+            "mk": "Broadcast адресата."
+          }
+        },
+        {
+          "text": {
+            "en": "172.14.55.46",
+            "mk": "172.14.55.46"
+          },
+          "correct": true,
+          "why": {
+            "en": "The last host address.",
+            "mk": "Последната адреса за хост."
+          }
+        },
+        {
+          "text": {
+            "en": "172.14.55.48",
+            "mk": "172.14.55.48"
+          },
+          "correct": false,
+          "why": {
+            "en": "The next network starts here.",
+            "mk": "Тука почнува следната мрежа."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "An ISP owns the block 192.168.56.32/27 and wants three subnets with the same number of addresses. Which prefixes can it use?",
+        "mk": "ISP го поседува блокот 192.168.56.32/27 и сака три подмрежи со ист број адреси. Кои префикси може да ги користи?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** three equal parts of a /27.\n\n**Idea:** equal subnets come in powers of two: for three you need four.\n\n**Numbers:** 32 / 4 = 8 addresses = /29; starts 32, 40, 48, 56.\n\n**Watch out:** a network must start at a multiple of its size.",
+        "mk": "**Што се бара:** три еднакви дела од /27.\n\n**Идеја:** еднаквите подмрежи доаѓаат во степени на два: за три ти требаат четири.\n\n**Бројки:** 32 / 4 = 8 адреси = /29; почетоци 32, 40, 48, 56.\n\n**Внимавај:** мрежата мора да почнува на содржател на својата големина."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "192.168.56.32/29, 192.168.56.33/29, 192.168.56.34/29",
+            "mk": "192.168.56.32/29, 192.168.56.33/29, 192.168.56.34/29"
+          },
+          "correct": false,
+          "why": {
+            "en": "They overlap: .33 and .34 are hosts of the first one.",
+            "mk": "Се преклопуваат: .33 и .34 се хостови од првата."
+          }
+        },
+        {
+          "text": {
+            "en": "192.168.56.32/28, 192.168.56.40/28, 192.168.56.48/28",
+            "mk": "192.168.56.32/28, 192.168.56.40/28, 192.168.56.48/28"
+          },
+          "correct": false,
+          "why": {
+            "en": "A /28 has 16 addresses, so 40 isn't a valid start and only two fit.",
+            "mk": "/28 има 16 адреси, па 40 не е валиден почеток, а собираат само два."
+          }
+        },
+        {
+          "text": {
+            "en": "192.168.56.32/29, 192.168.56.40/29, 192.168.56.48/29",
+            "mk": "192.168.56.32/29, 192.168.56.40/29, 192.168.56.48/29"
+          },
+          "correct": true,
+          "why": {
+            "en": "A /27 holds four /29 blocks of 8 addresses; these are three of them.",
+            "mk": "/27 содржи четири /29 блока по 8 адреси; ова се три од нив."
+          }
+        },
+        {
+          "text": {
+            "en": "192.168.56.32/27, 192.168.56.40/27, 192.168.56.48/27",
+            "mk": "192.168.56.32/27, 192.168.56.40/27, 192.168.56.48/27"
+          },
+          "correct": false,
+          "why": {
+            "en": "A /27 is already the whole block.",
+            "mk": "/27 е веќе целиот блок."
+          }
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "The hosts 10.10.70.57/27 and 10.10.70.66/27 are in the same subnet.",
+        "mk": "Хостовите 10.10.70.57/27 и 10.10.70.66/27 се во иста подмрежа."
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** whether two hosts share a subnet.\n\n**Numbers:** a /27 has blocks of 32: 57 is in .32–.63, 66 is in .64–.95.\n\n**Answer:** false: packets between them go through a router.\n\n**Watch out:** close numbers don't mean the same subnet.",
+        "mk": "**Што се бара:** дали два хоста делат подмрежа.\n\n**Бројки:** /27 има блокови од 32: 57 е во .32–.63, 66 е во .64–.95.\n\n**Одговор:** неточно: пакетите меѓу нив минуваат преку рутер.\n\n**Внимавај:** блиски броеви не значат иста подмрежа."
+      },
+      "answer": false
+    }
+  ]
+}

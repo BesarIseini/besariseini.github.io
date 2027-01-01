@@ -1,0 +1,1339 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "dig-lecture-08-3d-geometry",
+  "revision": 1,
+  "courseId": "DIG",
+  "topicId": "3d",
+  "category": "Lecture",
+  "title": {
+    "en": "DIG – Lecture 8: 3D geometry and surfaces"
+  },
+  "description": {
+    "en": "Meshes, manifolds, explicit, implicit and parametric surfaces, CSG, RBF, sphere tracing, Marching Cubes, Bézier and NURBS."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "duration": 2100,
+  "timed": false,
+  "shuffleQuestions": true,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Notes",
+    "3d"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is a polygonal mesh?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A collection of polygons that together form a 3D structure"
+          },
+          "correct": true,
+          "why": {
+            "en": "Usually triangles, joined along their edges."
+          }
+        },
+        {
+          "text": {
+            "en": "A set of separate 3D points without any connections"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a point cloud; a mesh also has faces."
+          }
+        },
+        {
+          "text": {
+            "en": "A 3D array of cells marked as empty or occupied"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's an occupancy (voxel) grid."
+          }
+        },
+        {
+          "text": {
+            "en": "A smooth surface defined by control points and weights"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a NURBS surface."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the definition of a polygonal mesh.\n\n**Answer:** a collection of polygons that satisfies certain restrictions and forms a 3D structure.\n\n**Watch out:** a mesh is piecewise flat: smooth shapes are only approximated."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "In a closed (watertight) manifold mesh, how many faces meet at every edge?"
+      },
+      "points": 1,
+      "answer": 2,
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": 1,
+          "note": {
+            "en": "An edge with only one face is a border edge, so there is a hole there."
+          }
+        },
+        {
+          "answer": 3,
+          "note": {
+            "en": "Three faces at one edge make the mesh non-manifold."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the number of faces at each edge.\n\n**Idea:** every edge has to join exactly two faces, or the surface has a hole or branches.\n\n**Answer:** 2.\n\n**Watch out:** one face means an open border, three or more means the mesh isn't manifold."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Two different triangles belong to a manifold mesh. What can their intersection be?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "A common vertex"
+          },
+          "correct": true,
+          "why": {
+            "en": "They touch at one corner."
+          }
+        },
+        {
+          "text": {
+            "en": "Empty"
+          },
+          "correct": true,
+          "why": {
+            "en": "Most pairs of triangles don't touch at all."
+          }
+        },
+        {
+          "text": {
+            "en": "A common edge"
+          },
+          "correct": true,
+          "why": {
+            "en": "They are neighbours."
+          }
+        },
+        {
+          "text": {
+            "en": "A part of their area"
+          },
+          "correct": false,
+          "why": {
+            "en": "Overlapping triangles break the manifold rule."
+          }
+        },
+        {
+          "text": {
+            "en": "A line through the middle of both triangles"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then they would cut through each other, which isn't allowed."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the intersections allowed in a manifold triangle mesh.\n\n**Answer:** nothing, one shared vertex or one shared edge.\n\n**Watch out:** anything else means that the triangles cross or overlap."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the name for each part of a manifold triangle mesh."
+      },
+      "points": 2,
+      "layout": "tableVoneEnd-Situation,Name",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "An edge with one adjacent triangle"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "border edge"
+          },
+          "choices": [
+            {
+              "en": "border edge"
+            },
+            {
+              "en": "inner edge"
+            },
+            {
+              "en": "border vertex"
+            },
+            {
+              "en": "inner vertex"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "An edge with two adjacent triangles"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "inner edge"
+          },
+          "choices": [
+            {
+              "en": "border edge"
+            },
+            {
+              "en": "inner edge"
+            },
+            {
+              "en": "border vertex"
+            },
+            {
+              "en": "inner vertex"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "A vertex whose triangles form an open fan"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "border vertex"
+          },
+          "choices": [
+            {
+              "en": "border edge"
+            },
+            {
+              "en": "inner edge"
+            },
+            {
+              "en": "border vertex"
+            },
+            {
+              "en": "inner vertex"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "A vertex whose triangles form a closed fan"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "inner vertex"
+          },
+          "choices": [
+            {
+              "en": "border edge"
+            },
+            {
+              "en": "inner edge"
+            },
+            {
+              "en": "border vertex"
+            },
+            {
+              "en": "inner vertex"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** border or inner, for edges and vertices.\n\n**Answer:** one triangle → border edge, two → inner edge; open fan → border vertex, closed fan → inner vertex.\n\n**Watch out:** a fan is closed when the triangles go all the way around the vertex."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does rasterization do?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Converts vector objects into an image made of pixels"
+          },
+          "correct": true,
+          "why": {
+            "en": "The result has a fixed resolution."
+          }
+        },
+        {
+          "text": {
+            "en": "Converts an iso-surface into a polygonal mesh"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Marching Cubes."
+          }
+        },
+        {
+          "text": {
+            "en": "Converts a set of photos into a point cloud"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Structure from Motion."
+          }
+        },
+        {
+          "text": {
+            "en": "Converts an image made of pixels into vector objects"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's vectorization (tracing), the other direction."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the definition of rasterization.\n\n**Answer:** turning vector-based objects into a pixel-based format.\n\n**Watch out:** after rasterizing, zooming in shows pixels instead of sharp edges."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Is each curve written in explicit, implicit or parametric form?"
+      },
+      "points": 3,
+      "layout": "tableVoneEnd-Curve,Form",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "y = 3x + 2"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Explicit"
+          },
+          "choices": [
+            {
+              "en": "Explicit"
+            },
+            {
+              "en": "Implicit"
+            },
+            {
+              "en": "Parametric"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x² + y² − 1 = 0"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Implicit"
+          },
+          "choices": [
+            {
+              "en": "Explicit"
+            },
+            {
+              "en": "Implicit"
+            },
+            {
+              "en": "Parametric"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "x = cos t, y = sin t"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Parametric"
+          },
+          "choices": [
+            {
+              "en": "Explicit"
+            },
+            {
+              "en": "Implicit"
+            },
+            {
+              "en": "Parametric"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** how each curve is defined.\n\n**Idea:** explicit gives $y$ directly; implicit gives a condition; parametric gives all coordinates from a parameter.\n\n**Answer:** $y = 3x + 2$ is explicit, $x^2 + y^2 - 1 = 0$ is implicit, $(\\cos t, \\sin t)$ is parametric.\n\n**Watch out:** the last two describe the same circle in different ways."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why can't the explicit surface $z = f(x, y)$ describe a whole sphere?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It needs two parameters, and a sphere has only one"
+          },
+          "correct": false,
+          "why": {
+            "en": "The problem is the number of heights, not of parameters."
+          }
+        },
+        {
+          "text": {
+            "en": "It works only with Boolean operations on solids"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's constructive solid geometry."
+          }
+        },
+        {
+          "text": {
+            "en": "It can describe only flat surfaces"
+          },
+          "correct": false,
+          "why": {
+            "en": "No: $z = x^2 + y^2$ is explicit and curved."
+          }
+        },
+        {
+          "text": {
+            "en": "It gives only one height for each pair (x, y)"
+          },
+          "correct": true,
+          "why": {
+            "en": "A sphere has two: one on top and one on the bottom."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the limit of explicit surfaces.\n\n**Idea:** a function returns one value for each input.\n\n**Answer:** one height value per $(x, y)$ pair.\n\n**Watch out:** overhangs, caves and closed shapes all have this problem."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does a parametric surface do?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Maps an iso-line to a polygon"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Marching Squares."
+          }
+        },
+        {
+          "text": {
+            "en": "Maps every 3D point to one number"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the scalar function of an implicit surface."
+          }
+        },
+        {
+          "text": {
+            "en": "Maps a 3D scene onto a 2D image"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's what a camera (projection) does."
+          }
+        },
+        {
+          "text": {
+            "en": "Maps a bounded 2D domain into 3D space"
+          },
+          "correct": true,
+          "why": {
+            "en": "Two parameters (u, v) give a point (x, y, z)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the definition of a parametric surface.\n\n**Answer:** it maps a bounded 2D domain to 3D.\n\n**Watch out:** it has **two** parameters; with one you get a curve."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements about constructive solid geometry (CSG) are true?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "It combines primitive solids with Boolean operations"
+          },
+          "correct": true,
+          "why": {
+            "en": "Union, intersection and difference of boxes, spheres, cylinders…"
+          }
+        },
+        {
+          "text": {
+            "en": "It needs a point cloud as its input"
+          },
+          "correct": false,
+          "why": {
+            "en": "It starts from primitives, not from scanned points."
+          }
+        },
+        {
+          "text": {
+            "en": "It's the best choice for organic shapes such as faces"
+          },
+          "correct": false,
+          "why": {
+            "en": "Organic shapes are hard to build from primitives."
+          }
+        },
+        {
+          "text": {
+            "en": "The surface is the boundary of the resulting solid"
+          },
+          "correct": true,
+          "why": {
+            "en": "The solid comes first; the surface follows from it."
+          }
+        },
+        {
+          "text": {
+            "en": "It's used in design and construction"
+          },
+          "correct": true,
+          "why": {
+            "en": "Machine parts and buildings are easy to build this way."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the properties of CSG.\n\n**Answer:** primitives plus Boolean operations; the surface is the boundary; used in design and construction.\n\n**Watch out:** organic shapes are its weak side."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Two solids A and B overlap. Choose the Boolean operation that gives each result."
+      },
+      "points": 3,
+      "layout": "tableVoneEnd-Result,Operation",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Everything that is in A or in B"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Union"
+          },
+          "choices": [
+            {
+              "en": "Union"
+            },
+            {
+              "en": "Intersection"
+            },
+            {
+              "en": "Difference"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Only the part that A and B share"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Intersection"
+          },
+          "choices": [
+            {
+              "en": "Union"
+            },
+            {
+              "en": "Intersection"
+            },
+            {
+              "en": "Difference"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "A with the shape of B cut out"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Difference"
+          },
+          "choices": [
+            {
+              "en": "Union"
+            },
+            {
+              "en": "Intersection"
+            },
+            {
+              "en": "Difference"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the three Boolean operations in CSG.\n\n**Answer:** or → union, shared → intersection, cut out → difference.\n\n**Watch out:** $A - B$ and $B - A$ are different solids."
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A circle is given by the implicit function $f(x, y) = x^2 + y^2 - {=r^2}$."
+      },
+      "vars": {
+        "r": {
+          "from": 4,
+          "to": 9
+        },
+        "a": {
+          "from": 1,
+          "to": 9
+        },
+        "b": {
+          "from": 1,
+          "to": 9
+        }
+      },
+      "explanation": {
+        "en": "**Setting:** an implicit circle around the origin.\n\n**Plan:** put the point into $f$; the sign tells the side."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Calculate $f({=a}, {=b})$."
+          },
+          "points": 1,
+          "answer": "=a^2+b^2-r^2",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=a^2+b^2",
+              "note": {
+                "en": "You didn't subtract ${=r^2}$."
+              }
+            },
+            {
+              "answer": "=a+b-r^2",
+              "note": {
+                "en": "The coordinates must be squared."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**What's asked:** the value of $f$ at the point $({=a}, {=b})$.\n\n**Numbers:** ${=a}^2 + {=b}^2 - {=r^2}$.\n\n**Answer:** ${=a^2+b^2-r^2}$."
+          }
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Where is this point, and what is the radius of the circle?"
+          },
+          "points": 2,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "The point is"
+              },
+              "textAfter": {
+                "en": "the circle."
+              },
+              "answer": {
+                "en": "inside"
+              },
+              "choices": [
+                {
+                  "en": "inside"
+                },
+                {
+                  "en": "on"
+                },
+                {
+                  "en": "outside"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": "The radius is"
+              },
+              "textAfter": {
+                "en": "."
+              },
+              "answer": "=r",
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": "=r^2",
+                  "note": {
+                    "en": "That's the radius squared."
+                  }
+                }
+              ]
+            }
+          ],
+          "explanation": {
+            "en": "**What's asked:** the position of the point and the radius.\n\n**Idea:** $f < 0$ inside, $f = 0$ on the circle, $f > 0$ outside.\n\n**Numbers:** $f({=a}, {=b}) = {=a^2+b^2-r^2} < 0$, and $\\sqrt{{=r^2}} = {=r}$.\n\n**Answer:** inside; the radius is ${=r}$.\n\n**Watch out:** the number in the function is the radius **squared**."
+          }
+        }
+      ],
+      "where": [
+        "a^2 + b^2 < r^2",
+        "a != b"
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "For an implicit surface $f(x, y, z)$, which points belong to the surface?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Those where $f$ isn't defined"
+          },
+          "correct": false,
+          "why": {
+            "en": "The function has a value everywhere, also away from the surface."
+          }
+        },
+        {
+          "text": {
+            "en": "Those where $f$ gives the height $z$"
+          },
+          "correct": false,
+          "why": {
+            "en": "That describes an explicit surface."
+          }
+        },
+        {
+          "text": {
+            "en": "Those where $f$ equals the chosen level, usually 0"
+          },
+          "correct": true,
+          "why": {
+            "en": "The surface is a level set of the function."
+          }
+        },
+        {
+          "text": {
+            "en": "Those where $f$ is as large as possible"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are maxima of the function, not a level set."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the definition of an implicit surface.\n\n**Answer:** the level set of a scalar function of three variables, usually $f(x, y, z) = 0$.\n\n**Watch out:** the function fills the whole space; the surface is only a part of it."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which quantities can serve as the scalar function $f(x, y, z)$ of an implicit surface?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Heat"
+          },
+          "correct": true,
+          "why": {
+            "en": "Every point in space has a temperature."
+          }
+        },
+        {
+          "text": {
+            "en": "Density, as in a CT scan"
+          },
+          "correct": true,
+          "why": {
+            "en": "The surface of a bone is where the density reaches a chosen value."
+          }
+        },
+        {
+          "text": {
+            "en": "Distance to the nearest object"
+          },
+          "correct": true,
+          "why": {
+            "en": "The surface is where the distance is 0; game engines use this for soft shadows."
+          }
+        },
+        {
+          "text": {
+            "en": "The list of triangles of a mesh"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's an explicit description with faces, not one number per point."
+          }
+        },
+        {
+          "text": {
+            "en": "The direction of the camera"
+          },
+          "correct": false,
+          "why": {
+            "en": "A direction is a vector, not one number for each point in space."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** examples of scalar functions.\n\n**Answer:** density, heat and distance.\n\n**Watch out:** “scalar” means a single number at every point."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is a radial basis function (RBF) representation of a surface?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A grid of control points with weights"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a NURBS surface."
+          }
+        },
+        {
+          "text": {
+            "en": "A list of vertices and the triangles between them"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a mesh."
+          }
+        },
+        {
+          "text": {
+            "en": "A union of spheres combined by Boolean operations"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's CSG with spheres."
+          }
+        },
+        {
+          "text": {
+            "en": "A sum of translated and scaled kernels plus a linear polynomial"
+          },
+          "correct": true,
+          "why": {
+            "en": "The kernels are centred at the given points."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the form of an RBF.\n\n**Answer:** $f(x) =$ a weighted sum of kernels around the centres, plus a linear polynomial.\n\n**Watch out:** the weights come from solving a system of linear equations."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Two ways to fit an implicit surface to a point cloud are Hoppe's method and RBF. Choose the one described."
+      },
+      "points": 3,
+      "layout": "tableVoneEnd-Property,Method",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Local method"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Hoppe"
+          },
+          "choices": [
+            {
+              "en": "Hoppe"
+            },
+            {
+              "en": "RBF"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Global method"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "RBF"
+          },
+          "choices": [
+            {
+              "en": "Hoppe"
+            },
+            {
+              "en": "RBF"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Fast and easy to implement"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Hoppe"
+          },
+          "choices": [
+            {
+              "en": "Hoppe"
+            },
+            {
+              "en": "RBF"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Solves a linear system, so it can only handle small point sets"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "RBF"
+          },
+          "choices": [
+            {
+              "en": "Hoppe"
+            },
+            {
+              "en": "RBF"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Can handle noise and outliers"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "RBF"
+          },
+          "choices": [
+            {
+              "en": "Hoppe"
+            },
+            {
+              "en": "RBF"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Fails with noise, outliers and large holes"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Hoppe"
+          },
+          "choices": [
+            {
+              "en": "Hoppe"
+            },
+            {
+              "en": "RBF"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the properties of the two methods.\n\n**Answer:** Hoppe is local, fast and simple, but sensitive to noise and holes; RBF is global, slow, for small point sets, but robust.\n\n**Watch out:** in practice a compromise is used: fit from coarse to fine, or split the cloud into parts."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the step length in sphere tracing?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A small constant chosen before rendering"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's ray marching with fixed steps: slower, or it misses thin objects."
+          }
+        },
+        {
+          "text": {
+            "en": "The distance from the current point to the nearest surface"
+          },
+          "correct": true,
+          "why": {
+            "en": "Nothing is closer than that, so the step can't jump through a surface."
+          }
+        },
+        {
+          "text": {
+            "en": "The radius of the sphere being rendered"
+          },
+          "correct": false,
+          "why": {
+            "en": "The “sphere” is the empty space around the current point, not the object."
+          }
+        },
+        {
+          "text": {
+            "en": "The distance from the camera to the current point"
+          },
+          "correct": false,
+          "why": {
+            "en": "This grows along the ray and says nothing about obstacles."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** how sphere tracing chooses its steps.\n\n**Answer:** dynamically: each step is as long as the distance to the nearest surface.\n\n**Watch out:** the steps get shorter near a surface, which is why a stopping threshold is needed."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Sphere tracing starts at the camera. The distance function returns 4, then 1.5, then 0.4, then 0.06 and then 0.004. The threshold is 0.01. How far from the camera is the hit reported? (2 decimals)"
+      },
+      "points": 2,
+      "answer": 5.96,
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.006
+      },
+      "traps": [
+        {
+          "answer": 5.9,
+          "note": {
+            "en": "The value 0.06 is still above 0.01, so that step is made too."
+          }
+        },
+        {
+          "answer": 4,
+          "note": {
+            "en": "That's only the first step; the steps are added up."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the distance travelled when the tracing stops.\n\n**Steps:**\n\n1. 4, 1.5, 0.4 and 0.06 are all above the threshold, so each one is a step.\n2. 0.004 < 0.01: the algorithm stops here.\n3. $4 + 1.5 + 0.4 + 0.06 = 5.96$.\n\n**Answer:** 5.96.\n\n**Watch out:** the last value isn't a step; it only triggers the stop."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "How many different inside/outside combinations can one **square** have in Marching Squares?"
+      },
+      "points": 1,
+      "answer": 16,
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": 8,
+          "note": {
+            "en": "That's $4 \\cdot 2$. The choices multiply: $2 \\cdot 2 \\cdot 2 \\cdot 2$."
+          }
+        },
+        {
+          "answer": 4,
+          "note": {
+            "en": "That's the number of corners."
+          }
+        },
+        {
+          "answer": 256,
+          "note": {
+            "en": "That's for a cube with 8 corners."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the number of cases for a 2D cell.\n\n**Formula:** $2^{\\text{corners}}$, as every corner is either inside or outside.\n\n**Numbers:** $2^4 = 16$.\n\n**Answer:** 16."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "How many different inside/outside combinations can one **cube** have in Marching Cubes?"
+      },
+      "points": 1,
+      "answer": 256,
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": 64,
+          "note": {
+            "en": "That's $2^6$, with the faces. Count the corners: there are 8."
+          }
+        },
+        {
+          "answer": 4096,
+          "note": {
+            "en": "That's $2^{12}$, with the edges. The signs are at the 8 corners."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the number of cases for a 3D cell.\n\n**Formula:** $2^{\\text{corners}}$.\n\n**Numbers:** $2^8 = 256$.\n\n**Answer:** 256.\n\n**Watch out:** thanks to symmetry only 15 basic cases have to be worked out by hand."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does Marching Cubes produce?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "An implicit function from a point cloud"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's what the Hoppe and RBF methods do."
+          }
+        },
+        {
+          "text": {
+            "en": "A polygon from an iso-line of a 2D scalar function"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Marching Squares, the 2D version."
+          }
+        },
+        {
+          "text": {
+            "en": "An image from an implicit surface, ray by ray"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's sphere tracing, which makes no mesh."
+          }
+        },
+        {
+          "text": {
+            "en": "A polygonal mesh from an iso-surface of a 3D scalar function"
+          },
+          "correct": true,
+          "why": {
+            "en": "It looks at the function cube by cube and puts triangles where the surface passes."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the input and output of Marching Cubes.\n\n**Answer:** iso-surface of a tri-variate scalar function → polygonal mesh.\n\n**Watch out:** Squares work in 2D, Cubes in 3D."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What is true for a Bézier curve with four control points $P_0, P_1, P_2, P_3$?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "It's made of straight segments"
+          },
+          "correct": false,
+          "why": {
+            "en": "The segments only join the control points; the curve is smooth."
+          }
+        },
+        {
+          "text": {
+            "en": "It starts at $P_0$ and ends at $P_3$"
+          },
+          "correct": true,
+          "why": {
+            "en": "The curve always passes through the first and the last point."
+          }
+        },
+        {
+          "text": {
+            "en": "It's a parametric curve"
+          },
+          "correct": true,
+          "why": {
+            "en": "Each point comes from a parameter $t$ from 0 to 1."
+          }
+        },
+        {
+          "text": {
+            "en": "It must pass through all four points"
+          },
+          "correct": false,
+          "why": {
+            "en": "In general it only passes near the inner ones."
+          }
+        },
+        {
+          "text": {
+            "en": "Moving $P_1$ changes its shape"
+          },
+          "correct": true,
+          "why": {
+            "en": "Control points pull the curve towards them."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the properties of a cubic Bézier curve.\n\n**Answer:** parametric, through the first and last point, shaped by all control points.\n\n**Watch out:** inner control points attract the curve without lying on it."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "NURBS stands for…"
+      },
+      "points": 2,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "Non-Uniform"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Rational"
+          },
+          "mistakes": 1
+        },
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "B-Splines"
+          },
+          "mistakes": 1
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the full name of NURBS.\n\n**Answer:** Non-Uniform Rational B-Splines.\n\n**Watch out:** “rational” means that control points have weights; it allows exact circles, which plain Bézier curves can't give."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why are NURBS used for car bodies and similar objects?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "They are made of flat triangles, so they render fast"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a mesh; NURBS are usually turned into one for rendering."
+          }
+        },
+        {
+          "text": {
+            "en": "They store every point that a scanner has measured"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a point cloud."
+          }
+        },
+        {
+          "text": {
+            "en": "They describe smooth, complex shapes precisely"
+          },
+          "correct": true,
+          "why": {
+            "en": "A few control points give an exact and smooth surface."
+          }
+        },
+        {
+          "text": {
+            "en": "They are built from Boolean operations on primitives"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's CSG."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the use of NURBS.\n\n**Answer:** precise modelling of smooth, complex 3D shapes."
+      }
+    }
+  ]
+}

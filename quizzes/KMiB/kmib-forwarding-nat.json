@@ -1,0 +1,1127 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-forwarding-nat",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "network-layer",
+  "category": "Practical",
+  "title": {
+    "en": "KMiB – Practice: forwarding tables and NAT",
+    "mk": "КМиБ – Вежби: табели за препраќање и NAT"
+  },
+  "description": {
+    "en": "Next hops by longest prefix, NAT tables and packet headers before and after NAT, like the practical part of the second midterm.",
+    "mk": "Следен скок по најдолг префикс, NAT табели и заглавја пред и по NAT, како во практичниот дел од вториот колоквиум."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "nat",
+    "forwarding",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A router has the table below. For each destination address, choose the next hop. Choose \"–\" for directly connected networks.",
+        "mk": "Рутер ја има табелата подолу. За секоја дестинациска адреса избери го следниот скок. За директно поврзаните мрежи избери –."
+      },
+      "points": 6,
+      "explanation": {
+        "en": "**What's asked:** the next hop by longest prefix match.\n\n**Idea:** find all rows that contain the address and take the one with the **longest** mask; 0.0.0.0/0 matches everything but is the last choice.\n\n**Steps:**\n\n1. 205.10.10.100: outside /25 (128–255), inside /24 → 211.1.1.1\n2. 205.10.10.200: in both /25 and /24 → the longer /25 → 130.1.2.1\n3. 130.1.1.2: in 130.1.1.0/30 → directly connected\n4. 130.1.2.5: 130.1.2.0/30 covers only .0–.3 → default\n5. 174.32.10.100: in /16 → 130.1.1.1\n6. 220.1.2.10: nothing else matches → default\n\n**Watch out:** check the /30 networks carefully: they have only 4 addresses.",
+        "mk": "**Што се бара:** следниот скок според најдолг префикс.\n\n**Идеја:** најди ги сите редови што ја содржат адресата и земи го оној со **најдолга** маска; 0.0.0.0/0 одговара на сѐ, но е последен избор.\n\n**Чекори:**\n\n1. 205.10.10.100: надвор од /25 (128–255), во /24 → 211.1.1.1\n2. 205.10.10.200: и во /25 и во /24 → подолгата /25 → 130.1.2.1\n3. 130.1.1.2: во 130.1.1.0/30 → директно поврзана\n4. 130.1.2.5: 130.1.2.0/30 покрива само .0–.3 → default\n5. 174.32.10.100: во /16 → 130.1.1.1\n6. 220.1.2.10: ништо друго не одговара → default\n\n**Внимавај:** внимателно со /30 мрежите: имаат само 4 адреси."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Network</th><th>Route</th></tr></thead><tbody><tr><td>130.1.1.0/30</td><td>directly connected</td></tr><tr><td>130.1.2.0/30</td><td>directly connected</td></tr><tr><td>211.1.1.0/24</td><td>directly connected</td></tr><tr><td>205.10.10.128/25</td><td>via 130.1.2.1</td></tr><tr><td>205.10.10.0/24</td><td>via 211.1.1.1</td></tr><tr><td>174.32.0.0/16</td><td>via 130.1.1.1</td></tr><tr><td>0.0.0.0/0</td><td>via 130.1.2.2</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Мрежа</th><th>Рута</th></tr></thead><tbody><tr><td>130.1.1.0/30</td><td>директно поврзана</td></tr><tr><td>130.1.2.0/30</td><td>директно поврзана</td></tr><tr><td>211.1.1.0/24</td><td>директно поврзана</td></tr><tr><td>205.10.10.128/25</td><td>via 130.1.2.1</td></tr><tr><td>205.10.10.0/24</td><td>via 211.1.1.1</td></tr><tr><td>174.32.0.0/16</td><td>via 130.1.1.1</td></tr><tr><td>0.0.0.0/0</td><td>via 130.1.2.2</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "tableVoneEnd-Destination,Next hop",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "205.10.10.100",
+            "mk": "205.10.10.100"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "211.1.1.1",
+            "mk": "211.1.1.1"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "130.1.1.1",
+              "mk": "130.1.1.1"
+            },
+            {
+              "en": "130.1.2.1",
+              "mk": "130.1.2.1"
+            },
+            {
+              "en": "130.1.2.2",
+              "mk": "130.1.2.2"
+            },
+            {
+              "en": "211.1.1.1",
+              "mk": "211.1.1.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "205.10.10.200",
+            "mk": "205.10.10.200"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "130.1.2.1",
+            "mk": "130.1.2.1"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "130.1.1.1",
+              "mk": "130.1.1.1"
+            },
+            {
+              "en": "130.1.2.1",
+              "mk": "130.1.2.1"
+            },
+            {
+              "en": "130.1.2.2",
+              "mk": "130.1.2.2"
+            },
+            {
+              "en": "211.1.1.1",
+              "mk": "211.1.1.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "130.1.1.2",
+            "mk": "130.1.1.2"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "–",
+            "mk": "–"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "130.1.1.1",
+              "mk": "130.1.1.1"
+            },
+            {
+              "en": "130.1.2.1",
+              "mk": "130.1.2.1"
+            },
+            {
+              "en": "130.1.2.2",
+              "mk": "130.1.2.2"
+            },
+            {
+              "en": "211.1.1.1",
+              "mk": "211.1.1.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "130.1.2.5",
+            "mk": "130.1.2.5"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "130.1.2.2",
+            "mk": "130.1.2.2"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "130.1.1.1",
+              "mk": "130.1.1.1"
+            },
+            {
+              "en": "130.1.2.1",
+              "mk": "130.1.2.1"
+            },
+            {
+              "en": "130.1.2.2",
+              "mk": "130.1.2.2"
+            },
+            {
+              "en": "211.1.1.1",
+              "mk": "211.1.1.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "174.32.10.100",
+            "mk": "174.32.10.100"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "130.1.1.1",
+            "mk": "130.1.1.1"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "130.1.1.1",
+              "mk": "130.1.1.1"
+            },
+            {
+              "en": "130.1.2.1",
+              "mk": "130.1.2.1"
+            },
+            {
+              "en": "130.1.2.2",
+              "mk": "130.1.2.2"
+            },
+            {
+              "en": "211.1.1.1",
+              "mk": "211.1.1.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "220.1.2.10",
+            "mk": "220.1.2.10"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "130.1.2.2",
+            "mk": "130.1.2.2"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "130.1.1.1",
+              "mk": "130.1.1.1"
+            },
+            {
+              "en": "130.1.2.1",
+              "mk": "130.1.2.1"
+            },
+            {
+              "en": "130.1.2.2",
+              "mk": "130.1.2.2"
+            },
+            {
+              "en": "211.1.1.1",
+              "mk": "211.1.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the next hop for each destination address (\"–\" = directly connected).",
+        "mk": "Избери го следниот скок за секоја дестинациска адреса (– = директно поврзана)."
+      },
+      "points": 6,
+      "explanation": {
+        "en": "**What's asked:** the next hop for six addresses.\n\n**Steps:**\n\n1. 110.1.4.3 is in 110.1.4.0/29 (.0–.7) → –\n2. 110.1.3.9 is outside .0–.7 → default\n3. 20.10.10.100 is outside .128–.255 → default\n4. 20.10.10.210 is inside → 110.1.3.1\n5. 194.149.138.0/23 covers 138 **and** 139 → 160.1.10.10\n6. 194.149.140.12 is outside → default\n\n**Watch out:** /23 covers two /24 networks, not one.",
+        "mk": "**Што се бара:** следниот скок за шест адреси.\n\n**Чекори:**\n\n1. 110.1.4.3 е во 110.1.4.0/29 (.0–.7) → –\n2. 110.1.3.9 е надвор од .0–.7 → default\n3. 20.10.10.100 е надвор од .128–.255 → default\n4. 20.10.10.210 е внатре → 110.1.3.1\n5. 194.149.138.0/23 покрива 138 **и** 139 → 160.1.10.10\n6. 194.149.140.12 е надвор → default\n\n**Внимавај:** /23 покрива две /24 мрежи, не една."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Network</th><th>Route</th></tr></thead><tbody><tr><td>110.1.3.0/29</td><td>directly connected</td></tr><tr><td>110.1.4.0/29</td><td>directly connected</td></tr><tr><td>160.1.10.0/24</td><td>directly connected</td></tr><tr><td>20.10.10.128/25</td><td>via 110.1.3.1</td></tr><tr><td>50.10.10.0/24</td><td>via 110.1.4.2</td></tr><tr><td>194.149.138.0/23</td><td>via 160.1.10.10</td></tr><tr><td>0.0.0.0/0</td><td>via 110.1.4.1</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Мрежа</th><th>Рута</th></tr></thead><tbody><tr><td>110.1.3.0/29</td><td>директно поврзана</td></tr><tr><td>110.1.4.0/29</td><td>директно поврзана</td></tr><tr><td>160.1.10.0/24</td><td>директно поврзана</td></tr><tr><td>20.10.10.128/25</td><td>via 110.1.3.1</td></tr><tr><td>50.10.10.0/24</td><td>via 110.1.4.2</td></tr><tr><td>194.149.138.0/23</td><td>via 160.1.10.10</td></tr><tr><td>0.0.0.0/0</td><td>via 110.1.4.1</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "tableVoneEnd-Destination,Next hop",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "110.1.4.3",
+            "mk": "110.1.4.3"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "–",
+            "mk": "–"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "110.1.3.1",
+              "mk": "110.1.3.1"
+            },
+            {
+              "en": "110.1.4.1",
+              "mk": "110.1.4.1"
+            },
+            {
+              "en": "110.1.4.2",
+              "mk": "110.1.4.2"
+            },
+            {
+              "en": "160.1.10.10",
+              "mk": "160.1.10.10"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "110.1.3.9",
+            "mk": "110.1.3.9"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "110.1.4.1",
+            "mk": "110.1.4.1"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "110.1.3.1",
+              "mk": "110.1.3.1"
+            },
+            {
+              "en": "110.1.4.1",
+              "mk": "110.1.4.1"
+            },
+            {
+              "en": "110.1.4.2",
+              "mk": "110.1.4.2"
+            },
+            {
+              "en": "160.1.10.10",
+              "mk": "160.1.10.10"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "20.10.10.100",
+            "mk": "20.10.10.100"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "110.1.4.1",
+            "mk": "110.1.4.1"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "110.1.3.1",
+              "mk": "110.1.3.1"
+            },
+            {
+              "en": "110.1.4.1",
+              "mk": "110.1.4.1"
+            },
+            {
+              "en": "110.1.4.2",
+              "mk": "110.1.4.2"
+            },
+            {
+              "en": "160.1.10.10",
+              "mk": "160.1.10.10"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "20.10.10.210",
+            "mk": "20.10.10.210"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "110.1.3.1",
+            "mk": "110.1.3.1"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "110.1.3.1",
+              "mk": "110.1.3.1"
+            },
+            {
+              "en": "110.1.4.1",
+              "mk": "110.1.4.1"
+            },
+            {
+              "en": "110.1.4.2",
+              "mk": "110.1.4.2"
+            },
+            {
+              "en": "160.1.10.10",
+              "mk": "160.1.10.10"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "194.149.139.12",
+            "mk": "194.149.139.12"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "160.1.10.10",
+            "mk": "160.1.10.10"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "110.1.3.1",
+              "mk": "110.1.3.1"
+            },
+            {
+              "en": "110.1.4.1",
+              "mk": "110.1.4.1"
+            },
+            {
+              "en": "110.1.4.2",
+              "mk": "110.1.4.2"
+            },
+            {
+              "en": "160.1.10.10",
+              "mk": "160.1.10.10"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "194.149.140.12",
+            "mk": "194.149.140.12"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "110.1.4.1",
+            "mk": "110.1.4.1"
+          },
+          "choices": [
+            {
+              "en": "–",
+              "mk": "–"
+            },
+            {
+              "en": "110.1.3.1",
+              "mk": "110.1.3.1"
+            },
+            {
+              "en": "110.1.4.1",
+              "mk": "110.1.4.1"
+            },
+            {
+              "en": "110.1.4.2",
+              "mk": "110.1.4.2"
+            },
+            {
+              "en": "160.1.10.10",
+              "mk": "160.1.10.10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A router uses **longest prefix matching** with this table. To which interface does it forward each address?",
+        "mk": "Рутерот користи **најдолго совпаѓање на префикс** со оваа табела. На кој интерфејс ја препраќа секоја адреса?"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the output interface for four binary addresses.\n\n**Steps:**\n\n1. third byte 00011011: starts with 00011, isn't 00011000 → 2\n2. 00011000 matches rows 1 (24 bits) and 2 (21 bits) → the longer, 1\n3. 00010110 starts with 00010 → 0\n4. 00101000 matches nothing → 3\n\n**Answer:** 2, 1, 0, 3.\n\n**Watch out:** when two rows match, the longer prefix wins, whatever the order of the rows.",
+        "mk": "**Што се бара:** излезниот интерфејс за четири бинарни адреси.\n\n**Чекори:**\n\n1. трет бајт 00011011: почнува со 00011, не е 00011000 → 2\n2. 00011000 одговара на редовите 1 (24 бита) и 2 (21 бит) → подолгиот, 1\n3. 00010110 почнува со 00010 → 0\n4. 00101000 не одговара на ништо → 3\n\n**Одговор:** 2, 1, 0, 3.\n\n**Внимавај:** кога одговараат два реда, победува подолгиот префикс, без разлика на редоследот."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Destination address range</th><th>Link interface</th></tr></thead><tbody><tr><td>11001000 00010111 00010*** ********</td><td>0</td></tr><tr><td>11001000 00010111 00011000 ********</td><td>1</td></tr><tr><td>11001000 00010111 00011*** ********</td><td>2</td></tr><tr><td>otherwise</td><td>3</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Опсег на дестинациски адреси</th><th>Линк интерфејс</th></tr></thead><tbody><tr><td>11001000 00010111 00010*** ********</td><td>0</td></tr><tr><td>11001000 00010111 00011000 ********</td><td>1</td></tr><tr><td>11001000 00010111 00011*** ********</td><td>2</td></tr><tr><td>во спротивно</td><td>3</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "tableVoneEnd-Destination,Interface",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "11001000 00010111 00011011 10110101:",
+            "mk": "11001000 00010111 00011011 10110101:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "2",
+            "mk": "2"
+          },
+          "choices": [
+            {
+              "en": "0",
+              "mk": "0"
+            },
+            {
+              "en": "1",
+              "mk": "1"
+            },
+            {
+              "en": "2",
+              "mk": "2"
+            },
+            {
+              "en": "3",
+              "mk": "3"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "11001000 00010111 00011000 10101010:",
+            "mk": "11001000 00010111 00011000 10101010:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "1",
+            "mk": "1"
+          },
+          "choices": [
+            {
+              "en": "0",
+              "mk": "0"
+            },
+            {
+              "en": "1",
+              "mk": "1"
+            },
+            {
+              "en": "2",
+              "mk": "2"
+            },
+            {
+              "en": "3",
+              "mk": "3"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "11001000 00010111 00010110 10100001:",
+            "mk": "11001000 00010111 00010110 10100001:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "0",
+            "mk": "0"
+          },
+          "choices": [
+            {
+              "en": "0",
+              "mk": "0"
+            },
+            {
+              "en": "1",
+              "mk": "1"
+            },
+            {
+              "en": "2",
+              "mk": "2"
+            },
+            {
+              "en": "3",
+              "mk": "3"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "11001000 00010111 00101000 00000001:",
+            "mk": "11001000 00010111 00101000 00000001:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "3",
+            "mk": "3"
+          },
+          "choices": [
+            {
+              "en": "0",
+              "mk": "0"
+            },
+            {
+              "en": "1",
+              "mk": "1"
+            },
+            {
+              "en": "2",
+              "mk": "2"
+            },
+            {
+              "en": "3",
+              "mk": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A router has NAT enabled. It gives ports **{=s}, {=s+1}, {=s+2}, …** to new connections, in that order. Host 1 is 192.168.20.{=h}, host 2 is 192.168.20.{=h+1}; the router's public address is 22.22.22.{=w}. A web server with address 40.40.40.40 listens on port 80.\n\n1. Host 1 opens a connection from source port {=p1} to the server.\n2. Host 2 opens a connection from source port {=p1} to the server.\n3. Host 2 opens one more, from source port {=p2}.",
+        "mk": "Рутер има овозможен NAT. На новите конекции им доделува порти **{=s}, {=s+1}, {=s+2}, …**, по тој редослед. Хост 1 е 192.168.20.{=h}, хост 2 е 192.168.20.{=h+1}; јавната адреса на рутерот е 22.22.22.{=w}. Веб сервер со адреса 40.40.40.40 слуша на порта 80.\n\n1. Хост 1 отвора конекција од изворна порта {=p1} кон серверот.\n2. Хост 2 отвора конекција од изворна порта {=p1} кон серверот.\n3. Хост 2 отвора уште една, од изворна порта {=p2}."
+      },
+      "explanation": {
+        "en": "**Setting:** one public address, two hosts, three connections.\n\n**Plan:** fill in the table first; then read packets on the WAN side from the right half and on the LAN side from the left half.",
+        "mk": "**Поставка:** една јавна адреса, два хоста, три конекции.\n\n**План:** прво пополни ја табелата; потоа пакетите на WAN страната читај ги од десната, а на LAN страната од левата половина."
+      },
+      "vars": {
+        "w": {
+          "from": 2,
+          "to": 250
+        },
+        "h": {
+          "from": 2,
+          "to": 100
+        },
+        "p1": {
+          "from": 2000,
+          "to": 3900
+        },
+        "p2": {
+          "from": 5100,
+          "to": 6900
+        },
+        "s": {
+          "pick": [
+            4000,
+            5000,
+            7000,
+            7500,
+            8000
+          ]
+        }
+      },
+      "where": [
+        "p1 != s",
+        "p2 != s"
+      ],
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Fill in the NAT table in the order of creation. For the addresses write only the **last octet** (LAN: 192.168.20.x, WAN: 22.22.22.x).",
+            "mk": "Пополни ја NAT табелата по редослед на создавање. За адресите пиши го само **последниот октет** (LAN: 192.168.20.x, WAN: 22.22.22.x)."
+          },
+          "points": 6,
+          "explanation": {
+            "en": "**What's asked:** three rows of the NAT table.\n\n**Idea:** one row per **connection**, not per host; every row gets a new WAN port.\n\n**Answer:** (.{=h}, {=p1}) ↔ {=s}; (.{=h+1}, {=p1}) ↔ {=s+1}; (.{=h+1}, {=p2}) ↔ {=s+2}; the WAN address is always 22.22.22.{=w}.\n\n**Watch out:** two hosts may use the same source port; that is exactly why NAT changes it.",
+            "mk": "**Што се бара:** три реда од NAT табелата.\n\n**Идеја:** еден ред по **конекција**, не по хост; секој ред добива нова WAN порта.\n\n**Одговор:** (.{=h}, {=p1}) ↔ {=s}; (.{=h+1}, {=p1}) ↔ {=s+1}; (.{=h+1}, {=p2}) ↔ {=s+2}; WAN адресата секогаш е 22.22.22.{=w}.\n\n**Внимавај:** два хоста може да користат иста изворна порта; токму затоа NAT ја менува."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|LAN .x,LAN port,WAN .x,WAN port|1,2,3",
+          "tableN": {
+            "rows": 3,
+            "columns": 4
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=h",
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=p1",
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=w",
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=s",
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=h+1",
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=p1",
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=w",
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=s+1",
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": "=s",
+                  "note": {
+                    "en": "Port {=s} is already taken by connection 1.",
+                    "mk": "Портата {=s} веќе ја зеде конекцијата 1."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=h+1",
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=p2",
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=w",
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": "=s+2",
+              "tolerance": {
+                "type": "strict"
+              }
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "A packet of connection 1 from host 1 to the server, **between host 1 and the router**:",
+            "mk": "Пакет од конекцијата 1 од хост 1 кон серверот, **меѓу хост 1 и рутерот**:"
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** the header before NAT.\n\n**Answer:** 192.168.20.{=h}:{=p1} → 40.40.40.40:80.\n\n**Watch out:** inside the LAN nothing has been changed yet.",
+            "mk": "**Што се бара:** заглавјето пред NAT.\n\n**Одговор:** 192.168.20.{=h}:{=p1} → 40.40.40.40:80.\n\n**Внимавај:** внатре во LAN сѐ уште ништо не е сменето."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": {
+                "en": "source IP 192.168.20.",
+                "mk": "изворна IP 192.168.20."
+              },
+              "textAfter": "",
+              "answer": "=h",
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": ", source port",
+                "mk": ", изворна порта"
+              },
+              "textAfter": "",
+              "answer": "=p1",
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": "=s",
+                  "note": {
+                    "en": "NAT happens only at the router.",
+                    "mk": "NAT се случува дури кај рутерот."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": ", destination IP 40.40.40.",
+                "mk": ", дестинациска IP 40.40.40."
+              },
+              "textAfter": "",
+              "answer": 40,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": ", destination port",
+                "mk": ", дестинациска порта"
+              },
+              "textAfter": "",
+              "answer": 80,
+              "tolerance": {
+                "type": "strict"
+              }
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "A packet of connection 3 from the server to host 2, **before it reaches the router**:",
+            "mk": "Пакет од конекцијата 3 од серверот кон хост 2, **пред да стигне до рутерот**:"
+          },
+          "points": 3,
+          "explanation": {
+            "en": "**What's asked:** the header of the reply on the Internet side.\n\n**Idea:** the server answers to what it saw: the public address and the WAN port.\n\n**Answer:** 40.40.40.40:80 → 22.22.22.{=w}:{=s+2}.\n\n**Watch out:** private addresses (192.168.x.x) never appear on the Internet; the router puts them in only after it.",
+            "mk": "**Што се бара:** заглавјето на одговорот од страната на Интернет.\n\n**Идеја:** серверот одговара на она што го видел: јавната адреса и WAN портата.\n\n**Одговор:** 40.40.40.40:80 → 22.22.22.{=w}:{=s+2}.\n\n**Внимавај:** приватните адреси (192.168.x.x) никогаш не се појавуваат на Интернет; рутерот ги става дури потоа."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": {
+                "en": "source IP 40.40.40.",
+                "mk": "изворна IP 40.40.40."
+              },
+              "textAfter": "",
+              "answer": 40,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": ", source port",
+                "mk": ", изворна порта"
+              },
+              "textAfter": "",
+              "answer": 80,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": ", destination IP",
+                "mk": ", дестинациска IP"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "22.22.22.{=w}",
+                "mk": "22.22.22.{=w}"
+              },
+              "choices": [
+                {
+                  "en": "22.22.22.{=w}",
+                  "mk": "22.22.22.{=w}"
+                },
+                {
+                  "en": "192.168.20.{=h+1}",
+                  "mk": "192.168.20.{=h+1}"
+                },
+                {
+                  "en": "192.168.20.{=h}",
+                  "mk": "192.168.20.{=h}"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": ", destination port",
+                "mk": ", дестинациска порта"
+              },
+              "textAfter": "",
+              "answer": "=s+2",
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": "=p2",
+                  "note": {
+                    "en": "The server knows only the WAN port.",
+                    "mk": "Серверот ја знае само WAN портата."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Host 10.0.0.1 talks to the web server 128.119.40.186 through a NAT router. The NAT table has the row (138.76.29.7, 5051) ↔ (10.0.0.1, 2020). What is in the header of a **reply** packet at point D, in the local network, after the router?",
+        "mk": "Хостот 10.0.0.1 комуницира со веб серверот 128.119.40.186 преку NAT рутер. Во NAT табелата е редот (138.76.29.7, 5051) ↔ (10.0.0.1, 2020). Што стои во заглавјето на пакет **одговор** во точката D, во локалната мрежа, по рутерот?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** a reply after address translation.\n\n**Idea:** for incoming packets NAT changes only the **destination** (WAN → LAN).\n\n**Answer:** 128.119.40.186:80 → 10.0.0.1:2020.\n\n**Watch out:** the source stays the server: NAT doesn't hide the server from the host. 10.0.0.4 is the router's inner interface and never an end of the connection.",
+        "mk": "**Што се бара:** одговор по преведувањето на адресата.\n\n**Идеја:** кај дојдовните пакети NAT ја менува само **дестинацијата** (WAN → LAN).\n\n**Одговор:** 128.119.40.186:80 → 10.0.0.1:2020.\n\n**Внимавај:** изворот останува серверот: NAT не го крие серверот од хостот. 10.0.0.4 е внатрешниот интерфејс на рутерот и не е крај на конекцијата."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Source IP:",
+            "mk": "Изворна IP:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "128.119.40.186",
+            "mk": "128.119.40.186"
+          },
+          "choices": [
+            {
+              "en": "128.119.40.186",
+              "mk": "128.119.40.186"
+            },
+            {
+              "en": "138.76.29.7",
+              "mk": "138.76.29.7"
+            },
+            {
+              "en": "10.0.0.1",
+              "mk": "10.0.0.1"
+            },
+            {
+              "en": "10.0.0.4",
+              "mk": "10.0.0.4"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "source port:",
+            "mk": "изворна порта:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "80",
+            "mk": "80"
+          },
+          "choices": [
+            {
+              "en": "80",
+              "mk": "80"
+            },
+            {
+              "en": "2020",
+              "mk": "2020"
+            },
+            {
+              "en": "5051",
+              "mk": "5051"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "destination IP:",
+            "mk": "дестинациска IP:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "10.0.0.1",
+            "mk": "10.0.0.1"
+          },
+          "choices": [
+            {
+              "en": "128.119.40.186",
+              "mk": "128.119.40.186"
+            },
+            {
+              "en": "138.76.29.7",
+              "mk": "138.76.29.7"
+            },
+            {
+              "en": "10.0.0.1",
+              "mk": "10.0.0.1"
+            },
+            {
+              "en": "10.0.0.4",
+              "mk": "10.0.0.4"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "destination port:",
+            "mk": "дестинациска порта:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "2020",
+            "mk": "2020"
+          },
+          "choices": [
+            {
+              "en": "80",
+              "mk": "80"
+            },
+            {
+              "en": "2020",
+              "mk": "2020"
+            },
+            {
+              "en": "5051",
+              "mk": "5051"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "short_text",
+      "question": {
+        "en": "The NAT table of a router: (138.76.29.7, 5231) ↔ (10.0.0.2, 5598); (138.76.29.7, 6382) ↔ (10.0.0.1, 3345); (138.76.29.7, 7342) ↔ (10.0.0.3, 2384). Host 10.0.0.2 downloads a web page over HTTP. Write the **source and destination port** of its request on the Internet side, separated by a space.",
+        "mk": "NAT табела на рутер: (138.76.29.7, 5231) ↔ (10.0.0.2, 5598); (138.76.29.7, 6382) ↔ (10.0.0.1, 3345); (138.76.29.7, 7342) ↔ (10.0.0.3, 2384). Хостот 10.0.0.2 презема веб содржина преку HTTP. Напиши ги **изворната и дестинациската порта** на барањето од страната на Интернет, одвоени со празно место."
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** ports after NAT.\n\n**Answer:** `5231 80`: NAT replaces the source port 5598 with 5231; HTTP listens on 80.\n\n**Watch out:** 5598 is right only inside the local network.",
+        "mk": "**Што се бара:** порти по NAT.\n\n**Одговор:** `5231 80`: NAT ја заменува изворната порта 5598 со 5231; HTTP слуша на 80.\n\n**Внимавај:** 5598 е точно само внатре во локалната мрежа."
+      },
+      "answers": {
+        "en": [
+          "5231 80"
+        ],
+        "mk": [
+          "5231 80"
+        ]
+      },
+      "mistakes": 0
+    }
+  ]
+}

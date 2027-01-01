@@ -1,0 +1,1409 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-network-layer-theory",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "network-layer",
+  "category": "Lecture",
+  "title": {
+    "en": "KMiB – Network layer: theory (data plane)",
+    "mk": "КМиБ – Мрежен слој: теорија (податочна рамнина)"
+  },
+  "description": {
+    "en": "Forwarding and routing, router parts, scheduling, IPv4 and IPv6, DHCP, NAT and tunnels, in the style of the second midterm.",
+    "mk": "Препраќање и рутирање, делови на рутер, распоредување, IPv4 и IPv6, DHCP, NAT и тунели, во стилот на вториот колоквиум."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 2100,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "network-layer",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "matching",
+      "question": {
+        "en": "Match each description with the network-layer term.",
+        "mk": "Поврзи го секој опис со поимот од мрежниот слој."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the two functions and the two planes of the network layer.\n\n**Idea:** routing plans the whole trip; forwarding passes one intersection.\n\n**Answer:** forwarding, routing, data plane, control plane.\n\n**Watch out:** forwarding belongs to the data plane and routing to the control plane; don't mix the pairs.",
+        "mk": "**Што се бара:** двете функции и двете рамнини на мрежниот слој.\n\n**Идеја:** рутирањето го планира целото патување; препраќањето е минување низ една раскрсница.\n\n**Одговор:** препраќање, рутирање, податочна рамнина, контролна рамнина.\n\n**Внимавај:** препраќањето е во податочната, а рутирањето во контролната рамнина; не мешај ги паровите."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "Moving a packet from a router's input port to the right output port:",
+            "mk": "Преместување на пакет од влезна на соодветна излезна порта на рутерот:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "forwarding",
+            "mk": "препраќање (forwarding)"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Determining the whole path from source to destination:",
+            "mk": "Одредување на целата патека од изворот до дестинацијата:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "routing",
+            "mk": "рутирање (routing)"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "The local, per-router function done in nanoseconds by hardware:",
+            "mk": "Локална функција во секој рутер, хардверски, во наносекунди:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "data plane",
+            "mk": "податочна рамнина"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "The network-wide logic that fills the forwarding tables:",
+            "mk": "Логика на ниво на мрежа што ги полни табелите за препраќање:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "control plane",
+            "mk": "контролна рамнина"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "encapsulation",
+          "mk": "енкапсулација"
+        },
+        {
+          "en": "routing",
+          "mk": "рутирање (routing)"
+        },
+        {
+          "en": "data plane",
+          "mk": "податочна рамнина"
+        },
+        {
+          "en": "control plane",
+          "mk": "контролна рамнина"
+        },
+        {
+          "en": "forwarding",
+          "mk": "препраќање (forwarding)"
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "A router has input ports, a switching fabric, output ports and a routing processor. Match each part with its job and its plane.",
+        "mk": "Рутерот има влезни порти, прекинувачка структура (switching fabric), излезни порти и рутирачки процесор. Поврзи го секој дел со неговата улога и рамнина."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the four parts of a router.\n\n**Answer:** only the routing processor works mainly in the control plane; ports and fabric handle every packet, so they are data plane.\n\n**Watch out:** the forwarding table is computed in the control plane, but it is used at the input ports.",
+        "mk": "**Што се бара:** четирите дела на рутерот.\n\n**Одговор:** само рутирачкиот процесор работи главно во контролната рамнина; портите и структурата го обработуваат секој пакет, па се податочна рамнина.\n\n**Внимавај:** табелата за препраќање се пресметува во контролната рамнина, но се користи на влезните порти."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "Looks up the forwarding table and queues the packet:",
+            "mk": "Бара во табелата за препраќање и го става пакетот во редица:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "input ports, data plane",
+            "mk": "влезни порти, податочна рамнина"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Carries the packet across the router:",
+            "mk": "Го пренесува пакетот низ рутерот:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "switching fabric, data plane",
+            "mk": "прекинувачка структура, податочна рамнина"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Buffers, schedules and sends packets on the link:",
+            "mk": "Баферира, распоредува и праќа пакети на линкот:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "output ports, data plane",
+            "mk": "излезни порти, податочна рамнина"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Runs the routing protocols (milliseconds):",
+            "mk": "Ги извршува рутирачките протоколи (милисекунди):"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "routing processor, control plane",
+            "mk": "рутирачки процесор, контролна рамнина"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "switching fabric, data plane",
+          "mk": "прекинувачка структура, податочна рамнина"
+        },
+        {
+          "en": "switching fabric, control plane",
+          "mk": "прекинувачка структура, контролна рамнина"
+        },
+        {
+          "en": "routing processor, control plane",
+          "mk": "рутирачки процесор, контролна рамнина"
+        },
+        {
+          "en": "output ports, data plane",
+          "mk": "излезни порти, податочна рамнина"
+        },
+        {
+          "en": "input ports, data plane",
+          "mk": "влезни порти, податочна рамнина"
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Through which structures can a router's input ports be connected to its output ports?",
+        "mk": "Преку кои структури може влезните порти на рутерот да се поврзани со излезните?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the three switching fabrics.\n\n**Answer:** memory, bus, crossbar.\n\n**Watch out:** bus and memory are limited by one shared resource; only the crossbar moves packets in parallel (to different outputs).",
+        "mk": "**Што се бара:** трите видови прекинувачка структура.\n\n**Одговор:** меморија, магистрала, кросбар.\n\n**Внимавај:** магистралата и меморијата се ограничени од еден заеднички ресурс; само кросбарот пренесува паралелно (кон различни излези)."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "memory",
+            "mk": "меморија"
+          },
+          "correct": true,
+          "why": {
+            "en": "The oldest design: the packet is copied into memory and out again.",
+            "mk": "Најстариот дизајн: пакетот се копира во меморија и од неа."
+          }
+        },
+        {
+          "text": {
+            "en": "the output buffers",
+            "mk": "излезните бафери"
+          },
+          "correct": false,
+          "why": {
+            "en": "Buffers store waiting packets; they don't connect ports.",
+            "mk": "Баферите чуваат пакети што чекаат; не поврзуваат порти."
+          }
+        },
+        {
+          "text": {
+            "en": "a crossbar",
+            "mk": "кросбар (crossbar)"
+          },
+          "correct": true,
+          "why": {
+            "en": "2N buses let several packets cross in parallel.",
+            "mk": "2N магистрали дозволуваат паралелен премин на повеќе пакети."
+          }
+        },
+        {
+          "text": {
+            "en": "a shared bus",
+            "mk": "заедничка магистрала (bus)"
+          },
+          "correct": true,
+          "why": {
+            "en": "One packet at a time crosses the shared bus.",
+            "mk": "Преку магистралата минува по еден пакет во даден момент."
+          }
+        },
+        {
+          "text": {
+            "en": "the routing processor only",
+            "mk": "само рутирачкиот процесор"
+          },
+          "correct": false,
+          "why": {
+            "en": "It computes tables; packets don't have to pass through it in modern routers.",
+            "mk": "Тој пресметува табели; кај современите рутери пакетите не мора да минат низ него."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The crossbar can deliver one packet per output at a time, and output A is busy right now. Outputs B and C are free. Which packet suffers **HOL (head-of-the-line) blocking**?",
+        "mk": "Кросбарот испорачува по еден пакет на излез, а излезот A моментално е зафатен. Излезите B и C се слободни. Кој пакет страда од **HOL (head-of-the-line) блокирање**?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the packet that is blocked by the one in front of it, not by its own output.\n\n**Idea:** HOL blocking: the packet could go (its output is free), but the first packet in the same input queue can't.\n\n**Steps:**\n\n1. packet 4 waits for A\n2. packet 3 is behind it and wants B, which is free\n3. so packet 3 waits for nothing but its place in line\n\n**Answer:** packet 3.\n\n**Watch out:** the packet at the head is never the HOL-blocked one.",
+        "mk": "**Што се бара:** пакетот што е блокиран од оној пред него, а не од својот излез.\n\n**Идеја:** HOL блокирање: пакетот би можел да помине (излезот му е слободен), но првиот во истата влезна редица не може.\n\n**Чекори:**\n\n1. пакетот 4 го чека A\n2. пакетот 3 е зад него и сака B, кој е слободен\n3. значи пакетот 3 чека само поради местото во редицата\n\n**Одговор:** пакетот 3.\n\n**Внимавај:** пакетот на чело на редицата никогаш не е HOL-блокиран."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Input port</th><th>First in line</th><th>Waiting behind it</th></tr></thead><tbody><tr><td>1</td><td>packet 1 → output C</td><td>–</td></tr><tr><td>2</td><td>packet 2 → output C</td><td>–</td></tr><tr><td>3</td><td>packet 4 → output A</td><td>packet 3 → output B</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Влезна порта</th><th>Прв во редицата</th><th>Чека зад него</th></tr></thead><tbody><tr><td>1</td><td>пакет 1 → излез C</td><td>–</td></tr><tr><td>2</td><td>пакет 2 → излез C</td><td>–</td></tr><tr><td>3</td><td>пакет 4 → излез A</td><td>пакет 3 → излез B</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "packet 1",
+            "mk": "пакетот 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "It is at the head of its line and only competes for output C.",
+            "mk": "Тој е прв во редицата и само се натпреварува за излезот C."
+          }
+        },
+        {
+          "text": {
+            "en": "packet 2",
+            "mk": "пакетот 2"
+          },
+          "correct": false,
+          "why": {
+            "en": "Losing the race for output C is output contention, not HOL blocking.",
+            "mk": "Губење на трката за излезот C е конкуренција за излез, не HOL блокирање."
+          }
+        },
+        {
+          "text": {
+            "en": "packet 4",
+            "mk": "пакетот 4"
+          },
+          "correct": false,
+          "why": {
+            "en": "It waits for its own busy output; it is the one that blocks.",
+            "mk": "Тој го чека сопствениот зафатен излез; тој е оној што блокира."
+          }
+        },
+        {
+          "text": {
+            "en": "packet 3",
+            "mk": "пакетот 3"
+          },
+          "correct": true,
+          "why": {
+            "en": "Its output B is free, but packet 4 stands in front of it.",
+            "mk": "Неговиот излез B е слободен, но пред него стои пакетот 4."
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Five packets arrive at an output buffer. Sending one packet takes 1 time unit and is never interrupted.",
+        "mk": "Пет пакети пристигнуваат во излезен бафер. Праќањето на еден пакет трае 1 временска единица и не се прекинува."
+      },
+      "explanation": {
+        "en": "**Setting:** arrival times and classes are in the table; red = {1, 3, 5}, green = {2, 4}.\n\n**Plan:** at every moment the link becomes free, list who is waiting, then apply the rule.",
+        "mk": "**Поставка:** времињата и класите се во табелата; црвена = {1, 3, 5}, зелена = {2, 4}.\n\n**План:** секогаш кога линкот ќе се ослободи, запиши кој чека, па примени го правилото."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Packet</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>Arrives at t =</td><td>0</td><td>0.3</td><td>0.6</td><td>2.2</td><td>2.5</td></tr><tr><td>Class</td><td>red</td><td>green</td><td>red</td><td>green</td><td>red</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Пакет</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>Пристига во t =</td><td>0</td><td>0.3</td><td>0.6</td><td>2.2</td><td>2.5</td></tr><tr><td>Класа</td><td>црвена</td><td>зелена</td><td>црвена</td><td>зелена</td><td>црвена</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "single_choice",
+          "question": {
+            "en": "**Priority scheduling:** red has higher priority. In which order do the packets leave?",
+            "mk": "**Приоритетно распоредување:** црвената класа има повисок приоритет. По кој редослед излегуваат пакетите?"
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** the departure order with priorities.\n\n**Steps:**\n\n1. t = 0: only 1 is there → 1\n2. t = 1: 2 and 3 wait → red 3\n3. t = 2: only 2 waits → 2\n4. t = 3: 4 and 5 wait → red 5\n5. t = 4: 4\n\n**Answer:** 1, 3, 2, 5, 4.\n\n**Watch out:** look only at packets that have **already arrived** when the link becomes free.",
+            "mk": "**Што се бара:** редоследот на излегување со приоритети.\n\n**Чекори:**\n\n1. t = 0: го има само 1 → 1\n2. t = 1: чекаат 2 и 3 → црвениот 3\n3. t = 2: чека само 2 → 2\n4. t = 3: чекаат 4 и 5 → црвениот 5\n5. t = 4: 4\n\n**Одговор:** 1, 3, 2, 5, 4.\n\n**Внимавај:** гледај ги само пакетите што **веќе пристигнале** кога линкот се ослободува."
+          },
+          "options": [
+            {
+              "text": {
+                "en": "1, 3, 5, 2, 4",
+                "mk": "1, 3, 5, 2, 4"
+              },
+              "correct": false,
+              "why": {
+                "en": "Packet 5 hasn't arrived yet at t = 2, so 2 goes then.",
+                "mk": "Пакетот 5 сѐ уште не е пристигнат во t = 2, па тогаш оди 2."
+              }
+            },
+            {
+              "text": {
+                "en": "1, 3, 2, 4, 5",
+                "mk": "1, 3, 2, 4, 5"
+              },
+              "correct": false,
+              "why": {
+                "en": "At t = 3 both 4 and 5 wait, and 5 has priority.",
+                "mk": "Во t = 3 чекаат и 4 и 5, а приоритет има 5."
+              }
+            },
+            {
+              "text": {
+                "en": "1, 2, 3, 4, 5",
+                "mk": "1, 2, 3, 4, 5"
+              },
+              "correct": false,
+              "why": {
+                "en": "That's FIFO (arrival order).",
+                "mk": "Тоа е FIFO (редослед на пристигнување)."
+              }
+            },
+            {
+              "text": {
+                "en": "1, 3, 2, 5, 4",
+                "mk": "1, 3, 2, 5, 4"
+              },
+              "correct": true,
+              "why": {
+                "en": "At t = 1 red 3 beats green 2; at t = 3 red 5 beats green 4.",
+                "mk": "Во t = 1 црвениот 3 е пред зелениот 2; во t = 3 црвениот 5 е пред зелениот 4."
+              }
+            }
+          ]
+        },
+        {
+          "type": "single_choice",
+          "question": {
+            "en": "**Round robin** between the classes (after red comes green, if it has a packet). In which order do they leave?",
+            "mk": "**Циклично распоредување (round robin)** меѓу класите (по црвена оди зелена, ако има пакет). По кој редослед излегуваат?"
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** the departure order with round robin.\n\n**Steps:**\n\n1. t = 0: red 1\n2. t = 1: green's turn → 2\n3. t = 2: red's turn → 3\n4. t = 3: green's turn → 4\n5. t = 4: red → 5\n\n**Answer:** 1, 2, 3, 4, 5.\n\n**Watch out:** here it happens to equal FIFO; the rule is different, though.",
+            "mk": "**Што се бара:** редоследот на излегување со циклично распоредување.\n\n**Чекори:**\n\n1. t = 0: црвен 1\n2. t = 1: на ред е зелена → 2\n3. t = 2: на ред е црвена → 3\n4. t = 3: на ред е зелена → 4\n5. t = 4: црвена → 5\n\n**Одговор:** 1, 2, 3, 4, 5.\n\n**Внимавај:** овде случајно е исто со FIFO, но правилото е различно."
+          },
+          "options": [
+            {
+              "text": {
+                "en": "1, 3, 2, 5, 4",
+                "mk": "1, 3, 2, 5, 4"
+              },
+              "correct": false,
+              "why": {
+                "en": "That's the priority order.",
+                "mk": "Тоа е редоследот со приоритети."
+              }
+            },
+            {
+              "text": {
+                "en": "1, 3, 5, 2, 4",
+                "mk": "1, 3, 5, 2, 4"
+              },
+              "correct": false,
+              "why": {
+                "en": "That serves the whole red class first.",
+                "mk": "Така прво се опслужува целата црвена класа."
+              }
+            },
+            {
+              "text": {
+                "en": "1, 2, 3, 4, 5",
+                "mk": "1, 2, 3, 4, 5"
+              },
+              "correct": true,
+              "why": {
+                "en": "The classes take turns: red 1, green 2, red 3, green 4, red 5.",
+                "mk": "Класите се менуваат: црвен 1, зелен 2, црвен 3, зелен 4, црвен 5."
+              }
+            },
+            {
+              "text": {
+                "en": "1, 2, 3, 5, 4",
+                "mk": "1, 2, 3, 5, 4"
+              },
+              "correct": false,
+              "why": {
+                "en": "After red 3 it is green's turn, and 4 is waiting.",
+                "mk": "По црвениот 3 на ред е зелената класа, а 4 чека."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "Which IPv4 header field does it?",
+        "mk": "Кое поле од IPv4 заглавјето го прави тоа?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the job of five header fields.\n\n**Answer:** TTL, upper-layer protocol, identifier, offset, header checksum.\n\n**Watch out:** the checksum must be recomputed at **every** router because TTL changes; flow label exists only in IPv6.",
+        "mk": "**Што се бара:** улогата на пет полиња од заглавјето.\n\n**Одговор:** TTL, upper-layer protocol, identifier, offset, header checksum.\n\n**Внимавај:** checksum се пресметува повторно во **секој** рутер бидејќи TTL се менува; flow label постои само во IPv6."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "Stops packets from circling forever:",
+            "mk": "Спречува пакетите вечно да кружат:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "Time to live (TTL)",
+            "mk": "Time to live (TTL)"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Says whether the data is for TCP, UDP or ICMP:",
+            "mk": "Кажува дали податоците се за TCP, UDP или ICMP:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "Upper-layer protocol",
+            "mk": "Upper-layer protocol"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Is the same in all fragments of one datagram:",
+            "mk": "Исто е во сите фрагменти на еден датаграм:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "Identifier",
+            "mk": "Identifier"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Says where a fragment's data belongs, in units of 8 bytes:",
+            "mk": "Кажува каде припаѓаат податоците од фрагментот, во единици од 8 бајти:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "Fragmentation offset",
+            "mk": "Fragmentation offset"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Detects errors in the header only:",
+            "mk": "Открива грешки само во заглавјето:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "Header checksum",
+            "mk": "Header checksum"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "Header checksum",
+          "mk": "Header checksum"
+        },
+        {
+          "en": "Fragmentation offset",
+          "mk": "Fragmentation offset"
+        },
+        {
+          "en": "Flow label",
+          "mk": "Flow label"
+        },
+        {
+          "en": "Time to live (TTL)",
+          "mk": "Time to live (TTL)"
+        },
+        {
+          "en": "Identifier",
+          "mk": "Identifier"
+        },
+        {
+          "en": "Upper-layer protocol",
+          "mk": "Upper-layer protocol"
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which values can appear in the IPv4 field *Upper-layer protocol*?",
+        "mk": "Кои вредности може да стојат во IPv4 полето *Upper-layer protocol*?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** what IP can carry directly.\n\n**Idea:** the field tells the destination host to which protocol **right above IP** the data goes.\n\n**Answer:** TCP, UDP, ICMP.\n\n**Watch out:** application protocols are found by the port number one layer higher.",
+        "mk": "**Што се бара:** што може IP директно да носи.\n\n**Идеја:** полето му кажува на дестинацискиот хост на кој протокол **веднаш над IP** да му ги даде податоците.\n\n**Одговор:** TCP, UDP, ICMP.\n\n**Внимавај:** апликациските протоколи се наоѓаат преку бројот на порта, еден слој погоре."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "SMTP",
+            "mk": "SMTP"
+          },
+          "correct": false,
+          "why": {
+            "en": "Also an application protocol on top of TCP.",
+            "mk": "И тоа е апликациски протокол над TCP."
+          }
+        },
+        {
+          "text": {
+            "en": "ICMP",
+            "mk": "ICMP"
+          },
+          "correct": true,
+          "why": {
+            "en": "ICMP messages travel directly in IP datagrams (number 1).",
+            "mk": "ICMP пораките патуваат директно во IP датаграми (број 1)."
+          }
+        },
+        {
+          "text": {
+            "en": "HTTP",
+            "mk": "HTTP"
+          },
+          "correct": false,
+          "why": {
+            "en": "HTTP is inside TCP; IP doesn't see it. Ports identify it, not this field.",
+            "mk": "HTTP е внатре во TCP; IP не го гледа. Го означуваат портите, не ова поле."
+          }
+        },
+        {
+          "text": {
+            "en": "TCP",
+            "mk": "TCP"
+          },
+          "correct": true,
+          "why": {
+            "en": "Protocol number 6.",
+            "mk": "Протокол број 6."
+          }
+        },
+        {
+          "text": {
+            "en": "UDP",
+            "mk": "UDP"
+          },
+          "correct": true,
+          "why": {
+            "en": "Protocol number 17.",
+            "mk": "Протокол број 17."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "An IP address belongs to …",
+        "mk": "IP адреса има …"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** what exactly carries an IP address.\n\n**Answer:** interfaces: of hosts and of routers.\n\n**Watch out:** \"every host/router has an IP address\" is loose wording; the exam answer is **every interface**.",
+        "mk": "**Што се бара:** што точно носи IP адреса.\n\n**Одговор:** интерфејсите: на хостови и на рутери.\n\n**Внимавај:** \"секој хост/рутер има IP адреса\" е непрецизно; испитниот одговор е **секој интерфејс**."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "every interface of a router",
+            "mk": "секој интерфејс на рутер"
+          },
+          "correct": true,
+          "why": {
+            "en": "A router has one address per interface, each in a different subnet.",
+            "mk": "Рутерот има по една адреса за секој интерфејс, секоја во различна подмрежа."
+          }
+        },
+        {
+          "text": {
+            "en": "a router as a whole, exactly one",
+            "mk": "рутерот како целина, точно една"
+          },
+          "correct": false,
+          "why": {
+            "en": "It needs one for every subnet it connects.",
+            "mk": "Му треба по една за секоја подмрежа што ја поврзува."
+          }
+        },
+        {
+          "text": {
+            "en": "the network interface of a host",
+            "mk": "мрежниот интерфејс на хост"
+          },
+          "correct": true,
+          "why": {
+            "en": "The address is tied to the interface (e.g. Wi-Fi and Ethernet have separate ones).",
+            "mk": "Адресата е врзана за интерфејсот (на пр. Wi-Fi и Ethernet имаат посебни)."
+          }
+        },
+        {
+          "text": {
+            "en": "every port of an Ethernet switch",
+            "mk": "секоја порта на Етернет преклопник"
+          },
+          "correct": false,
+          "why": {
+            "en": "Switches forward by MAC address and are transparent to IP.",
+            "mk": "Преклопниците препраќаат по MAC адреса и се транспарентни за IP."
+          }
+        }
+      ]
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "A laptop joins a network that uses DHCP. Put the messages in order.",
+        "mk": "Лаптоп се приклучува на мрежа со DHCP. Подреди ги пораките."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the four DHCP steps.\n\n**Idea:** **DORA**: Discover, Offer, Request, ACK.\n\n**Answer:** discover → offer → request → ACK.\n\n**Watch out:** the request is broadcast too: the client has no address yet, and other servers must see that their offer wasn't taken.",
+        "mk": "**Што се бара:** четирите DHCP чекори.\n\n**Идеја:** **DORA**: Discover, Offer, Request, ACK.\n\n**Одговор:** discover → offer → request → ACK.\n\n**Внимавај:** и request е broadcast: клиентот сѐ уште нема адреса, а другите сервери треба да видат дека нивната понуда не е прифатена."
+      },
+      "layout": "verticalNumbered",
+      "items": [
+        {
+          "en": "DHCP ACK (server)",
+          "mk": "DHCP ACK (сервер)"
+        },
+        {
+          "en": "DHCP discover (client, broadcast)",
+          "mk": "DHCP discover (клиент, broadcast)"
+        },
+        {
+          "en": "DHCP request (client, broadcast)",
+          "mk": "DHCP request (клиент, broadcast)"
+        },
+        {
+          "en": "DHCP offer (server)",
+          "mk": "DHCP offer (сервер)"
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "DHCP discover (client, broadcast)",
+          "mk": "DHCP discover (клиент, broadcast)"
+        },
+        {
+          "en": "DHCP offer (server)",
+          "mk": "DHCP offer (сервер)"
+        },
+        {
+          "en": "DHCP request (client, broadcast)",
+          "mk": "DHCP request (клиент, broadcast)"
+        },
+        {
+          "en": "DHCP ACK (server)",
+          "mk": "DHCP ACK (сервер)"
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements about the **DHCP request** message are true?",
+        "mk": "Кои тврдења за пораката **DHCP request** се точни?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** properties of the third DHCP message.\n\n**Answer:** client → everyone, over UDP, from 0.0.0.0 to 255.255.255.255, with the requested address.\n\n**Watch out:** request comes from the client, even though the address was chosen by the server.",
+        "mk": "**Што се бара:** својства на третата DHCP порака.\n\n**Одговор:** клиент → сите, преку UDP, од 0.0.0.0 до 255.255.255.255, со бараната адреса.\n\n**Внимавај:** request доаѓа од клиентот, иако адресата ја избрал серверот."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It is sent by the DHCP server to the client.",
+            "mk": "Ја праќа DHCP серверот до клиентот."
+          },
+          "correct": false,
+          "why": {
+            "en": "The server sends offer and ACK.",
+            "mk": "Серверот праќа offer и ACK."
+          }
+        },
+        {
+          "text": {
+            "en": "It travels inside a TCP segment.",
+            "mk": "Патува во TCP сегмент."
+          },
+          "correct": false,
+          "why": {
+            "en": "DHCP uses UDP (ports 67 and 68).",
+            "mk": "DHCP користи UDP (порти 67 и 68)."
+          }
+        },
+        {
+          "text": {
+            "en": "Its source address is 0.0.0.0 when the client has no address yet.",
+            "mk": "Изворната адреса е 0.0.0.0 кога клиентот сѐ уште нема адреса."
+          },
+          "correct": true,
+          "why": {
+            "en": "0.0.0.0 means \"this host\".",
+            "mk": "0.0.0.0 значи \"овој хост\"."
+          }
+        },
+        {
+          "text": {
+            "en": "It can contain the IP address the client wants to use.",
+            "mk": "Може да ја содржи IP адресата што клиентот сака да ја користи."
+          },
+          "correct": true,
+          "why": {
+            "en": "It repeats the address from the chosen offer.",
+            "mk": "Ја повторува адресата од избраната понуда."
+          }
+        },
+        {
+          "text": {
+            "en": "It is sent to the destination address 255.255.255.255.",
+            "mk": "Се праќа на дестинациска адреса 255.255.255.255."
+          },
+          "correct": true,
+          "why": {
+            "en": "The client has no confirmed address yet, so it broadcasts.",
+            "mk": "Клиентот сѐ уште нема потврдена адреса, па праќа broadcast."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Besides an IP address, what can DHCP give a host?",
+        "mk": "Што сѐ може DHCP да му даде на хост, освен IP адреса?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the configuration DHCP hands out.\n\n**Answer:** mask, default gateway, DNS server.\n\n**Watch out:** without a correct mask and gateway the address alone isn't enough to leave the LAN.",
+        "mk": "**Што се бара:** конфигурацијата што ја дава DHCP.\n\n**Одговор:** маска, default gateway, DNS сервер.\n\n**Внимавај:** без точна маска и gateway самата адреса не е доволна за излез од LAN."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the subnet mask",
+            "mk": "подмрежната маска"
+          },
+          "correct": true,
+          "why": {
+            "en": "Needed to know which hosts are local.",
+            "mk": "Потребна за да знае кои хостови се локални."
+          }
+        },
+        {
+          "text": {
+            "en": "a BGP route to the Internet",
+            "mk": "BGP рута до Интернет"
+          },
+          "correct": false,
+          "why": {
+            "en": "Hosts don't run BGP.",
+            "mk": "Хостовите не извршуваат BGP."
+          }
+        },
+        {
+          "text": {
+            "en": "the address of a DNS server",
+            "mk": "адресата на DNS сервер"
+          },
+          "correct": true,
+          "why": {
+            "en": "So that names can be resolved.",
+            "mk": "За да може да се разрешуваат имиња."
+          }
+        },
+        {
+          "text": {
+            "en": "the address of the default gateway",
+            "mk": "адресата на стандардниот излез (default gateway)"
+          },
+          "correct": true,
+          "why": {
+            "en": "The first-hop router for everything outside the subnet.",
+            "mk": "Рутерот од првиот скок за сѐ надвор од подмрежата."
+          }
+        },
+        {
+          "text": {
+            "en": "the host's MAC address",
+            "mk": "MAC адресата на хостот"
+          },
+          "correct": false,
+          "why": {
+            "en": "It is burned into the network card.",
+            "mk": "Таа е запишана во мрежната картичка."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What is true about NAT?",
+        "mk": "Што е точно за NAT?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** how NAT works and what follows from it.\n\n**Answer:** one public address, rewriting of addresses and ports, freedom inside.\n\n**Watch out:** NAT touches port numbers, i.e. layer 4, which is the classic criticism of it.",
+        "mk": "**Што се бара:** како работи NAT и што следува од тоа.\n\n**Одговор:** една јавна адреса, менување адреси и порти, слобода внатре.\n\n**Внимавај:** NAT менува порти, т.е. слој 4, што е класичната критика за него."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Local addresses can be changed without telling the outside world.",
+            "mk": "Локалните адреси може да се менуваат без да се извести надворешниот свет."
+          },
+          "correct": true,
+          "why": {
+            "en": "Outside, only the public address is visible.",
+            "mk": "Однадвор се гледа само јавната адреса."
+          }
+        },
+        {
+          "text": {
+            "en": "All packets leaving the local network have the same source IP address.",
+            "mk": "Сите пакети што ја напуштаат локалната мрежа имаат иста изворна IP адреса."
+          },
+          "correct": true,
+          "why": {
+            "en": "The router's public address; the ports tell the hosts apart.",
+            "mk": "Јавната адреса на рутерот; хостовите се разликуваат по портите."
+          }
+        },
+        {
+          "text": {
+            "en": "A server inside the network is reachable from outside without any settings.",
+            "mk": "Сервер внатре во мрежата е достапен однадвор без никакви поставки."
+          },
+          "correct": false,
+          "why": {
+            "en": "There is no table entry for incoming connections; port forwarding is needed.",
+            "mk": "Нема запис во табелата за дојдовни конекции; потребен е port forwarding."
+          }
+        },
+        {
+          "text": {
+            "en": "It makes IPv4 addresses 128 bits long.",
+            "mk": "Ги прави IPv4 адресите долги 128 бита."
+          },
+          "correct": false,
+          "why": {
+            "en": "That's IPv6, the other answer to address shortage.",
+            "mk": "Тоа е IPv6, другото решение за недостигот на адреси."
+          }
+        },
+        {
+          "text": {
+            "en": "The router rewrites both IP addresses and port numbers.",
+            "mk": "Рутерот ги менува и IP адресите и броевите на порти."
+          },
+          "correct": true,
+          "why": {
+            "en": "(local IP, port) ↔ (public IP, new port).",
+            "mk": "(локална IP, порта) ↔ (јавна IP, нова порта)."
+          }
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "An IPv6 router on the path may fragment a datagram that is too big for the next link.",
+        "mk": "IPv6 рутер на патеката смее да фрагментира датаграм што е преголем за следниот линк."
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** fragmentation in IPv6.\n\n**Answer:** false: the router drops the packet and sends ICMPv6 \"Packet too big\"; only the source may fragment.\n\n**Watch out:** in **IPv4** routers do fragment.",
+        "mk": "**Што се бара:** фрагментација кај IPv6.\n\n**Одговор:** неточно: рутерот го отфрла пакетот и праќа ICMPv6 \"Packet too big\"; само изворот смее да фрагментира.\n\n**Внимавај:** кај **IPv4** рутерите фрагментираат."
+      },
+      "answer": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What does the IPv6 header **not** have, compared with IPv4?",
+        "mk": "Што **нема** во IPv6 заглавјето, споредено со IPv4?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** what was removed in IPv6.\n\n**Idea:** everything was done for a fixed 40-byte header and fast processing.\n\n**Answer:** checksum, fragmentation fields, options.\n\n**Watch out:** TTL didn't disappear, it was renamed.",
+        "mk": "**Што се бара:** што е отстрането во IPv6.\n\n**Идеја:** сѐ е направено за фиксно заглавје од 40 бајти и брза обработка.\n\n**Одговор:** checksum, полињата за фрагментација, options.\n\n**Внимавај:** TTL не исчезнал, само е преименуван."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "a variable-length Options field",
+            "mk": "поле Options со променлива должина"
+          },
+          "correct": true,
+          "why": {
+            "en": "The base header is always 40 bytes.",
+            "mk": "Основното заглавје секогаш е 40 бајти."
+          }
+        },
+        {
+          "text": {
+            "en": "fields for fragmentation",
+            "mk": "полиња за фрагментација"
+          },
+          "correct": true,
+          "why": {
+            "en": "Routers don't fragment; the source uses an extension header.",
+            "mk": "Рутерите не фрагментираат; изворот користи дополнително заглавје."
+          }
+        },
+        {
+          "text": {
+            "en": "source and destination address",
+            "mk": "изворна и дестинациска адреса"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both are there, 128 bits each.",
+            "mk": "Ги има и двете, по 128 бита."
+          }
+        },
+        {
+          "text": {
+            "en": "a hop limit",
+            "mk": "ограничување на скокови"
+          },
+          "correct": false,
+          "why": {
+            "en": "It has one: Hop limit is the new name of TTL.",
+            "mk": "Има: Hop limit е новото име за TTL."
+          }
+        },
+        {
+          "text": {
+            "en": "Header checksum",
+            "mk": "Header checksum"
+          },
+          "correct": true,
+          "why": {
+            "en": "Removed so routers don't recompute it at every hop.",
+            "mk": "Отстранет за рутерите да не го пресметуваат при секој скок."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Router A sends an IPv6 datagram to F. Between B and E there is an IPv4 tunnel. Fill in the header fields at point **(b)**, between C and D.",
+        "mk": "Рутерот A праќа IPv6 датаграм до F. Меѓу B и E има IPv4 тунел. Пополни ги полињата во точката **(b)**, меѓу C и D."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** two headers inside a tunnel.\n\n**Idea:** the whole IPv6 datagram becomes the **data** of an IPv4 datagram that goes from one tunnel end to the other.\n\n**Answer:** outer: IPv4, B → E; inner: IPv6, A → F.\n\n**Watch out:** the outer addresses are the tunnel ends, not the neighbours C and D.",
+        "mk": "**Што се бара:** две заглавја внатре во тунел.\n\n**Идеја:** целиот IPv6 датаграм станува **податок** во IPv4 датаграм што оди од едниот до другиот крај на тунелот.\n\n**Одговор:** надворешен: IPv4, B → E; внатрешен: IPv6, A → F.\n\n**Внимавај:** надворешните адреси се краевите на тунелот, не соседите C и D."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_A\" value=\"A&#10;IPv6\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"40\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_B\" value=\"B&#10;IPv6/v4\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"40\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_C\" value=\"C&#10;IPv4\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"40\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_D\" value=\"D&#10;IPv4\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"420\" y=\"40\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_E\" value=\"E&#10;IPv6/v4\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"560\" y=\"40\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_F\" value=\"F&#10;IPv6\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"700\" y=\"40\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_A\" target=\"n_B\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_B\" target=\"n_C\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"(b)\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_C\" target=\"n_D\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_D\" target=\"n_E\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_E\" target=\"n_F\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "IPv4 tunnel between B and E",
+            "mk": "IPv4 тунел меѓу B и E"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Outer datagram, version:",
+            "mk": "Надворешен датаграм, верзија:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "4",
+            "mk": "4"
+          },
+          "choices": [
+            {
+              "en": "4",
+              "mk": "4"
+            },
+            {
+              "en": "6",
+              "mk": "6"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "outer source address:",
+            "mk": "надворешна изворна адреса:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "B",
+            "mk": "B"
+          },
+          "choices": [
+            {
+              "en": "A",
+              "mk": "A"
+            },
+            {
+              "en": "B",
+              "mk": "B"
+            },
+            {
+              "en": "C",
+              "mk": "C"
+            },
+            {
+              "en": "D",
+              "mk": "D"
+            },
+            {
+              "en": "E",
+              "mk": "E"
+            },
+            {
+              "en": "F",
+              "mk": "F"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "outer destination address:",
+            "mk": "надворешна дестинациска адреса:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "E",
+            "mk": "E"
+          },
+          "choices": [
+            {
+              "en": "A",
+              "mk": "A"
+            },
+            {
+              "en": "B",
+              "mk": "B"
+            },
+            {
+              "en": "C",
+              "mk": "C"
+            },
+            {
+              "en": "D",
+              "mk": "D"
+            },
+            {
+              "en": "E",
+              "mk": "E"
+            },
+            {
+              "en": "F",
+              "mk": "F"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Inner datagram, version:",
+            "mk": "Внатрешен датаграм, верзија:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "6",
+            "mk": "6"
+          },
+          "choices": [
+            {
+              "en": "4",
+              "mk": "4"
+            },
+            {
+              "en": "6",
+              "mk": "6"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "inner source address:",
+            "mk": "внатрешна изворна адреса:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "A",
+            "mk": "A"
+          },
+          "choices": [
+            {
+              "en": "A",
+              "mk": "A"
+            },
+            {
+              "en": "B",
+              "mk": "B"
+            },
+            {
+              "en": "C",
+              "mk": "C"
+            },
+            {
+              "en": "D",
+              "mk": "D"
+            },
+            {
+              "en": "E",
+              "mk": "E"
+            },
+            {
+              "en": "F",
+              "mk": "F"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "inner destination address:",
+            "mk": "внатрешна дестинациска адреса:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "F",
+            "mk": "F"
+          },
+          "choices": [
+            {
+              "en": "A",
+              "mk": "A"
+            },
+            {
+              "en": "B",
+              "mk": "B"
+            },
+            {
+              "en": "C",
+              "mk": "C"
+            },
+            {
+              "en": "D",
+              "mk": "D"
+            },
+            {
+              "en": "E",
+              "mk": "E"
+            },
+            {
+              "en": "F",
+              "mk": "F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "In OpenFlow (generalised forwarding), which *match + action* makes the device behave like …",
+        "mk": "Кај OpenFlow (генерализирано препраќање), кој пар *match + action* го прави уредот да се однесува како …"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** one abstraction for four devices.\n\n**Idea:** a flow table matches header fields of layers 2, 3 and 4 and applies an action.\n\n**Answer:** router: IP prefix; switch: MAC; firewall: IP/ports + permit/deny; NAT: rewrite.\n\n**Watch out:** classic destination-based forwarding looks only at the destination IP; generalised forwarding isn't limited to it.",
+        "mk": "**Што се бара:** една апстракција за четири уреди.\n\n**Идеја:** табелата на текови споредува полиња од слоевите 2, 3 и 4 и применува акција.\n\n**Одговор:** рутер: IP префикс; преклопник: MAC; заштитен ѕид: IP/порти + дозволи/одбиј; NAT: менување.\n\n**Внимавај:** класичното препраќање гледа само дестинациска IP; генерализираното не е ограничено на неа."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "a router:",
+            "mk": "рутер:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "longest destination IP prefix → forward out a port",
+            "mk": "најдолг дестинациски IP префикс → препрати на порта"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "a switch:",
+            "mk": "преклопник:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "destination MAC address → forward or flood",
+            "mk": "дестинациска MAC адреса → препрати или преплави"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "a firewall:",
+            "mk": "заштитен ѕид:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "IP addresses and ports → permit or deny",
+            "mk": "IP адреси и порти → дозволи или одбиј"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "NAT:",
+            "mk": "NAT:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "IP address and port → rewrite address and port",
+            "mk": "IP адреса и порта → смени адреса и порта"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "TTL = 0 → increase TTL",
+          "mk": "TTL = 0 → зголеми TTL"
+        },
+        {
+          "en": "IP address and port → rewrite address and port",
+          "mk": "IP адреса и порта → смени адреса и порта"
+        },
+        {
+          "en": "longest destination IP prefix → forward out a port",
+          "mk": "најдолг дестинациски IP префикс → препрати на порта"
+        },
+        {
+          "en": "IP addresses and ports → permit or deny",
+          "mk": "IP адреси и порти → дозволи или одбиј"
+        },
+        {
+          "en": "destination MAC address → forward or flood",
+          "mk": "дестинациска MAC адреса → препрати или преплави"
+        }
+      ]
+    },
+    {
+      "type": "short_text",
+      "question": {
+        "en": "Which protocol carries error messages such as *destination unreachable* and is used by `ping`? (abbreviation)",
+        "mk": "Кој протокол ги носи пораките за грешка како *destination unreachable* и го користи `ping`? (кратенка)"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the control protocol next to IP.\n\n**Answer:** ICMP: `ping` uses echo request (type 8) and echo reply (type 0).\n\n**Watch out:** ICMP messages are carried **in** IP datagrams, without TCP or UDP.",
+        "mk": "**Што се бара:** контролниот протокол покрај IP.\n\n**Одговор:** ICMP: `ping` користи echo request (тип 8) и echo reply (тип 0).\n\n**Внимавај:** ICMP пораките се носат **во** IP датаграми, без TCP или UDP."
+      },
+      "answers": {
+        "en": [
+          "ICMP",
+          "ICMPv4",
+          "Internet Control Message Protocol"
+        ],
+        "mk": [
+          "ICMP",
+          "ICMPv4",
+          "Internet Control Message Protocol"
+        ]
+      },
+      "mistakes": 0
+    }
+  ]
+}

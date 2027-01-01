@@ -1,0 +1,2312 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aps-lecture-10",
+  "revision": 1,
+  "courseId": "APS",
+  "topicId": "search-trees",
+  "category": "Lecture",
+  "title": {
+    "en": "APS 10 – Search trees and heaps"
+  },
+  "description": {
+    "en": "Midterm 2 theory: binary search trees, AVL trees and rotations, heaps, heap sort, B-trees."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "duration": 2820,
+  "timed": false,
+  "shuffleQuestions": true,
+  "tags": [
+    "Midterm 2",
+    "Theory"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A binary search tree is:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A binary tree in which the left child of each node is smaller than its right child, and both are smaller than the node"
+          },
+          "correct": false,
+          "why": {
+            "en": "That only orders siblings; the left keys must be smaller and the right keys larger than the node."
+          }
+        },
+        {
+          "text": {
+            "en": "A complete binary tree in which each node that is the root of a subtree has the smallest key of that subtree"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a min-heap."
+          }
+        },
+        {
+          "text": {
+            "en": "A binary tree in which the keys in the left subtree of each node are strictly smaller, and those in the right subtree strictly larger"
+          },
+          "correct": true,
+          "why": {
+            "en": "The rule holds for every node, and there are no duplicates."
+          }
+        },
+        {
+          "text": {
+            "en": "A full binary tree in which the elements on the left are smaller than or equal to the root, and those on the right are larger"
+          },
+          "correct": false,
+          "why": {
+            "en": "It doesn't have to be full, and equal keys aren't allowed."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of a binary search tree (BST).\nFor each node with key X: all keys in its left subtree are smaller than X, all keys in its right subtree are larger than X, and there are no duplicate keys.\nAnswer: strictly smaller on the left, strictly larger on the right, for every node.\nWatch out: the rule is about whole subtrees, not only about the children. And a BST doesn't have to be full, complete or balanced."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In a binary search tree, which node do we reach if from the root we follow only the left links to the end?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The root of the smallest subtree"
+          },
+          "correct": false,
+          "why": {
+            "en": "The number of nodes doesn't matter, only the keys."
+          }
+        },
+        {
+          "text": {
+            "en": "The inorder predecessor of the root"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the largest key of the left subtree: one step left, then right to the end."
+          }
+        },
+        {
+          "text": {
+            "en": "The node with the largest key"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the end of the right links."
+          }
+        },
+        {
+          "text": {
+            "en": "The node with the smallest key"
+          },
+          "correct": true,
+          "why": {
+            "en": "Every step to the left goes to smaller keys."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the end of the left links.\nAll keys smaller than a node are in its left subtree. When there is no left child any more, no smaller key exists.\nAnswer: the node with the smallest key.\nWatch out: this node doesn't have to be a leaf: it can still have a right child."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What do we get when a binary search tree is traversed in inorder?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The keys in increasing order"
+          },
+          "correct": true,
+          "why": {
+            "en": "Smaller keys, then the node, then larger keys, at every node."
+          }
+        },
+        {
+          "text": {
+            "en": "The keys level by level"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a traversal by breadth."
+          }
+        },
+        {
+          "text": {
+            "en": "The keys in decreasing order"
+          },
+          "correct": false,
+          "why": {
+            "en": "That would be right subtree, root, left subtree."
+          }
+        },
+        {
+          "text": {
+            "en": "The keys in the order in which they were inserted"
+          },
+          "correct": false,
+          "why": {
+            "en": "The tree doesn't remember the order of insertion."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the inorder traversal of a BST.\nInorder visits the left subtree (all smaller), then the node, then the right subtree (all larger). Applied to every node, this gives a sorted sequence.\nAnswer: the keys in increasing order.\nWatch out: this is a quick test: if the inorder sequence isn't sorted, the tree isn't a BST."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Finding a node in a binary search tree involves going from node to node and asking:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "on which level we are"
+          },
+          "correct": false,
+          "why": {
+            "en": "The level doesn't say where the key is."
+          }
+        },
+        {
+          "text": {
+            "en": "whether the key we are looking for is larger or smaller than the current node"
+          },
+          "correct": true,
+          "why": {
+            "en": "One comparison decides: left, right, or found."
+          }
+        },
+        {
+          "text": {
+            "en": "whether the key we are looking for is larger or smaller than the left or right child"
+          },
+          "correct": false,
+          "why": {
+            "en": "The children aren't examined before we move to one of them."
+          }
+        },
+        {
+          "text": {
+            "en": "which leaf we want to reach"
+          },
+          "correct": false,
+          "why": {
+            "en": "The key can be in any node, and we don't know in advance where."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the question asked at every step of the search.\nTREE-SEARCH(x, k): if x is null or k = key[x], stop. If k < key[x], go left, otherwise go right.\nAnswer: whether the key is larger or smaller than the current node.\nWatch out: each comparison drops one whole subtree, so the cost depends on the height of the tree."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The keys 20, 10, 30, 25, 40, 27 are inserted, in this order, into an empty binary search tree. Where is 27?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It is the left child of 30"
+          },
+          "correct": false,
+          "why": {
+            "en": "That place is already taken by 25."
+          }
+        },
+        {
+          "text": {
+            "en": "It is the right child of 25"
+          },
+          "correct": true,
+          "why": {
+            "en": "27 > 20, 27 < 30, 27 > 25."
+          }
+        },
+        {
+          "text": {
+            "en": "It is the left child of 40"
+          },
+          "correct": false,
+          "why": {
+            "en": "27 < 30, so the search never goes to the right of 30."
+          }
+        },
+        {
+          "text": {
+            "en": "It is the right child of 10"
+          },
+          "correct": false,
+          "why": {
+            "en": "27 > 20, so it goes to the right subtree of the root."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the position of the last inserted key.\n27 > 20 → right; 27 < 30 → left; 27 > 25 → right, which is empty: 27 goes there.\nAnswer: the right child of 25.\nWatch out: in a plain BST a new key always becomes a leaf; nothing that is already in the tree moves."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The preorder traversal of a binary search tree is 15, 8, 5, 11, 20, 18. What does the tree look like?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Root 11; on the left 8 with left child 5; on the right 18 with children 15 and 20"
+          },
+          "correct": false,
+          "why": {
+            "en": "In preorder the first key is the root, and that's 15."
+          }
+        },
+        {
+          "text": {
+            "en": "Root 15; on the left 8 with children 5 and 11; on the right 18 with right child 20"
+          },
+          "correct": false,
+          "why": {
+            "en": "Its preorder would be 15, 8, 5, 11, 18, 20."
+          }
+        },
+        {
+          "text": {
+            "en": "Root 15; on the left 8 with children 5 and 11; on the right 20 with left child 18"
+          },
+          "correct": true,
+          "why": {
+            "en": "Smaller keys to the left and larger to the right, at every node."
+          }
+        },
+        {
+          "text": {
+            "en": "Root 15; on the left 5 with right child 8 and then 11; on the right 20 with left child 18"
+          },
+          "correct": false,
+          "why": {
+            "en": "Its preorder would be 15, 5, 8, 11, 20, 18."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: rebuilding a BST from its preorder traversal.\nThe first key is the root: 15. The smaller keys 8, 5, 11 form the left subtree, and the larger keys 20, 18 the right one.\nThe same again: 8 is the root of the left part (5 left, 11 right), 20 of the right part (18 left).\nAnswer: root 15; left 8 (5, 11); right 20 (18 on the left).\nWatch out: for a general binary tree preorder isn't enough; here the order of the keys gives the missing information."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which of these sequences can NOT be the preorder traversal of a binary search tree?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "10, 5, 12, 7"
+          },
+          "correct": true,
+          "why": {
+            "en": "After 12 we are in the right subtree of 10, where 7 can't be."
+          }
+        },
+        {
+          "text": {
+            "en": "10, 7, 5, 8"
+          },
+          "correct": false,
+          "why": {
+            "en": "Possible: 7 with children 5 and 8 on the left, nothing on the right."
+          }
+        },
+        {
+          "text": {
+            "en": "10, 5, 7, 12"
+          },
+          "correct": false,
+          "why": {
+            "en": "Possible: 5 with right child 7 on the left, 12 on the right."
+          }
+        },
+        {
+          "text": {
+            "en": "10, 12, 11, 15"
+          },
+          "correct": false,
+          "why": {
+            "en": "Possible: no left subtree, 12 with children 11 and 15 on the right."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the impossible preorder.\nPreorder visits the root, then the whole left subtree, then the whole right subtree. Once a key larger than the root appears, the right subtree has begun and every later key must be larger than the root.\n10, 5, 12, 7: 12 > 10 begins the right subtree, but 7 < 10 comes after it.\nAnswer: 10, 5, 12, 7.\nWatch out: 10, 5, 7, 12 has the same keys and is fine: 7 comes before the first larger key."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "When deleting a node with two children from a binary search tree, which of these keys can replace its key?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The largest key of its right subtree"
+          },
+          "correct": false,
+          "why": {
+            "en": "All the other right keys are smaller and would be on the wrong side."
+          }
+        },
+        {
+          "text": {
+            "en": "The smallest key of its left subtree"
+          },
+          "correct": false,
+          "why": {
+            "en": "All the other left keys are larger and would be on the wrong side."
+          }
+        },
+        {
+          "text": {
+            "en": "Any key from its left subtree"
+          },
+          "correct": false,
+          "why": {
+            "en": "The larger keys of the left subtree would then stay on the wrong side."
+          }
+        },
+        {
+          "text": {
+            "en": "The largest key of its left subtree"
+          },
+          "correct": true,
+          "why": {
+            "en": "It's larger than everything else on the left and smaller than everything on the right."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: a replacement that keeps the BST rule.\nThe replacement must be larger than all the remaining keys on the left and smaller than all the remaining keys on the right. Only two keys can do that: the largest of the left subtree and the smallest of the right subtree.\nAnswer: the largest key of its left subtree.\nWatch out: the code from the lectures uses the other one, the smallest key of the right subtree. Both are correct."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The key 30 is deleted from the binary search tree below. As in the lectures, a node with two children is replaced by the smallest key of its right subtree. What does the tree look like level by level?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"50\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"10\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"30\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"60\" y=\"85\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"70\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"360\" y=\"85\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"20\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"10\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"40\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"160\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n5\" value=\"60\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"310\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n6\" value=\"35\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"110\" y=\"235\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n7\" value=\"45\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"210\" y=\"235\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n4\" target=\"n6\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n4\" target=\"n7\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The tree"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "50, 35, 70, 20, 40, 60, 45"
+          },
+          "correct": true,
+          "why": {
+            "en": "35 is the smallest key to the right of 30."
+          }
+        },
+        {
+          "text": {
+            "en": "50, 20, 70, 40, 60, 35, 45"
+          },
+          "correct": false,
+          "why": {
+            "en": "That uses the largest key of the left subtree, the other correct method."
+          }
+        },
+        {
+          "text": {
+            "en": "50, 45, 70, 20, 40, 60, 35"
+          },
+          "correct": false,
+          "why": {
+            "en": "45 is the largest key of the right subtree, not the smallest."
+          }
+        },
+        {
+          "text": {
+            "en": "50, 40, 70, 20, 45, 60, 35"
+          },
+          "correct": false,
+          "why": {
+            "en": "40 is the right child, but not the smallest key of the right subtree."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the tree after deleting 30.\n30 has two children. The smallest key of its right subtree is found by going right (40) and then left to the end: 35.\n35 takes the place of 30, and the old node 35, a leaf, is removed.\nLevels: 50 | 35, 70 | 20, 40, 60 | 45.\nAnswer: 50, 35, 70, 20, 40, 60, 45.\nWatch out: go right once, then only left; don't take the right child itself."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "On what does the running time of searching, inserting and deleting in a binary search tree depend?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "On the number of leaves"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only one path is followed, whatever the number of leaves."
+          }
+        },
+        {
+          "text": {
+            "en": "On the height of the tree"
+          },
+          "correct": true,
+          "why": {
+            "en": "Each operation follows one path from the root downwards."
+          }
+        },
+        {
+          "text": {
+            "en": "Only on the number of nodes, always O(log n)"
+          },
+          "correct": false,
+          "why": {
+            "en": "With the same number of nodes the height can be anything from about log n to n."
+          }
+        },
+        {
+          "text": {
+            "en": "On the size of the keys"
+          },
+          "correct": false,
+          "why": {
+            "en": "Comparing two numbers takes the same time for small and large keys."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: what decides the cost of the operations.\nEach operation goes from the root down, one comparison per level, so the cost is O(h), where h is the height.\nAnswer: on the height of the tree.\nWatch out: O(h) is O(log n) only if the tree is balanced."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The keys 1, 2, 3, …, n are inserted, in this order, into an empty binary search tree without balancing. What is the worst-case complexity of searching in the resulting tree?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "O(1)"
+          },
+          "correct": false,
+          "why": {
+            "en": "The position of a key isn't known in advance."
+          }
+        },
+        {
+          "text": {
+            "en": "O(n log n)"
+          },
+          "correct": false,
+          "why": {
+            "en": "One search visits each node at most once."
+          }
+        },
+        {
+          "text": {
+            "en": "O(log n)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only if the tree were balanced, as an AVL tree would be."
+          }
+        },
+        {
+          "text": {
+            "en": "O(n)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Every key goes to the right of the previous one: the tree is a list."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the shape of a BST built from sorted keys.\nEach new key is larger than all the previous ones, so it becomes the right child of the last one. The tree has n levels, and searching for n passes through all of them.\nAnswer: O(n).\nWatch out: this is the reason for AVL trees: the same keys in an AVL tree give a height of about log2 n."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A balanced binary tree is a binary tree in which, for every node:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "the left and right subtrees have exactly the same height"
+          },
+          "correct": false,
+          "why": {
+            "en": "Too strict: then only trees with 2^d − 1 nodes would be balanced."
+          }
+        },
+        {
+          "text": {
+            "en": "there are exactly two children or none"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a full binary tree."
+          }
+        },
+        {
+          "text": {
+            "en": "the heights of the left and right subtrees differ by at most one"
+          },
+          "correct": true,
+          "why": {
+            "en": "The definition used for AVL trees too."
+          }
+        },
+        {
+          "text": {
+            "en": "the left and right subtrees have the same number of nodes"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's about heights, and a difference of one is allowed."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of a balanced binary tree.\nFor each node, |height(left) − height(right)| ≤ 1.\nAnswer: the heights differ by at most one.\nWatch out: it must hold for every node, not only for the root."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which of the following is true?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "An AVL tree has the same degree at all its nodes"
+          },
+          "correct": false,
+          "why": {
+            "en": "The nodes can have 0, 1 or 2 children."
+          }
+        },
+        {
+          "text": {
+            "en": "An AVL tree must be balanced"
+          },
+          "correct": true,
+          "why": {
+            "en": "AVL = binary search tree + balanced."
+          }
+        },
+        {
+          "text": {
+            "en": "An AVL tree has a sorted preorder traversal"
+          },
+          "correct": false,
+          "why": {
+            "en": "The inorder traversal is sorted."
+          }
+        },
+        {
+          "text": {
+            "en": "An AVL tree has connected terminal nodes"
+          },
+          "correct": false,
+          "why": {
+            "en": "The leaves aren't linked with each other."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: a true statement about AVL trees.\nAn AVL (Adelson-Velskii and Landis) tree is a binary search tree that is also balanced.\nAnswer: an AVL tree must be balanced.\nWatch out: sorted output comes from inorder, as in any BST."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In an AVL tree the depth of the tree (and so the complexity of the most common operations) is of the order:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "O(log n)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Because it's balanced, every level roughly doubles the number of nodes."
+          }
+        },
+        {
+          "text": {
+            "en": "O(n)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the worst case of an unbalanced search tree."
+          }
+        },
+        {
+          "text": {
+            "en": "O(1)"
+          },
+          "correct": false,
+          "why": {
+            "en": "The depth grows with n, only slowly."
+          }
+        },
+        {
+          "text": {
+            "en": "O(n log n)"
+          },
+          "correct": false,
+          "why": {
+            "en": "The depth can never be larger than n."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the depth of an AVL tree with n nodes.\nBecause the heights of the two subtrees of every node differ by at most 1, the tree can't degenerate into a list. Its depth stays proportional to log2 n.\nAnswer: O(log n).\nWatch out: this is guaranteed also in the worst case, which a plain BST can't promise."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A single rotation in an AVL tree can be performed on:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "only the node with the smallest key"
+          },
+          "correct": false,
+          "why": {
+            "en": "The key doesn't matter, only the balance."
+          }
+        },
+        {
+          "text": {
+            "en": "only a leaf of the tree"
+          },
+          "correct": false,
+          "why": {
+            "en": "A leaf has no child that could take its place."
+          }
+        },
+        {
+          "text": {
+            "en": "only the root of the tree"
+          },
+          "correct": false,
+          "why": {
+            "en": "The unbalanced node can be anywhere on the path to the root."
+          }
+        },
+        {
+          "text": {
+            "en": "any node of the tree"
+          },
+          "correct": true,
+          "why": {
+            "en": "Wherever the balance is broken."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: where a rotation can be done.\nAfter an insertion we go from the new node up to the root, and rotate at the first unbalanced node. That node can be the root or any node with a subtree that is too high.\nAnswer: any node of the tree.\nWatch out: more exactly, any node that has a child on the side that rises."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is true after a single rotation of a node in a binary search tree?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The preorder traversal doesn't change"
+          },
+          "correct": false,
+          "why": {
+            "en": "The root of the rotated part is different, so preorder changes."
+          }
+        },
+        {
+          "text": {
+            "en": "The structure of the tree doesn't change"
+          },
+          "correct": false,
+          "why": {
+            "en": "Changing the structure is the whole point of a rotation."
+          }
+        },
+        {
+          "text": {
+            "en": "The inorder traversal doesn't change"
+          },
+          "correct": true,
+          "why": {
+            "en": "The keys stay in sorted order."
+          }
+        },
+        {
+          "text": {
+            "en": "The inorder traversal changes"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then the tree wouldn't be a search tree any more."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: what a rotation keeps.\nA rotation changes which node is the parent and which is the child, but smaller keys stay on the left and larger keys on the right. The inorder traversal is still the sorted order of the keys.\nAnswer: the inorder traversal doesn't change.\nWatch out: preorder and postorder do change, because the root of the subtree is a different node."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "After inserting 25 the AVL tree below is no longer balanced. Which operation makes it a correct AVL tree again?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"50\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"160\" y=\"10\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"30\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"110\" y=\"85\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"70\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"85\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"20\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"10\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"60\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"210\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n5\" value=\"90\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"310\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n6\" value=\"25\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"60\" y=\"235\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n6\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The tree after inserting 25"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Double rotation: left, right"
+          },
+          "correct": true,
+          "why": {
+            "en": "25 is in the right subtree of the left child of 30."
+          }
+        },
+        {
+          "text": {
+            "en": "Single rotation: left"
+          },
+          "correct": false,
+          "why": {
+            "en": "30 is heavy on the left, so it has to go down to the right."
+          }
+        },
+        {
+          "text": {
+            "en": "Double rotation: right, left"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's for a key in the left subtree of the right child."
+          }
+        },
+        {
+          "text": {
+            "en": "Single rotation: right"
+          },
+          "correct": false,
+          "why": {
+            "en": "It would only move the problem: 20 would get the high subtree on its right."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the rotation after inserting 25.\nGoing up from 25: node 20 is fine (heights 0 and 1), and node 30 is unbalanced: its left subtree has 2 levels and its right one is empty.\n25 went to the left child (20) and then right: 20 < 25 < 30, an \"inner\" key.\nFirst a left rotation around 20, then a right rotation around 30: 25 becomes the parent of 20 and 30.\nAnswer: double rotation: left, right.\nWatch out: keys on a straight line (left-left or right-right) need a single rotation; a zigzag needs a double one."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "After inserting 90 the AVL tree below is no longer balanced. Which operation makes it a correct AVL tree again?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"40\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"110\" y=\"10\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"20\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"60\" y=\"85\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"60\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"160\" y=\"85\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"10\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"10\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"80\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"210\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n5\" value=\"90\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"235\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n4\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The tree after inserting 90"
+          }
+        }
+      ],
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Single rotation: right"
+          },
+          "correct": false,
+          "why": {
+            "en": "60 is heavy on the right, so it has to go down to the left."
+          }
+        },
+        {
+          "text": {
+            "en": "Double rotation: left, right"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's for a zigzag on the left side."
+          }
+        },
+        {
+          "text": {
+            "en": "Double rotation: right, left"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's for a key between 60 and 80, such as 70."
+          }
+        },
+        {
+          "text": {
+            "en": "Single rotation: left"
+          },
+          "correct": true,
+          "why": {
+            "en": "60, 80 and 90 are on a straight line to the right."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the rotation after inserting 90.\nGoing up from 90: node 80 is fine, and node 60 is unbalanced (empty on the left, 2 levels on the right). The new key is in the right subtree of the right child, an \"outer\" key.\nA single rotation to the left around 60: 80 becomes the parent of 60 and 90.\nAnswer: single rotation: left.\nWatch out: the root 40 isn't rotated; the first unbalanced node on the way up is 60."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "When does a single rotation NOT help to balance an AVL tree?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "When the new key is smaller than all the other keys"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then it's on the outer left side, and one right rotation is enough."
+          }
+        },
+        {
+          "text": {
+            "en": "When the unbalanced node has only one child"
+          },
+          "correct": false,
+          "why": {
+            "en": "That happens in both the single and the double case."
+          }
+        },
+        {
+          "text": {
+            "en": "When the new key is between the unbalanced node and its child"
+          },
+          "correct": true,
+          "why": {
+            "en": "An \"inner\" key: it has to come up with two rotations."
+          }
+        },
+        {
+          "text": {
+            "en": "When the unbalanced node is the root of the tree"
+          },
+          "correct": false,
+          "why": {
+            "en": "The root is rotated like any other node."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the case for a double rotation.\nIf the new key went left-right or right-left, the high subtree is on the inside. A single rotation moves it to the other side, but it stays equally high.\nAnswer: when the new key is between the unbalanced node and its child.\nWatch out: left-left and right-right need a single rotation, left-right and right-left a double one."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The keys 1, 2, 3, 4, 5, 6, 7 are inserted, in this order, into an empty AVL tree. Which key is the root in the end?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "7"
+          },
+          "correct": false,
+          "why": {
+            "en": "The largest key can't be the root of a balanced tree with 7 keys."
+          }
+        },
+        {
+          "text": {
+            "en": "4"
+          },
+          "correct": true,
+          "why": {
+            "en": "After inserting 6, the root 2 is rotated to the left and 4 comes up."
+          }
+        },
+        {
+          "text": {
+            "en": "1"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the root in a BST without balancing."
+          }
+        },
+        {
+          "text": {
+            "en": "2"
+          },
+          "correct": false,
+          "why": {
+            "en": "2 is the root after inserting 3, until 6 is inserted."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the root of the AVL tree with the keys 1–7.\n1, 2, 3 → rotation, root 2.\n4, 5 → rotation around 3: 4 with children 3 and 5.\n6 → the root 2 is unbalanced: rotation, root 4 with children 2 and 5.\n7 → rotation around 5: 6 with children 5 and 7.\nThe result has 3 full levels.\nAnswer: 4.\nWatch out: a sorted input is the worst for a plain BST, but the AVL tree stays perfectly balanced here."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The keys 40, 20, 60, 10, 30, 25 are inserted, in this order, into an empty AVL tree. What does the tree look like level by level at the end?"
+      },
+      "points": 3,
+      "options": [
+        {
+          "text": {
+            "en": "30, 25, 40, 20, 60, 10"
+          },
+          "correct": false,
+          "why": {
+            "en": "The left part isn't balanced: 25, 20, 10 are in one line."
+          }
+        },
+        {
+          "text": {
+            "en": "30, 20, 40, 10, 25, 60"
+          },
+          "correct": true,
+          "why": {
+            "en": "One double rotation (left, right) at the root 40."
+          }
+        },
+        {
+          "text": {
+            "en": "20, 10, 40, 30, 60, 25"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's after only one rotation to the right, and it's still unbalanced."
+          }
+        },
+        {
+          "text": {
+            "en": "40, 20, 60, 10, 30, 25"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the tree before balancing: the left side of 40 is two levels higher."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the AVL tree after the last insertion.\nThe first five keys need no rotation. 25 goes to 40 → 20 → 30 → left. Node 40 is now unbalanced: 3 levels on the left, 1 on the right.\n25 is in the right subtree of the left child (20), so a double rotation is needed: left around 20, then right around 40.\n30 comes up, 25 stays with 20, and 60 stays with 40.\nAnswer: 30, 20, 40, 10, 25, 60.\nWatch out: when 30 rises, its left child 25 has to move: it becomes the right child of 20."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is \"lazy\" deletion in an AVL tree?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The node is removed, but the tree is balanced only once a day"
+          },
+          "correct": false,
+          "why": {
+            "en": "Nothing is physically removed."
+          }
+        },
+        {
+          "text": {
+            "en": "The whole subtree of the node is removed at once"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then other keys would be lost."
+          }
+        },
+        {
+          "text": {
+            "en": "The node is replaced by any leaf of the tree"
+          },
+          "correct": false,
+          "why": {
+            "en": "That would break the order of the keys."
+          }
+        },
+        {
+          "text": {
+            "en": "The node is only marked as not used, and stays physically in the tree"
+          },
+          "correct": true,
+          "why": {
+            "en": "No rotations are needed."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the meaning of lazy deletion.\nPhysically deleting a node from an AVL tree is more complicated than inserting, because it can need several rotations. That's why the node is often only marked as deleted.\nAnswer: the node is only marked, it isn't physically removed.\nWatch out: the search still passes through marked nodes, so they keep costing memory and a little time."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is a (max-)heap tree, as defined in the lectures?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A complete binary tree in which each parent's key is larger than or equal to the keys of its children"
+          },
+          "correct": true,
+          "why": {
+            "en": "Shape and order: complete, and the parent wins."
+          }
+        },
+        {
+          "text": {
+            "en": "A full binary tree in which all the keys on one level are larger than all the keys on the next level"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only a parent and its own children are compared, not whole levels."
+          }
+        },
+        {
+          "text": {
+            "en": "A complete binary tree in which the left child is smaller and the right child is larger than the parent"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the order of a search tree."
+          }
+        },
+        {
+          "text": {
+            "en": "A balanced binary tree in which each left child's key is larger than the key of its sibling"
+          },
+          "correct": false,
+          "why": {
+            "en": "Siblings in a heap have no order."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of a heap.\nTwo conditions: the tree is complete, and for every node the key of the parent ≥ the keys of its children.\nAnswer: a complete binary tree with each parent ≥ its children.\nWatch out: in a min-heap the condition is reversed, parent ≤ children."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The heap data structure can be implemented with a one-dimensional array because:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "it is a binary tree"
+          },
+          "correct": false,
+          "why": {
+            "en": "A binary tree with gaps would leave unused places in the array."
+          }
+        },
+        {
+          "text": {
+            "en": "it is a weakly ordered binary tree"
+          },
+          "correct": false,
+          "why": {
+            "en": "The order of the keys doesn't decide the positions."
+          }
+        },
+        {
+          "text": {
+            "en": "it is a complete tree"
+          },
+          "correct": true,
+          "why": {
+            "en": "Level by level there are no gaps, so the indexes follow each other."
+          }
+        },
+        {
+          "text": {
+            "en": "the largest key is in the root"
+          },
+          "correct": false,
+          "why": {
+            "en": "Useful for priority queues, but not the reason why an array is enough."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the property that makes an array enough.\nIn a complete tree all the levels are full except the last, which is filled from the left. Written level by level, the nodes take the indexes 0 … n − 1 without gaps, and the children of a node are found by a formula.\nAnswer: it is a complete tree.\nWatch out: no pointers are needed: the parent and the children are computed from the index."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A heap is stored in an array with the root at index 0. At which indexes are the children of the node at index 4?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "9 and 10"
+          },
+          "correct": true,
+          "why": {
+            "en": "2i + 1 and 2i + 2."
+          }
+        },
+        {
+          "text": {
+            "en": "10 and 11"
+          },
+          "correct": false,
+          "why": {
+            "en": "One place too far: that would be 2i + 2 and 2i + 3."
+          }
+        },
+        {
+          "text": {
+            "en": "5 and 6"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are the next nodes in the array, not the children."
+          }
+        },
+        {
+          "text": {
+            "en": "8 and 9"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's 2i and 2i + 1, for an array with the root at index 1."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the children of index 4 with a root at 0.\ngetLeft(i) = 2i + 1 = 9, getRight(i) = 2i + 2 = 10.\nAnswer: 9 and 10.\nWatch out: the pseudocode from the lectures starts from index 1 (children 2i and 2i + 1), and the Java code from index 0."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A heap is stored in an array with the root at index 1, as in the ADJUST procedure. At which index is the parent of the node at index 11?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "6"
+          },
+          "correct": false,
+          "why": {
+            "en": "Rounded up; 6 is the parent of 12 and 13."
+          }
+        },
+        {
+          "text": {
+            "en": "22"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the left child of 11."
+          }
+        },
+        {
+          "text": {
+            "en": "10"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the sibling of 11."
+          }
+        },
+        {
+          "text": {
+            "en": "5"
+          },
+          "correct": true,
+          "why": {
+            "en": "11 / 2, rounded down."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the parent of index 11 with a root at 1.\nThe children of i are 2i and 2i + 1, so the parent of j is j / 2 rounded down: 11 / 2 = 5.\nAnswer: 5.\nWatch out: with the root at index 0 the formula is (j − 1) / 2, rounded down."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which array represents a max-heap (root at index 0)?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "30, 25, 40, 10, 20, 5"
+          },
+          "correct": false,
+          "why": {
+            "en": "40 is a child of 30, and it's larger."
+          }
+        },
+        {
+          "text": {
+            "en": "40, 25, 10, 30, 20, 5"
+          },
+          "correct": false,
+          "why": {
+            "en": "30 is a child of 25, and it's larger."
+          }
+        },
+        {
+          "text": {
+            "en": "40, 25, 30, 10, 20, 5"
+          },
+          "correct": true,
+          "why": {
+            "en": "40 ≥ 25, 30; 25 ≥ 10, 20; 30 ≥ 5."
+          }
+        },
+        {
+          "text": {
+            "en": "40, 25, 30, 10, 27, 5"
+          },
+          "correct": false,
+          "why": {
+            "en": "27 is a child of 25, and it's larger."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: checking the heap condition in an array.\nThe children of index i are 2i + 1 and 2i + 2. For 40, 25, 30, 10, 20, 5: index 0 (40) has children 25, 30; index 1 (25) has 10, 20; index 2 (30) has 5. Every parent is larger.\nAnswer: 40, 25, 30, 10, 20, 5.\nWatch out: the array doesn't have to be sorted in decreasing order: 25 before 30 is fine."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The key 45 is inserted into the max-heap 50, 30, 40, 10, 20 (array, root at index 0). What does the array look like after the insertion?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "50, 45, 40, 30, 20, 10"
+          },
+          "correct": false,
+          "why": {
+            "en": "Sorted in decreasing order; that's far more work than one insertion."
+          }
+        },
+        {
+          "text": {
+            "en": "50, 30, 45, 10, 20, 40"
+          },
+          "correct": true,
+          "why": {
+            "en": "45 changes places with its parent 40 and stops under 50."
+          }
+        },
+        {
+          "text": {
+            "en": "50, 45, 40, 10, 20, 30"
+          },
+          "correct": false,
+          "why": {
+            "en": "45 goes up through its parent at index 2, not through index 1."
+          }
+        },
+        {
+          "text": {
+            "en": "50, 30, 40, 10, 20, 45"
+          },
+          "correct": false,
+          "why": {
+            "en": "45 is a child of 40, so the heap condition is broken."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: inserting 45 into the heap.\nThe new key goes to the first free place, index 5. Its parent is at (5 − 1) / 2 = 2: 40 < 45, swap. The new parent is the root: 50 ≥ 45, stop.\nAnswer: 50, 30, 45, 10, 20, 40.\nWatch out: only the path from the new leaf to the root changes, so the insertion is O(log n)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The root is removed from the max-heap 60, 45, 50, 20, 30, 10 (array, root at index 0), and the heap is restored with adjust. What does the array look like?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "45, 50, 20, 30, 10"
+          },
+          "correct": false,
+          "why": {
+            "en": "The array is just shifted to the left: 50 would be a child of 45."
+          }
+        },
+        {
+          "text": {
+            "en": "45, 30, 50, 20, 10"
+          },
+          "correct": false,
+          "why": {
+            "en": "The larger child has to rise; with 45 in the root, its child 50 would be larger."
+          }
+        },
+        {
+          "text": {
+            "en": "10, 45, 50, 20, 30"
+          },
+          "correct": false,
+          "why": {
+            "en": "The last element is in the root, but adjust hasn't been done yet."
+          }
+        },
+        {
+          "text": {
+            "en": "50, 45, 10, 20, 30"
+          },
+          "correct": true,
+          "why": {
+            "en": "10 goes to the root and changes places with its larger child, 50."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: removing the largest element.\nThe last leaf (10) replaces the root: 10, 45, 50, 20, 30. Adjust: the larger child is 50, 50 > 10, swap: 50, 45, 10, 20, 30. Index 2 has no children now, so we stop.\nAnswer: 50, 45, 10, 20, 30.\nWatch out: always swap with the LARGER child, otherwise it would become a child of a smaller key."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "When deleting a node from a heap tree, the following actions are needed:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Deleting the rightmost leaf"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then the largest element would stay in the heap."
+          }
+        },
+        {
+          "text": {
+            "en": "Deleting the root and putting the rightmost leaf in its place, nothing more"
+          },
+          "correct": false,
+          "why": {
+            "en": "The leaf is usually too small for the root, so adjusting is necessary."
+          }
+        },
+        {
+          "text": {
+            "en": "Deleting the root of the tree, then adjusting the heap tree"
+          },
+          "correct": true,
+          "why": {
+            "en": "The largest element leaves, and the heap condition is restored."
+          }
+        },
+        {
+          "text": {
+            "en": "Deleting the smallest element in the heap tree"
+          },
+          "correct": false,
+          "why": {
+            "en": "From a max-heap the largest one is removed."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the steps of deleting from a heap.\nThe element that is taken out is always the root. The last (rightmost) leaf takes its place so that the tree stays complete, and then it sinks with ADJUST until the heap condition holds again.\nAnswer: deleting the root, then adjusting the heap.\nWatch out: moving the last leaf to the root is only half of the work."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the complexity of inserting an element into a heap with n elements, and of removing the root?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "O(log n) and O(1)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Reading the root is O(1), but removing it requires adjust."
+          }
+        },
+        {
+          "text": {
+            "en": "O(log n) and O(log n)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Both move one element along a single path."
+          }
+        },
+        {
+          "text": {
+            "en": "O(n) and O(1)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a sorted array used as a priority queue."
+          }
+        },
+        {
+          "text": {
+            "en": "O(1) and O(log n)"
+          },
+          "correct": false,
+          "why": {
+            "en": "The new element is placed in O(1), but it may have to rise to the root."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the cost of the two heap operations.\nA complete tree has about log2 n levels. An inserted element rises and an adjusted element sinks at most one level per step.\nAnswer: O(log n) and O(log n).\nWatch out: only reading the largest element, without removing it, is O(1)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "With which data structure is a priority queue implemented most efficiently, if inserting, reading the element with the highest priority and removing it are almost equally frequent?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A heap tree"
+          },
+          "correct": true,
+          "why": {
+            "en": "Inserting and removing in O(log n), reading in O(1)."
+          }
+        },
+        {
+          "text": {
+            "en": "A sorted array"
+          },
+          "correct": false,
+          "why": {
+            "en": "Reading is O(1), but inserting is O(n) because of the shifting."
+          }
+        },
+        {
+          "text": {
+            "en": "A linked list"
+          },
+          "correct": false,
+          "why": {
+            "en": "Sorted or not, one of the operations is O(n)."
+          }
+        },
+        {
+          "text": {
+            "en": "An unsorted array"
+          },
+          "correct": false,
+          "why": {
+            "en": "Inserting is O(1), but finding the highest priority is O(n)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the best structure when all operations are equally frequent.\nHeap: O(log n), O(1), O(log n). Every simple structure has at least one operation with O(n), and with equal frequencies that one dominates.\nAnswer: a heap tree.\nWatch out: if there were far more insertions than removals, an unsorted array could be good enough."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In the heap sort algorithm, what is done after the root of the max-heap has been swapped with the last element of the heap?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The whole heap is built again from the start with buildHeap"
+          },
+          "correct": false,
+          "why": {
+            "en": "The subtrees are still heaps; only the root may be wrong."
+          }
+        },
+        {
+          "text": {
+            "en": "Adjust is called for the last element"
+          },
+          "correct": false,
+          "why": {
+            "en": "The last element is already in its final place and isn't part of the heap any more."
+          }
+        },
+        {
+          "text": {
+            "en": "The two parts of the array are sorted and merged"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's merge sort."
+          }
+        },
+        {
+          "text": {
+            "en": "The heap becomes one element smaller, and adjust is called for the root"
+          },
+          "correct": true,
+          "why": {
+            "en": "The swapped element is in its final place."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: one step of heap sort.\nThe largest key goes to the end of the array, where it belongs. The remaining n − 1 elements form a heap except for the new root, so one adjust (O(log n)) is enough. Repeated n − 1 times: O(n log n).\nAnswer: the heap becomes one element smaller, and adjust is called for the root.\nWatch out: that's why a max-heap is used for sorting in increasing order."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the complexity of heap sort in the best, average and worst case?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "O(n), O(n log n), O(n²)"
+          },
+          "correct": false,
+          "why": {
+            "en": "No such gain from a sorted input, and no bad case like quick sort's."
+          }
+        },
+        {
+          "text": {
+            "en": "O(n log n) in all three"
+          },
+          "correct": true,
+          "why": {
+            "en": "The input order doesn't change the number of levels."
+          }
+        },
+        {
+          "text": {
+            "en": "O(n log n), O(n log n), O(n²)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's quick sort."
+          }
+        },
+        {
+          "text": {
+            "en": "O(n), O(n²), O(n²)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's insertion sort."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the complexity of heap sort.\nBuilding the heap costs at most O(n log n). Then the root is removed n times, and each adjust costs O(log n), regardless of the order of the input.\nAnswer: O(n log n) in all three cases.\nWatch out: merge sort has the same complexity, but needs O(n) extra memory; heap sort works inside the array."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In buildHeap, adjust is called from the last parent back to the root. Why isn't it called for the leaves?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The leaves are already sorted in increasing order"
+          },
+          "correct": false,
+          "why": {
+            "en": "The leaves can be in any order."
+          }
+        },
+        {
+          "text": {
+            "en": "The leaves are never moved while the heap is built"
+          },
+          "correct": false,
+          "why": {
+            "en": "They are: a large leaf rises when its parent is adjusted."
+          }
+        },
+        {
+          "text": {
+            "en": "A leaf has no children, so it is already a heap by itself"
+          },
+          "correct": true,
+          "why": {
+            "en": "There's nothing it could be compared with."
+          }
+        },
+        {
+          "text": {
+            "en": "The leaves are always smaller than the other nodes"
+          },
+          "correct": false,
+          "why": {
+            "en": "Not before the heap is built; that's what has to be achieved."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: why buildHeap starts from the last parent.\nadjust(i) assumes that both subtrees of i are heaps and repairs node i. A single node is always a heap, so the first node that can break the rule is the last one that has a child.\nAnswer: a leaf has no children, so it is already a heap by itself.\nWatch out: the direction is important: from the last parent to the root, so that the subtrees are ready before their parent."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The array 4, 10, 3, 5, 12 is turned into a max-heap with buildHeap (root at index 0). What is the result?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "12, 10, 3, 5, 4"
+          },
+          "correct": true,
+          "why": {
+            "en": "First 10 and 12 change places, then 4 sinks two levels."
+          }
+        },
+        {
+          "text": {
+            "en": "10, 12, 3, 5, 4"
+          },
+          "correct": false,
+          "why": {
+            "en": "12 is larger than its parent 10."
+          }
+        },
+        {
+          "text": {
+            "en": "12, 4, 3, 5, 10"
+          },
+          "correct": false,
+          "why": {
+            "en": "4 stopped too early: it's still smaller than its child 10."
+          }
+        },
+        {
+          "text": {
+            "en": "12, 10, 5, 4, 3"
+          },
+          "correct": false,
+          "why": {
+            "en": "Sorted in decreasing order, but buildHeap doesn't sort."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: building a heap from 4, 10, 3, 5, 12.\nThe last parent is at (4 − 1) / 2 = 1.\nadjust(1): 10 has children 5 and 12 → swap with 12: 4, 12, 3, 5, 10.\nadjust(0): 4 has children 12 and 3 → swap with 12: 12, 4, 3, 5, 10. Then 4 has children 5 and 10 → swap with 10: 12, 10, 3, 5, 4.\nAnswer: 12, 10, 3, 5, 4.\nWatch out: after a swap, adjust goes on with the same element one level lower."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A min-heap has 3 elements. Which of the following is always true?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Inorder prints a sorted array"
+          },
+          "correct": false,
+          "why": {
+            "en": "The smallest element, the root, would be printed in the middle."
+          }
+        },
+        {
+          "text": {
+            "en": "None of the listed"
+          },
+          "correct": true,
+          "why": {
+            "en": "The two children can be in any order."
+          }
+        },
+        {
+          "text": {
+            "en": "Preorder prints a sorted array"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only if the left child happens to be smaller than the right one."
+          }
+        },
+        {
+          "text": {
+            "en": "Postorder prints a sorted array"
+          },
+          "correct": false,
+          "why": {
+            "en": "The smallest element, the root, would be printed last."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: which traversal of a 3-element min-heap is sorted.\nThe root is the smallest, but nothing is known about the order of the two children. Example: root 1, children 3 and 2. Inorder: 3 1 2; preorder: 1 3 2; postorder: 3 2 1. None is sorted.\nAnswer: none of the listed.\nWatch out: sorted inorder is a property of search trees, not of heaps."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Where can the smallest element of a max-heap with more than one different key be?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Only in the leftmost leaf"
+          },
+          "correct": false,
+          "why": {
+            "en": "Left and right have no meaning in a heap."
+          }
+        },
+        {
+          "text": {
+            "en": "Only at the last index of the array"
+          },
+          "correct": false,
+          "why": {
+            "en": "The last element is a leaf, but the smallest can be another leaf."
+          }
+        },
+        {
+          "text": {
+            "en": "Only in one of the children of the root"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are among the largest elements."
+          }
+        },
+        {
+          "text": {
+            "en": "Only in a leaf"
+          },
+          "correct": true,
+          "why": {
+            "en": "Any other node is at least as large as its children."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the place of the minimum in a max-heap with different keys.\nEach parent is larger than its children, so a node with a child can't be the smallest. It can be any of the leaves, about n / 2 places.\nAnswer: only in a leaf.\nWatch out: that's why searching for the minimum in a max-heap is O(n): a heap is good only for its root."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How many keys can an internal node of a B-tree of order n have at most?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "n / 2, rounded up"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the minimum number of children."
+          }
+        },
+        {
+          "text": {
+            "en": "2n"
+          },
+          "correct": false,
+          "why": {
+            "en": "The order limits the children to n."
+          }
+        },
+        {
+          "text": {
+            "en": "n − 1"
+          },
+          "correct": true,
+          "why": {
+            "en": "n children are separated by n − 1 keys."
+          }
+        },
+        {
+          "text": {
+            "en": "n"
+          },
+          "correct": false,
+          "why": {
+            "en": "n is the maximum number of children."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the maximum number of keys in a node of a B-tree of order n.\nAn internal node has at most n children. Between every two neighbouring children there is one key that tells them apart: n − 1 keys.\nAnswer: n − 1.\nWatch out: the order counts the children, not the keys."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the minimum number of children of an internal node (other than the root) in a B-tree of order 7?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "4"
+          },
+          "correct": true,
+          "why": {
+            "en": "7 / 2 rounded up."
+          }
+        },
+        {
+          "text": {
+            "en": "7"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the maximum."
+          }
+        },
+        {
+          "text": {
+            "en": "3"
+          },
+          "correct": false,
+          "why": {
+            "en": "7 / 2 rounded down; that's the minimum number of keys."
+          }
+        },
+        {
+          "text": {
+            "en": "2"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only the root may have so few children."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the lower limit for order m = 7.\nAll internal nodes except the root have between ⌈m / 2⌉ and m children: ⌈7 / 2⌉ = 4.\nAnswer: 4.\nWatch out: the root is an exception: it's a leaf or has between 2 and m children."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is true for B-trees?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The levels of the leaves can differ by at most one"
+          },
+          "correct": false,
+          "why": {
+            "en": "That sounds like a balanced binary tree; in a B-tree they don't differ at all."
+          }
+        },
+        {
+          "text": {
+            "en": "Each node has at most two children"
+          },
+          "correct": false,
+          "why": {
+            "en": "B-trees are non-binary search trees."
+          }
+        },
+        {
+          "text": {
+            "en": "All terminal nodes are on the same level"
+          },
+          "correct": true,
+          "why": {
+            "en": "One of the structural properties."
+          }
+        },
+        {
+          "text": {
+            "en": "The root always has at least ⌈m / 2⌉ children"
+          },
+          "correct": false,
+          "why": {
+            "en": "The root is the exception: 2 children are enough."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: a property of every B-tree.\nThe structural properties: the root is a leaf or has 2 to m children, the other internal nodes have ⌈m / 2⌉ to m children, and all leaves are on the same level.\nAnswer: all terminal nodes are on the same level.\nWatch out: the \"B\" doesn't stand for binary."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In the B-tree from the lectures, where are all the data values stored?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "In the leaves"
+          },
+          "correct": true,
+          "why": {
+            "en": "The internal nodes only guide the search."
+          }
+        },
+        {
+          "text": {
+            "en": "In the internal nodes"
+          },
+          "correct": false,
+          "why": {
+            "en": "Their keys only show which child to follow."
+          }
+        },
+        {
+          "text": {
+            "en": "Each value is in exactly one node, on any level"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the classic variant; in the lectures' examples all the values are in the leaves."
+          }
+        },
+        {
+          "text": {
+            "en": "In the root"
+          },
+          "correct": false,
+          "why": {
+            "en": "The root has at most m − 1 keys."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: where the values are.\nIn the lectures' examples every value is found in a leaf. The keys in the internal nodes are copies that only direct the search to the correct child.\nAnswer: in the leaves.\nWatch out: in many textbooks this variant is called a B+ tree."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In a B-tree of order 4 with the values in the leaves, a leaf can hold at most 3 values. The value 5 is inserted into the full leaf 8, 12, 17, and the leaf is split into two leaves with 2 values each. Which value goes up into the parent?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "8"
+          },
+          "correct": false,
+          "why": {
+            "en": "8 is in the left leaf, together with 5."
+          }
+        },
+        {
+          "text": {
+            "en": "12"
+          },
+          "correct": true,
+          "why": {
+            "en": "The smallest value of the new right leaf."
+          }
+        },
+        {
+          "text": {
+            "en": "5"
+          },
+          "correct": false,
+          "why": {
+            "en": "5 is the smallest of all; it wouldn't separate the two leaves."
+          }
+        },
+        {
+          "text": {
+            "en": "17"
+          },
+          "correct": false,
+          "why": {
+            "en": "17 is the largest; 12 would be on the wrong side."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the key after splitting a leaf.\nThe values in order are 5, 8, 12, 17. They are split into 5, 8 and 12, 17. The parent gets a key that separates the two leaves: the leftmost value of the right leaf, 12.\nAnswer: 12.\nWatch out: 12 also stays in the leaf, because the values are in the leaves and the parent only has a copy."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What happens in a B-tree when a value has to be inserted into a node that is already full?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The extra value replaces the largest value in the node"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then a value would be lost."
+          }
+        },
+        {
+          "text": {
+            "en": "The tree is balanced with a single or double rotation"
+          },
+          "correct": false,
+          "why": {
+            "en": "Rotations are used in AVL trees."
+          }
+        },
+        {
+          "text": {
+            "en": "The node gets a new child that holds the extra value"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then the leaves would no longer be on the same level."
+          }
+        },
+        {
+          "text": {
+            "en": "The node is split, which can also cause splits on the higher levels"
+          },
+          "correct": true,
+          "why": {
+            "en": "The parent gets one child more and can become too full itself."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the insertion into a full node.\nThe full node is split into two, and the parent gets one key and one child more. If the parent was full too, it is split as well, possibly all the way to the root.\nAnswer: the node is split, which can also cause splits on the higher levels.\nWatch out: when the root is split, a new root is made. That's the only way a B-tree gets higher, so all the leaves stay on one level."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "After a value is deleted from a B-tree, a node has fewer values than allowed. What is done then?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The node is split into two nodes"
+          },
+          "correct": false,
+          "why": {
+            "en": "That would make the two parts even smaller."
+          }
+        },
+        {
+          "text": {
+            "en": "The node is removed together with its values"
+          },
+          "correct": false,
+          "why": {
+            "en": "The values that remain must be kept."
+          }
+        },
+        {
+          "text": {
+            "en": "The node is marked and stays as it is"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's lazy deletion in an AVL tree."
+          }
+        },
+        {
+          "text": {
+            "en": "The node is merged with a neighbouring node"
+          },
+          "correct": true,
+          "why": {
+            "en": "The opposite of a split."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: repairing a node that is too small.\nInsertion can make a node too full, and it is split. Deletion can make a node too empty, and it is merged with a neighbour. The parent then loses one key, and the problem can move up.\nAnswer: the node is merged with a neighbouring node.\nWatch out: if the root is left with only one child, that child becomes the root and the tree gets lower."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which of these structures is best for a large address book of surnames that is often read in alphabetical order?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A B-tree"
+          },
+          "correct": true,
+          "why": {
+            "en": "O(log n) search, and the surnames stay sorted."
+          }
+        },
+        {
+          "text": {
+            "en": "A heap"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only the root can be reached quickly."
+          }
+        },
+        {
+          "text": {
+            "en": "A hash table"
+          },
+          "correct": false,
+          "why": {
+            "en": "Fast for one exact surname, but the alphabetical order is lost."
+          }
+        },
+        {
+          "text": {
+            "en": "An unsorted array"
+          },
+          "correct": false,
+          "why": {
+            "en": "Every search would be O(n)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the structure for a large sorted collection.\nB-trees are non-binary balanced search trees. Searching, inserting and deleting are O(log n), and the values in the leaves are in order, so they can be read alphabetically.\nAnswer: a B-tree.\nWatch out: a hash table would win only if the order never mattered."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "With which of these structures can finding the point of interest nearest to the current location on a map be implemented easily?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Binary tree"
+          },
+          "correct": false,
+          "why": {
+            "en": "It orders by one key, but a location has two coordinates."
+          }
+        },
+        {
+          "text": {
+            "en": "Quad tree"
+          },
+          "correct": true,
+          "why": {
+            "en": "It divides the plane into four quadrants again and again."
+          }
+        },
+        {
+          "text": {
+            "en": "A* tree"
+          },
+          "correct": false,
+          "why": {
+            "en": "A* is an algorithm for finding a path, not a data structure."
+          }
+        },
+        {
+          "text": {
+            "en": "B* tree"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's made for large sorted indexes with one key."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the structure for searching in two dimensions.\nA quad tree divides the map into 4 quadrants, each of them into 4 smaller ones, and so on. We go down to the quadrant of the current location and check only the nearby quadrants.\nAnswer: quad tree.\nWatch out: the nearest point can also be just across a border, so the neighbouring quadrants have to be checked too."
+      }
+    }
+  ]
+}

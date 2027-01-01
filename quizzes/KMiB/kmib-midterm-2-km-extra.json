@@ -1,0 +1,1370 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-midterm-2-km-extra",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "past-midterm-2",
+  "category": "Midterm",
+  "title": {
+    "en": "KMiB – Extra questions from Computer Networks (KM)",
+    "mk": "КМиБ – Дополнителни прашања од Компјутерски мрежи (КМ)"
+  },
+  "description": {
+    "en": "Questions from the KM second midterm 2026 and e-tests that also fit KMiB, without repeating the other quizzes. The last three are transport-layer review.",
+    "mk": "Прашања од вториот колоквиум 2026 и е-тестовите по КМ што одговараат и за КМиБ, без повторување на другите квизови. Последните три се повторување на транспортен слој."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 2100,
+  "timed": false,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Midterm 2",
+    "KM"
+  ],
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "A computer is in VLAN 1 (ports 1–8). VLAN 2 has ports 9–15. With which computers does it communicate **through a router**?",
+        "mk": "Компјутер е во VLAN 1 (порти 1–8). VLAN 2 ги има портите 9–15. Со кои компјутери комуницира **со посредство на рутер**?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** when a router is needed.\n\n**Answer:** only for the other VLAN: 9 and 10.\n\n**Watch out:** read whether the question is about broadcast (same VLAN) or about a router (other VLAN).",
+        "mk": "**Што се бара:** кога треба рутер.\n\n**Одговор:** само за другата VLAN: 9 и 10.\n\n**Внимавај:** прочитај дали се прашува за broadcast (иста VLAN) или за рутер (друга VLAN)."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the one on port 8",
+            "mk": "оној на портата 8"
+          },
+          "correct": false,
+          "why": {
+            "en": "Same VLAN.",
+            "mk": "Иста VLAN."
+          }
+        },
+        {
+          "text": {
+            "en": "the one on port 9",
+            "mk": "оној на портата 9"
+          },
+          "correct": true,
+          "why": {
+            "en": "Another VLAN = another network.",
+            "mk": "Друга VLAN = друга мрежа."
+          }
+        },
+        {
+          "text": {
+            "en": "the one on port 10",
+            "mk": "оној на портата 10"
+          },
+          "correct": true,
+          "why": {
+            "en": "Also VLAN 2.",
+            "mk": "И тој е во VLAN 2."
+          }
+        },
+        {
+          "text": {
+            "en": "the one on port 2",
+            "mk": "оној на портата 2"
+          },
+          "correct": false,
+          "why": {
+            "en": "Same VLAN, directly through the switch.",
+            "mk": "Иста VLAN, директно преку преклопникот."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "PC1 and PC2 are connected to a switch, the switch to router R3, R3 to router R2, and R2 to a server. How many **networks** are there?",
+        "mk": "PC1 и PC2 се поврзани со преклопник, преклопникот со рутерот R3, R3 со рутерот R2, а R2 со сервер. Колку **мрежи** има?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** counting IP networks.\n\n**Idea:** each interface of a router is in a different network; a switch doesn't separate networks.\n\n**Steps:**\n\n1. PC1 + PC2 + R3\n2. R3 – R2\n3. R2 – server\n\n**Answer:** 3.\n\n**Watch out:** the link between two routers is a network too.",
+        "mk": "**Што се бара:** броење IP мрежи.\n\n**Идеја:** секој интерфејс на рутер е во различна мрежа; преклопникот не одвојува мрежи.\n\n**Чекори:**\n\n1. PC1 + PC2 + R3\n2. R3 – R2\n3. R2 – сервер\n\n**Одговор:** 3.\n\n**Внимавај:** и линкот меѓу два рутера е мрежа."
+      },
+      "answer": 3,
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": 2,
+          "note": {
+            "en": "The link R3–R2 is also a network.",
+            "mk": "И линкот R3–R2 е мрежа."
+          }
+        },
+        {
+          "answer": 5,
+          "note": {
+            "en": "You counted cables; the switch joins its links into one network.",
+            "mk": "Броеше кабли; преклопникот ги спојува линковите во една мрежа."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Host B sends packets to host A. Fill in the addresses on both segments.",
+        "mk": "Хостот B праќа пакети до хостот A. Пополни ги адресите на двата сегмента."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** headers for B → A.\n\n**Answer:** segment 2: 49-BD-D2 → 1A-23-F9; segment 1: E6-E9-00 → 74-29-9C; IP always 192.168.1.2 → 172.16.35.42.\n\n**Watch out:** on segment 2 the destination MAC is the **router's**, although the destination IP is A's; on the exam many chose A's or B's MAC.",
+        "mk": "**Што се бара:** заглавја за B → A.\n\n**Одговор:** сегмент 2: 49-BD-D2 → 1A-23-F9; сегмент 1: E6-E9-00 → 74-29-9C; IP секогаш 192.168.1.2 → 172.16.35.42.\n\n**Внимавај:** на сегмент 2 дестинациската MAC е на **рутерот**, иако дестинациската IP е на A; на испитот многумина ја избраа онаа на A или B."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_A\" value=\"A&#10;172.16.35.42&#10;74-29-9C\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"0\" width=\"110\" height=\"56\" as=\"geometry\"/></mxCell><mxCell id=\"n_A2\" value=\"172.16.35.43&#10;CC-49-DE\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"130\" width=\"110\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_N1\" value=\"segment 1\" style=\"shape=ellipse;perimeter=ellipsePerimeter;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"255\" y=\"60\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R\" value=\"R\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"585\" y=\"60\" width=\"60\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_N2\" value=\"segment 2\" style=\"shape=ellipse;perimeter=ellipsePerimeter;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"870\" y=\"60\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_B\" value=\"B&#10;192.168.1.2&#10;49-BD-D2\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"1095\" y=\"0\" width=\"110\" height=\"56\" as=\"geometry\"/></mxCell><mxCell id=\"n_B2\" value=\"192.168.1.3&#10;88-B2-2F\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"1095\" y=\"130\" width=\"110\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_A\" target=\"n_N1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_A2\" target=\"n_N1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_N1\" target=\"n_R\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p1\" value=\"172.16.35.1 E6-E9-00\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R\" target=\"n_N2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p0\" value=\"192.168.1.1 1A-23-F9\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_N2\" target=\"n_B\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_N2\" target=\"n_B2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "MAC addresses are shortened to the first three bytes",
+            "mk": "MAC адресите се скратени на првите три бајти"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "tableN|Src MAC,Dst MAC,Src IP,Dst IP|segment 2,segment 1",
+      "tableN": {
+        "rows": 2,
+        "columns": 4
+      },
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "49-BD-D2",
+            "mk": "49-BD-D2"
+          },
+          "choices": [
+            {
+              "en": "74-29-9C",
+              "mk": "74-29-9C"
+            },
+            {
+              "en": "E6-E9-00",
+              "mk": "E6-E9-00"
+            },
+            {
+              "en": "1A-23-F9",
+              "mk": "1A-23-F9"
+            },
+            {
+              "en": "49-BD-D2",
+              "mk": "49-BD-D2"
+            },
+            {
+              "en": "88-B2-2F",
+              "mk": "88-B2-2F"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "1A-23-F9",
+            "mk": "1A-23-F9"
+          },
+          "choices": [
+            {
+              "en": "74-29-9C",
+              "mk": "74-29-9C"
+            },
+            {
+              "en": "E6-E9-00",
+              "mk": "E6-E9-00"
+            },
+            {
+              "en": "1A-23-F9",
+              "mk": "1A-23-F9"
+            },
+            {
+              "en": "49-BD-D2",
+              "mk": "49-BD-D2"
+            },
+            {
+              "en": "88-B2-2F",
+              "mk": "88-B2-2F"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "192.168.1.2",
+            "mk": "192.168.1.2"
+          },
+          "choices": [
+            {
+              "en": "172.16.35.42",
+              "mk": "172.16.35.42"
+            },
+            {
+              "en": "172.16.35.1",
+              "mk": "172.16.35.1"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.1.2",
+              "mk": "192.168.1.2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "172.16.35.42",
+            "mk": "172.16.35.42"
+          },
+          "choices": [
+            {
+              "en": "172.16.35.42",
+              "mk": "172.16.35.42"
+            },
+            {
+              "en": "172.16.35.1",
+              "mk": "172.16.35.1"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.1.2",
+              "mk": "192.168.1.2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "E6-E9-00",
+            "mk": "E6-E9-00"
+          },
+          "choices": [
+            {
+              "en": "74-29-9C",
+              "mk": "74-29-9C"
+            },
+            {
+              "en": "E6-E9-00",
+              "mk": "E6-E9-00"
+            },
+            {
+              "en": "1A-23-F9",
+              "mk": "1A-23-F9"
+            },
+            {
+              "en": "49-BD-D2",
+              "mk": "49-BD-D2"
+            },
+            {
+              "en": "88-B2-2F",
+              "mk": "88-B2-2F"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "74-29-9C",
+            "mk": "74-29-9C"
+          },
+          "choices": [
+            {
+              "en": "74-29-9C",
+              "mk": "74-29-9C"
+            },
+            {
+              "en": "E6-E9-00",
+              "mk": "E6-E9-00"
+            },
+            {
+              "en": "1A-23-F9",
+              "mk": "1A-23-F9"
+            },
+            {
+              "en": "49-BD-D2",
+              "mk": "49-BD-D2"
+            },
+            {
+              "en": "88-B2-2F",
+              "mk": "88-B2-2F"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "192.168.1.2",
+            "mk": "192.168.1.2"
+          },
+          "choices": [
+            {
+              "en": "172.16.35.42",
+              "mk": "172.16.35.42"
+            },
+            {
+              "en": "172.16.35.1",
+              "mk": "172.16.35.1"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.1.2",
+              "mk": "192.168.1.2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "172.16.35.42",
+            "mk": "172.16.35.42"
+          },
+          "choices": [
+            {
+              "en": "172.16.35.42",
+              "mk": "172.16.35.42"
+            },
+            {
+              "en": "172.16.35.1",
+              "mk": "172.16.35.1"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.1.2",
+              "mk": "192.168.1.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Forwarding by address ranges: which interface does the router choose?",
+        "mk": "Препраќање по опсег на адреси: кој интерфејс го избира рутерот?"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the range that contains each address.\n\n**Numbers:** third byte: 16–23 → 0; 24 → 1; 25–31 → 2; anything else → 3. Here: 18, 24, 25, 32.\n\n**Answer:** 0, 1, 2, 3.\n\n**Watch out:** convert the third byte to decimal; comparing long bit strings by eye leads to mistakes.",
+        "mk": "**Што се бара:** опсегот што ја содржи секоја адреса.\n\n**Бројки:** трет бајт: 16–23 → 0; 24 → 1; 25–31 → 2; сѐ друго → 3. Овде: 18, 24, 25, 32.\n\n**Одговор:** 0, 1, 2, 3.\n\n**Внимавај:** претвори го третиот бајт во декаден; споредба на долги битови \"од око\" води до грешки."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Range of the third byte (first two bytes 11001000 00010111)</th><th>Interface</th></tr></thead><tbody><tr><td>00010000 – 00010111</td><td>0</td></tr><tr><td>00011000</td><td>1</td></tr><tr><td>00011001 – 00011111</td><td>2</td></tr><tr><td>otherwise</td><td>3</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Опсег на третиот бајт (првите два бајта се 11001000 00010111)</th><th>Интерфејс</th></tr></thead><tbody><tr><td>00010000 – 00010111</td><td>0</td></tr><tr><td>00011000</td><td>1</td></tr><tr><td>00011001 – 00011111</td><td>2</td></tr><tr><td>во спротивно</td><td>3</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "tableVoneEnd-Destination,Interface",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "11001000 00010111 00010010 00000001:",
+            "mk": "11001000 00010111 00010010 00000001:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "0",
+            "mk": "0"
+          },
+          "choices": [
+            {
+              "en": "0",
+              "mk": "0"
+            },
+            {
+              "en": "1",
+              "mk": "1"
+            },
+            {
+              "en": "2",
+              "mk": "2"
+            },
+            {
+              "en": "3",
+              "mk": "3"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "11001000 00010111 00011000 11111111:",
+            "mk": "11001000 00010111 00011000 11111111:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "1",
+            "mk": "1"
+          },
+          "choices": [
+            {
+              "en": "0",
+              "mk": "0"
+            },
+            {
+              "en": "1",
+              "mk": "1"
+            },
+            {
+              "en": "2",
+              "mk": "2"
+            },
+            {
+              "en": "3",
+              "mk": "3"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "11001000 00010111 00011001 00000000:",
+            "mk": "11001000 00010111 00011001 00000000:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "2",
+            "mk": "2"
+          },
+          "choices": [
+            {
+              "en": "0",
+              "mk": "0"
+            },
+            {
+              "en": "1",
+              "mk": "1"
+            },
+            {
+              "en": "2",
+              "mk": "2"
+            },
+            {
+              "en": "3",
+              "mk": "3"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "11001000 00010111 00100000 00000000:",
+            "mk": "11001000 00010111 00100000 00000000:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "3",
+            "mk": "3"
+          },
+          "choices": [
+            {
+              "en": "0",
+              "mk": "0"
+            },
+            {
+              "en": "1",
+              "mk": "1"
+            },
+            {
+              "en": "2",
+              "mk": "2"
+            },
+            {
+              "en": "3",
+              "mk": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In a router …",
+        "mk": "Во рутерот …"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the order of the two functions.\n\n**Answer:** routing, then forwarding.\n\n**Watch out:** later both run side by side; the question is about what one packet needs.",
+        "mk": "**Што се бара:** редоследот на двете функции.\n\n**Одговор:** рутирање, па препраќање.\n\n**Внимавај:** подоцна двете работат паралелно; прашањето е што му треба на еден пакет."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "first forwarding is done, and then routing",
+            "mk": "најпрвин се врши препраќање, па потоа рутирање"
+          },
+          "correct": false,
+          "why": {
+            "en": "The table would still be empty.",
+            "mk": "Табелата сѐ уште би била празна."
+          }
+        },
+        {
+          "text": {
+            "en": "first routing fills the table, and then packets are forwarded by it",
+            "mk": "најпрвин се врши рутирање, па потоа препраќање"
+          },
+          "correct": true,
+          "why": {
+            "en": "Without a route in the table there is nowhere to forward.",
+            "mk": "Без рута во табелата нема каде да се препрати."
+          }
+        },
+        {
+          "text": {
+            "en": "forwarding is done by the routing processor for every packet",
+            "mk": "препраќањето го врши рутирачкиот процесор за секој пакет"
+          },
+          "correct": false,
+          "why": {
+            "en": "The input ports do it, in hardware.",
+            "mk": "Го вршат влезните порти, хардверски."
+          }
+        },
+        {
+          "text": {
+            "en": "only forwarding is done; hosts do the routing",
+            "mk": "се врши само препраќање; рутирањето го вршат хостовите"
+          },
+          "correct": false,
+          "why": {
+            "en": "Hosts know only their default gateway.",
+            "mk": "Хостовите го знаат само својот излез."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which cabling is allowed with Fast Ethernet (100 Mbps)?",
+        "mk": "Кои каблирања се дозволени кај Fast Етернет (100 Mbps)?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** media for 100 Mbps.\n\n**Answer:** twisted pair Cat 5 and Cat 3 (and fibre, 100BASE-FX).\n\n**Watch out:** coaxial bus Ethernet ended with 10 Mbps.",
+        "mk": "**Што се бара:** медиуми за 100 Mbps.\n\n**Одговор:** уплетена парица Cat 5 и Cat 3 (и оптика, 100BASE-FX).\n\n**Внимавај:** Етернет со коаксијална магистрала заврши со 10 Mbps."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Cat 5 twisted pair",
+            "mk": "Cat 5 уплетена парица"
+          },
+          "correct": true,
+          "why": {
+            "en": "100BASE-TX, two pairs.",
+            "mk": "100BASE-TX, две парици."
+          }
+        },
+        {
+          "text": {
+            "en": "thick coaxial cable",
+            "mk": "дебел коаксијален кабел"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's 10BASE5.",
+            "mk": "Тоа е 10BASE5."
+          }
+        },
+        {
+          "text": {
+            "en": "Cat 3 twisted pair",
+            "mk": "Cat 3 уплетена парица"
+          },
+          "correct": true,
+          "why": {
+            "en": "100BASE-T4, all four pairs.",
+            "mk": "100BASE-T4, сите четири парици."
+          }
+        },
+        {
+          "text": {
+            "en": "thin coaxial cable",
+            "mk": "тенок коаксијален кабел"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's 10BASE2.",
+            "mk": "Тоа е 10BASE2."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does 10BASE5 mean?",
+        "mk": "Што означува 10BASE5?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the Ethernet naming scheme.\n\n**Answer:** 10 Mbps, baseband, 500 m.\n\n**Watch out:** in newer names the last letter is the medium: T = twisted pair, F = fibre.",
+        "mk": "**Што се бара:** шемата на имиња кај Етернет.\n\n**Одговор:** 10 Mbps, baseband, 500 m.\n\n**Внимавај:** кај поновите имиња последната буква е медиумот: T = парица, F = оптика."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "10 Mbps, baseband signalling, segments up to 5 km",
+            "mk": "10 Mbps, baseband сигнализација, сегмент до 5 km"
+          },
+          "correct": false,
+          "why": {
+            "en": "The 5 means 5 · 100 m.",
+            "mk": "5 значи 5 · 100 m."
+          }
+        },
+        {
+          "text": {
+            "en": "10 Mbps, baseband signalling, segments up to 500 m",
+            "mk": "10 Mbps, baseband сигнализација, сегмент до 500 m"
+          },
+          "correct": true,
+          "why": {
+            "en": "Speed – signalling – length in hundreds of metres.",
+            "mk": "Брзина – сигнализација – должина во стотици метри."
+          }
+        },
+        {
+          "text": {
+            "en": "10 Mbps, baseband signalling, at most 500 stations",
+            "mk": "10 Mbps, baseband сигнализација, најмногу 500 станици"
+          },
+          "correct": false,
+          "why": {
+            "en": "The number isn't about stations.",
+            "mk": "Бројот не е за станици."
+          }
+        },
+        {
+          "text": {
+            "en": "10 Gbps, baseband signalling, segments up to 500 m",
+            "mk": "10 Gbps, baseband сигнализација, сегмент до 500 m"
+          },
+          "correct": false,
+          "why": {
+            "en": "Gbps is written 10GBASE.",
+            "mk": "Gbps се пишува 10GBASE."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which MAC protocols are of the \"taking turns\" kind?",
+        "mk": "Кои MAC протоколи се \"преку одреден редослед\"?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the third family of MAC protocols.\n\n**Answer:** Token Ring, FDDI.\n\n**Watch out:** in TDM everybody also has a \"turn\", but fixed, even when there is nothing to send.",
+        "mk": "**Што се бара:** третата фамилија MAC протоколи.\n\n**Одговор:** Token Ring, FDDI.\n\n**Внимавај:** и кај TDM секој има \"ред\", но фиксен, дури и кога нема што да прати."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "FDDI",
+            "mk": "FDDI"
+          },
+          "correct": true,
+          "why": {
+            "en": "A fibre ring, also with a token.",
+            "mk": "Оптички прстен, исто со токен."
+          }
+        },
+        {
+          "text": {
+            "en": "FDM",
+            "mk": "FDM"
+          },
+          "correct": false,
+          "why": {
+            "en": "Channel partitioning.",
+            "mk": "Поделба на каналот."
+          }
+        },
+        {
+          "text": {
+            "en": "Token Ring",
+            "mk": "Token Ring"
+          },
+          "correct": true,
+          "why": {
+            "en": "The token goes from station to station.",
+            "mk": "Токенот оди од станица до станица."
+          }
+        },
+        {
+          "text": {
+            "en": "CSMA",
+            "mk": "CSMA"
+          },
+          "correct": false,
+          "why": {
+            "en": "Random access with listening.",
+            "mk": "Случаен пристап со наслушнување."
+          }
+        },
+        {
+          "text": {
+            "en": "TDM",
+            "mk": "TDM"
+          },
+          "correct": false,
+          "why": {
+            "en": "Channel partitioning.",
+            "mk": "Поделба на каналот."
+          }
+        },
+        {
+          "text": {
+            "en": "ALOHA",
+            "mk": "ALOHA"
+          },
+          "correct": false,
+          "why": {
+            "en": "Random access.",
+            "mk": "Случаен пристап."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In a high-level picture of a router, X marks the parts at the left and right edge, where the links come in and go out. What is X?",
+        "mk": "На слика со општа архитектура на рутер, со X се означени деловите на левиот и десниот раб, каде што влегуваат и излегуваат линковите. Што е X?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the parts of a router.\n\n**Answer:** ports.\n\n**Watch out:** ports of a router are hardware; they have nothing to do with TCP/UDP port numbers.",
+        "mk": "**Што се бара:** деловите на рутер.\n\n**Одговор:** порти.\n\n**Внимавај:** портите на рутер се хардвер; немаат врска со броевите на TCP/UDP порти."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the switching fabric",
+            "mk": "структура за брзо препраќање"
+          },
+          "correct": false,
+          "why": {
+            "en": "It is in the middle.",
+            "mk": "Таа е во средината."
+          }
+        },
+        {
+          "text": {
+            "en": "input and output ports",
+            "mk": "влезни и излезни порти"
+          },
+          "correct": true,
+          "why": {
+            "en": "Each has a physical, a link-layer and a network-layer part.",
+            "mk": "Секоја има физички, податочен и мрежен дел."
+          }
+        },
+        {
+          "text": {
+            "en": "the routing processor",
+            "mk": "рутирачки процесор"
+          },
+          "correct": false,
+          "why": {
+            "en": "It is above, in the control plane.",
+            "mk": "Тој е горе, во контролната рамнина."
+          }
+        },
+        {
+          "text": {
+            "en": "the forwarding table",
+            "mk": "табела за препраќање"
+          },
+          "correct": false,
+          "why": {
+            "en": "It is a table **inside** the input ports.",
+            "mk": "Тоа е табела **внатре** во влезните порти."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A TCP connection uses **TCP Tahoe**. At the start cwnd = 1 segment and ssthresh = 8; rwnd is large until step 13. In every step a full window is sent. Fill in the number of sent segments and ssthresh in each step. (Slow start never jumps over ssthresh.)",
+        "mk": "TCP конекција користи **TCP Tahoe**. На почетокот cwnd = 1 сегмент и ssthresh = 8; rwnd е голем до чекорот 13. Во секој чекор се праќа цел прозорец. Пополни го бројот на испратени сегменти и ssthresh во секој чекор. (Бавниот старт никогаш не го прескокнува ssthresh.)"
+      },
+      "points": 9,
+      "explanation": {
+        "en": "**What's asked:** 14 steps of TCP Tahoe.\n\n**Idea:** below ssthresh the window doubles (slow start), from ssthresh on it grows by 1 (congestion avoidance). After **any** loss: ssthresh = half of the window, cwnd = 1.\n\n**Steps:**\n\n1. 1, 2, 4, 8, 9, 10\n2. timeout at 10 → ssthresh 5: 1, 2, 4, 5, 6\n3. 3 duplicate ACKs at 6 → ssthresh 3: 1, 2\n4. cwnd would be 3, but rwnd = 2 → only 2 are sent\n\n**Watch out:** sent = min(cwnd, rwnd). Changing rwnd doesn't change ssthresh.",
+        "mk": "**Што се бара:** 14 чекори на TCP Tahoe.\n\n**Идеја:** под ssthresh прозорецот се удвојува (slow start), од ssthresh натаму расте за 1 (congestion avoidance). По **секоја** загуба: ssthresh = половина прозорец, cwnd = 1.\n\n**Чекори:**\n\n1. 1, 2, 4, 8, 9, 10\n2. timeout кај 10 → ssthresh 5: 1, 2, 4, 5, 6\n3. 3 дупликати ACK кај 6 → ssthresh 3: 1, 2\n4. cwnd би бил 3, но rwnd = 2 → се праќаат само 2\n\n**Внимавај:** испратено = min(cwnd, rwnd). Промена на rwnd не го менува ssthresh."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Step</th><th>Event at the end of the step</th></tr></thead><tbody><tr><td>6</td><td>timeout</td></tr><tr><td>11</td><td>3 duplicate ACKs</td></tr><tr><td>13</td><td>the receiver announces rwnd = 2 segments</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Чекор</th><th>Настан на крајот од чекорот</th></tr></thead><tbody><tr><td>6</td><td>timeout</td></tr><tr><td>11</td><td>3 дупликати ACK</td></tr><tr><td>13</td><td>примачот објавува rwnd = 2 сегменти</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "tableN|Sent,ssthresh|1,2,3,4,5,6,7,8,9,10,11,12,13,14",
+      "tableN": {
+        "rows": 14,
+        "columns": 2
+      },
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 9,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 10,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 5,
+              "note": {
+                "en": "That's Reno. Tahoe starts from 1 after any loss.",
+                "mk": "Тоа е Reno. Tahoe почнува од 1 по секоја загуба."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 3,
+              "note": {
+                "en": "Tahoe also starts from 1 after 3 duplicate ACKs.",
+                "mk": "Tahoe почнува од 1 и по 3 дупликати ACK."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The chart shows cwnd (in segments) of a TCP connection for each RTT.",
+        "mk": "Графикот го прикажува cwnd (во сегменти) на TCP конекција за секој RTT."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** reading a cwnd chart.\n\n**Idea:** the curve changes from doubling to +1 exactly at ssthresh.\n\n**Answer:** 6; 10 / 2 = 5; congestion avoidance.\n\n**Watch out:** a fall to 1 after a timeout happens in both Tahoe and Reno, so this chart alone doesn't tell which one it is.",
+        "mk": "**Што се бара:** читање график на cwnd.\n\n**Идеја:** кривата преминува од удвојување на +1 токму кај ssthresh.\n\n**Одговор:** 6; 10 / 2 = 5; congestion avoidance.\n\n**Внимавај:** паѓање на 1 по timeout има и кај Tahoe и кај Reno, па само од овој график не се знае која е верзијата."
+      },
+      "content": [
+        {
+          "type": "chart",
+          "chart": {
+            "kind": "line",
+            "labels": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15"
+            ],
+            "series": [
+              {
+                "name": "cwnd",
+                "values": [
+                  1,
+                  2,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  1,
+                  2,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              }
+            ],
+            "xLabel": "RTT",
+            "yLabel": "cwnd"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The initial value of ssthresh is",
+            "mk": "Почетната вредност на ssthresh е"
+          },
+          "textAfter": "",
+          "answer": 6,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 10,
+              "note": {
+                "en": "10 is the largest window, just before the loss.",
+                "mk": "10 е најголемиот прозорец, непосредно пред загубата."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "; after the loss it is",
+            "mk": "; по загубата е"
+          },
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 6,
+              "note": {
+                "en": "After a loss ssthresh becomes half of cwnd: 10 / 2.",
+                "mk": "По загуба ssthresh станува половина од cwnd: 10 / 2."
+              }
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": " From RTT 4 to 8 TCP is in the state",
+            "mk": " Од RTT 4 до 8 TCP е во состојба"
+          },
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": {
+            "en": "congestion avoidance",
+            "mk": "congestion avoidance"
+          },
+          "choices": [
+            {
+              "en": "slow start",
+              "mk": "slow start"
+            },
+            {
+              "en": "congestion avoidance",
+              "mk": "congestion avoidance"
+            },
+            {
+              "en": "fast recovery",
+              "mk": "fast recovery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Hosts A and B exchange segments of {=b} B. A sends with Seq = {=x} five segments in a row, and the **second** one is lost. The others arrive, and B keeps them in its buffer (cumulative ACKs).",
+        "mk": "Хостовите A и B разменуваат сегменти од по {=b} B. A праќа пет сегменти по ред, почнувајќи со Seq = {=x}, а **вториот** се губи. Другите пристигнуваат и B ги чува во бафер (кумулативни ACK)."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** cumulative ACKs with one loss.\n\n**Idea:** ACK = the next byte that is missing.\n\n**Numbers:** {=x} + {=b} = {=x+b}; {=x} + 5 · {=b} = {=x+5*b}.\n\n**Answer:** {=x+b}; {=x+b}; {=x+5*b}.\n\n**Watch out:** three duplicate ACKs arrive for {=x+b}, so the resend comes before the timeout.",
+        "mk": "**Што се бара:** кумулативни ACK со една загуба.\n\n**Идеја:** ACK = следниот бајт што недостига.\n\n**Бројки:** {=x} + {=b} = {=x+b}; {=x} + 5 · {=b} = {=x+5*b}.\n\n**Одговор:** {=x+b}; {=x+b}; {=x+5*b}.\n\n**Внимавај:** за {=x+b} пристигнуваат три дупликати ACK, па повторното праќање е пред timeout."
+      },
+      "vars": {
+        "b": {
+          "pick": [
+            250,
+            350,
+            450
+          ]
+        },
+        "x": {
+          "pick": [
+            500,
+            700,
+            900,
+            1000
+          ]
+        }
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "The ACK for the last received segment is",
+            "mk": "ACK за последниот примен сегмент е"
+          },
+          "textAfter": "",
+          "answer": "=x+b",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=x+5*b",
+              "note": {
+                "en": "B can't confirm beyond the gap.",
+                "mk": "B не може да потврди преку дупката."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "; then A resends with Seq =",
+            "mk": "; потоа A повторно праќа со Seq ="
+          },
+          "textAfter": "",
+          "answer": "=x+b",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "; and the next ACK after that is",
+            "mk": "; а следниот ACK по тоа е"
+          },
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": "=x+5*b",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=x+2*b",
+              "note": {
+                "en": "The segments behind the gap are already in the buffer.",
+                "mk": "Сегментите зад дупката се веќе во баферот."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

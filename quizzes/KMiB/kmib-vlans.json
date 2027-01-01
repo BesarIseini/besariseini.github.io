@@ -1,0 +1,2006 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-vlans",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "link-layer",
+  "category": "Practical",
+  "title": {
+    "en": "KMiB – Practice: VLANs",
+    "mk": "КМиБ – Вежби: VLAN мрежи"
+  },
+  "description": {
+    "en": "Domains, trunk and access links, and MAC tables for traffic inside a VLAN and between VLANs.",
+    "mk": "Домени, trunk и access линкови и MAC табели за сообраќај во иста и меѓу различни VLAN мрежи."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 2100,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "vlan",
+    "trunk",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "Answer the questions about the LAN in the diagram. Router R1 routes between the VLANs over one link.",
+        "mk": "Одговори на прашањата за LAN мрежата на дијаграмот. Рутерот R1 рутира меѓу VLAN мрежите преку еден линк."
+      },
+      "explanation": {
+        "en": "**Setting:** two switches, several VLANs and a router on one trunk.\n\n**Plan:** for every packet ask first: same VLAN or not?",
+        "mk": "**Поставка:** два преклопника, повеќе VLAN мрежи и рутер на еден trunk.\n\n**План:** за секој пакет прво прашај: иста VLAN или не?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_PC1\" value=\"PC1&#10;VLAN 1&#10;0011\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"0\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_PC2\" value=\"PC2&#10;VLAN 2&#10;0022\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"100\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Server1\" value=\"Server1&#10;VLAN 4&#10;0014\" style=\"rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"210\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Laptop1\" value=\"Laptop1&#10;VLAN 1&#10;0031\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"700\" y=\"0\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Laptop2\" value=\"Laptop2&#10;VLAN 2&#10;0032\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"700\" y=\"100\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Printer1\" value=\"Printer1&#10;VLAN 3&#10;0043\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"700\" y=\"210\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_SW1\" value=\"SW1\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"230\" y=\"110\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_SW2\" value=\"SW2\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"470\" y=\"110\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R1\" value=\"R1&#10;0001\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"230\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_PC1\" target=\"n_SW1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p1\" value=\"e2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_PC2\" target=\"n_SW1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p1\" value=\"e1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_Server1\" target=\"n_SW1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p1\" value=\"e5\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_Laptop1\" target=\"n_SW2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p1\" value=\"e2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_Laptop2\" target=\"n_SW2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p1\" value=\"e3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_Printer1\" target=\"n_SW2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p1\" value=\"e4\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_SW1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6p0\" value=\"f1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e6\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6p1\" value=\"e3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e6\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW1\" target=\"n_SW2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7p0\" value=\"e4\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e7\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7p1\" value=\"e1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e7\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Four VLANs on two switches",
+            "mk": "Четири VLAN на два преклопника"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**a)** All links are half-duplex Ethernet. Count the domains.",
+            "mk": "**а)** Сите линкови се half-duplex Етернет. Изброј ги домените."
+          },
+          "points": 4,
+          "explanation": {
+            "en": "**What's asked:** domains with and without VLANs.\n\n**Idea:** one broadcast domain per VLAN; one collision domain per switch port (link).\n\n**Numbers:** 4 VLANs; links: 6 to hosts + 1 to the router + 1 between the switches = 8.\n\n**Watch out:** VLANs change only broadcast domains, never collision domains.",
+            "mk": "**Што се бара:** домени со и без VLAN.\n\n**Идеја:** по еден бродкаст домен за секоја VLAN; по еден колизиски домен за секоја порта (линк) на преклопник.\n\n**Бројки:** 4 VLAN мрежи; линкови: 6 до хостови + 1 до рутерот + 1 меѓу преклопниците = 8.\n\n**Внимавај:** VLAN ги менува само бродкаст домените, никогаш колизиските."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": {
+                "en": "Broadcast domains:",
+                "mk": "Бродкаст домени:"
+              },
+              "textAfter": "",
+              "answer": 4,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 5,
+                  "note": {
+                    "en": "The router's trunk isn't a separate domain; it is part of all the VLANs.",
+                    "mk": "Trunk линкот кон рутерот не е посебен домен; дел е од сите VLAN мрежи."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": "; collision domains:",
+                "mk": "; колизиски домени:"
+              },
+              "textAfter": "",
+              "answer": 8,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": "; without VLANs, broadcast domains:",
+                "mk": "; без VLAN, бродкаст домени:"
+              },
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": "and collision domains:",
+                "mk": "и колизиски домени:"
+              },
+              "textAfter": "",
+              "answer": 8,
+              "tolerance": {
+                "type": "strict"
+              }
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**b)** All ARP and MAC tables are empty. Then Laptop1 sends a packet to Printer1. Fill in the MAC tables in the order of learning (/ for cells that stay empty).",
+            "mk": "**б)** Сите ARP и MAC табели се празни. Потоа Laptop1 праќа пакет до Printer1. Пополни ги MAC табелите по редослед на учење (/ за полиња што остануваат празни)."
+          },
+          "points": 6,
+          "explanation": {
+            "en": "**What's asked:** learning during Laptop1 → Printer1.\n\n**Idea:** different VLANs: the packet must go through R1. First ARP for the gateway in VLAN 1, then R1's ARP for Printer1 in VLAN 3.\n\n**Steps:**\n\n- SW1: 0031 on e4, then 0001 on e3, then 0043 on e4\n- SW2: 0031 on e2, then 0001 on e1, then 0043 on e4\n\n**Watch out:** broadcast ARP requests cross the trunk, so both switches learn the sender.",
+            "mk": "**Што се бара:** учење при Laptop1 → Printer1.\n\n**Идеја:** различни VLAN: пакетот мора преку R1. Прво ARP за излезот во VLAN 1, па ARP од R1 за Printer1 во VLAN 3.\n\n**Чекори:**\n\n- SW1: 0031 на e4, па 0001 на e3, па 0043 на e4\n- SW2: 0031 на e2, па 0001 на e1, па 0043 на e4\n\n**Внимавај:** broadcast ARP барањата минуваат низ trunk линкот, па двата преклопника го учат испраќачот."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|SW1 port,SW1 MAC,SW2 port,SW2 MAC|1,2,3",
+          "tableN": {
+            "rows": 3,
+            "columns": 4
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e4",
+                "mk": "e4"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "e5",
+                  "mk": "e5"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0031",
+                "mk": "0031"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0022",
+                  "mk": "0022"
+                },
+                {
+                  "en": "0031",
+                  "mk": "0031"
+                },
+                {
+                  "en": "0043",
+                  "mk": "0043"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e2",
+                "mk": "e2"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0031",
+                "mk": "0031"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0022",
+                  "mk": "0022"
+                },
+                {
+                  "en": "0031",
+                  "mk": "0031"
+                },
+                {
+                  "en": "0043",
+                  "mk": "0043"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e3",
+                "mk": "e3"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "e5",
+                  "mk": "e5"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0001",
+                "mk": "0001"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0022",
+                  "mk": "0022"
+                },
+                {
+                  "en": "0031",
+                  "mk": "0031"
+                },
+                {
+                  "en": "0043",
+                  "mk": "0043"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e1",
+                "mk": "e1"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0001",
+                "mk": "0001"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0022",
+                  "mk": "0022"
+                },
+                {
+                  "en": "0031",
+                  "mk": "0031"
+                },
+                {
+                  "en": "0043",
+                  "mk": "0043"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e4",
+                "mk": "e4"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "e5",
+                  "mk": "e5"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0043",
+                "mk": "0043"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0022",
+                  "mk": "0022"
+                },
+                {
+                  "en": "0031",
+                  "mk": "0031"
+                },
+                {
+                  "en": "0043",
+                  "mk": "0043"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e4",
+                "mk": "e4"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0043",
+                "mk": "0043"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0022",
+                  "mk": "0022"
+                },
+                {
+                  "en": "0031",
+                  "mk": "0031"
+                },
+                {
+                  "en": "0043",
+                  "mk": "0043"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Sending a packet over one link takes 5 µs. With all tables filled and no other traffic, after how many µs does the packet from Laptop1 reach Printer1?",
+            "mk": "Преносот на пакет низ еден линк трае 5 µs. Со пополнети табели и без друг сообраќај, по колку µs пакетот од Laptop1 стигнува до Printer1?"
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** the delay over several store-and-forward links.\n\n**Idea:** count the links on the path: 6, because it goes to R1 and back.\n\n**Numbers:** 6 · 5 = 30.\n\n**Answer:** 30 µs.\n\n**Watch out:** every switch and the router receive the whole frame before sending it on.",
+            "mk": "**Што се бара:** доцнење преку повеќе store-and-forward линкови.\n\n**Идеја:** изброј ги линковите на патот: 6, бидејќи оди до R1 и назад.\n\n**Бројки:** 6 · 5 = 30.\n\n**Одговор:** 30 µs.\n\n**Внимавај:** секој преклопник и рутерот ја примаат целата рамка пред да ја препратат."
+          },
+          "answer": 30,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 25,
+              "note": {
+                "en": "One link is missing; count the first and the last one too.",
+                "mk": "Недостига еден линк; брои ги и првиот и последниот."
+              }
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**c)** All ARP and MAC tables are empty. Then PC2 sends a packet to Laptop2. Fill in the MAC tables in the order of learning (/ for cells that stay empty).",
+            "mk": "**в)** Сите ARP и MAC табели се празни. Потоа PC2 праќа пакет до Laptop2. Пополни ги MAC табелите по редослед на учење (/ за полиња што остануваат празни)."
+          },
+          "points": 4,
+          "explanation": {
+            "en": "**What's asked:** learning during PC2 → Laptop2.\n\n**Idea:** same VLAN: the frame goes straight to the host, the router isn't involved.\n\n**Steps:**\n\n- SW1: 0022 on e1, then 0032 on e4\n- SW2: 0022 on e1, then 0032 on e3\n\n**Watch out:** broadcast ARP requests cross the trunk, so both switches learn the sender.",
+            "mk": "**Што се бара:** учење при PC2 → Laptop2.\n\n**Идеја:** иста VLAN: рамката оди директно до хостот, без рутерот.\n\n**Чекори:**\n\n- SW1: 0022 на e1, па 0032 на e4\n- SW2: 0022 на e1, па 0032 на e3\n\n**Внимавај:** broadcast ARP барањата минуваат низ trunk линкот, па двата преклопника го учат испраќачот."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|SW1 port,SW1 MAC,SW2 port,SW2 MAC|1,2",
+          "tableN": {
+            "rows": 2,
+            "columns": 4
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e1",
+                "mk": "e1"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "e5",
+                  "mk": "e5"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0022",
+                "mk": "0022"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0022",
+                  "mk": "0022"
+                },
+                {
+                  "en": "0032",
+                  "mk": "0032"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e1",
+                "mk": "e1"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0022",
+                "mk": "0022"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0022",
+                  "mk": "0022"
+                },
+                {
+                  "en": "0032",
+                  "mk": "0032"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e4",
+                "mk": "e4"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "e5",
+                  "mk": "e5"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0032",
+                "mk": "0032"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0022",
+                  "mk": "0022"
+                },
+                {
+                  "en": "0032",
+                  "mk": "0032"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e3",
+                "mk": "e3"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0032",
+                "mk": "0032"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0022",
+                  "mk": "0022"
+                },
+                {
+                  "en": "0032",
+                  "mk": "0032"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Sending a packet over one link takes 5 µs. With all tables filled and no other traffic, after how many µs does the packet from PC2 reach Laptop2?",
+            "mk": "Преносот на пакет низ еден линк трае 5 µs. Со пополнети табели и без друг сообраќај, по колку µs пакетот од PC2 стигнува до Laptop2?"
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** the delay over several store-and-forward links.\n\n**Idea:** count the links on the path: 3.\n\n**Numbers:** 3 · 5 = 15.\n\n**Answer:** 15 µs.\n\n**Watch out:** every switch and the router receive the whole frame before sending it on.",
+            "mk": "**Што се бара:** доцнење преку повеќе store-and-forward линкови.\n\n**Идеја:** изброј ги линковите на патот: 3.\n\n**Бројки:** 3 · 5 = 15.\n\n**Одговор:** 15 µs.\n\n**Внимавај:** секој преклопник и рутерот ја примаат целата рамка пред да ја препратат."
+          },
+          "answer": 15,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 10,
+              "note": {
+                "en": "One link is missing; count the first and the last one too.",
+                "mk": "Недостига еден линк; брои ги и првиот и последниот."
+              }
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**d)** In this network there are",
+            "mk": "**г)** Во мрежата има"
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** kinds of links and the tagging protocol.\n\n**Answer:** 2 trunks (SW1–SW2, SW1–R1), 6 access links, 802.1q.\n\n**Watch out:** 802.1x is port authentication and 802.11 is Wi-Fi.",
+            "mk": "**Што се бара:** видови линкови и протоколот за тагирање.\n\n**Одговор:** 2 trunk (SW1–SW2, SW1–R1), 6 access, 802.1q.\n\n**Внимавај:** 802.1x е автентикација на порта, а 802.11 е Wi-Fi."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": {
+                "en": "trunk links and",
+                "mk": "trunk линкови и"
+              },
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 1,
+                  "note": {
+                    "en": "The link to the router carries several VLANs too.",
+                    "mk": "И линкот кон рутерот носи повеќе VLAN мрежи."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": {
+                "en": "access links; the protocol for tagging on trunks is",
+                "mk": "access линкови; протоколот за тагирање на trunk линковите е"
+              },
+              "answer": 6,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": {
+                "en": ".",
+                "mk": "."
+              },
+              "answer": {
+                "en": "802.1q",
+                "mk": "802.1q"
+              },
+              "choices": [
+                {
+                  "en": "802.1q",
+                  "mk": "802.1q"
+                },
+                {
+                  "en": "802.1x",
+                  "mk": "802.1x"
+                },
+                {
+                  "en": "802.11",
+                  "mk": "802.11"
+                },
+                {
+                  "en": "802.1h",
+                  "mk": "802.1h"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Answer the questions about the LAN in the diagram. Router R1 routes between the VLANs over one link.",
+        "mk": "Одговори на прашањата за LAN мрежата на дијаграмот. Рутерот R1 рутира меѓу VLAN мрежите преку еден линк."
+      },
+      "explanation": {
+        "en": "**Setting:** two switches, several VLANs and a router on one trunk.\n\n**Plan:** for every packet ask first: same VLAN or not?",
+        "mk": "**Поставка:** два преклопника, повеќе VLAN мрежи и рутер на еден trunk.\n\n**План:** за секој пакет прво прашај: иста VLAN или не?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_PC1\" value=\"PC1&#10;VLAN 1&#10;0011\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"0\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_PC2\" value=\"PC2&#10;VLAN 1&#10;0021\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"100\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Server1\" value=\"Server1&#10;VLAN 2&#10;0012\" style=\"rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"210\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Laptop1\" value=\"Laptop1&#10;VLAN 1&#10;0031\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"700\" y=\"0\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Laptop2\" value=\"Laptop2&#10;VLAN 2&#10;0032\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"700\" y=\"100\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Printer1\" value=\"Printer1&#10;VLAN 2&#10;0042\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"700\" y=\"210\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_SW1\" value=\"SW1\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"230\" y=\"110\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_SW2\" value=\"SW2\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"470\" y=\"110\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R1\" value=\"R1&#10;0001\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"230\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_PC1\" target=\"n_SW1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p1\" value=\"e2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_PC2\" target=\"n_SW1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p1\" value=\"e1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_Server1\" target=\"n_SW1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p1\" value=\"e5\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_Laptop1\" target=\"n_SW2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p1\" value=\"e2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_Laptop2\" target=\"n_SW2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p1\" value=\"e3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_Printer1\" target=\"n_SW2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p1\" value=\"e4\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_SW1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6p0\" value=\"f1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e6\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6p1\" value=\"e3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e6\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW1\" target=\"n_SW2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7p0\" value=\"e4\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e7\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7p1\" value=\"e1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e7\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Two VLANs on two switches",
+            "mk": "Две VLAN на два преклопника"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**a)** All links are half-duplex Ethernet. Count the domains.",
+            "mk": "**а)** Сите линкови се half-duplex Етернет. Изброј ги домените."
+          },
+          "points": 4,
+          "explanation": {
+            "en": "**What's asked:** domains with and without VLANs.\n\n**Idea:** one broadcast domain per VLAN; one collision domain per switch port (link).\n\n**Numbers:** 2 VLANs; links: 6 to hosts + 1 to the router + 1 between the switches = 8.\n\n**Watch out:** VLANs change only broadcast domains, never collision domains.",
+            "mk": "**Што се бара:** домени со и без VLAN.\n\n**Идеја:** по еден бродкаст домен за секоја VLAN; по еден колизиски домен за секоја порта (линк) на преклопник.\n\n**Бројки:** 2 VLAN мрежи; линкови: 6 до хостови + 1 до рутерот + 1 меѓу преклопниците = 8.\n\n**Внимавај:** VLAN ги менува само бродкаст домените, никогаш колизиските."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": {
+                "en": "Broadcast domains:",
+                "mk": "Бродкаст домени:"
+              },
+              "textAfter": "",
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 3,
+                  "note": {
+                    "en": "The router's trunk isn't a separate domain; it is part of all the VLANs.",
+                    "mk": "Trunk линкот кон рутерот не е посебен домен; дел е од сите VLAN мрежи."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": "; collision domains:",
+                "mk": "; колизиски домени:"
+              },
+              "textAfter": "",
+              "answer": 8,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": "; without VLANs, broadcast domains:",
+                "mk": "; без VLAN, бродкаст домени:"
+              },
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": {
+                "en": "and collision domains:",
+                "mk": "и колизиски домени:"
+              },
+              "textAfter": "",
+              "answer": 8,
+              "tolerance": {
+                "type": "strict"
+              }
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**b)** All ARP and MAC tables are empty. Then PC2 sends a packet to Server1. Fill in the MAC tables in the order of learning (/ for cells that stay empty).",
+            "mk": "**б)** Сите ARP и MAC табели се празни. Потоа PC2 праќа пакет до Server1. Пополни ги MAC табелите по редослед на учење (/ за полиња што остануваат празни)."
+          },
+          "points": 6,
+          "explanation": {
+            "en": "**What's asked:** learning during PC2 → Server1.\n\n**Idea:** different VLANs: the packet must go through R1. First ARP for the gateway in VLAN 1, then R1's ARP for Server1 in VLAN 2.\n\n**Steps:**\n\n- SW1: 0021 on e1, then 0001 on e3, then 0012 on e5\n- SW2: 0021 on e1, then 0001 on e1\n\n**Watch out:** broadcast ARP requests cross the trunk, so both switches learn the sender.",
+            "mk": "**Што се бара:** учење при PC2 → Server1.\n\n**Идеја:** различни VLAN: пакетот мора преку R1. Прво ARP за излезот во VLAN 1, па ARP од R1 за Server1 во VLAN 2.\n\n**Чекори:**\n\n- SW1: 0021 на e1, па 0001 на e3, па 0012 на e5\n- SW2: 0021 на e1, па 0001 на e1\n\n**Внимавај:** broadcast ARP барањата минуваат низ trunk линкот, па двата преклопника го учат испраќачот."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|SW1 port,SW1 MAC,SW2 port,SW2 MAC|1,2,3",
+          "tableN": {
+            "rows": 3,
+            "columns": 4
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e1",
+                "mk": "e1"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "e5",
+                  "mk": "e5"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0021",
+                "mk": "0021"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0012",
+                  "mk": "0012"
+                },
+                {
+                  "en": "0021",
+                  "mk": "0021"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e1",
+                "mk": "e1"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0021",
+                "mk": "0021"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0012",
+                  "mk": "0012"
+                },
+                {
+                  "en": "0021",
+                  "mk": "0021"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e3",
+                "mk": "e3"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "e5",
+                  "mk": "e5"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0001",
+                "mk": "0001"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0012",
+                  "mk": "0012"
+                },
+                {
+                  "en": "0021",
+                  "mk": "0021"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e1",
+                "mk": "e1"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0001",
+                "mk": "0001"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0012",
+                  "mk": "0012"
+                },
+                {
+                  "en": "0021",
+                  "mk": "0021"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e5",
+                "mk": "e5"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "e5",
+                  "mk": "e5"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0012",
+                "mk": "0012"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0012",
+                  "mk": "0012"
+                },
+                {
+                  "en": "0021",
+                  "mk": "0021"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "/",
+                "mk": "/"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "/",
+                "mk": "/"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0012",
+                  "mk": "0012"
+                },
+                {
+                  "en": "0021",
+                  "mk": "0021"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Sending a packet over one link takes 20 µs. With all tables filled and no other traffic, after how many µs does the packet from PC2 reach Server1?",
+            "mk": "Преносот на пакет низ еден линк трае 20 µs. Со пополнети табели и без друг сообраќај, по колку µs пакетот од PC2 стигнува до Server1?"
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** the delay over several store-and-forward links.\n\n**Idea:** count the links on the path: 4, because it goes to R1 and back.\n\n**Numbers:** 4 · 20 = 80.\n\n**Answer:** 80 µs.\n\n**Watch out:** every switch and the router receive the whole frame before sending it on.",
+            "mk": "**Што се бара:** доцнење преку повеќе store-and-forward линкови.\n\n**Идеја:** изброј ги линковите на патот: 4, бидејќи оди до R1 и назад.\n\n**Бројки:** 4 · 20 = 80.\n\n**Одговор:** 80 µs.\n\n**Внимавај:** секој преклопник и рутерот ја примаат целата рамка пред да ја препратат."
+          },
+          "answer": 80,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 60,
+              "note": {
+                "en": "One link is missing; count the first and the last one too.",
+                "mk": "Недостига еден линк; брои ги и првиот и последниот."
+              }
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**c)** All ARP and MAC tables are empty. Then PC1 sends a packet to Laptop1. Fill in the MAC tables in the order of learning (/ for cells that stay empty).",
+            "mk": "**в)** Сите ARP и MAC табели се празни. Потоа PC1 праќа пакет до Laptop1. Пополни ги MAC табелите по редослед на учење (/ за полиња што остануваат празни)."
+          },
+          "points": 4,
+          "explanation": {
+            "en": "**What's asked:** learning during PC1 → Laptop1.\n\n**Idea:** same VLAN: the frame goes straight to the host, the router isn't involved.\n\n**Steps:**\n\n- SW1: 0011 on e2, then 0031 on e4\n- SW2: 0011 on e1, then 0031 on e2\n\n**Watch out:** broadcast ARP requests cross the trunk, so both switches learn the sender.",
+            "mk": "**Што се бара:** учење при PC1 → Laptop1.\n\n**Идеја:** иста VLAN: рамката оди директно до хостот, без рутерот.\n\n**Чекори:**\n\n- SW1: 0011 на e2, па 0031 на e4\n- SW2: 0011 на e1, па 0031 на e2\n\n**Внимавај:** broadcast ARP барањата минуваат низ trunk линкот, па двата преклопника го учат испраќачот."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|SW1 port,SW1 MAC,SW2 port,SW2 MAC|1,2",
+          "tableN": {
+            "rows": 2,
+            "columns": 4
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e2",
+                "mk": "e2"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "e5",
+                  "mk": "e5"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0011",
+                "mk": "0011"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0011",
+                  "mk": "0011"
+                },
+                {
+                  "en": "0021",
+                  "mk": "0021"
+                },
+                {
+                  "en": "0031",
+                  "mk": "0031"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e1",
+                "mk": "e1"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0011",
+                "mk": "0011"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0011",
+                  "mk": "0011"
+                },
+                {
+                  "en": "0021",
+                  "mk": "0021"
+                },
+                {
+                  "en": "0031",
+                  "mk": "0031"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e4",
+                "mk": "e4"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "e5",
+                  "mk": "e5"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0031",
+                "mk": "0031"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0011",
+                  "mk": "0011"
+                },
+                {
+                  "en": "0021",
+                  "mk": "0021"
+                },
+                {
+                  "en": "0031",
+                  "mk": "0031"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e2",
+                "mk": "e2"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "e4",
+                  "mk": "e4"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0031",
+                "mk": "0031"
+              },
+              "choices": [
+                {
+                  "en": "0001",
+                  "mk": "0001"
+                },
+                {
+                  "en": "0011",
+                  "mk": "0011"
+                },
+                {
+                  "en": "0021",
+                  "mk": "0021"
+                },
+                {
+                  "en": "0031",
+                  "mk": "0031"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Sending a packet over one link takes 20 µs. With all tables filled and no other traffic, after how many µs does the packet from PC1 reach Laptop1?",
+            "mk": "Преносот на пакет низ еден линк трае 20 µs. Со пополнети табели и без друг сообраќај, по колку µs пакетот од PC1 стигнува до Laptop1?"
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** the delay over several store-and-forward links.\n\n**Idea:** count the links on the path: 3.\n\n**Numbers:** 3 · 20 = 60.\n\n**Answer:** 60 µs.\n\n**Watch out:** every switch and the router receive the whole frame before sending it on.",
+            "mk": "**Што се бара:** доцнење преку повеќе store-and-forward линкови.\n\n**Идеја:** изброј ги линковите на патот: 3.\n\n**Бројки:** 3 · 20 = 60.\n\n**Одговор:** 60 µs.\n\n**Внимавај:** секој преклопник и рутерот ја примаат целата рамка пред да ја препратат."
+          },
+          "answer": 60,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 40,
+              "note": {
+                "en": "One link is missing; count the first and the last one too.",
+                "mk": "Недостига еден линк; брои ги и првиот и последниот."
+              }
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**d)** In this network there are",
+            "mk": "**г)** Во мрежата има"
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** kinds of links and the tagging protocol.\n\n**Answer:** 2 trunks (SW1–SW2, SW1–R1), 6 access links, 802.1q.\n\n**Watch out:** 802.1x is port authentication and 802.11 is Wi-Fi.",
+            "mk": "**Што се бара:** видови линкови и протоколот за тагирање.\n\n**Одговор:** 2 trunk (SW1–SW2, SW1–R1), 6 access, 802.1q.\n\n**Внимавај:** 802.1x е автентикација на порта, а 802.11 е Wi-Fi."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": {
+                "en": "trunk links and",
+                "mk": "trunk линкови и"
+              },
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 1,
+                  "note": {
+                    "en": "The link to the router carries several VLANs too.",
+                    "mk": "И линкот кон рутерот носи повеќе VLAN мрежи."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": {
+                "en": "access links; the protocol for tagging on trunks is",
+                "mk": "access линкови; протоколот за тагирање на trunk линковите е"
+              },
+              "answer": 6,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": {
+                "en": ".",
+                "mk": "."
+              },
+              "answer": {
+                "en": "802.1q",
+                "mk": "802.1q"
+              },
+              "choices": [
+                {
+                  "en": "802.1q",
+                  "mk": "802.1q"
+                },
+                {
+                  "en": "802.1x",
+                  "mk": "802.1x"
+                },
+                {
+                  "en": "802.11",
+                  "mk": "802.11"
+                },
+                {
+                  "en": "802.1h",
+                  "mk": "802.1h"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "PC1, PC2 and Laptop1 are in VLAN 1, and Laptop2 in VLAN 2. Each VLAN is its own subnet, and the router R1 connects them. What is the **destination MAC** address of the frames?",
+        "mk": "PC1, PC2 и Laptop1 се во VLAN 1, а Laptop2 во VLAN 2. Секоја VLAN е посебна подмрежа, а ги поврзува рутерот R1. Која е **дестинациската MAC** адреса на рамките?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the destination of the first frame.\n\n**Idea:** same VLAN = same LAN, straight to the host; different VLAN = different network, to the default gateway.\n\n**Answer:** Laptop1; R1.\n\n**Watch out:** switches are never the destination of data frames.",
+        "mk": "**Што се бара:** дестинацијата на првата рамка.\n\n**Идеја:** иста VLAN = иста LAN, директно до хостот; различна VLAN = друга мрежа, до default gateway.\n\n**Одговор:** Laptop1; R1.\n\n**Внимавај:** преклопниците никогаш не се дестинација на рамките со податоци."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "PC1 sends a packet to Laptop1:",
+            "mk": "PC1 праќа пакет до Laptop1:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "MAC of Laptop1",
+            "mk": "MAC на Laptop1"
+          },
+          "choices": [
+            {
+              "en": "MAC of Laptop1",
+              "mk": "MAC на Laptop1"
+            },
+            {
+              "en": "MAC of R1",
+              "mk": "MAC на R1"
+            },
+            {
+              "en": "MAC of SW1",
+              "mk": "MAC на SW1"
+            },
+            {
+              "en": "MAC of Laptop2",
+              "mk": "MAC на Laptop2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "PC2 sends a packet to Laptop2:",
+            "mk": "PC2 праќа пакет до Laptop2:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "MAC of R1",
+            "mk": "MAC на R1"
+          },
+          "choices": [
+            {
+              "en": "MAC of Laptop1",
+              "mk": "MAC на Laptop1"
+            },
+            {
+              "en": "MAC of R1",
+              "mk": "MAC на R1"
+            },
+            {
+              "en": "MAC of SW1",
+              "mk": "MAC на SW1"
+            },
+            {
+              "en": "MAC of Laptop2",
+              "mk": "MAC на Laptop2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Ports 1–8 of a switch are in VLAN 1, ports 9–15 in VLAN 2. Computer A is on port 4 and sends a broadcast. On which of these ports is the broadcast received?",
+        "mk": "Портите 1–8 на преклопник се во VLAN 1, портите 9–15 во VLAN 2. Компјутерот A е на портата 4 и праќа broadcast. На кои од овие порти се прима?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the reach of a broadcast.\n\n**Answer:** only ports of VLAN 1.\n\n**Watch out:** for **unicast through a router** the answer would be the other way round: 9 and 10.",
+        "mk": "**Што се бара:** дострелот на broadcast.\n\n**Одговор:** само портите од VLAN 1.\n\n**Внимавај:** за **unicast преку рутер** одговорот би бил обратен: 9 и 10."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "port 10",
+            "mk": "порта 10"
+          },
+          "correct": false,
+          "why": {
+            "en": "VLAN 2; A can reach it only through a router.",
+            "mk": "VLAN 2; A стигнува до неа само преку рутер."
+          }
+        },
+        {
+          "text": {
+            "en": "port 8",
+            "mk": "порта 8"
+          },
+          "correct": true,
+          "why": {
+            "en": "VLAN 1, like A.",
+            "mk": "VLAN 1, како A."
+          }
+        },
+        {
+          "text": {
+            "en": "port 9",
+            "mk": "порта 9"
+          },
+          "correct": false,
+          "why": {
+            "en": "VLAN 2 is another broadcast domain.",
+            "mk": "VLAN 2 е друг бродкаст домен."
+          }
+        },
+        {
+          "text": {
+            "en": "port 2",
+            "mk": "порта 2"
+          },
+          "correct": true,
+          "why": {
+            "en": "VLAN 1, like A.",
+            "mk": "VLAN 1, како A."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "An Ethernet frame has the fields **DA | SA | Tag | Len | DATA | FCS**. Which link can it be travelling on?",
+        "mk": "Етернет рамка ги има полињата **DA | SA | Tag | Len | DATA | FCS**. На кој линк може да патува?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** where tagged frames travel.\n\n**Idea:** the 4-byte tag carries the VLAN number between switches.\n\n**Answer:** link 3, the trunk.\n\n**Watch out:** adding the tag changes the frame, so the FCS is computed again.",
+        "mk": "**Што се бара:** каде патуваат означени рамки.\n\n**Идеја:** ознаката од 4 бајти го носи бројот на VLAN меѓу преклопниците.\n\n**Одговор:** link 3, trunk линкот.\n\n**Внимавај:** додавањето ознака ја менува рамката, па FCS се пресметува повторно."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_A\" value=\"A&#10;VLAN 2\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"0\" width=\"80\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_B\" value=\"B&#10;VLAN 1\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"160\" width=\"80\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_S1\" value=\"SW1\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"160\" y=\"80\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_S2\" value=\"SW2\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"400\" y=\"80\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_C\" value=\"C&#10;VLAN 2\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"570\" y=\"0\" width=\"80\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_D\" value=\"D&#10;VLAN 1\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"570\" y=\"160\" width=\"80\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"link 1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_A\" target=\"n_S1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"link 2\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_B\" target=\"n_S1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"link 3\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_S1\" target=\"n_S2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"link 4\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_S2\" target=\"n_C\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"link 5\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_S2\" target=\"n_D\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Two VLANs on two switches",
+            "mk": "Две VLAN на два преклопника"
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "link 4",
+            "mk": "link 4"
+          },
+          "correct": false,
+          "why": {
+            "en": "The tag is removed before the frame leaves to the host.",
+            "mk": "Ознаката се отстранува пред рамката да оди кон хостот."
+          }
+        },
+        {
+          "text": {
+            "en": "link 1",
+            "mk": "link 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "An access link; hosts get frames without a tag.",
+            "mk": "Access линк; хостовите добиваат рамки без ознака."
+          }
+        },
+        {
+          "text": {
+            "en": "link 3",
+            "mk": "link 3"
+          },
+          "correct": true,
+          "why": {
+            "en": "The trunk: only there the switch adds the 802.1q tag.",
+            "mk": "Trunk линкот: само таму преклопникот додава 802.1q ознака."
+          }
+        },
+        {
+          "text": {
+            "en": "link 5",
+            "mk": "link 5"
+          },
+          "correct": false,
+          "why": {
+            "en": "Also an access link.",
+            "mk": "И тоа е access линк."
+          }
+        }
+      ]
+    }
+  ]
+}

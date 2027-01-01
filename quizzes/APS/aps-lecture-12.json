@@ -1,0 +1,1892 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aps-lecture-12",
+  "revision": 1,
+  "courseId": "APS",
+  "topicId": "graph-algorithms",
+  "category": "Lecture",
+  "title": {
+    "en": "APS 12 – Graph algorithms"
+  },
+  "description": {
+    "en": "Midterm 2 theory: cycle detection, minimum spanning trees (Kruskal, Prim), Dijkstra, negative weights and Bellman–Ford."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "duration": 2220,
+  "timed": false,
+  "shuffleQuestions": true,
+  "tags": [
+    "Midterm 2",
+    "Theory"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which algorithm is used to detect a cycle in a graph?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Prim's algorithm"
+          },
+          "correct": false,
+          "why": {
+            "en": "It builds a minimum spanning tree."
+          }
+        },
+        {
+          "text": {
+            "en": "DFS"
+          },
+          "correct": true,
+          "why": {
+            "en": "It follows one path and notices when it returns to it."
+          }
+        },
+        {
+          "text": {
+            "en": "BFS"
+          },
+          "correct": false,
+          "why": {
+            "en": "Used for shortest paths in an unweighted graph."
+          }
+        },
+        {
+          "text": {
+            "en": "Dijkstra's algorithm"
+          },
+          "correct": false,
+          "why": {
+            "en": "Used for shortest paths in a weighted graph."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the algorithm for detecting a cycle.\nThe lectures use depth-first search with a stack that holds the current path. If the vertex on the top has a neighbour that is already on the current path, there is a cycle.\nAnswer: DFS.\nWatch out: Kruskal's algorithm also avoids cycles, but that's a step in it, not its purpose."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "DFS is used to detect cycles in a directed graph. When do we know that there is a cycle?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "When the stack becomes empty"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then everything from the starting vertex was examined without a cycle."
+          }
+        },
+        {
+          "text": {
+            "en": "When we reach a vertex without outgoing edges"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's only the end of a path."
+          }
+        },
+        {
+          "text": {
+            "en": "When we reach a vertex that is on the current path"
+          },
+          "correct": true,
+          "why": {
+            "en": "The path from it to here and the last edge close a cycle."
+          }
+        },
+        {
+          "text": {
+            "en": "When we reach any vertex that was visited before"
+          },
+          "correct": false,
+          "why": {
+            "en": "It may have been visited by another path that is already finished."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the condition for a cycle in a directed graph.\nTwo things are marked for each vertex: visited, and on the stack (part of the current path). A neighbour on the stack means: path v → … → u, and the edge u → v.\nAnswer: when we reach a vertex that is on the current path.\nWatch out: only \"visited\" isn't enough in a directed graph."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "DFS for detecting cycles is started from vertex 1 in the directed graph below, and the neighbours are visited in increasing order. At vertex 3 it finds the neighbour 4, which is already visited. What does this mean?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"1\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"70\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"2\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"3\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"140\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"4\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"70\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" style=\"html=1;endArrow=classic;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" style=\"html=1;endArrow=classic;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" style=\"html=1;endArrow=classic;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" style=\"html=1;endArrow=classic;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "There's no cycle, because 4 isn't on the current path"
+          },
+          "correct": true,
+          "why": {
+            "en": "The current path is 1 → 3, and 4 is finished."
+          }
+        },
+        {
+          "text": {
+            "en": "DFS has to start again from vertex 4"
+          },
+          "correct": false,
+          "why": {
+            "en": "4 and everything after it have already been examined."
+          }
+        },
+        {
+          "text": {
+            "en": "There's a cycle 1 – 2 – 4 – 3 – 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "Ignoring the directions; but there's no edge 4 → 3 or 3 → 1."
+          }
+        },
+        {
+          "text": {
+            "en": "There's a cycle, because 4 is visited twice"
+          },
+          "correct": false,
+          "why": {
+            "en": "A second way to the same vertex isn't a cycle in a directed graph."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the meaning of a visited vertex outside the current path.\n1 → 2 → 4: 4 has no outgoing edges, so it's taken off the stack, then 2 as well. From 1 to 3: the stack is 1, 3. The neighbour 4 is visited, but it's not on the stack.\nAnswer: there's no cycle.\nWatch out: in an undirected graph these four edges would be a cycle; the directions make the difference."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is a minimum spanning tree (MST) of a connected weighted graph?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The shortest path that visits all the vertices"
+          },
+          "correct": false,
+          "why": {
+            "en": "A tree can branch; it doesn't have to be one path."
+          }
+        },
+        {
+          "text": {
+            "en": "The tree of the shortest paths from one vertex to all the others"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the result of Dijkstra's algorithm."
+          }
+        },
+        {
+          "text": {
+            "en": "The tree with the smallest number of edges"
+          },
+          "correct": false,
+          "why": {
+            "en": "All the spanning trees have the same number of edges, |V| − 1."
+          }
+        },
+        {
+          "text": {
+            "en": "A set of edges with the smallest total weight that connects all the vertices"
+          },
+          "correct": true,
+          "why": {
+            "en": "It has no cycles, because an edge on a cycle could be left out."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of a minimum spanning tree.\nSpanning: it contains all the vertices. Tree: connected and without cycles. Minimum: the sum of the weights of its edges is the smallest possible.\nAnswer: the set of edges with the smallest total weight that connects all the vertices.\nWatch out: the path between two vertices in an MST isn't always the shortest path in the graph."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How many edges does a minimum spanning tree of a connected graph with 20 vertices and 45 edges have?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "20"
+          },
+          "correct": false,
+          "why": {
+            "en": "20 edges between 20 vertices would make a cycle."
+          }
+        },
+        {
+          "text": {
+            "en": "19"
+          },
+          "correct": true,
+          "why": {
+            "en": "|V| − 1, whatever the number of edges in the graph."
+          }
+        },
+        {
+          "text": {
+            "en": "25"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's 45 − 20, a number with no meaning here."
+          }
+        },
+        {
+          "text": {
+            "en": "44"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's |E| − 1; the formula uses the vertices."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the number of edges in an MST.\nEvery tree with |V| vertices has |V| − 1 edges: 20 − 1 = 19.\nAnswer: 19.\nWatch out: Kruskal's and Prim's algorithms can stop as soon as they have added |V| − 1 edges."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why isn't brute force a good way to find a minimum spanning tree?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It works only for directed graphs"
+          },
+          "correct": false,
+          "why": {
+            "en": "The direction isn't the problem."
+          }
+        },
+        {
+          "text": {
+            "en": "It needs a graph with different weights"
+          },
+          "correct": false,
+          "why": {
+            "en": "Equal weights don't stop it."
+          }
+        },
+        {
+          "text": {
+            "en": "There are far too many spanning trees to try"
+          },
+          "correct": true,
+          "why": {
+            "en": "And the code that lists them all isn't simple either."
+          }
+        },
+        {
+          "text": {
+            "en": "It can return a tree that isn't minimal"
+          },
+          "correct": false,
+          "why": {
+            "en": "Comparing all the trees would surely find the minimum."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the problem with trying all the spanning trees.\nThe number of spanning trees grows extremely fast: a complete graph with n vertices has n^(n − 2) of them, which is already 100 000 000 for n = 10.\nAnswer: there are far too many spanning trees to try.\nWatch out: the greedy algorithms of Kruskal and Prim find the optimum without this search."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Kruskal's and Prim's algorithms belong to the archetype of:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "dynamic programming"
+          },
+          "correct": false,
+          "why": {
+            "en": "No results of overlapping subproblems are stored."
+          }
+        },
+        {
+          "text": {
+            "en": "divide and conquer"
+          },
+          "correct": false,
+          "why": {
+            "en": "The graph isn't split into independent parts."
+          }
+        },
+        {
+          "text": {
+            "en": "backtracking"
+          },
+          "correct": false,
+          "why": {
+            "en": "A chosen edge is never removed."
+          }
+        },
+        {
+          "text": {
+            "en": "greedy algorithms"
+          },
+          "correct": true,
+          "why": {
+            "en": "In each step they take the lightest allowed edge and never change their minds."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the technique behind both MST algorithms.\nBoth choose the best edge at the moment (the smallest weight) and never return it. For minimum spanning trees this local choice gives the global optimum.\nAnswer: greedy algorithms.\nWatch out: greedy doesn't always give an optimum (change with coins 1, 3, 4 is a counterexample), but here it's proven."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does Kruskal's algorithm do in each step?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Takes the lightest remaining edge and adds it if it doesn't make a cycle"
+          },
+          "correct": true,
+          "why": {
+            "en": "The edges are examined in non-decreasing order of weight."
+          }
+        },
+        {
+          "text": {
+            "en": "Takes the lightest edge that leaves the tree built so far"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Prim's algorithm: one tree that grows."
+          }
+        },
+        {
+          "text": {
+            "en": "Removes the heaviest edge that leaves the graph connected"
+          },
+          "correct": false,
+          "why": {
+            "en": "That gives an MST too, but it isn't Kruskal's algorithm."
+          }
+        },
+        {
+          "text": {
+            "en": "Takes the vertex closest to the starting vertex"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Dijkstra's algorithm."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: one step of Kruskal's algorithm.\nThe edges are sorted by weight. In the beginning every vertex is a tree of its own. An edge between two different trees is added and joins them; an edge inside one tree is skipped.\nAnswer: takes the lightest remaining edge and adds it if it doesn't make a cycle.\nWatch out: the edges chosen so far don't have to be connected with each other until the end."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "When does Kruskal's algorithm skip an edge?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "When it has the same weight as the previous edge"
+          },
+          "correct": false,
+          "why": {
+            "en": "Equal weights are allowed; the order between them is free."
+          }
+        },
+        {
+          "text": {
+            "en": "When both its ends are in different trees"
+          },
+          "correct": false,
+          "why": {
+            "en": "Exactly then it's added, and it joins the two trees."
+          }
+        },
+        {
+          "text": {
+            "en": "When it doesn't touch the edges chosen before"
+          },
+          "correct": false,
+          "why": {
+            "en": "Kruskal's algorithm can have several separate trees."
+          }
+        },
+        {
+          "text": {
+            "en": "When both its ends are already in the same tree"
+          },
+          "correct": true,
+          "why": {
+            "en": "It would close a cycle."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the condition for skipping an edge.\nIf both ends are in the same connected component, there's already a path between them, and the new edge would make a cycle.\nAnswer: when both its ends are already in the same tree.\nWatch out: this is the same as asking whether the two vertices are connected by the edges chosen so far."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the main difference between Kruskal's and Prim's algorithm?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Kruskal is a greedy algorithm, and Prim uses dynamic programming"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both are greedy."
+          }
+        },
+        {
+          "text": {
+            "en": "Kruskal joins a forest of trees, and Prim grows one tree from a starting vertex"
+          },
+          "correct": true,
+          "why": {
+            "en": "The result has the same total weight."
+          }
+        },
+        {
+          "text": {
+            "en": "Kruskal finds a minimum, and Prim a maximum spanning tree"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both find a minimum one."
+          }
+        },
+        {
+          "text": {
+            "en": "Kruskal works with directed graphs, and Prim with undirected ones"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both are for undirected graphs."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: comparing the two MST algorithms.\nKruskal: looks at all the edges by weight, and the partial solution can be many separate trees.\nPrim: looks only at the edges that leave the current tree, so the partial solution is always connected.\nAnswer: Kruskal joins a forest, Prim grows one tree.\nWatch out: if all the weights are different, both give the same tree, only in a different order."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Consider the graph below. Using Kruskal's algorithm, which edge is chosen first?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"A\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"B\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"C\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"D\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"E\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n5\" value=\"F\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"380\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"7\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"9\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"4\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"12\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"6\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"3\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"8\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"5\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8\" value=\"10\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n4\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "DE"
+          },
+          "correct": true,
+          "why": {
+            "en": "It has the smallest weight, 3."
+          }
+        },
+        {
+          "text": {
+            "en": "BC"
+          },
+          "correct": false,
+          "why": {
+            "en": "Its weight 4 is the second smallest."
+          }
+        },
+        {
+          "text": {
+            "en": "AB"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's the lightest edge at A, but Kruskal doesn't start from a vertex."
+          }
+        },
+        {
+          "text": {
+            "en": "BD"
+          },
+          "correct": false,
+          "why": {
+            "en": "Its weight 12 is the largest."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the first edge in Kruskal's algorithm.\nThe edges are examined in non-decreasing order of weight. The smallest weight is 3, on the edge DE, and the first edge can't make a cycle.\nAnswer: DE.\nWatch out: Kruskal has no starting vertex; that's Prim."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Kruskal's algorithm is applied to the graph below. Which is the first edge that is skipped because it would make a cycle?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"A\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"B\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"C\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"D\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"E\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n5\" value=\"F\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"380\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"4\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"2\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"5\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"10\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"9\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"3\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"6\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"11\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8\" value=\"8\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n4\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "DE"
+          },
+          "correct": false,
+          "why": {
+            "en": "It joins D to the tree, so it's added."
+          }
+        },
+        {
+          "text": {
+            "en": "DF"
+          },
+          "correct": false,
+          "why": {
+            "en": "It has the largest weight, but other edges are skipped before it."
+          }
+        },
+        {
+          "text": {
+            "en": "BC"
+          },
+          "correct": true,
+          "why": {
+            "en": "A, B and C are already connected by AC and AB."
+          }
+        },
+        {
+          "text": {
+            "en": "CD"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's also skipped, but later than BC."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the first skipped edge.\nIn order of weight: AC (2) yes, CE (3) yes, AB (4) yes, BC (5): B and C are already connected through A, so it's skipped. Then DE (6) yes, EF (8) yes.\nAnswer: BC.\nWatch out: an edge isn't skipped because it's heavy, but because its ends are already connected."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the total weight of the minimum spanning tree of the graph below?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"A\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"B\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"C\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"D\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"E\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n5\" value=\"F\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"380\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"4\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"2\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"5\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"10\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"9\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"3\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"6\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"11\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8\" value=\"8\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n4\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "23"
+          },
+          "correct": true,
+          "why": {
+            "en": "AC 2, CE 3, AB 4, DE 6, EF 8."
+          }
+        },
+        {
+          "text": {
+            "en": "28"
+          },
+          "correct": false,
+          "why": {
+            "en": "BC (5) was added too, but it makes a cycle."
+          }
+        },
+        {
+          "text": {
+            "en": "20"
+          },
+          "correct": false,
+          "why": {
+            "en": "The five lightest edges (2 + 3 + 4 + 5 + 6) include BC, which makes a cycle, and F stays out."
+          }
+        },
+        {
+          "text": {
+            "en": "26"
+          },
+          "correct": false,
+          "why": {
+            "en": "DF (11) was used instead of EF (8) for the vertex F."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the weight of the MST.\n6 vertices, so 5 edges. By weight: AC 2, CE 3, AB 4, (BC 5 makes a cycle), DE 6, EF 8. All the vertices are connected: 2 + 3 + 4 + 6 + 8 = 23.\nAnswer: 23.\nWatch out: the MST isn't simply the |V| − 1 lightest edges; the ones that make a cycle are left out."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which of the following can NOT be the order in which Kruskal's algorithm adds the edges when building a minimum spanning tree of the graph below?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"P\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"Q\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"R\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"S\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"290\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"T\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"290\" y=\"210\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"2\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"2\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"3\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"3\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"4\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"5\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"6\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "(P–Q), (R–S), (Q–R), (S–T)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Possible: the weights are 2, 2, 3, 5."
+          }
+        },
+        {
+          "text": {
+            "en": "(P–Q), (Q–R), (R–S), (S–T)"
+          },
+          "correct": true,
+          "why": {
+            "en": "QR (weight 3) is added before RS (weight 2)."
+          }
+        },
+        {
+          "text": {
+            "en": "(P–Q), (R–S), (Q–S), (S–T)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Possible: QS also has weight 3 and joins the two trees."
+          }
+        },
+        {
+          "text": {
+            "en": "(R–S), (P–Q), (Q–R), (S–T)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Possible: the two edges with weight 2 can be in any order."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the impossible order.\nBy weight: PQ 2, RS 2, then QR 3 or QS 3 (only one of them, because the other makes a cycle), PR 4 makes a cycle, ST 5.\nThe order between equal weights is free, but an edge of weight 3 can't come before one of weight 2.\nAnswer: (P–Q), (Q–R), (R–S), (S–T).\nWatch out: write the weights next to each order: 2, 3, 2, 5 isn't non-decreasing."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "For the graph below, starting from vertex A, what is the correct order of the edges added to the minimum spanning tree with Prim's algorithm?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"A\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"B\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"C\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"D\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"E\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n5\" value=\"F\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"380\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"3\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"6\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"2\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"7\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"4\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"1\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"5\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n4\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"8\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "(D, E) – (B, C) – (A, B) – (C, E) – (E, F)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the order of Kruskal's algorithm."
+          }
+        },
+        {
+          "text": {
+            "en": "(A, B) – (B, C) – (C, E) – (E, F) – (E, D)"
+          },
+          "correct": false,
+          "why": {
+            "en": "ED (1) is lighter than EF (5), so it's added first."
+          }
+        },
+        {
+          "text": {
+            "en": "(A, B) – (A, C) – (C, E) – (E, D) – (E, F)"
+          },
+          "correct": false,
+          "why": {
+            "en": "BC (2) is lighter than AC (6)."
+          }
+        },
+        {
+          "text": {
+            "en": "(A, B) – (B, C) – (C, E) – (E, D) – (E, F)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Always the lightest edge that leaves the tree."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the edges of Prim's algorithm from A.\nT = {A}: AB 3, AC 6 → AB.\nT = {A, B}: BC 2, AC 6, BD 7 → BC.\nT = {A, B, C}: CE 4, BD 7 → CE.\nT = {A, B, C, E}: ED 1, EF 5, BD 7 → ED.\nT = {A, B, C, D, E}: EF 5, DF 8 → EF.\nAnswer: (A, B) – (B, C) – (C, E) – (E, D) – (E, F).\nWatch out: the edge with weight 1 is the lightest in the graph, but Prim can use it only after the tree reaches E."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In Prim's algorithm, which edges are considered for addition in each step?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Those with no end in the tree built so far"
+          },
+          "correct": false,
+          "why": {
+            "en": "They would start a second tree, as in Kruskal's algorithm."
+          }
+        },
+        {
+          "text": {
+            "en": "All the edges that haven't been used yet"
+          },
+          "correct": false,
+          "why": {
+            "en": "The edges inside the tree and far from it are left out."
+          }
+        },
+        {
+          "text": {
+            "en": "Those with exactly one end in the tree built so far"
+          },
+          "correct": true,
+          "why": {
+            "en": "The other end is the new vertex."
+          }
+        },
+        {
+          "text": {
+            "en": "Those with both ends in the tree built so far"
+          },
+          "correct": false,
+          "why": {
+            "en": "They would make a cycle."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the candidates in one step of Prim's algorithm.\nThe tree T grows by one vertex in each step, so the new edge must connect a vertex of T with a vertex outside T. The lightest of these edges is added.\nAnswer: those with exactly one end in the tree.\nWatch out: that's also why no check for a cycle is needed: the new vertex wasn't in the tree."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In a connected weighted graph some edges have equal weights. What is true for its minimum spanning trees?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "There can be several, with different total weights"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then only the one with the smallest weight would be minimal."
+          }
+        },
+        {
+          "text": {
+            "en": "There isn't one, because the weights must be different"
+          },
+          "correct": false,
+          "why": {
+            "en": "Kruskal's and Prim's algorithms work with equal weights too."
+          }
+        },
+        {
+          "text": {
+            "en": "There can be several, but all have the same total weight"
+          },
+          "correct": true,
+          "why": {
+            "en": "A different choice between equal edges can give a different tree."
+          }
+        },
+        {
+          "text": {
+            "en": "There is always exactly one"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's guaranteed if all the weights are different."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the number of minimum spanning trees.\nIn a triangle with weights 1, 1, 1 any two edges form an MST: 3 different trees, each with weight 2. \"Minimum\" fixes the total weight, not the edges.\nAnswer: there can be several, but all have the same total weight.\nWatch out: on an exam, two different correct orders for Kruskal or Prim usually come from equal weights."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which problem is solved with a minimum spanning tree?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Connecting all the houses with the least cable in total"
+          },
+          "correct": true,
+          "why": {
+            "en": "All the vertices connected, the smallest sum."
+          }
+        },
+        {
+          "text": {
+            "en": "Finding the fastest route from home to the faculty"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a shortest path between two vertices."
+          }
+        },
+        {
+          "text": {
+            "en": "Finding the fewest people who connect two strangers in a social network"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's BFS in an unweighted graph."
+          }
+        },
+        {
+          "text": {
+            "en": "Ordering the courses so that each one is after its prerequisites"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's topological sorting."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: recognising an MST problem.\nThe signs are: an undirected weighted graph, everything has to be connected, and the total cost has to be as small as possible. There's no start and no goal.\nAnswer: connecting all the houses with the least cable in total.\nWatch out: the least total cable doesn't mean that each house has the shortest line to the source."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does \"relaxation\" with the edge v → w mean?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The weight of the edge is decreased until w is reached"
+          },
+          "correct": false,
+          "why": {
+            "en": "The weights never change."
+          }
+        },
+        {
+          "text": {
+            "en": "dist[w] and pred[w] are updated if the path through v is shorter"
+          },
+          "correct": true,
+          "why": {
+            "en": "dist[w] > dist[v] + weight(v, w)."
+          }
+        },
+        {
+          "text": {
+            "en": "The edge v → w is removed if it's heavier than the others"
+          },
+          "correct": false,
+          "why": {
+            "en": "No edges are removed."
+          }
+        },
+        {
+          "text": {
+            "en": "w is marked as visited and is never examined again"
+          },
+          "correct": false,
+          "why": {
+            "en": "Relaxation only compares and updates distances."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the basic step of the shortest-path algorithms.\ndist[v] and dist[w] are the lengths of some known paths from s. If dist[v] + weight(v, w) < dist[w], going through v is better: dist[w] = dist[v] + weight(v, w), pred[w] = v.\nAnswer: dist[w] and pred[w] are updated if the path through v is shorter.\nWatch out: Dijkstra and Bellman–Ford use the same step; they differ only in the order of the edges."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "At some moment dist[v] = 7 and dist[w] = 12. The edge v → w has weight 4. What are dist[w] and pred[w] after the relaxation with this edge?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "dist[w] = 4, pred[w] = v"
+          },
+          "correct": false,
+          "why": {
+            "en": "The path from s to v has to be counted too."
+          }
+        },
+        {
+          "text": {
+            "en": "dist[w] = 23, pred[w] = v"
+          },
+          "correct": false,
+          "why": {
+            "en": "The old distance of w isn't added; it's compared."
+          }
+        },
+        {
+          "text": {
+            "en": "dist[w] = 12, pred[w] doesn't change"
+          },
+          "correct": false,
+          "why": {
+            "en": "The path through v is shorter, so it must be updated."
+          }
+        },
+        {
+          "text": {
+            "en": "dist[w] = 11, pred[w] = v"
+          },
+          "correct": true,
+          "why": {
+            "en": "7 + 4 = 11 < 12."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the result of one relaxation.\nThrough v: dist[v] + 4 = 7 + 4 = 11. This is less than dist[w] = 12, so dist[w] = 11 and pred[w] = v.\nAnswer: dist[w] = 11, pred[w] = v.\nWatch out: if the edge had weight 5, nothing would change: 12 isn't smaller than 12."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What are the initial values of dist[] in Dijkstra's algorithm from the starting vertex s?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "dist[s] = 0, and −1 for all the other vertices"
+          },
+          "correct": false,
+          "why": {
+            "en": "−1 is smaller than every distance, so nothing would be updated."
+          }
+        },
+        {
+          "text": {
+            "en": "0 for all the vertices"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then no path could ever be an improvement."
+          }
+        },
+        {
+          "text": {
+            "en": "dist[s] = 0, and ∞ for all the other vertices"
+          },
+          "correct": true,
+          "why": {
+            "en": "No path is known except the empty one to s."
+          }
+        },
+        {
+          "text": {
+            "en": "dist[s] = ∞, and 0 for all the other vertices"
+          },
+          "correct": false,
+          "why": {
+            "en": "Reversed: the start is at distance 0 from itself."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the initialisation of Dijkstra's algorithm.\n∞ means \"no path known yet\". Each real path is shorter, so the first relaxation always improves it.\nAnswer: dist[s] = 0, and ∞ for all the others.\nWatch out: if dist[v] is still ∞ at the end, v can't be reached from s."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Dijkstra's algorithm is applied to the directed graph below from vertex S. What is the length of the shortest path from S to D?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"S\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"A\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"B\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"C\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"D\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"390\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"4\" style=\"html=1;endArrow=classic;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"1\" style=\"html=1;endArrow=classic;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"2\" style=\"html=1;endArrow=classic;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"5\" style=\"html=1;endArrow=classic;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"8\" style=\"html=1;endArrow=classic;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"3\" style=\"html=1;endArrow=classic;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"12\" style=\"html=1;endArrow=classic;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "12"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's S → A → C → D or S → B → C → D; going through both B and A is shorter."
+          }
+        },
+        {
+          "text": {
+            "en": "8"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the distance to C; the edge C → D (3) is missing."
+          }
+        },
+        {
+          "text": {
+            "en": "13"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's S → B → D, the path with the fewest edges."
+          }
+        },
+        {
+          "text": {
+            "en": "11"
+          },
+          "correct": true,
+          "why": {
+            "en": "S → B → A → C → D: 1 + 2 + 5 + 3."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the distance from S to D.\nTaken out in order: S (0), B (1), A (min(4, 1 + 2) = 3), C (min(1 + 8, 3 + 5) = 8), D (min(1 + 12, 8 + 3) = 11).\nAnswer: 11.\nWatch out: the shortest path has the most edges here: the sum of the weights counts, not the number of edges."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Dijkstra's algorithm starts from vertex S in the undirected graph below. In which order are the vertices added to the set of finished vertices?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"S\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"80\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"Y\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"X\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"W\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"Z\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"2\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"5\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"2\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"7\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"1\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"6\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"3\" style=\"html=1;endArrow=none;fontSize=15;fontColor=#000000;labelBackgroundColor=#ffffff;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "S Y X W Z"
+          },
+          "correct": true,
+          "why": {
+            "en": "The final distances are 0, 2, 4, 5, 8."
+          }
+        },
+        {
+          "text": {
+            "en": "S Y W X Z"
+          },
+          "correct": false,
+          "why": {
+            "en": "W is first at 9 through Y; X is at 4, so X is before it."
+          }
+        },
+        {
+          "text": {
+            "en": "S Y X Z W"
+          },
+          "correct": false,
+          "why": {
+            "en": "W is at 5 and Z at 8, so W is before Z."
+          }
+        },
+        {
+          "text": {
+            "en": "S X Y W Z"
+          },
+          "correct": false,
+          "why": {
+            "en": "Y (2) is closer to S than X (5)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the order of the vertices in Dijkstra's algorithm.\nS (0): Y = 2, X = 5.\nY (2): X = 2 + 2 = 4, W = 2 + 7 = 9.\nX (4): W = 4 + 1 = 5, Z = 4 + 6 = 10.\nW (5): Z = 5 + 3 = 8.\nZ (8).\nAnswer: S Y X W Z.\nWatch out: the vertices are always finished in non-decreasing order of their distance from the start."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In Dijkstra's algorithm, the array pred[] at the end is as in the table below, and the start is A. What is the shortest path from A to E?"
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Vertex</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>pred</th><td>–</td><td>D</td><td>A</td><td>C</td><td>B</td><td>C</td></tr></table>"
+          }
+        }
+      ],
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A → C → F → E"
+          },
+          "correct": false,
+          "why": {
+            "en": "pred[E] is B, so F isn't on this path."
+          }
+        },
+        {
+          "text": {
+            "en": "A → C → D → B → E"
+          },
+          "correct": true,
+          "why": {
+            "en": "Read backwards: E ← B ← D ← C ← A."
+          }
+        },
+        {
+          "text": {
+            "en": "E → B → D → C → A"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the order in which it's read; the path goes the other way."
+          }
+        },
+        {
+          "text": {
+            "en": "A → B → E"
+          },
+          "correct": false,
+          "why": {
+            "en": "pred[B] is D, not A."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: reconstructing a path from pred[].\nStart from the goal and follow the predecessors: pred[E] = B, pred[B] = D, pred[D] = C, pred[C] = A. Then reverse: A, C, D, B, E.\nAnswer: A → C → D → B → E.\nWatch out: dist[] gives only the length; without pred[] the path itself would be unknown."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why does Dijkstra's algorithm require that the weights of the edges aren't negative?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "With negative weights the graph always has a negative cycle"
+          },
+          "correct": false,
+          "why": {
+            "en": "One negative edge doesn't have to be on a negative cycle."
+          }
+        },
+        {
+          "text": {
+            "en": "A priority queue can't store negative numbers"
+          },
+          "correct": false,
+          "why": {
+            "en": "It can; only the order matters."
+          }
+        },
+        {
+          "text": {
+            "en": "A negative edge could still shorten the path to a finished vertex"
+          },
+          "correct": true,
+          "why": {
+            "en": "The greedy choice would be made too early."
+          }
+        },
+        {
+          "text": {
+            "en": "The distance to the starting vertex would become ∞"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's 0 from the beginning."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the assumption behind Dijkstra's algorithm.\nThe closest unfinished vertex is declared finished, because every other path to it goes through vertices that are farther away, and the path can only get longer. With a negative edge a longer path can get shorter later.\nAnswer: a negative edge could still shorten the path to a finished vertex.\nWatch out: weight 0 is allowed; only negative weights are a problem."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Dijkstra's algorithm starts from vertex 0 in the directed graph with the edges 0 → 2 (weight 3), 0 → 1 (weight 5) and 1 → 2 (weight −4). With which distance is vertex 2 taken out of the priority queue for the first time, and what is the real shortest distance to it?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "3, and the real one is 1"
+          },
+          "correct": true,
+          "why": {
+            "en": "2 is finished with 3, but 0 → 1 → 2 costs 5 − 4 = 1."
+          }
+        },
+        {
+          "text": {
+            "en": "1, and the real one is 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "Vertex 2 (3) is taken out before vertex 1 (5), so the edge 1 → 2 isn't known yet."
+          }
+        },
+        {
+          "text": {
+            "en": "5, and the real one is 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "5 is the distance to vertex 1."
+          }
+        },
+        {
+          "text": {
+            "en": "3, and the real one is 3"
+          },
+          "correct": false,
+          "why": {
+            "en": "The path through 1 is shorter: 5 − 4 = 1."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: how a negative edge spoils Dijkstra's choice.\nAfter vertex 0: dist[2] = 3, dist[1] = 5. The smaller one is vertex 2, and it's declared finished with 3. But the path 0 → 1 → 2 has length 5 + (−4) = 1.\nAnswer: 3, and the real one is 1.\nWatch out: with negative weights the Bellman–Ford algorithm is used."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the complexity of Dijkstra's algorithm when the priority queue is implemented with a heap?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "O(E · V)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Bellman–Ford."
+          }
+        },
+        {
+          "text": {
+            "en": "O(V + E)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's BFS, which needs no priorities."
+          }
+        },
+        {
+          "text": {
+            "en": "O(2^V)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That would mean trying all the paths."
+          }
+        },
+        {
+          "text": {
+            "en": "O(E log V)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Up to E updates of the queue, O(log V) each."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the complexity with a heap.\nEach edge is relaxed once, and every relaxation can change the priority queue in O(log V). Together: E · log V.\nAnswer: O(E log V).\nWatch out: it depends on the implementation of the priority queue; if all the edges are searched for the minimum in each step, it's O(E · V)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In Dijkstra's algorithm, what is the priority of a vertex in the priority queue?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The number of edges on the path from the start"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the order of BFS."
+          }
+        },
+        {
+          "text": {
+            "en": "Its currently known distance from the starting vertex"
+          },
+          "correct": true,
+          "why": {
+            "en": "The vertex with the smallest dist[] is taken out first."
+          }
+        },
+        {
+          "text": {
+            "en": "Its degree, so that busy vertices are first"
+          },
+          "correct": false,
+          "why": {
+            "en": "The degree doesn't matter for the distances."
+          }
+        },
+        {
+          "text": {
+            "en": "The weight of the lightest edge that leads to it"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the priority in Prim's algorithm."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the priority of a vertex in Dijkstra's queue.\nThe queue holds the vertices that aren't finished yet but are one edge away from a finished one. The priority is dist[w], the smallest dist[v] + weight(v, w) found so far.\nAnswer: its currently known distance from the start.\nWatch out: this is the only real difference between Dijkstra and Prim: distance from the start, or weight of one edge."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In the code below for Dijkstra's algorithm, why is the line \"if (marked[v]) continue\" needed?"
+      },
+      "content": [
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "code": "while (NOT pq.isempty())\n    v = pq.delmin()\n    if (marked[v]) continue\n    marked[v] = true\n    for (w : neighbours(v))\n        if (dist[w] > dist[v] + edge[v][w])\n            dist[w] = dist[v] + edge[v][w]\n            pred[w] = v\n            pq.insert(dist[w], w)"
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "The starting vertex must not be taken out of the queue"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's taken out first, and then its neighbours are relaxed."
+          }
+        },
+        {
+          "text": {
+            "en": "The same vertex can be in the queue several times"
+          },
+          "correct": true,
+          "why": {
+            "en": "The later entries have old, larger distances."
+          }
+        },
+        {
+          "text": {
+            "en": "It skips the vertices that can't be reached from the start"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are never put into the queue."
+          }
+        },
+        {
+          "text": {
+            "en": "It detects negative cycles in the graph"
+          },
+          "correct": false,
+          "why": {
+            "en": "Dijkstra's algorithm doesn't detect them."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the purpose of the marked[] check.\nWhen dist[w] improves, w is inserted again with the smaller distance, and the old entry stays in the queue. The entry with the smallest distance comes out first and marks the vertex. The old ones are skipped later.\nAnswer: the same vertex can be in the queue several times.\nWatch out: without the check the result would still be correct, but the same neighbours would be examined again for nothing."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "DFS, BFS, Prim and Dijkstra all extend a set S of processed vertices by an edge that leaves S. Which edge does BFS use?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The edge to the vertex closest to the start, by weight"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Dijkstra's algorithm."
+          }
+        },
+        {
+          "text": {
+            "en": "The edge with the smallest weight"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Prim's algorithm."
+          }
+        },
+        {
+          "text": {
+            "en": "The edge at the vertex that was added to S the earliest"
+          },
+          "correct": true,
+          "why": {
+            "en": "The oldest vertex first: a queue."
+          }
+        },
+        {
+          "text": {
+            "en": "The edge at the vertex that was added to S the latest"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's DFS: a stack."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the rule by which BFS chooses the next edge.\nAll four algorithms have the same skeleton and differ only in the choice of the next edge:\nDFS: from the newest vertex.\nBFS: from the oldest vertex.\nPrim: the smallest weight.\nDijkstra: to the vertex closest to the start.\nAnswer: the edge at the vertex that was added to S the earliest.\nWatch out: this is why they use a stack, a queue and a priority queue."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which algorithm finds the shortest paths from one vertex if some weights are negative, but there's no negative cycle?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Prim"
+          },
+          "correct": false,
+          "why": {
+            "en": "It finds a minimum spanning tree."
+          }
+        },
+        {
+          "text": {
+            "en": "BFS"
+          },
+          "correct": false,
+          "why": {
+            "en": "It ignores the weights."
+          }
+        },
+        {
+          "text": {
+            "en": "Dijkstra"
+          },
+          "correct": false,
+          "why": {
+            "en": "It assumes that the weights aren't negative."
+          }
+        },
+        {
+          "text": {
+            "en": "Bellman–Ford"
+          },
+          "correct": true,
+          "why": {
+            "en": "It relaxes all the edges again and again, so early mistakes are corrected."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the algorithm for negative weights.\nBellman–Ford (also Bellman–Ford–Moore) doesn't decide early which vertex is finished. In each phase it relaxes all the edges, and after at most V − 1 phases all the distances are final.\nAnswer: Bellman–Ford.\nWatch out: it's slower than Dijkstra, so it's used only when there are negative weights."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A graph has negative weights. Someone adds the same constant to all the weights so that they become non-negative, and then uses Dijkstra's algorithm. Why is this wrong?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Paths with more edges are lengthened more than paths with fewer edges"
+          },
+          "correct": true,
+          "why": {
+            "en": "The constant is added once for each edge on the path."
+          }
+        },
+        {
+          "text": {
+            "en": "Adding a constant always creates a negative cycle"
+          },
+          "correct": false,
+          "why": {
+            "en": "All the weights are non-negative after it."
+          }
+        },
+        {
+          "text": {
+            "en": "Dijkstra's algorithm doesn't work when all the weights are large"
+          },
+          "correct": false,
+          "why": {
+            "en": "The size doesn't matter, only the sign."
+          }
+        },
+        {
+          "text": {
+            "en": "The constant must be subtracted from the weights instead"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then they would become even more negative."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the mistake in shifting the weights.\nExample: the path s → a → t has weights −2 and 3 (sum 1), and the edge s → t has weight 2. The path through a is shorter. After adding 2 to each weight: 0 + 5 = 5 and 4, and now the direct edge looks shorter.\nAnswer: paths with more edges are lengthened more, so another path can become the shortest.\nWatch out: for a minimum spanning tree the trick would work, because all the spanning trees have the same number of edges."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What happens with the shortest path from s to t if there's a negative cycle on the way from s to t?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It exists, and its length is always exactly 0"
+          },
+          "correct": false,
+          "why": {
+            "en": "The sum falls below every limit."
+          }
+        },
+        {
+          "text": {
+            "en": "It doesn't exist: each round makes the path shorter"
+          },
+          "correct": true,
+          "why": {
+            "en": "The length can become arbitrarily small."
+          }
+        },
+        {
+          "text": {
+            "en": "It's found correctly with Dijkstra's algorithm"
+          },
+          "correct": false,
+          "why": {
+            "en": "Dijkstra can't work even with a single negative edge, in general."
+          }
+        },
+        {
+          "text": {
+            "en": "It exists, and goes exactly once around the cycle"
+          },
+          "correct": false,
+          "why": {
+            "en": "A second round would be even shorter."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the effect of a negative cycle.\nA negative cycle has a negative sum of weights. We can go round it as many times as we like, and each round decreases the length of the path.\nAnswer: it doesn't exist: each round makes the path shorter.\nWatch out: a negative edge alone isn't a problem for the definition; only a negative cycle is."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How does the Bellman–Ford algorithm discover a negative cycle in a graph with V vertices?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "dist[] doesn't change in phase V"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then everything is final: there's no negative cycle."
+          }
+        },
+        {
+          "text": {
+            "en": "dist[] becomes negative for some vertex"
+          },
+          "correct": false,
+          "why": {
+            "en": "With negative weights a distance can be negative without any cycle."
+          }
+        },
+        {
+          "text": {
+            "en": "dist[] still changes in phase V"
+          },
+          "correct": true,
+          "why": {
+            "en": "Without a negative cycle, V − 1 phases are always enough."
+          }
+        },
+        {
+          "text": {
+            "en": "dist[] stays ∞ for some vertex"
+          },
+          "correct": false,
+          "why": {
+            "en": "That only means that the vertex can't be reached."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the test in Bellman–Ford.\nA shortest path without repeated vertices has at most V − 1 edges, so V − 1 phases are enough for all the distances. If something still improves in phase V, the path has a cycle that makes it shorter: a negative cycle.\nAnswer: dist[] still changes in phase V.\nWatch out: only the cycles that can be reached from the starting vertex are discovered."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the complexity of the Bellman–Ford algorithm?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "O(V²)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Right only for very sparse graphs; the edges have to be counted."
+          }
+        },
+        {
+          "text": {
+            "en": "O(E log V)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Dijkstra with a heap."
+          }
+        },
+        {
+          "text": {
+            "en": "O(E + V)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's one traversal, BFS or DFS."
+          }
+        },
+        {
+          "text": {
+            "en": "O(E · V)"
+          },
+          "correct": true,
+          "why": {
+            "en": "About V phases, and all E edges in each."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the complexity of Bellman–Ford.\nIn each of the V phases all the edges are relaxed once: V · E relaxations of O(1).\nAnswer: O(E · V).\nWatch out: it can be sped up by keeping a queue of the vertices whose distance has improved."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "To find the best sequence of currency exchanges with a shortest-path algorithm, the weight of the edge with the exchange rate t is replaced with −log2(t). Why?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "The largest product of rates becomes the smallest sum of weights"
+          },
+          "correct": true,
+          "why": {
+            "en": "The logarithm turns the product into a sum, and the minus turns the maximum into a minimum."
+          }
+        },
+        {
+          "text": {
+            "en": "The graph becomes undirected, so an MST can be used"
+          },
+          "correct": false,
+          "why": {
+            "en": "The direction of the exchange stays important."
+          }
+        },
+        {
+          "text": {
+            "en": "The logarithm makes the numbers small, so the algorithm is faster"
+          },
+          "correct": false,
+          "why": {
+            "en": "The complexity doesn't depend on the size of the weights."
+          }
+        },
+        {
+          "text": {
+            "en": "All the weights become positive, so Dijkstra's algorithm can be used"
+          },
+          "correct": false,
+          "why": {
+            "en": "For t > 1 the weight is negative."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the transformation of the exchange rates.\nThe amount after several exchanges is the product t1 · t2 · …, and we want the largest one. log(t1 · t2) = log t1 + log t2, so the largest product has the largest sum of logarithms and the smallest sum of −log2(t).\nAnswer: the largest product of rates becomes the smallest sum of weights.\nWatch out: the weights can be negative, so Bellman–Ford is needed. A negative cycle would mean a series of exchanges that always makes a profit."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which algorithm should be used to find the shortest paths from one city to all the others, if the roads have different positive lengths?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "BFS"
+          },
+          "correct": false,
+          "why": {
+            "en": "It finds the fewest roads, not the smallest number of kilometres."
+          }
+        },
+        {
+          "text": {
+            "en": "Topological sorting"
+          },
+          "correct": false,
+          "why": {
+            "en": "Roads have no order of dependence."
+          }
+        },
+        {
+          "text": {
+            "en": "Kruskal"
+          },
+          "correct": false,
+          "why": {
+            "en": "It connects all the cities with the least road in total, not with the shortest paths."
+          }
+        },
+        {
+          "text": {
+            "en": "Dijkstra"
+          },
+          "correct": true,
+          "why": {
+            "en": "One start, weights that aren't negative."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: choosing an algorithm for a weighted graph with positive weights.\nUnweighted → BFS. Non-negative weights → Dijkstra. Negative weights → Bellman–Ford. Connecting everything as cheaply as possible → Kruskal or Prim.\nAnswer: Dijkstra.\nWatch out: Bellman–Ford would give the same result, but more slowly."
+      }
+    }
+  ]
+}

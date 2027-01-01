@@ -1,0 +1,646 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-crc-mac-protocols",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "link-layer",
+  "category": "Practical",
+  "title": {
+    "en": "KMiB – Practice: CRC, parity and MAC protocols",
+    "mk": "КМиБ – Вежби: CRC, парност и MAC протоколи"
+  },
+  "description": {
+    "en": "CRC division step by step, 2D parity, ALOHA, CSMA/CD backoff and minimum frame length.",
+    "mk": "CRC делење чекор по чекор, 2D парност, ALOHA, CSMA/CD чекање и минимална должина на рамка."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 2100,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "crc",
+    "csma",
+    "aloha",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The link layer gets the data **1101011011** from the network layer and uses CRC with the generator polynomial **x⁴ + x + 1**.",
+        "mk": "Податочниот слој ги добива податоците **1101011011** од мрежниот слој и користи CRC со генераторен полином **x⁴ + x + 1**."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** CRC of 1101011011 with x⁴ + x + 1.\n\n**Idea:** append 4 zeros, divide modulo 2 (XOR, no borrowing); the remainder replaces the zeros.\n\n**Steps:**\n\n```\n11010110110000\n10011\n 10011\n 10011\n      10110\n      10011\n        10100\n        10011\n          1110\n```\n\n**Answer:** 10011; 1110; 11010110111110.\n\n**Watch out:** the remainder always has 4 bits, so keep its leading zeros.",
+        "mk": "**Што се бара:** CRC на 1101011011 со x⁴ + x + 1.\n\n**Идеја:** допиши 4 нули, дели по модул 2 (XOR, без позајмување); остатокот ги заменува нулите.\n\n**Чекори:**\n\n```\n11010110110000\n10011\n 10011\n 10011\n      10110\n      10011\n        10100\n        10011\n          1110\n```\n\n**Одговор:** 10011; 1110; 11010110111110.\n\n**Внимавај:** остатокот секогаш има 4 бита, па задржи ги водечките нули."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The generator in binary is",
+            "mk": "Генераторот во бинарна форма е"
+          },
+          "textAfter": {
+            "en": ", the remainder is",
+            "mk": ", остатокот е"
+          },
+          "answer": {
+            "en": "10011",
+            "mk": "10011"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": {
+            "en": "(4 bits), and the physical layer gets",
+            "mk": "(4 бита), а до физичкиот слој се праќа"
+          },
+          "answer": {
+            "en": "1110",
+            "mk": "1110"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": {
+            "en": "11010110111110",
+            "mk": "11010110111110"
+          },
+          "mistakes": 0
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The link layer gets the data **1010001110101100** from the network layer and uses CRC with the generator polynomial **x⁴ + x³ + x**.",
+        "mk": "Податочниот слој ги добива податоците **1010001110101100** од мрежниот слој и користи CRC со генераторен полином **x⁴ + x³ + x**."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** CRC of 1010001110101100 with x⁴ + x³ + x.\n\n**Idea:** append 4 zeros, divide modulo 2 (XOR, no borrowing); the remainder replaces the zeros.\n\n**Steps:**\n\n```\n10100011101011000000\n11010\n 11100\n 11010\n   11011\n   11010\n       11010\n       11010\n            11000\n            11010\n               10000\n               11010\n                1010\n```\n\n**Answer:** 11010; 1010; 10100011101011001010.\n\n**Watch out:** the remainder always has 4 bits, so keep its leading zeros.",
+        "mk": "**Што се бара:** CRC на 1010001110101100 со x⁴ + x³ + x.\n\n**Идеја:** допиши 4 нули, дели по модул 2 (XOR, без позајмување); остатокот ги заменува нулите.\n\n**Чекори:**\n\n```\n10100011101011000000\n11010\n 11100\n 11010\n   11011\n   11010\n       11010\n       11010\n            11000\n            11010\n               10000\n               11010\n                1010\n```\n\n**Одговор:** 11010; 1010; 10100011101011001010.\n\n**Внимавај:** остатокот секогаш има 4 бита, па задржи ги водечките нули."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The generator in binary is",
+            "mk": "Генераторот во бинарна форма е"
+          },
+          "textAfter": {
+            "en": ", the remainder is",
+            "mk": ", остатокот е"
+          },
+          "answer": {
+            "en": "11010",
+            "mk": "11010"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": {
+            "en": "(4 bits), and the physical layer gets",
+            "mk": "(4 бита), а до физичкиот слој се праќа"
+          },
+          "answer": {
+            "en": "1010",
+            "mk": "1010"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": {
+            "en": "10100011101011001010",
+            "mk": "10100011101011001010"
+          },
+          "mistakes": 0
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The link layer gets the data **101110** from the network layer and uses CRC with the generator polynomial **x³ + 1**.",
+        "mk": "Податочниот слој ги добива податоците **101110** од мрежниот слој и користи CRC со генераторен полином **x³ + 1**."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** CRC of 101110 with x³ + 1.\n\n**Idea:** append 3 zeros, divide modulo 2 (XOR, no borrowing); the remainder replaces the zeros.\n\n**Steps:**\n\n```\n101110000\n1001\n  1010\n  1001\n    1100\n    1001\n     1010\n     1001\n      011\n```\n\n**Answer:** 1001; 011; 101110011.\n\n**Watch out:** the remainder always has 3 bits, so keep its leading zeros.",
+        "mk": "**Што се бара:** CRC на 101110 со x³ + 1.\n\n**Идеја:** допиши 3 нули, дели по модул 2 (XOR, без позајмување); остатокот ги заменува нулите.\n\n**Чекори:**\n\n```\n101110000\n1001\n  1010\n  1001\n    1100\n    1001\n     1010\n     1001\n      011\n```\n\n**Одговор:** 1001; 011; 101110011.\n\n**Внимавај:** остатокот секогаш има 3 бита, па задржи ги водечките нули."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The generator in binary is",
+            "mk": "Генераторот во бинарна форма е"
+          },
+          "textAfter": {
+            "en": ", the remainder is",
+            "mk": ", остатокот е"
+          },
+          "answer": {
+            "en": "1001",
+            "mk": "1001"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": {
+            "en": "(3 bits), and the physical layer gets",
+            "mk": "(3 бита), а до физичкиот слој се праќа"
+          },
+          "answer": {
+            "en": "011",
+            "mk": "011"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": {
+            "en": "101110011",
+            "mk": "101110011"
+          },
+          "mistakes": 0
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "The link layer gets the data **11100110** from the network layer and uses CRC with the generator polynomial **x⁴ + x³ + 1**.",
+        "mk": "Податочниот слој ги добива податоците **11100110** од мрежниот слој и користи CRC со генераторен полином **x⁴ + x³ + 1**."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** CRC of 11100110 with x⁴ + x³ + 1.\n\n**Idea:** append 4 zeros, divide modulo 2 (XOR, no borrowing); the remainder replaces the zeros.\n\n**Steps:**\n\n```\n111001100000\n11001\n  10111\n  11001\n   11100\n   11001\n     10100\n     11001\n      11010\n      11001\n        0110\n```\n\n**Answer:** 11001; 0110; 111001100110.\n\n**Watch out:** the remainder always has 4 bits, so keep its leading zeros.",
+        "mk": "**Што се бара:** CRC на 11100110 со x⁴ + x³ + 1.\n\n**Идеја:** допиши 4 нули, дели по модул 2 (XOR, без позајмување); остатокот ги заменува нулите.\n\n**Чекори:**\n\n```\n111001100000\n11001\n  10111\n  11001\n   11100\n   11001\n     10100\n     11001\n      11010\n      11001\n        0110\n```\n\n**Одговор:** 11001; 0110; 111001100110.\n\n**Внимавај:** остатокот секогаш има 4 бита, па задржи ги водечките нули."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": {
+            "en": "The generator in binary is",
+            "mk": "Генераторот во бинарна форма е"
+          },
+          "textAfter": {
+            "en": ", the remainder is",
+            "mk": ", остатокот е"
+          },
+          "answer": {
+            "en": "11001",
+            "mk": "11001"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": {
+            "en": "(4 bits), and the physical layer gets",
+            "mk": "(4 бита), а до физичкиот слој се праќа"
+          },
+          "answer": {
+            "en": "0110",
+            "mk": "0110"
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": {
+            "en": "111001100110",
+            "mk": "111001100110"
+          },
+          "mistakes": 0
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The receiver gets **10010010101**; the generator is **1101** (x³ + x² + 1). What does it conclude?",
+        "mk": "Примачот добива **10010010101**; генераторот е **1101** (x³ + x² + 1). Што заклучува?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the check at the receiver.\n\n**Idea:** divide the **whole** received word by the generator; 0 = accept.\n\n**Numbers:** 10010010101 : 1101 leaves 110; the sent word was 10011010101.\n\n**Answer:** error, the frame is dropped.\n\n**Watch out:** don't append zeros at the receiver.",
+        "mk": "**Што се бара:** проверката кај примачот.\n\n**Идеја:** подели ја **целата** примена низа со генераторот; 0 = прифати.\n\n**Бројки:** 10010010101 : 1101 остава 110; пратената низа била 10011010101.\n\n**Одговор:** грешка, рамката се отфрла.\n\n**Внимавај:** кај примачот не се допишуваат нули."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "nothing, CRC can't detect one wrong bit",
+            "mk": "ништо, CRC не може да открие еден погрешен бит"
+          },
+          "correct": false,
+          "why": {
+            "en": "CRC detects every single-bit error.",
+            "mk": "CRC ја открива секоја грешка од еден бит."
+          }
+        },
+        {
+          "text": {
+            "en": "no error: the remainder is 000",
+            "mk": "нема грешка: остатокот е 000"
+          },
+          "correct": false,
+          "why": {
+            "en": "Divide again; one bit has changed.",
+            "mk": "Подели повторно; еден бит е сменет."
+          }
+        },
+        {
+          "text": {
+            "en": "there is an error: the remainder is 110",
+            "mk": "има грешка: остатокот е 110"
+          },
+          "correct": true,
+          "why": {
+            "en": "A non-zero remainder means damaged bits.",
+            "mk": "Остаток различен од нула значи оштетени битови."
+          }
+        },
+        {
+          "text": {
+            "en": "no error: the last three bits are right",
+            "mk": "нема грешка: последните три бита се точни"
+          },
+          "correct": false,
+          "why": {
+            "en": "The whole received word is divided, not only the end.",
+            "mk": "Се дели целата примена низа, не само крајот."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Two-dimensional **even** parity: the last column and the last row are parity bits. Exactly one bit was flipped on the way. Find it.",
+        "mk": "Дводимензионална **парна** парност: последната колона и последниот ред се битови за парност. Точно еден бит е променет при преносот. Најди го."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the position of a single flipped bit.\n\n**Idea:** the row and the column with an odd number of ones cross at the wrong bit.\n\n**Numbers:** row 2: 0 + 1 + 0 + 0 + 0 = 1 (odd); column 3: 1 + 0 + 0 + 0 = 1 (odd).\n\n**Answer:** row 2, column 3; it should be 1.\n\n**Watch out:** one-dimensional parity only says that there is an error; 2D parity also **corrects** one.",
+        "mk": "**Што се бара:** позицијата на еден променет бит.\n\n**Идеја:** редот и колоната со непарен број единици се сечат кај погрешниот бит.\n\n**Бројки:** ред 2: 0 + 1 + 0 + 0 + 0 = 1 (непарно); колона 3: 1 + 0 + 0 + 0 = 1 (непарно).\n\n**Одговор:** ред 2, колона 3; треба да е 1.\n\n**Внимавај:** едната парност само кажува дека има грешка; 2D парноста и **поправа** една."
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th></th><th>col 1</th><th>col 2</th><th>col 3</th><th>col 4</th><th>parity</th></tr></thead><tbody><tr><td>row 1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>row 2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>row 3</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>parity</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th></th><th>кол. 1</th><th>кол. 2</th><th>кол. 3</th><th>кол. 4</th><th>парност</th></tr></thead><tbody><tr><td>ред 1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>ред 2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>ред 3</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>парност</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Row",
+            "mk": "Ред"
+          },
+          "textAfter": {
+            "en": ", column",
+            "mk": ", колона"
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": {
+            "en": ". The correct value of the bit is",
+            "mk": ". Точната вредност на битот е"
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "FDMA divides a channel of {=R} Mbps among {=n} hosts.",
+        "mk": "FDMA дели канал од {=R} Mbps меѓу {=n} хостови."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** rates with a divided channel.\n\n**Formula:** R / N.\n\n**Numbers:** {=R} / {=n} = {=R/n}.\n\n**Answer:** {=R/n} Mbps in both cases.\n\n**Watch out:** a fixed share doesn't grow when the others are quiet; that's the weakness of FDMA and TDMA.",
+        "mk": "**Што се бара:** брзини кај поделен канал.\n\n**Формула:** R / N.\n\n**Бројки:** {=R} / {=n} = {=R/n}.\n\n**Одговор:** {=R/n} Mbps во двата случаи.\n\n**Внимавај:** фиксниот дел не расте кога другите молчат; тоа е слабоста на FDMA и TDMA."
+      },
+      "vars": {
+        "n": {
+          "pick": [
+            4,
+            5,
+            8,
+            10,
+            20
+          ]
+        },
+        "R": "n * k",
+        "k": {
+          "from": 2,
+          "to": 10
+        }
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "When all hosts have data, each one sends at most at",
+            "mk": "Кога сите хостови имаат податоци, секој праќа најмногу со"
+          },
+          "textAfter": {
+            "en": "Mbps;",
+            "mk": "Mbps;"
+          },
+          "answer": "=R/n",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "when only one host has data, it sends at most at",
+            "mk": "кога само еден хост има податоци, тој праќа најмногу со"
+          },
+          "textAfter": {
+            "en": "Mbps.",
+            "mk": "Mbps."
+          },
+          "answer": "=R/n",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=R",
+              "note": {
+                "en": "The other bands stay empty; the host can't use them.",
+                "mk": "Другите опсези остануваат празни; хостот не може да ги користи."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "{=n} nodes use slotted ALOHA and each one sends in a slot with probability {=p}. What is the probability that a slot is successful (exactly one node sends)? Round to 3 decimals.",
+        "mk": "{=n} јазли користат slotted ALOHA и секој праќа во слот со веројатност {=p}. Колкава е веројатноста слотот да е успешен (праќа точно еден јазол)? Заокружи на 3 децимали."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the efficiency of slotted ALOHA.\n\n**Formula:** N · p · (1 − p)^(N − 1).\n\n**Numbers:** {=n} · {=p} · {=1-p#1}^{=n-1} = {=n*p*(1-p)^(n-1)#3}.\n\n**Answer:** {=n*p*(1-p)^(n-1)#3}.\n\n**Watch out:** multiply by N: any of the nodes can be the lucky one.",
+        "mk": "**Што се бара:** ефикасноста на slotted ALOHA.\n\n**Формула:** N · p · (1 − p)^(N − 1).\n\n**Бројки:** {=n} · {=p} · {=1-p#1}^{=n-1} = {=n*p*(1-p)^(n-1)#3}.\n\n**Одговор:** {=n*p*(1-p)^(n-1)#3}.\n\n**Внимавај:** помножи со N: кој било јазол може да биде среќниот."
+      },
+      "vars": {
+        "n": {
+          "from": 3,
+          "to": 8
+        },
+        "p": {
+          "pick": [
+            0.1,
+            0.2,
+            0.3
+          ]
+        }
+      },
+      "answer": "=n*p*(1-p)^(n-1)",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0011
+      },
+      "traps": [
+        {
+          "answer": "=p*(1-p)^(n-1)",
+          "note": {
+            "en": "That's for one given node; multiply by N.",
+            "mk": "Тоа е за еден даден јазол; помножи со N."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A node with CSMA/CD has just had its **{=m}. collision** in a row for the same frame. The speed is {=R} Mbps.",
+        "mk": "Јазол со CSMA/CD штотуку ја имал **{=m}. колизија** по ред за истата рамка. Брзината е {=R} Mbps."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** waiting after collision number {=m}.\n\n**Formula:** K ∈ [0, 2^m − 1]; waiting = K · 512 / R.\n\n**Numbers:** 2^{=m} − 1 = {=2^m-1}; {=K} · 512 / {=R} = {=K*512/R#2} µs.\n\n**Answer:** {=2^m-1}; {=K*512/R#2} µs.\n\n**Watch out:** bits / Mbps gives µs directly.",
+        "mk": "**Што се бара:** чекањето по колизија број {=m}.\n\n**Формула:** K ∈ [0, 2^m − 1]; чекање = K · 512 / R.\n\n**Бројки:** 2^{=m} − 1 = {=2^m-1}; {=K} · 512 / {=R} = {=K*512/R#2} µs.\n\n**Одговор:** {=2^m-1}; {=K*512/R#2} µs.\n\n**Внимавај:** битови / Mbps дава директно µs."
+      },
+      "vars": {
+        "m": {
+          "from": 2,
+          "to": 6
+        },
+        "R": {
+          "pick": [
+            10,
+            100
+          ]
+        },
+        "K": {
+          "from": 1,
+          "to": 3
+        }
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "It chooses K from 0 to",
+            "mk": "Го бира K од 0 до"
+          },
+          "textAfter": "",
+          "answer": "=2^m-1",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=2^m",
+              "note": {
+                "en": "There are 2^m values, but they start at 0.",
+                "mk": "Има 2^m вредности, но почнуваат од 0."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ". For K = {=K} it waits",
+            "mk": ". За K = {=K} чека"
+          },
+          "textAfter": {
+            "en": "µs (K · 512 bit times).",
+            "mk": "µs (K · 512 бит-времиња)."
+          },
+          "answer": "=K*512/R",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.006
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Ethernet with CSMA/CD at {=R} Mbps. The largest distance between two nodes is {=d} m and signals travel at 2·10⁸ m/s. What is the **shortest frame** (in bits) with which a collision can always be detected?",
+        "mk": "Етернет со CSMA/CD на {=R} Mbps. Најголемото растојание меѓу два јазла е {=d} m, а сигналот патува со 2·10⁸ m/s. Колкава е **најкратката рамка** (во битови) со која секогаш може да се открие колизија?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the minimum frame for collision detection.\n\n**Formula:** L / R ≥ 2 · d / s, so L = 2 · R · d / s.\n\n**Numbers:** propagation {=d} / 2·10⁸ s = {=d/200} µs; there and back {=d/100} µs; · {=R} Mbps = {=R*d/100} bits.\n\n**Answer:** {=R*d/100} bits.\n\n**Watch out:** the collision must come **back**, so the delay counts twice.",
+        "mk": "**Што се бара:** минималната рамка за откривање колизија.\n\n**Формула:** L / R ≥ 2 · d / s, па L = 2 · R · d / s.\n\n**Бројки:** пропагација {=d} / 2·10⁸ s = {=d/200} µs; таму и назад {=d/100} µs; · {=R} Mbps = {=R*d/100} бита.\n\n**Одговор:** {=R*d/100} бита.\n\n**Внимавај:** колизијата мора да се **врати**, па доцнењето се брои двапати."
+      },
+      "vars": {
+        "R": {
+          "pick": [
+            10,
+            100
+          ]
+        },
+        "d": {
+          "from": 200,
+          "to": 2000,
+          "step": 100
+        }
+      },
+      "answer": "=R*d/100",
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": "=R*d/200",
+          "note": {
+            "en": "The signal must also return: twice the propagation delay.",
+            "mk": "Сигналот мора и да се врати: двојно доцнење на пропагација."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "CSMA/CD: the propagation delay is {=a} µs and sending a frame takes {=b} µs. What is the efficiency 1 / (1 + 5 · tprop / ttrans)? Round to 3 decimals.",
+        "mk": "CSMA/CD: доцнењето на пропагација е {=a} µs, а праќањето рамка трае {=b} µs. Колкава е ефикасноста 1 / (1 + 5 · tprop / ttrans)? Заокружи на 3 децимали."
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the efficiency of CSMA/CD.\n\n**Numbers:** 1 / (1 + 5 · {=a} / {=b}) = {=1/(1+5*a/b)#3}.\n\n**Answer:** {=1/(1+5*a/b)#3}.\n\n**Watch out:** longer frames and shorter cables give a better efficiency.",
+        "mk": "**Што се бара:** ефикасноста на CSMA/CD.\n\n**Бројки:** 1 / (1 + 5 · {=a} / {=b}) = {=1/(1+5*a/b)#3}.\n\n**Одговор:** {=1/(1+5*a/b)#3}.\n\n**Внимавај:** подолги рамки и пократки кабли даваат подобра ефикасност."
+      },
+      "vars": {
+        "a": {
+          "from": 2,
+          "to": 20
+        },
+        "b": {
+          "pick": [
+            51.2,
+            120,
+            121.2,
+            500
+          ]
+        }
+      },
+      "answer": "=1/(1+5*a/b)",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.0011
+      },
+      "traps": [
+        {
+          "answer": "=1/(1+a/b)",
+          "note": {
+            "en": "The factor 5 is missing.",
+            "mk": "Недостига факторот 5."
+          }
+        }
+      ]
+    }
+  ]
+}

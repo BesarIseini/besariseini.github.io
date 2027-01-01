@@ -1,0 +1,1686 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aps-lecture-08",
+  "revision": 1,
+  "courseId": "APS",
+  "topicId": "hashing",
+  "category": "Lecture",
+  "title": {
+    "en": "APS 08 – Hashing"
+  },
+  "description": {
+    "en": "Midterm 2 theory: hash functions, collisions, closed- and open-bucket tables, load factor, clusters, double hashing."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "duration": 2040,
+  "timed": false,
+  "shuffleQuestions": true,
+  "tags": [
+    "Midterm 2",
+    "Theory"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is hashing?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Translating an arbitrary key into a small integer that is used as an array index"
+          },
+          "correct": true,
+          "why": {
+            "en": "The index says which bucket the key belongs to."
+          }
+        },
+        {
+          "text": {
+            "en": "Linking all entries with the same value into one sorted list"
+          },
+          "correct": false,
+          "why": {
+            "en": "Hashing works on keys, not values, and keeps nothing sorted."
+          }
+        },
+        {
+          "text": {
+            "en": "Encrypting a key so that its original value can't be read"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's cryptography. Here the hash only chooses a bucket."
+          }
+        },
+        {
+          "text": {
+            "en": "Sorting the keys so that they can be found with binary search"
+          },
+          "correct": false,
+          "why": {
+            "en": "A hash table needs no order; that's a sorted array."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of hashing.\nIf the keys were small integers, an array indexed by the key would do every operation in O(1). Hashing extends this to any type of key: hash(k) turns k into a number from 0 to m − 1.\nAnswer: translating an arbitrary key into a small integer used as an array index.\nWatch out: the table stores the key too, because several keys can get the same index."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why is a hash table built on an array and not on a linked list?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Only an array can grow while the program runs"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's the other way round: lists grow easily, arrays have a fixed length."
+          }
+        },
+        {
+          "text": {
+            "en": "Only an array reaches the bucket with a given index in O(1)"
+          },
+          "correct": true,
+          "why": {
+            "en": "hash(k) is an index, and an array jumps straight to it."
+          }
+        },
+        {
+          "text": {
+            "en": "An array never has collisions"
+          },
+          "correct": false,
+          "why": {
+            "en": "Collisions come from the hash function, whatever the structure."
+          }
+        },
+        {
+          "text": {
+            "en": "Only an array can hold keys that aren't numbers"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both can hold any type."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: what the array gives to a hash table.\nThe hash function produces an index. In an array a[i] is found in O(1); in a linked list you would walk i nodes, which is O(n) and loses the whole advantage.\nAnswer: only an array reaches the bucket with a given index in O(1).\nWatch out: the buckets themselves may be lists (that's the closed-bucket table), but the row of buckets is an array."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the best definition of a collision in a hash table?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Two entries with the same key are inserted one after the other"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then the old value is simply replaced."
+          }
+        },
+        {
+          "text": {
+            "en": "One key is hashed into a different bucket every time"
+          },
+          "correct": false,
+          "why": {
+            "en": "That would be a broken (inconsistent) hash function."
+          }
+        },
+        {
+          "text": {
+            "en": "Two entries with different keys have the same value"
+          },
+          "correct": false,
+          "why": {
+            "en": "Values don't matter: only the key is hashed."
+          }
+        },
+        {
+          "text": {
+            "en": "Two entries with different keys are hashed into the same bucket"
+          },
+          "correct": true,
+          "why": {
+            "en": "k1 ≠ k2, but hash(k1) = hash(k2)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: what a collision is.\nThe hash function maps many possible keys to only m buckets, so k1 ≠ k2 with hash(k1) = hash(k2) can't be avoided completely. That is a collision.\nAnswer: two entries with different keys are hashed into the same bucket.\nWatch out: the same key twice isn't a collision, it's an update."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which property must EVERY hash function have for the hash table to work correctly?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Larger keys get larger hash values"
+          },
+          "correct": false,
+          "why": {
+            "en": "Hash tables don't keep any order."
+          }
+        },
+        {
+          "text": {
+            "en": "The hash value has to be a prime number"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's the number of buckets m that is chosen to be prime."
+          }
+        },
+        {
+          "text": {
+            "en": "Equal keys always get equal hash values"
+          },
+          "correct": true,
+          "why": {
+            "en": "Otherwise a stored key could be searched for in the wrong bucket."
+          }
+        },
+        {
+          "text": {
+            "en": "Different keys always get different hash values"
+          },
+          "correct": false,
+          "why": {
+            "en": "Nice, but impossible in general: there are more keys than buckets."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the one condition a hash function can't break.\nThe function has to be consistent: k1 = k2 ⇒ hash(k1) = hash(k2). The search computes the hash again and must land in the bucket where the insertion put the key.\nAnswer: equal keys always get equal hash values.\nWatch out: rare collisions and a uniform distribution make the table fast; consistency makes it correct."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which of the following would be the best choice for a hash function?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It has no collisions at all and unknown complexity"
+          },
+          "correct": false,
+          "why": {
+            "en": "Without knowing the cost we can't promise fast operations."
+          }
+        },
+        {
+          "text": {
+            "en": "It has very rare collisions and complexity O(log N)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then the table is no faster than a balanced search tree."
+          }
+        },
+        {
+          "text": {
+            "en": "It has rare collisions and complexity O(1)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Fast to compute and rarely in conflict: exactly the goal."
+          }
+        },
+        {
+          "text": {
+            "en": "It has no collisions at all and complexity O(N)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Every operation would cost at least O(N), as slow as searching an array."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the best compromise between speed and collisions.\nEvery search, insertion and deletion computes the hash first, so its cost is added to every operation. The goal of hashing is O(1), so the function has to be O(1). A few collisions are handled by the table.\nAnswer: rare collisions, complexity O(1).\nWatch out: \"no collisions\" sounds best, but not when it costs O(N)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A hash table has to store 1000 data items: names of articles with their bar codes. How should the map (key, value) be made?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "(article name, bar code)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Names can repeat, and a second article would overwrite the first."
+          }
+        },
+        {
+          "text": {
+            "en": "(bar code, article name)"
+          },
+          "correct": true,
+          "why": {
+            "en": "The bar code is unique, and the name is what we want to find."
+          }
+        },
+        {
+          "text": {
+            "en": "(bar code, article name + bar code)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Works, but stores the bar code twice for nothing."
+          }
+        },
+        {
+          "text": {
+            "en": "(article name, article name + bar code)"
+          },
+          "correct": false,
+          "why": {
+            "en": "The key isn't unique, and the name is stored twice."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: what is the key and what is the value.\nThe key must be unique, and it's what we search by. A bar code identifies exactly one article, while two articles may have the same name. The value is the data that is returned: the name.\nAnswer: (bar code, article name).\nWatch out: the key is stored in the entry anyway, so repeating it inside the value only wastes memory."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The elements 15, 22, 9, 30, 8, 21, 41, 14 are inserted into an empty closed-bucket hash table (CBHT) of length 7 with h(x) = x mod 7. How many elements are in buckets 1 and 2?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "2 and 3"
+          },
+          "correct": false,
+          "why": {
+            "en": "The two buckets are swapped."
+          }
+        },
+        {
+          "text": {
+            "en": "1 and 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the limit of an open-bucket table; here a bucket is a list."
+          }
+        },
+        {
+          "text": {
+            "en": "2 and 2"
+          },
+          "correct": false,
+          "why": {
+            "en": "8 was forgotten: 8 mod 7 = 1 as well."
+          }
+        },
+        {
+          "text": {
+            "en": "3 and 2"
+          },
+          "correct": true,
+          "why": {
+            "en": "Bucket 1: 15, 22, 8. Bucket 2: 9, 30."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the sizes of buckets 1 and 2.\n15 → 1, 22 → 1, 9 → 2, 30 → 2, 8 → 1, 21 → 0, 41 → 6, 14 → 0.\nIn a CBHT a collision stays in the home bucket, because every bucket is a list: 0: 21, 14 | 1: 15, 22, 8 | 2: 9, 30 | 6: 41.\nAnswer: 3 and 2.\nWatch out: nothing moves to a neighbouring bucket in a CBHT; that happens only in an OBHT."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "When working with a CBHT, inserting an element into the list of bucket hash(key) is done with which SLL operation?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "insertFirst"
+          },
+          "correct": true,
+          "why": {
+            "en": "O(1): the new node becomes the head of the bucket's list."
+          }
+        },
+        {
+          "text": {
+            "en": "insertBefore"
+          },
+          "correct": false,
+          "why": {
+            "en": "Needs a known node and a walk to its predecessor."
+          }
+        },
+        {
+          "text": {
+            "en": "insertLast"
+          },
+          "correct": false,
+          "why": {
+            "en": "Needs a walk to the end of the list, for no benefit."
+          }
+        },
+        {
+          "text": {
+            "en": "insertAfter"
+          },
+          "correct": false,
+          "why": {
+            "en": "Needs a known node; an empty bucket doesn't even have one."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the cheapest way to add a node to a bucket.\nEach bucket is a singly linked list and the order inside it doesn't matter, so the new node goes to the start in O(1).\nAnswer: insertFirst.\nWatch out: before that the list is searched, because an entry with the same key must be replaced, not added again."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A CBHT already has an entry with the key \"Cs\". What happens when a new entry with the key \"Cs\" and another value is inserted?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The new entry is moved to the next free bucket"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's how an OBHT solves a collision with a different key."
+          }
+        },
+        {
+          "text": {
+            "en": "The old value is replaced with the new one"
+          },
+          "correct": true,
+          "why": {
+            "en": "One key, one value: the insertion works as an update."
+          }
+        },
+        {
+          "text": {
+            "en": "Both entries stay in the list of the bucket"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then a search would find only one of them, and which one would be luck."
+          }
+        },
+        {
+          "text": {
+            "en": "The insertion is refused and the old value stays"
+          },
+          "correct": false,
+          "why": {
+            "en": "The lecture's algorithm replaces the value, it doesn't refuse."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: inserting a key that already exists.\nThe insertion first looks for the key in the list of its home bucket. If the key is there, its value is replaced with the new one.\nAnswer: the old value is replaced with the new one.\nWatch out: a list in one bucket holds different keys with the same hash, never the same key twice."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the complexity of searching in a closed-bucket hash table (CBHT) in the best and in the worst case?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "O(log n) best, O(n) worst"
+          },
+          "correct": false,
+          "why": {
+            "en": "Nothing is halved; with few collisions the cost is constant."
+          }
+        },
+        {
+          "text": {
+            "en": "O(1) best, O(1) worst"
+          },
+          "correct": false,
+          "why": {
+            "en": "Forgets that all the keys can collide."
+          }
+        },
+        {
+          "text": {
+            "en": "O(1) best, O(log n) worst"
+          },
+          "correct": false,
+          "why": {
+            "en": "A bucket is a list, not a balanced tree."
+          }
+        },
+        {
+          "text": {
+            "en": "O(1) best, O(n) worst"
+          },
+          "correct": true,
+          "why": {
+            "en": "Short lists in the best case, all n elements in one list in the worst."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the two extreme cases of a CBHT search.\nBest case: no bucket has more than about 2 elements, so at most 2 comparisons: O(1).\nWorst case: every element is in the same bucket, and the search walks a list of n nodes: O(n).\nAnswer: O(1) best, O(n) worst.\nWatch out: insertion and deletion are the same, because both search the bucket first."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What holds for the time complexity of searching in a hash table with CBHT and with OBHT?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "In the worst case searching has the same complexity in both"
+          },
+          "correct": true,
+          "why": {
+            "en": "O(n) in both: one long list, or one long cluster."
+          }
+        },
+        {
+          "text": {
+            "en": "The worst-case complexity of searching is higher with OBHT"
+          },
+          "correct": false,
+          "why": {
+            "en": "A cluster of n elements costs n comparisons, the same as a list of n."
+          }
+        },
+        {
+          "text": {
+            "en": "The worst-case complexity of searching is higher with CBHT"
+          },
+          "correct": false,
+          "why": {
+            "en": "A list of n elements costs n comparisons, the same as a cluster of n."
+          }
+        },
+        {
+          "text": {
+            "en": "The worst cases of CBHT and OBHT can't be compared"
+          },
+          "correct": false,
+          "why": {
+            "en": "They can: both are counted in comparisons."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: comparing the worst cases.\nCBHT: all n elements in one bucket, n comparisons.\nOBHT: all n elements in one cluster, n comparisons.\nBoth are O(n), and both are O(1) in the best case.\nAnswer: the worst case has the same complexity in both.\nWatch out: in practice they behave differently: clusters grow faster than lists when the table fills up."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the average-case complexity of searching, inserting and deleting in a well-designed hash table?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "O(n log n)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the cost of sorting, which a hash table doesn't need."
+          }
+        },
+        {
+          "text": {
+            "en": "O(n)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's only the worst case, when everything collides."
+          }
+        },
+        {
+          "text": {
+            "en": "O(1)"
+          },
+          "correct": true,
+          "why": {
+            "en": "With a good hash function and load factor each bucket has about a constant number of elements."
+          }
+        },
+        {
+          "text": {
+            "en": "O(log n)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a balanced search tree."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the average cost of the three operations.\nWhen the keys are spread uniformly and the load factor is about 0.5–0.75, the home bucket (or the cluster around it) has a small constant number of elements.\nAnswer: O(1).\nWatch out: a balanced tree gives O(log n) even in the worst case; a hash table promises O(1) only on average."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A hash table with 1499 buckets stores 1000 elements. What is its load factor?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "about 0.33"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the share of free buckets if nothing collided."
+          }
+        },
+        {
+          "text": {
+            "en": "about 0.67"
+          },
+          "correct": true,
+          "why": {
+            "en": "1000 / 1499."
+          }
+        },
+        {
+          "text": {
+            "en": "about 1.5"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's m / n, turned upside down."
+          }
+        },
+        {
+          "text": {
+            "en": "499"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the difference m − n, not a ratio."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the load factor for n = 1000, m = 1499.\nThe load factor is the average number of elements per bucket: n / m = 1000 / 1499 ≈ 0.67.\nAnswer: about 0.67.\nWatch out: it's elements divided by buckets, in this order; in a CBHT it can even be bigger than 1."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "According to the lectures, why should the load factor be between 0.5 and 0.75?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A smaller one causes more collisions, and a larger one wastes space"
+          },
+          "correct": false,
+          "why": {
+            "en": "Exactly reversed: more buckets mean fewer collisions."
+          }
+        },
+        {
+          "text": {
+            "en": "Outside this range the number of buckets can't be prime"
+          },
+          "correct": false,
+          "why": {
+            "en": "There are primes of every size."
+          }
+        },
+        {
+          "text": {
+            "en": "Outside this range the hash function returns wrong indexes"
+          },
+          "correct": false,
+          "why": {
+            "en": "hash(k) works for any load factor; only speed and memory change."
+          }
+        },
+        {
+          "text": {
+            "en": "A smaller one wastes space, and a larger one overfills some buckets"
+          },
+          "correct": true,
+          "why": {
+            "en": "Both limits have a reason: memory below, speed above."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the reason for the recommended range.\nn / m small: many empty buckets, wasted memory.\nn / m large: many elements per bucket or long clusters, slow operations.\n0.5–0.75 is the compromise.\nAnswer: a smaller one wastes space, a larger one overfills some buckets.\nWatch out: Java's HashMap and Hashtable use the same idea: they grow when the load factor passes 0.75."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "About 600 elements are expected in a hash table with hash(k) = k mod m. Which number of buckets m is the best choice?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "5003"
+          },
+          "correct": false,
+          "why": {
+            "en": "Prime, but the load factor is about 0.12: a lot of wasted memory."
+          }
+        },
+        {
+          "text": {
+            "en": "1000"
+          },
+          "correct": false,
+          "why": {
+            "en": "The load factor is fine (0.6), but 1000 isn't prime, and only the last three digits of k would count."
+          }
+        },
+        {
+          "text": {
+            "en": "997"
+          },
+          "correct": true,
+          "why": {
+            "en": "Prime, and the load factor is 600 / 997 ≈ 0.60."
+          }
+        },
+        {
+          "text": {
+            "en": "601"
+          },
+          "correct": false,
+          "why": {
+            "en": "Prime, but the load factor is almost 1: too full."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: choosing m for n = 600.\nTwo rules: 0.5 ≤ n / m ≤ 0.75, so m is between 800 and 1200, and m should be prime.\n997: 600 / 997 ≈ 0.60 and prime.\nAnswer: 997.\nWatch out: 1000 passes the first rule but not the second: k mod 1000 ignores everything except the last three digits."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why is it recommended that the number of buckets is a prime number?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Because of the modulo operation: patterns in the keys are spread better"
+          },
+          "correct": true,
+          "why": {
+            "en": "A prime m shares no factors with patterns such as \"all keys are multiples of 10\"."
+          }
+        },
+        {
+          "text": {
+            "en": "Because the load factor is then always below 0.75"
+          },
+          "correct": false,
+          "why": {
+            "en": "The load factor depends on the size of m, not on m being prime."
+          }
+        },
+        {
+          "text": {
+            "en": "Because a prime number of buckets makes collisions impossible"
+          },
+          "correct": false,
+          "why": {
+            "en": "Collisions still happen; they are only spread better."
+          }
+        },
+        {
+          "text": {
+            "en": "Because an array of prime length is accessed faster"
+          },
+          "correct": false,
+          "why": {
+            "en": "Access by index is O(1) for any length."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the reason for a prime m.\nHash functions usually end with \"mod m\". If m shares a factor with a regular step in the keys, only some of the buckets are used. For example, multiples of 10 with m = 100 hit only 10 buckets; with m = 101 they hit all of them.\nAnswer: because of the modulo operation.\nWatch out: with a prime m every step from 1 to m − 1 also visits the whole table in an OBHT."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "You need a hash table for 1000 students with keys in the form XXYZZZZ: XX is the year of enrolment (last 2 digits), Y is one of 7 study programmes and ZZZZ is the number within the programme and year. Which of these options fits best?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "9997 buckets, hash function that uses the first 2 and last 2 digits"
+          },
+          "correct": false,
+          "why": {
+            "en": "The load factor is about 0.1, and the middle digits of the key are ignored."
+          }
+        },
+        {
+          "text": {
+            "en": "14999 buckets, hash function that uses all the digits"
+          },
+          "correct": false,
+          "why": {
+            "en": "The load factor is only about 0.07: a huge waste of memory."
+          }
+        },
+        {
+          "text": {
+            "en": "1199 buckets, hash function that uses the first 4 digits"
+          },
+          "correct": false,
+          "why": {
+            "en": "Year, programme and one digit have few different values, so there are many collisions."
+          }
+        },
+        {
+          "text": {
+            "en": "1499 buckets, hash function that uses the last 4 digits"
+          },
+          "correct": true,
+          "why": {
+            "en": "A good load factor (0.67), a prime m, and the part of the key that varies most."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the best option out of four.\nThe load factor n / m should be 0.5–0.75: 1000 / 1499 ≈ 0.67. 14999 gives 0.07 and 9997 gives 0.1. 1199 gives 0.83, and with the first 4 digits most students share a few values.\nThe number ZZZZ is the part that differs the most between students.\nAnswer: 1499 buckets, the last 4 digits.\nWatch out: using the whole key modulo 1499 would be even better, but it isn't offered."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A faculty has 7000 active students with ids in the form yydddd (yy = year of enrolment, dddd = serial number, which starts from 0001 every year). About 1700 students enrol every year. Which design gives the best distribution?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "m = 9973, hash(id) = id mod m"
+          },
+          "correct": true,
+          "why": {
+            "en": "A prime m, a load factor of about 0.70, and every digit counts."
+          }
+        },
+        {
+          "text": {
+            "en": "m = 10000, hash(id) = the last 4 digits of id"
+          },
+          "correct": false,
+          "why": {
+            "en": "Enough buckets, but all the ids end in 0001 … about 1700, so only those buckets are used."
+          }
+        },
+        {
+          "text": {
+            "en": "m = 100, hash(id) = the first 2 digits of id"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only a few different years, and a load factor of 70."
+          }
+        },
+        {
+          "text": {
+            "en": "m = 70001, hash(id) = id mod m"
+          },
+          "correct": false,
+          "why": {
+            "en": "Good distribution, but the load factor is only 0.1: far too much wasted memory."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: choosing m and the hash function together.\nLoad factor: 7000 / 9973 ≈ 0.70, inside 0.5–0.75.\nDistribution: id mod a prime uses the year and the serial number, so the students of different years land in different places.\nAnswer: m = 9973, hash(id) = id mod m.\nWatch out: a good load factor isn't enough: with the last 4 digits the same 1700 buckets are used again every year."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "1000 English words are stored in a hash table with m = 26 and hash(w) = first letter of w − 'A'. What is the problem with this design?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The same word can end up in different buckets"
+          },
+          "correct": false,
+          "why": {
+            "en": "The first letter of a word never changes, so the function is consistent."
+          }
+        },
+        {
+          "text": {
+            "en": "There are too few buckets, and the words are spread unevenly"
+          },
+          "correct": true,
+          "why": {
+            "en": "Load factor of about 38, and letters such as X and Z are rare."
+          }
+        },
+        {
+          "text": {
+            "en": "Only the distribution is a problem; 26 buckets are enough"
+          },
+          "correct": false,
+          "why": {
+            "en": "1000 / 26 ≈ 38 elements per bucket is far above 0.75."
+          }
+        },
+        {
+          "text": {
+            "en": "The function is too slow to compute"
+          },
+          "correct": false,
+          "why": {
+            "en": "Reading one letter is O(1), as fast as it gets."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the weaknesses of hashing by the first letter.\nLoad factor: 1000 / 26 ≈ 38, instead of at most 0.75.\nDistribution: many words start with S or T, and very few with X or Z.\nAnswer: too few buckets and an uneven distribution.\nWatch out: a weighted sum of all the letters modulo 1499 solves both problems."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In which three states can a bucket of an open-bucket hash table (OBHT) be?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Home, neighbouring, last"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those would describe a bucket's position, not its state."
+          }
+        },
+        {
+          "text": {
+            "en": "Empty, partly full, full"
+          },
+          "correct": false,
+          "why": {
+            "en": "A bucket of an OBHT holds at most one element, so it can't be partly full."
+          }
+        },
+        {
+          "text": {
+            "en": "Never-occupied, occupied, formerly-occupied"
+          },
+          "correct": true,
+          "why": {
+            "en": "Formerly-occupied means its element was deleted."
+          }
+        },
+        {
+          "text": {
+            "en": "Free, occupied, locked"
+          },
+          "correct": false,
+          "why": {
+            "en": "Nothing is locked in a hash table."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the states of an OBHT bucket.\nNever-occupied: it has never had an element.\nOccupied: it has an element now.\nFormerly-occupied: it had an element that was deleted, and there is no new one yet.\nAnswer: never-occupied, occupied, formerly-occupied.\nWatch out: the difference between the two \"empty\" states is what keeps searching correct after deletions."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "When searching in an OBHT, the algorithm stops when:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "bucket b is never-occupied"
+          },
+          "correct": false,
+          "why": {
+            "en": "True, but it also stops when it finds the key."
+          }
+        },
+        {
+          "text": {
+            "en": "bucket b is formerly-occupied"
+          },
+          "correct": false,
+          "why": {
+            "en": "The key may be further on, so the search continues."
+          }
+        },
+        {
+          "text": {
+            "en": "bucket b is never-occupied, or is occupied with an equal key"
+          },
+          "correct": true,
+          "why": {
+            "en": "Either the key surely isn't in the table, or it's found."
+          }
+        },
+        {
+          "text": {
+            "en": "bucket b is occupied"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only if the key in it is equal; with another key the search goes on."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the two ways in which an OBHT search ends.\nNever-occupied: the insertion would have used this bucket at the latest, so the key isn't in the table: answer NONE.\nOccupied with an equal key: found, answer b.\nOtherwise (another key or formerly-occupied): b is increased by the step modulo m and the search goes on.\nAnswer: never-occupied, or occupied with an equal key.\nWatch out: a formerly-occupied bucket doesn't stop the search."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why is a deleted bucket in an OBHT marked as formerly-occupied and not as never-occupied?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "So that the load factor stays between 0.5 and 0.75"
+          },
+          "correct": false,
+          "why": {
+            "en": "The marker doesn't control the load factor."
+          }
+        },
+        {
+          "text": {
+            "en": "Otherwise a search could stop before reaching keys that were moved past it"
+          },
+          "correct": true,
+          "why": {
+            "en": "The search would stop at the gap, although the key is further on."
+          }
+        },
+        {
+          "text": {
+            "en": "So that the deleted element can be restored later"
+          },
+          "correct": false,
+          "why": {
+            "en": "The old element isn't kept for that purpose."
+          }
+        },
+        {
+          "text": {
+            "en": "Otherwise the bucket could never be used again"
+          },
+          "correct": false,
+          "why": {
+            "en": "Reuse is possible either way; a never-occupied bucket is free too."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the purpose of the formerly-occupied state.\nExample: m = 10, keys 12, 22, 32 (all with home bucket 2) are in buckets 2, 3, 4. We delete 22. If bucket 3 became never-occupied, the search for 32 would go 2 → 3 and stop with NONE, although 32 is in bucket 4.\nAnswer: otherwise a search could stop before reaching keys that were moved past it.\nWatch out: a CBHT doesn't need this, because its buckets are independent lists."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does an OBHT (as in the lectures) do when it reaches a formerly-occupied bucket?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Searching stops with NONE, inserting puts the new element there"
+          },
+          "correct": false,
+          "why": {
+            "en": "The key may have been moved further on, so the search can't stop."
+          }
+        },
+        {
+          "text": {
+            "en": "Both searching and inserting stop there with an error"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's a normal state, not an error."
+          }
+        },
+        {
+          "text": {
+            "en": "Both searching and inserting move on to the next bucket"
+          },
+          "correct": false,
+          "why": {
+            "en": "The insertion would waste a free place."
+          }
+        },
+        {
+          "text": {
+            "en": "Searching moves on to the next bucket, inserting puts the new element there"
+          },
+          "correct": true,
+          "why": {
+            "en": "The search can't stop yet, but the place is free."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the two behaviours at a formerly-occupied bucket.\nSearch: the target key may be further along, so b is increased by the step.\nInsertion: the bucket is free, so the new element is placed in it.\nAnswer: searching moves on, inserting uses the bucket.\nWatch out: only a never-occupied bucket ends a search without success."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The open-bucket hash table (OBHT) below uses h(x) = x mod 10 and step(k) = 1. The elements 22 and 24 are deleted, and then 42 and 64 are inserted, in this order. In which buckets do 42 and 64 end up?"
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Bucket</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><th>Key</th><td>30</td><td></td><td>12</td><td>22</td><td>32</td><td>14</td><td>24</td><td></td><td></td><td></td></tr></table>"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "3 and 6"
+          },
+          "correct": true,
+          "why": {
+            "en": "The first free buckets after their home buckets; formerly-occupied ones count as free."
+          }
+        },
+        {
+          "text": {
+            "en": "2 and 4"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are the home buckets, but 12 and 32 are still in them."
+          }
+        },
+        {
+          "text": {
+            "en": "3 and 7"
+          },
+          "correct": false,
+          "why": {
+            "en": "42 is right, but bucket 6 is also free again after deleting 24."
+          }
+        },
+        {
+          "text": {
+            "en": "7 and 8"
+          },
+          "correct": false,
+          "why": {
+            "en": "This skips the formerly-occupied buckets, but an insertion may use them."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the places of 42 and 64 after two deletions.\nDeleting 22 makes bucket 3 formerly-occupied, and deleting 24 makes bucket 6 formerly-occupied.\n42: home 2 (12), then 3 is formerly-occupied → 42 goes to 3.\n64: home 4 (32), 5 (14), 6 is formerly-occupied → 64 goes to 6.\nAnswer: 3 and 6.\nWatch out: formerly-occupied buckets don't stop a search, but an insertion fills them."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "The open-bucket hash table below uses h(x) = x mod 7 and step(k) = 1. In which order could the elements have been added? (More than one answer is correct.)"
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th>Bucket</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>Key</th><td>14</td><td>21</td><td></td><td>10</td><td>3</td><td>11</td><td>18</td></tr></table>"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "14 10 21 3 11 18"
+          },
+          "correct": true,
+          "why": {
+            "en": "10 is before 3, 3 before 11, 11 before 18 and 14 before 21: every element lands in its place."
+          }
+        },
+        {
+          "text": {
+            "en": "10 3 14 11 21 18"
+          },
+          "correct": true,
+          "why": {
+            "en": "10 is before 3, 3 before 11, 11 before 18 and 14 before 21: every element lands in its place."
+          }
+        },
+        {
+          "text": {
+            "en": "3 10 14 21 11 18"
+          },
+          "correct": false,
+          "why": {
+            "en": "3 comes before 10, so 3 would stay in its home bucket 3."
+          }
+        },
+        {
+          "text": {
+            "en": "21 14 10 3 11 18"
+          },
+          "correct": false,
+          "why": {
+            "en": "21 comes first and would take bucket 0; then 14 would be in bucket 1."
+          }
+        },
+        {
+          "text": {
+            "en": "10 11 3 14 18 21"
+          },
+          "correct": false,
+          "why": {
+            "en": "11 comes before 3, so bucket 4 is still free and 11 would stay there."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the orders that give exactly this table.\nAn element that isn't in its home bucket came after everything it had to pass.\n21 (home 0) is in 1: 14 came before 21.\n3 (home 3) is in 4: 10 came before 3.\n11 (home 4) is in 5: 3 came before 11.\n18 (home 4) is in 6: 3 and 11 came before 18.\nAnswer: 10 3 14 11 21 18 and 14 10 21 3 11 18.\nWatch out: check every condition; an order that breaks one of them gives a different table."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The keys 14, 25, 36 and 113 are inserted, in this order, into an empty OBHT with m = 11, h(k) = k mod 11 and step(k) = 1 + k mod 7 (double hashing). In which bucket is 113?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "7"
+          },
+          "correct": true,
+          "why": {
+            "en": "3 and 5 are occupied, so two steps of length 2 are needed."
+          }
+        },
+        {
+          "text": {
+            "en": "5"
+          },
+          "correct": false,
+          "why": {
+            "en": "One step isn't enough: 36 is already in bucket 5."
+          }
+        },
+        {
+          "text": {
+            "en": "3"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the home bucket, but 14 is there."
+          }
+        },
+        {
+          "text": {
+            "en": "6"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the result with step 1, without the second hash function."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the bucket of 113 with double hashing.\nAll four keys have home bucket 3.\n14 → 3.\n25: step 1 + 4 = 5, 3 → 8.\n36: step 1 + 1 = 2, 3 → 5.\n113: step 1 + 1 = 2, 3 → 5 (occupied by 36) → 7.\nAnswer: 7.\nWatch out: 113 mod 7 = 1, so 36 and 113 have the same home bucket and the same step; two such keys still follow the same path."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is a cluster in an OBHT?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The set of all formerly-occupied buckets"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those buckets are empty now."
+          }
+        },
+        {
+          "text": {
+            "en": "A sequence of neighbouring occupied buckets"
+          },
+          "correct": true,
+          "why": {
+            "en": "A search may have to pass through all of it."
+          }
+        },
+        {
+          "text": {
+            "en": "The list of all elements with the same hash value"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a bucket of a CBHT; a cluster can mix different hash values."
+          }
+        },
+        {
+          "text": {
+            "en": "A group of elements with equal keys"
+          },
+          "correct": false,
+          "why": {
+            "en": "Keys in a hash table are unique."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the meaning of \"cluster\".\nWhen a collision moves an element to the next bucket (step 1), occupied buckets join into long sequences. The longer the cluster, the more comparisons a search makes: O(n) if all elements are in one cluster.\nAnswer: a sequence of neighbouring occupied buckets.\nWatch out: elements with different home buckets can be in the same cluster, which is why clusters grow so fast."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The best performance when using an OBHT is achieved with:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "One hash function and a step function with an arbitrary fixed step"
+          },
+          "correct": false,
+          "why": {
+            "en": "Keys with the same home bucket still follow the same path."
+          }
+        },
+        {
+          "text": {
+            "en": "One hash function and a step function with step 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "Step 1 builds long clusters."
+          }
+        },
+        {
+          "text": {
+            "en": "One hash function and a step function with double hashing"
+          },
+          "correct": true,
+          "why": {
+            "en": "The step depends on the key, so colliding keys go different ways."
+          }
+        },
+        {
+          "text": {
+            "en": "Only one hash function"
+          },
+          "correct": false,
+          "why": {
+            "en": "Without a step there is nowhere to go after a collision."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the best way to choose the step.\nWith double hashing s = step(k) is computed from the key by a second hash function. Keys with the same home bucket usually have different steps, so the clusters stay few and short.\nAnswer: one hash function and a step function with double hashing.\nWatch out: the step of one key must always be the same, otherwise the search couldn't follow the insertion."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the effect of using a step larger than 1, computed from the key, in an OBHT?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "More elements in one bucket"
+          },
+          "correct": false,
+          "why": {
+            "en": "A bucket of an OBHT always holds at most one element."
+          }
+        },
+        {
+          "text": {
+            "en": "A smaller load factor"
+          },
+          "correct": false,
+          "why": {
+            "en": "The load factor is n / m and doesn't depend on the step."
+          }
+        },
+        {
+          "text": {
+            "en": "No collisions at all"
+          },
+          "correct": false,
+          "why": {
+            "en": "Two keys can still have the same home bucket; only what follows changes."
+          }
+        },
+        {
+          "text": {
+            "en": "Fewer and shorter clusters"
+          },
+          "correct": true,
+          "why": {
+            "en": "Colliding keys are scattered instead of being put side by side."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: what a key-dependent step improves.\nWith s = 1 every collision makes the same cluster longer. With s = step(k) the colliding keys jump to different places in the table.\nAnswer: fewer and shorter clusters.\nWatch out: it doesn't reduce the number of collisions in the home buckets; that depends on hash(k) and m."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In an OBHT with m = 12 buckets the step is s = 3. An insertion starts from bucket 5. How many different buckets can it try?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "3"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the common factor of 12 and 3, not the number of buckets."
+          }
+        },
+        {
+          "text": {
+            "en": "12"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only if s and m had no common factor."
+          }
+        },
+        {
+          "text": {
+            "en": "4"
+          },
+          "correct": true,
+          "why": {
+            "en": "5, 8, 11, 2 and then 5 again."
+          }
+        },
+        {
+          "text": {
+            "en": "9"
+          },
+          "correct": false,
+          "why": {
+            "en": "Nothing is subtracted: the path returns to the start after 4 buckets."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the length of the path for m = 12, s = 3.\n5 → 8 → 11 → 14 mod 12 = 2 → 5: the path closes after 4 buckets.\nIn general m / gcd(m, s) buckets are visited: 12 / 3 = 4.\nAnswer: 4.\nWatch out: the insertion can fail although other buckets are empty. That's why s and m mustn't have common factors, which is always true when m is prime."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which value must the step function of double hashing never return?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "0"
+          },
+          "correct": true,
+          "why": {
+            "en": "b + 0 = b: the same bucket would be tried forever."
+          }
+        },
+        {
+          "text": {
+            "en": "2"
+          },
+          "correct": false,
+          "why": {
+            "en": "For a prime m > 2, step 2 visits the whole table."
+          }
+        },
+        {
+          "text": {
+            "en": "1"
+          },
+          "correct": false,
+          "why": {
+            "en": "Step 1 is allowed; it only makes clusters more likely."
+          }
+        },
+        {
+          "text": {
+            "en": "m − 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the same as going one bucket back; it visits the whole table."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the forbidden step.\nAfter a collision the next bucket is (b + s) mod m. With s = 0 it is the same occupied bucket again, and the loop never ends.\nAnswer: 0.\nWatch out: that's why step functions have the form 1 + (… mod …) or 2 + (… mod …); k mod 5 alone would return 0 for every multiple of 5."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In double hashing, what is computed from the key k?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The home bucket, by applying the same function twice"
+          },
+          "correct": false,
+          "why": {
+            "en": "hash(hash(k)) wouldn't give a step."
+          }
+        },
+        {
+          "text": {
+            "en": "Two home buckets, and the element is stored in both"
+          },
+          "correct": false,
+          "why": {
+            "en": "An element is stored only once."
+          }
+        },
+        {
+          "text": {
+            "en": "The number of buckets and the load factor"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are design decisions, not computed from a key."
+          }
+        },
+        {
+          "text": {
+            "en": "The home bucket with one function and the step with another"
+          },
+          "correct": true,
+          "why": {
+            "en": "b = hash(k), s = step(k)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the two values used by double hashing.\nb = hash(k) is the home bucket, where the search starts. s = step(k) is the length of the jump after a collision: b = (b + s) mod m.\nAnswer: the home bucket with one function and the step with another.\nWatch out: both values must be the same every time for the same key."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "For which of these tasks is a hash table NOT a good choice?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Counting how many times each word occurs in a text"
+          },
+          "correct": false,
+          "why": {
+            "en": "One O(1) lookup and update per word."
+          }
+        },
+        {
+          "text": {
+            "en": "Printing all entries sorted by key"
+          },
+          "correct": true,
+          "why": {
+            "en": "A hash table keeps no order: everything would have to be sorted first."
+          }
+        },
+        {
+          "text": {
+            "en": "Checking whether a value has already been seen"
+          },
+          "correct": false,
+          "why": {
+            "en": "One O(1) search per value."
+          }
+        },
+        {
+          "text": {
+            "en": "Finding a student's record by the student's id"
+          },
+          "correct": false,
+          "why": {
+            "en": "Search by key is exactly what it's made for."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: where hashing doesn't help.\nThe hash function scatters the keys on purpose, so neighbouring keys aren't in neighbouring buckets. Sorted output or \"all keys between a and b\" needs a search tree.\nAnswer: printing all entries sorted by key.\nWatch out: an inorder traversal of a binary search tree gives the sorted order in O(n)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is a difference between the Java classes HashMap and Hashtable?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "HashMap is an OBHT and Hashtable is a CBHT"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both keep the colliding entries together in the bucket (closed buckets)."
+          }
+        },
+        {
+          "text": {
+            "en": "HashMap allows null for a key and a value, Hashtable doesn't"
+          },
+          "correct": true,
+          "why": {
+            "en": "put(null, x) works in a HashMap and throws an exception in a Hashtable."
+          }
+        },
+        {
+          "text": {
+            "en": "HashMap keeps the entries sorted by key, Hashtable doesn't"
+          },
+          "correct": false,
+          "why": {
+            "en": "Neither keeps any order; TreeMap does."
+          }
+        },
+        {
+          "text": {
+            "en": "HashMap has a fixed size, and Hashtable grows"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both grow and rehash when the load factor passes 0.75."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: HashMap compared with Hashtable.\nBoth map keys to values, both have a default load factor of 0.75 and rehash when it's exceeded. The default capacity is 16 for HashMap and 11 for Hashtable, and only HashMap accepts null.\nAnswer: HashMap allows null for a key and a value.\nWatch out: get(key) returns null when the key is missing; in a HashMap the value itself can also be null, so use containsKey to be sure."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1469 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-vlsm",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "ip-addressing",
+  "category": "Practical",
+  "title": {
+    "en": "KMiB – Practice: VLSM address plans",
+    "mk": "КМиБ – Вежби: VLSM планови за адресирање"
+  },
+  "description": {
+    "en": "The VLSM task from almost every second midterm and exam: blocks, prefixes and masks, with one required address. New numbers in every attempt.",
+    "mk": "VLSM задачата од речиси секој втор колоквиум и испит: блокови, префикси и маски, со една барана адреса. Нови броеви во секој обид."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 2700,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "vlsm",
+    "subnetting",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "FINKI gets the block **194.149.{=z}.0/25** for five rooms. Needed hosts: A = {=s[1]}, B = {=s[2]}, C = {=s[3]}, D = {=s[4]}, E = {=s[5]}. Room **C** has a printer that must have the address 194.149.{=z}.{=s[6]}.\n\nGive out the blocks like this: **first** the network with the required address, **then** the others from the biggest block to the smallest (equal blocks in alphabetical order), each at the **lowest free** address.\n\nIn the table: block size, last octet of the network address, prefix length.",
+        "mk": "ФИНКИ го добива блокот **194.149.{=z}.0/25** за пет простории. Потребни хостови: A = {=s[1]}, B = {=s[2]}, C = {=s[3]}, D = {=s[4]}, E = {=s[5]}. Во просторијата **C** има принтер што мора да има адреса 194.149.{=z}.{=s[6]}.\n\nБлоковите доделувај ги вака: **прво** мрежата со бараната адреса, **потоа** другите од најголем кон најмал блок (еднаквите по азбучен ред), секој на **најниската слободна** адреса.\n\nВо табелата: големина на блокот, последен октет од мрежната адреса, должина на префиксот."
+      },
+      "points": 8,
+      "explanation": {
+        "en": "**What's asked:** blocks, network addresses and masks for all networks.\n\n**Formula:** block = the smallest power of two ≥ hosts + 2; mask = 32 − log₂(block).\n\n**Steps:**\n\n- A: {=s[1]} hosts + 2 → block {=s[7]} → .{=s[8]}/{=s[9]}\n- B: {=s[2]} hosts + 2 → block {=s[10]} → .{=s[11]}/{=s[12]}\n- C: {=s[3]} hosts + 2 → block {=s[13]} → .{=s[14]}/{=s[15]}\n- D: {=s[4]} hosts + 2 → block {=s[16]} → .{=s[17]}/{=s[18]}\n- E: {=s[5]} hosts + 2 → block {=s[19]} → .{=s[20]}/{=s[21]}\n\n**Watch out:** hosts + 2, always: 30 hosts fit into 32, but 31 or 32 hosts need 64. A network starts at a multiple of its block.",
+        "mk": "**Што се бара:** блокови, мрежни адреси и маски за сите мрежи.\n\n**Формула:** блок = најмалиот степен на два ≥ хостови + 2; маска = 32 − log₂(блок).\n\n**Чекори:**\n\n- A: {=s[1]} хостови + 2 → блок {=s[7]} → .{=s[8]}/{=s[9]}\n- B: {=s[2]} хостови + 2 → блок {=s[10]} → .{=s[11]}/{=s[12]}\n- C: {=s[3]} хостови + 2 → блок {=s[13]} → .{=s[14]}/{=s[15]}\n- D: {=s[4]} хостови + 2 → блок {=s[16]} → .{=s[17]}/{=s[18]}\n- E: {=s[5]} хостови + 2 → блок {=s[19]} → .{=s[20]}/{=s[21]}\n\n**Внимавај:** секогаш хостови + 2: 30 хостови собираат во 32, но за 31 или 32 треба 64. Мрежата почнува на содржател на својот блок."
+      },
+      "vars": {
+        "s": {
+          "pick": [
+            [
+              15,
+              7,
+              62,
+              3,
+              6,
+              32,
+              32,
+              64,
+              27,
+              16,
+              96,
+              28,
+              64,
+              0,
+              26,
+              8,
+              112,
+              29,
+              8,
+              120,
+              29
+            ],
+            [
+              3,
+              18,
+              35,
+              3,
+              7,
+              89,
+              8,
+              48,
+              29,
+              32,
+              0,
+              27,
+              64,
+              64,
+              26,
+              8,
+              56,
+              29,
+              16,
+              32,
+              28
+            ],
+            [
+              62,
+              30,
+              3,
+              3,
+              8,
+              75,
+              64,
+              0,
+              26,
+              32,
+              96,
+              27,
+              8,
+              72,
+              29,
+              8,
+              64,
+              29,
+              16,
+              80,
+              28
+            ],
+            [
+              30,
+              3,
+              61,
+              14,
+              5,
+              75,
+              32,
+              0,
+              27,
+              8,
+              48,
+              29,
+              64,
+              64,
+              26,
+              16,
+              32,
+              28,
+              8,
+              56,
+              29
+            ],
+            [
+              30,
+              45,
+              6,
+              6,
+              7,
+              38,
+              32,
+              0,
+              27,
+              64,
+              64,
+              26,
+              8,
+              32,
+              29,
+              8,
+              40,
+              29,
+              16,
+              48,
+              28
+            ],
+            [
+              4,
+              7,
+              31,
+              15,
+              3,
+              83,
+              8,
+              48,
+              29,
+              16,
+              32,
+              28,
+              64,
+              64,
+              26,
+              32,
+              0,
+              27,
+              8,
+              56,
+              29
+            ]
+          ]
+        },
+        "hA": "s[1]",
+        "hB": "s[2]",
+        "hC": "s[3]",
+        "hD": "s[4]",
+        "hE": "s[5]",
+        "z": {
+          "from": 1,
+          "to": 250
+        }
+      },
+      "fixedOrder": true,
+      "layout": "tableN|Block,Net .x,Mask /|A ({=hA}),B ({=hB}),C ({=hC}),D ({=hD}),E ({=hE})",
+      "tableN": {
+        "rows": 5,
+        "columns": 3
+      },
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[7]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[8]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[9]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[10]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[11]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[12]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[13]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[14]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[15]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[16]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[17]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[18]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[19]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[20]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[21]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A company has the block **192.11.{=z}.0/24**. Needed hosts: A = {=s[1]}, B = {=s[2]}, C = {=s[3]}, D = {=s[4]}. Network **D** must contain the address 192.11.{=z}.{=s[5]}.\n\nGive out the blocks like this: **first** the network with the required address, **then** the others from the biggest block to the smallest (equal blocks in alphabetical order), each at the **lowest free** address.\n\nIn the table: block size, last octet of the network address, prefix length.",
+        "mk": "Компанија го има блокот **192.11.{=z}.0/24**. Потребни хостови: A = {=s[1]}, B = {=s[2]}, C = {=s[3]}, D = {=s[4]}. Мрежата **D** мора да ја содржи адресата 192.11.{=z}.{=s[5]}.\n\nБлоковите доделувај ги вака: **прво** мрежата со бараната адреса, **потоа** другите од најголем кон најмал блок (еднаквите по азбучен ред), секој на **најниската слободна** адреса.\n\nВо табелата: големина на блокот, последен октет од мрежната адреса, должина на префиксот."
+      },
+      "points": 6,
+      "explanation": {
+        "en": "**What's asked:** blocks, network addresses and masks for all networks.\n\n**Formula:** block = the smallest power of two ≥ hosts + 2; mask = 32 − log₂(block).\n\n**Steps:**\n\n- A: {=s[1]} hosts + 2 → block {=s[6]} → .{=s[7]}/{=s[8]}\n- B: {=s[2]} hosts + 2 → block {=s[9]} → .{=s[10]}/{=s[11]}\n- C: {=s[3]} hosts + 2 → block {=s[12]} → .{=s[13]}/{=s[14]}\n- D: {=s[4]} hosts + 2 → block {=s[15]} → .{=s[16]}/{=s[17]}\n\n**Watch out:** hosts + 2, always: 30 hosts fit into 32, but 31 or 32 hosts need 64. A network starts at a multiple of its block.",
+        "mk": "**Што се бара:** блокови, мрежни адреси и маски за сите мрежи.\n\n**Формула:** блок = најмалиот степен на два ≥ хостови + 2; маска = 32 − log₂(блок).\n\n**Чекори:**\n\n- A: {=s[1]} хостови + 2 → блок {=s[6]} → .{=s[7]}/{=s[8]}\n- B: {=s[2]} хостови + 2 → блок {=s[9]} → .{=s[10]}/{=s[11]}\n- C: {=s[3]} хостови + 2 → блок {=s[12]} → .{=s[13]}/{=s[14]}\n- D: {=s[4]} хостови + 2 → блок {=s[15]} → .{=s[16]}/{=s[17]}\n\n**Внимавај:** секогаш хостови + 2: 30 хостови собираат во 32, но за 31 или 32 треба 64. Мрежата почнува на содржател на својот блок."
+      },
+      "vars": {
+        "s": {
+          "pick": [
+            [
+              7,
+              62,
+              106,
+              30,
+              2,
+              16,
+              32,
+              28,
+              64,
+              64,
+              26,
+              128,
+              128,
+              25,
+              32,
+              0,
+              27
+            ],
+            [
+              30,
+              89,
+              62,
+              7,
+              156,
+              32,
+              160,
+              27,
+              128,
+              0,
+              25,
+              64,
+              192,
+              26,
+              16,
+              144,
+              28
+            ],
+            [
+              63,
+              15,
+              62,
+              14,
+              193,
+              128,
+              0,
+              25,
+              32,
+              224,
+              27,
+              64,
+              128,
+              26,
+              16,
+              192,
+              28
+            ],
+            [
+              83,
+              14,
+              30,
+              32,
+              78,
+              128,
+              128,
+              25,
+              16,
+              32,
+              28,
+              32,
+              0,
+              27,
+              64,
+              64,
+              26
+            ],
+            [
+              31,
+              91,
+              25,
+              10,
+              209,
+              64,
+              128,
+              26,
+              128,
+              0,
+              25,
+              32,
+              224,
+              27,
+              16,
+              208,
+              28
+            ],
+            [
+              21,
+              31,
+              14,
+              63,
+              68,
+              32,
+              192,
+              27,
+              64,
+              128,
+              26,
+              16,
+              224,
+              28,
+              128,
+              0,
+              25
+            ]
+          ]
+        },
+        "hA": "s[1]",
+        "hB": "s[2]",
+        "hC": "s[3]",
+        "hD": "s[4]",
+        "z": {
+          "from": 1,
+          "to": 250
+        }
+      },
+      "fixedOrder": true,
+      "layout": "tableN|Block,Net .x,Mask /|A ({=hA}),B ({=hB}),C ({=hC}),D ({=hD})",
+      "tableN": {
+        "rows": 4,
+        "columns": 3
+      },
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[6]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[7]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[8]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[9]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[10]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[11]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[12]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[13]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[14]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[15]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[16]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[17]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A corporation has the block **194.149.{=z}.192/26**. Needed hosts: A = {=s[1]}, B = {=s[2]}, C = {=s[3]}, D = {=s[4]}, E = {=s[5]}. Network **D** must contain the address 194.149.{=z}.{=s[6]}.\n\nGive out the blocks like this: **first** the network with the required address, **then** the others from the biggest block to the smallest (equal blocks in alphabetical order), each at the **lowest free** address.\n\nIn the table: block size, last octet of the network address, prefix length.",
+        "mk": "Корпорација го има блокот **194.149.{=z}.192/26**. Потребни хостови: A = {=s[1]}, B = {=s[2]}, C = {=s[3]}, D = {=s[4]}, E = {=s[5]}. Мрежата **D** мора да ја содржи адресата 194.149.{=z}.{=s[6]}.\n\nБлоковите доделувај ги вака: **прво** мрежата со бараната адреса, **потоа** другите од најголем кон најмал блок (еднаквите по азбучен ред), секој на **најниската слободна** адреса.\n\nВо табелата: големина на блокот, последен октет од мрежната адреса, должина на префиксот."
+      },
+      "points": 8,
+      "explanation": {
+        "en": "**What's asked:** blocks, network addresses and masks for all networks.\n\n**Formula:** block = the smallest power of two ≥ hosts + 2; mask = 32 − log₂(block).\n\n**Steps:**\n\n- A: {=s[1]} hosts + 2 → block {=s[7]} → .{=s[8]}/{=s[9]}\n- B: {=s[2]} hosts + 2 → block {=s[10]} → .{=s[11]}/{=s[12]}\n- C: {=s[3]} hosts + 2 → block {=s[13]} → .{=s[14]}/{=s[15]}\n- D: {=s[4]} hosts + 2 → block {=s[16]} → .{=s[17]}/{=s[18]}\n- E: {=s[5]} hosts + 2 → block {=s[19]} → .{=s[20]}/{=s[21]}\n\n**Watch out:** the block starts at .192, so the smallest possible last octet is 192, not 0.",
+        "mk": "**Што се бара:** блокови, мрежни адреси и маски за сите мрежи.\n\n**Формула:** блок = најмалиот степен на два ≥ хостови + 2; маска = 32 − log₂(блок).\n\n**Чекори:**\n\n- A: {=s[1]} хостови + 2 → блок {=s[7]} → .{=s[8]}/{=s[9]}\n- B: {=s[2]} хостови + 2 → блок {=s[10]} → .{=s[11]}/{=s[12]}\n- C: {=s[3]} хостови + 2 → блок {=s[13]} → .{=s[14]}/{=s[15]}\n- D: {=s[4]} хостови + 2 → блок {=s[16]} → .{=s[17]}/{=s[18]}\n- E: {=s[5]} хостови + 2 → блок {=s[19]} → .{=s[20]}/{=s[21]}\n\n**Внимавај:** блокот почнува од .192, па најмалиот можен последен октет е 192, а не 0."
+      },
+      "vars": {
+        "s": {
+          "pick": [
+            [
+              2,
+              15,
+              7,
+              6,
+              2,
+              219,
+              4,
+              208,
+              30,
+              32,
+              224,
+              27,
+              16,
+              192,
+              28,
+              8,
+              216,
+              29,
+              4,
+              212,
+              30
+            ],
+            [
+              19,
+              14,
+              2,
+              6,
+              2,
+              229,
+              32,
+              192,
+              27,
+              16,
+              240,
+              28,
+              4,
+              232,
+              30,
+              8,
+              224,
+              29,
+              4,
+              236,
+              30
+            ],
+            [
+              2,
+              14,
+              15,
+              3,
+              2,
+              214,
+              4,
+              216,
+              30,
+              16,
+              192,
+              28,
+              32,
+              224,
+              27,
+              8,
+              208,
+              29,
+              4,
+              220,
+              30
+            ],
+            [
+              14,
+              18,
+              2,
+              6,
+              2,
+              206,
+              16,
+              208,
+              28,
+              32,
+              224,
+              27,
+              4,
+              192,
+              30,
+              8,
+              200,
+              29,
+              4,
+              196,
+              30
+            ],
+            [
+              3,
+              25,
+              2,
+              7,
+              2,
+              209,
+              8,
+              192,
+              29,
+              32,
+              224,
+              27,
+              4,
+              200,
+              30,
+              16,
+              208,
+              28,
+              4,
+              204,
+              30
+            ],
+            [
+              2,
+              3,
+              2,
+              17,
+              7,
+              198,
+              4,
+              248,
+              30,
+              8,
+              240,
+              29,
+              4,
+              252,
+              30,
+              32,
+              192,
+              27,
+              16,
+              224,
+              28
+            ]
+          ]
+        },
+        "hA": "s[1]",
+        "hB": "s[2]",
+        "hC": "s[3]",
+        "hD": "s[4]",
+        "hE": "s[5]",
+        "z": {
+          "from": 1,
+          "to": 250
+        }
+      },
+      "fixedOrder": true,
+      "layout": "tableN|Block,Net .x,Mask /|A ({=hA}),B ({=hB}),C ({=hC}),D ({=hD}),E ({=hE})",
+      "tableN": {
+        "rows": 5,
+        "columns": 3
+      },
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[7]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[8]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[9]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[10]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[11]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[12]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[13]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[14]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[15]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[16]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[17]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[18]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[19]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[20]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[21]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A company has the block **174.14.{=z}.0/25** for eight host networks **A–H**. Two routers on different sites connect them. Needed hosts: A = {=s[1]}, B = {=s[2]}, C = {=s[3]}, D = {=s[4]}, E = {=s[5]}, F = {=s[6]}, G = {=s[7]}, H = {=s[8]}. In network **F** there is a server with the address 174.14.{=z}.{=s[9]}.\n\nGive out the blocks like this: **first** the network with the required address, **then** the others from the biggest block to the smallest (equal blocks in alphabetical order), each at the **lowest free** address.\n\nIn the table: block size, last octet of the network address, prefix length.",
+        "mk": "Компанија го има блокот **174.14.{=z}.0/25** за осум мрежи со хостови **A–H**. Ги поврзуваат два рутера на различни локации. Потребни хостови: A = {=s[1]}, B = {=s[2]}, C = {=s[3]}, D = {=s[4]}, E = {=s[5]}, F = {=s[6]}, G = {=s[7]}, H = {=s[8]}. Во мрежата **F** има сервер со адреса 174.14.{=z}.{=s[9]}.\n\nБлоковите доделувај ги вака: **прво** мрежата со бараната адреса, **потоа** другите од најголем кон најмал блок (еднаквите по азбучен ред), секој на **најниската слободна** адреса.\n\nВо табелата: големина на блокот, последен октет од мрежната адреса, должина на префиксот."
+      },
+      "points": 12,
+      "explanation": {
+        "en": "**What's asked:** blocks, network addresses and masks for all networks.\n\n**Formula:** block = the smallest power of two ≥ hosts + 2; mask = 32 − log₂(block).\n\n**Steps:**\n\n- A: {=s[1]} hosts + 2 → block {=s[10]} → .{=s[11]}/{=s[12]}\n- B: {=s[2]} hosts + 2 → block {=s[13]} → .{=s[14]}/{=s[15]}\n- C: {=s[3]} hosts + 2 → block {=s[16]} → .{=s[17]}/{=s[18]}\n- D: {=s[4]} hosts + 2 → block {=s[19]} → .{=s[20]}/{=s[21]}\n- E: {=s[5]} hosts + 2 → block {=s[22]} → .{=s[23]}/{=s[24]}\n- F: {=s[6]} hosts + 2 → block {=s[25]} → .{=s[26]}/{=s[27]}\n- G: {=s[7]} hosts + 2 → block {=s[28]} → .{=s[29]}/{=s[30]}\n- H: {=s[8]} hosts + 2 → block {=s[31]} → .{=s[32]}/{=s[33]}\n\n**Watch out:** 124 of the 128 addresses are used; if something doesn't fit, a block was rounded wrongly or placed off its multiple.",
+        "mk": "**Што се бара:** блокови, мрежни адреси и маски за сите мрежи.\n\n**Формула:** блок = најмалиот степен на два ≥ хостови + 2; маска = 32 − log₂(блок).\n\n**Чекори:**\n\n- A: {=s[1]} хостови + 2 → блок {=s[10]} → .{=s[11]}/{=s[12]}\n- B: {=s[2]} хостови + 2 → блок {=s[13]} → .{=s[14]}/{=s[15]}\n- C: {=s[3]} хостови + 2 → блок {=s[16]} → .{=s[17]}/{=s[18]}\n- D: {=s[4]} хостови + 2 → блок {=s[19]} → .{=s[20]}/{=s[21]}\n- E: {=s[5]} хостови + 2 → блок {=s[22]} → .{=s[23]}/{=s[24]}\n- F: {=s[6]} хостови + 2 → блок {=s[25]} → .{=s[26]}/{=s[27]}\n- G: {=s[7]} хостови + 2 → блок {=s[28]} → .{=s[29]}/{=s[30]}\n- H: {=s[8]} хостови + 2 → блок {=s[31]} → .{=s[32]}/{=s[33]}\n\n**Внимавај:** искористени се 124 од 128 адреси; ако нешто не собира, некој блок е погрешно заокружен или не почнува на свој содржател."
+      },
+      "vars": {
+        "s": {
+          "pick": [
+            [
+              7,
+              5,
+              5,
+              30,
+              2,
+              7,
+              30,
+              3,
+              98,
+              16,
+              64,
+              28,
+              8,
+              80,
+              29,
+              8,
+              88,
+              29,
+              32,
+              0,
+              27,
+              4,
+              120,
+              30,
+              16,
+              96,
+              28,
+              32,
+              32,
+              27,
+              8,
+              112,
+              29
+            ],
+            [
+              15,
+              2,
+              3,
+              3,
+              7,
+              3,
+              8,
+              30,
+              35,
+              32,
+              0,
+              27,
+              4,
+              120,
+              30,
+              8,
+              40,
+              29,
+              8,
+              112,
+              29,
+              16,
+              48,
+              28,
+              8,
+              32,
+              29,
+              16,
+              96,
+              28,
+              32,
+              64,
+              27
+            ],
+            [
+              14,
+              3,
+              6,
+              15,
+              2,
+              3,
+              14,
+              15,
+              46,
+              16,
+              48,
+              28,
+              8,
+              32,
+              29,
+              8,
+              112,
+              29,
+              32,
+              0,
+              27,
+              4,
+              120,
+              30,
+              8,
+              40,
+              29,
+              16,
+              96,
+              28,
+              32,
+              64,
+              27
+            ],
+            [
+              30,
+              6,
+              6,
+              5,
+              10,
+              30,
+              14,
+              2,
+              59,
+              32,
+              0,
+              27,
+              8,
+              96,
+              29,
+              8,
+              104,
+              29,
+              8,
+              112,
+              29,
+              16,
+              64,
+              28,
+              32,
+              32,
+              27,
+              16,
+              80,
+              28,
+              4,
+              120,
+              30
+            ],
+            [
+              3,
+              30,
+              2,
+              7,
+              23,
+              6,
+              6,
+              14,
+              20,
+              8,
+              24,
+              29,
+              32,
+              32,
+              27,
+              4,
+              120,
+              30,
+              16,
+              0,
+              28,
+              32,
+              64,
+              27,
+              8,
+              16,
+              29,
+              8,
+              112,
+              29,
+              16,
+              96,
+              28
+            ]
+          ]
+        },
+        "hA": "s[1]",
+        "hB": "s[2]",
+        "hC": "s[3]",
+        "hD": "s[4]",
+        "hE": "s[5]",
+        "hF": "s[6]",
+        "hG": "s[7]",
+        "hH": "s[8]",
+        "z": {
+          "from": 1,
+          "to": 250
+        }
+      },
+      "fixedOrder": true,
+      "layout": "tableN|Block,Net .x,Mask /|A ({=hA}),B ({=hB}),C ({=hC}),D ({=hD}),E ({=hE}),F ({=hF}),G ({=hG}),H ({=hH})",
+      "tableN": {
+        "rows": 8,
+        "columns": 3
+      },
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[10]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[11]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[12]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[13]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[14]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[15]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[16]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[17]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[18]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[19]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[20]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[21]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[22]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[23]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[24]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[25]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[26]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[27]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[28]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[29]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[30]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[31]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[32]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=s[33]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A plan leaves one free block of 4 addresses. How many **serial links** between two routers can be addressed with it?",
+        "mk": "Во еден план останува слободен блок од 4 адреси. Колку **сериски линкови** меѓу два рутера може да се адресираат со него?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** what fits into 4 addresses.\n\n**Idea:** a serial link needs 2 host addresses → a /30.\n\n**Answer:** 1.\n\n**Watch out:** 2 usable addresses are for the **two ends** of one link, not for two links.",
+        "mk": "**Што се бара:** што собира во 4 адреси.\n\n**Идеја:** серискиот линк бара 2 адреси за хостови → /30.\n\n**Одговор:** 1.\n\n**Внимавај:** 2-те употребливи адреси се за **двата краја** на еден линк, не за два линка."
+      },
+      "answer": 1,
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": 2,
+          "note": {
+            "en": "The two usable addresses belong to the two ends of the same link.",
+            "mk": "Двете употребливи адреси се за двата краја на истиот линк."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "How big a block does each network need?",
+        "mk": "Колкав блок ѝ треба на секоја мрежа?"
+      },
+      "points": 5,
+      "explanation": {
+        "en": "**What's asked:** rounding up to a power of two.\n\n**Formula:** the smallest 2^k ≥ hosts + 2.\n\n**Numbers:** {=x} + 2 = {=x+2} → {=2^ceiling(log2(x+2))}; 33 → 64; 32 → 32; 16 → 16; 17 → 32.\n\n**Watch out:** the limits 2, 6, 14, 30, 62, 126 are worth memorising.",
+        "mk": "**Што се бара:** заокружување нагоре на степен на два.\n\n**Формула:** најмалиот 2^k ≥ хостови + 2.\n\n**Бројки:** {=x} + 2 = {=x+2} → {=2^ceiling(log2(x+2))}; 33 → 64; 32 → 32; 16 → 16; 17 → 32.\n\n**Внимавај:** границите 2, 6, 14, 30, 62, 126 вреди да се запаметат."
+      },
+      "vars": {
+        "x": {
+          "from": 32,
+          "to": 125
+        }
+      },
+      "fixedOrder": true,
+      "layout": "tableVoneEnd-Hosts,Block",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "for {=x} hosts:",
+            "mk": "за {=x} хостови:"
+          },
+          "textAfter": "",
+          "answer": "=2^ceiling(log2(x+2))",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=2^ceiling(log2(x+2))/2",
+              "note": {
+                "en": "It doesn't fit: add network and broadcast to the hosts.",
+                "mk": "Не собира: на хостовите додај ги мрежната и broadcast адресата."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "for 31 hosts:",
+            "mk": "за 31 хост:"
+          },
+          "textAfter": "",
+          "answer": 64,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 32,
+              "note": {
+                "en": "31 + 2 = 33 doesn't fit into 32.",
+                "mk": "31 + 2 = 33 не собира во 32."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "for 30 hosts:",
+            "mk": "за 30 хостови:"
+          },
+          "textAfter": "",
+          "answer": 32,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "for 14 hosts:",
+            "mk": "за 14 хостови:"
+          },
+          "textAfter": "",
+          "answer": 16,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "for 15 hosts:",
+            "mk": "за 15 хостови:"
+          },
+          "textAfter": "",
+          "answer": 32,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 16,
+              "note": {
+                "en": "15 + 2 = 17 doesn't fit into 16.",
+                "mk": "15 + 2 = 17 не собира во 16."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

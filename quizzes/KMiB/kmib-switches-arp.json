@@ -1,0 +1,3538 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-switches-arp",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "link-layer",
+  "category": "Practical",
+  "title": {
+    "en": "KMiB – Practice: switches, ARP and packet headers",
+    "mk": "КМиБ – Вежби: преклопници, ARP и заглавја"
+  },
+  "description": {
+    "en": "Self-learning, ARP frames, collision and broadcast domains, and the big network task with MAC, routing and ARP tables.",
+    "mk": "Самоучење, ARP рамки, колизиски и бродкаст домени и големата мрежна задача со MAC, рутирачки и ARP табели."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "switch",
+    "arp",
+    "mac-table",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "A LAN has 8 nodes (A to H), each connected to a port of one half-duplex Ethernet switch. The MAC table is empty at the start.",
+        "mk": "LAN мрежа има 8 јазли (од A до H), секој поврзан на порта од еден half-duplex Етернет преклопник. MAC табелата на почетокот е празна."
+      },
+      "explanation": {
+        "en": "**Setting:** one switch, empty table, five frames.\n\n**Plan:** keep a list of learned nodes; for each frame add the source, then check the destination.",
+        "mk": "**Поставка:** еден преклопник, празна табела, пет рамки.\n\n**План:** води список на научени јазли; за секоја рамка додај го изворот, па провери ја дестинацијата."
+      },
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**Step 1:** C sends a frame to G.",
+            "mk": "**Чекор 1:** C праќа рамка до G."
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** what the switch does with the frame C → G.\n\n**Answer:** learns C; G is unknown, so it floods.\n\n**Watch out:** it learns from the **source**, never from the destination.",
+            "mk": "**Што се бара:** што прави преклопникот со рамката C → G.\n\n**Одговор:** ја учи C; G е непозната, па ја преплавува.\n\n**Внимавај:** учи од **изворот**, никогаш од дестинацијата."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "The switch learns the location of",
+                "mk": "Преклопникот ја учи локацијата на"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "C",
+                "mk": "C"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                },
+                {
+                  "en": "H",
+                  "mk": "H"
+                },
+                {
+                  "en": "nothing new",
+                  "mk": "ништо ново"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "and forwards the frame to",
+                "mk": "и ја препраќа рамката до"
+              },
+              "textAfter": {
+                "en": ".",
+                "mk": "."
+              },
+              "answer": {
+                "en": "everyone except the sender",
+                "mk": "сите освен испраќачот"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                },
+                {
+                  "en": "H",
+                  "mk": "H"
+                },
+                {
+                  "en": "everyone except the sender",
+                  "mk": "сите освен испраќачот"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**Step 2:** G replies to C.",
+            "mk": "**Чекор 2:** G одговара на C."
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** what the switch does with the frame G → C.\n\n**Answer:** learns G; C is known, so only to C.\n\n**Watch out:** it learns from the **source**, never from the destination.",
+            "mk": "**Што се бара:** што прави преклопникот со рамката G → C.\n\n**Одговор:** ја учи G; C е позната, па само до C.\n\n**Внимавај:** учи од **изворот**, никогаш од дестинацијата."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "The switch learns the location of",
+                "mk": "Преклопникот ја учи локацијата на"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "G",
+                "mk": "G"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                },
+                {
+                  "en": "H",
+                  "mk": "H"
+                },
+                {
+                  "en": "nothing new",
+                  "mk": "ништо ново"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "and forwards the frame to",
+                "mk": "и ја препраќа рамката до"
+              },
+              "textAfter": {
+                "en": ".",
+                "mk": "."
+              },
+              "answer": {
+                "en": "C",
+                "mk": "C"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                },
+                {
+                  "en": "H",
+                  "mk": "H"
+                },
+                {
+                  "en": "everyone except the sender",
+                  "mk": "сите освен испраќачот"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**Step 3:** B sends a frame to C.",
+            "mk": "**Чекор 3:** B праќа рамка до C."
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** what the switch does with the frame B → C.\n\n**Answer:** learns B; C is known, so only to C.\n\n**Watch out:** it learns from the **source**, never from the destination.",
+            "mk": "**Што се бара:** што прави преклопникот со рамката B → C.\n\n**Одговор:** ја учи B; C е позната, па само до C.\n\n**Внимавај:** учи од **изворот**, никогаш од дестинацијата."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "The switch learns the location of",
+                "mk": "Преклопникот ја учи локацијата на"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "B",
+                "mk": "B"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                },
+                {
+                  "en": "H",
+                  "mk": "H"
+                },
+                {
+                  "en": "nothing new",
+                  "mk": "ништо ново"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "and forwards the frame to",
+                "mk": "и ја препраќа рамката до"
+              },
+              "textAfter": {
+                "en": ".",
+                "mk": "."
+              },
+              "answer": {
+                "en": "C",
+                "mk": "C"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                },
+                {
+                  "en": "H",
+                  "mk": "H"
+                },
+                {
+                  "en": "everyone except the sender",
+                  "mk": "сите освен испраќачот"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**Step 4:** C replies to B.",
+            "mk": "**Чекор 4:** C одговара на B."
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** what the switch does with the frame C → B.\n\n**Answer:** C is already in the table; B is known, so only to B.\n\n**Watch out:** it learns from the **source**, never from the destination.",
+            "mk": "**Што се бара:** што прави преклопникот со рамката C → B.\n\n**Одговор:** C е веќе во табелата; B е позната, па само до B.\n\n**Внимавај:** учи од **изворот**, никогаш од дестинацијата."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "The switch learns the location of",
+                "mk": "Преклопникот ја учи локацијата на"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "nothing new",
+                "mk": "ништо ново"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                },
+                {
+                  "en": "H",
+                  "mk": "H"
+                },
+                {
+                  "en": "nothing new",
+                  "mk": "ништо ново"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "and forwards the frame to",
+                "mk": "и ја препраќа рамката до"
+              },
+              "textAfter": {
+                "en": ".",
+                "mk": "."
+              },
+              "answer": {
+                "en": "B",
+                "mk": "B"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                },
+                {
+                  "en": "H",
+                  "mk": "H"
+                },
+                {
+                  "en": "everyone except the sender",
+                  "mk": "сите освен испраќачот"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**Step 5:** D sends a frame to F.",
+            "mk": "**Чекор 5:** D праќа рамка до F."
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** what the switch does with the frame D → F.\n\n**Answer:** learns D; F is unknown, so it floods.\n\n**Watch out:** it learns from the **source**, never from the destination.",
+            "mk": "**Што се бара:** што прави преклопникот со рамката D → F.\n\n**Одговор:** ја учи D; F е непозната, па ја преплавува.\n\n**Внимавај:** учи од **изворот**, никогаш од дестинацијата."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "The switch learns the location of",
+                "mk": "Преклопникот ја учи локацијата на"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "D",
+                "mk": "D"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                },
+                {
+                  "en": "H",
+                  "mk": "H"
+                },
+                {
+                  "en": "nothing new",
+                  "mk": "ништо ново"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "and forwards the frame to",
+                "mk": "и ја препраќа рамката до"
+              },
+              "textAfter": {
+                "en": ".",
+                "mk": "."
+              },
+              "answer": {
+                "en": "everyone except the sender",
+                "mk": "сите освен испраќачот"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                },
+                {
+                  "en": "H",
+                  "mk": "H"
+                },
+                {
+                  "en": "everyone except the sender",
+                  "mk": "сите освен испраќачот"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "In this LAN there are",
+            "mk": "Во оваа LAN има"
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** domains of one switch with 8 nodes.\n\n**Answer:** 8, 1.\n\n**Watch out:** with a hub it would be 1 and 1.",
+            "mk": "**Што се бара:** домени кај еден преклопник со 8 јазли.\n\n**Одговор:** 8, 1.\n\n**Внимавај:** со хаб би било 1 и 1."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": {
+                "en": "collision domains and",
+                "mk": "колизиски домени и"
+              },
+              "answer": 8,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": {
+                "en": "broadcast domain.",
+                "mk": "бродкаст домен."
+              },
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "The MAC tables of all switches are empty. Three frames are sent in this order: **1)** PC2 → Server0, **2)** PC1 → PC2, **3)** PC3 → PC2.",
+        "mk": "MAC табелите на сите преклопници се празни. Се праќаат три рамки по овој редослед: **1)** PC2 → Server0, **2)** PC1 → PC2, **3)** PC3 → PC2."
+      },
+      "explanation": {
+        "en": "**Setting:** three switches in a line.\n\n**Plan:** follow every frame switch by switch and write down the incoming port of its source.",
+        "mk": "**Поставка:** три преклопници во низа.\n\n**План:** следи ја секоја рамка преклопник по преклопник и запиши ја влезната порта на изворот."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_P0\" value=\"PC0\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"0\" width=\"80\" height=\"30\" as=\"geometry\"/></mxCell><mxCell id=\"n_P2\" value=\"PC2\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"180\" width=\"80\" height=\"30\" as=\"geometry\"/></mxCell><mxCell id=\"n_S1\" value=\"SW1\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"90\" width=\"80\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_V0\" value=\"Server0\" style=\"rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"200\" y=\"0\" width=\"80\" height=\"30\" as=\"geometry\"/></mxCell><mxCell id=\"n_P3\" value=\"PC3\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"200\" y=\"180\" width=\"80\" height=\"30\" as=\"geometry\"/></mxCell><mxCell id=\"n_S2\" value=\"SW2\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"200\" y=\"90\" width=\"80\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_L0\" value=\"Laptop0\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"400\" y=\"0\" width=\"80\" height=\"30\" as=\"geometry\"/></mxCell><mxCell id=\"n_P1\" value=\"PC1\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"400\" y=\"180\" width=\"80\" height=\"30\" as=\"geometry\"/></mxCell><mxCell id=\"n_S3\" value=\"SW3\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"400\" y=\"90\" width=\"80\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_P0\" target=\"n_S1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p1\" value=\"1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_S1\" target=\"n_P2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p0\" value=\"2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_S1\" target=\"n_S2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p0\" value=\"3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p1\" value=\"2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_V0\" target=\"n_S2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p1\" value=\"1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_S2\" target=\"n_P3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p0\" value=\"3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_S2\" target=\"n_S3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p0\" value=\"4\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p1\" value=\"2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_L0\" target=\"n_S3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6p1\" value=\"1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e6\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_S3\" target=\"n_P1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7p0\" value=\"3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e7\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The numbers are switch ports",
+            "mk": "Броевите се порти на преклопниците"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "What does each switch learn from each frame (device and port)? Choose \"–\" twice where nothing is learned.",
+            "mk": "Што учи секој преклопник од секоја рамка (уред и порта)? Избери \"–\" двапати каде што не се учи ништо."
+          },
+          "points": 9,
+          "explanation": {
+            "en": "**What's asked:** learning on three switches.\n\n**Steps:**\n\n1. PC2 → Server0: unknown, flooded everywhere; all three learn PC2\n2. PC1 → PC2: PC2 is known, so the frame goes SW3 → SW2 → SW1; all three see it and learn PC1\n3. PC3 → PC2: SW2 → SW1 only; SW3 never sees it\n\n**Watch out:** a switch learns only from frames that actually pass through it.",
+            "mk": "**Што се бара:** учење на три преклопници.\n\n**Чекори:**\n\n1. PC2 → Server0: непозната, се преплавува насекаде; сите три ја учат PC2\n2. PC1 → PC2: PC2 е позната, па рамката оди SW3 → SW2 → SW1; сите три ја гледаат и ја учат PC1\n3. PC3 → PC2: само SW2 → SW1; SW3 никогаш не ја гледа\n\n**Внимавај:** преклопникот учи само од рамки што навистина минуваат низ него."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|SW1 device,SW1 port,SW2 device,SW2 port,SW3 device,SW3 port|1,2,3",
+          "tableN": {
+            "rows": 3,
+            "columns": 6
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "PC2",
+                "mk": "PC2"
+              },
+              "choices": [
+                {
+                  "en": "PC0",
+                  "mk": "PC0"
+                },
+                {
+                  "en": "PC1",
+                  "mk": "PC1"
+                },
+                {
+                  "en": "PC2",
+                  "mk": "PC2"
+                },
+                {
+                  "en": "PC3",
+                  "mk": "PC3"
+                },
+                {
+                  "en": "Server0",
+                  "mk": "Server0"
+                },
+                {
+                  "en": "Laptop0",
+                  "mk": "Laptop0"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "2",
+                "mk": "2"
+              },
+              "choices": [
+                {
+                  "en": "1",
+                  "mk": "1"
+                },
+                {
+                  "en": "2",
+                  "mk": "2"
+                },
+                {
+                  "en": "3",
+                  "mk": "3"
+                },
+                {
+                  "en": "4",
+                  "mk": "4"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "PC2",
+                "mk": "PC2"
+              },
+              "choices": [
+                {
+                  "en": "PC0",
+                  "mk": "PC0"
+                },
+                {
+                  "en": "PC1",
+                  "mk": "PC1"
+                },
+                {
+                  "en": "PC2",
+                  "mk": "PC2"
+                },
+                {
+                  "en": "PC3",
+                  "mk": "PC3"
+                },
+                {
+                  "en": "Server0",
+                  "mk": "Server0"
+                },
+                {
+                  "en": "Laptop0",
+                  "mk": "Laptop0"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "2",
+                "mk": "2"
+              },
+              "choices": [
+                {
+                  "en": "1",
+                  "mk": "1"
+                },
+                {
+                  "en": "2",
+                  "mk": "2"
+                },
+                {
+                  "en": "3",
+                  "mk": "3"
+                },
+                {
+                  "en": "4",
+                  "mk": "4"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "PC2",
+                "mk": "PC2"
+              },
+              "choices": [
+                {
+                  "en": "PC0",
+                  "mk": "PC0"
+                },
+                {
+                  "en": "PC1",
+                  "mk": "PC1"
+                },
+                {
+                  "en": "PC2",
+                  "mk": "PC2"
+                },
+                {
+                  "en": "PC3",
+                  "mk": "PC3"
+                },
+                {
+                  "en": "Server0",
+                  "mk": "Server0"
+                },
+                {
+                  "en": "Laptop0",
+                  "mk": "Laptop0"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "2",
+                "mk": "2"
+              },
+              "choices": [
+                {
+                  "en": "1",
+                  "mk": "1"
+                },
+                {
+                  "en": "2",
+                  "mk": "2"
+                },
+                {
+                  "en": "3",
+                  "mk": "3"
+                },
+                {
+                  "en": "4",
+                  "mk": "4"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "PC1",
+                "mk": "PC1"
+              },
+              "choices": [
+                {
+                  "en": "PC0",
+                  "mk": "PC0"
+                },
+                {
+                  "en": "PC1",
+                  "mk": "PC1"
+                },
+                {
+                  "en": "PC2",
+                  "mk": "PC2"
+                },
+                {
+                  "en": "PC3",
+                  "mk": "PC3"
+                },
+                {
+                  "en": "Server0",
+                  "mk": "Server0"
+                },
+                {
+                  "en": "Laptop0",
+                  "mk": "Laptop0"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "3",
+                "mk": "3"
+              },
+              "choices": [
+                {
+                  "en": "1",
+                  "mk": "1"
+                },
+                {
+                  "en": "2",
+                  "mk": "2"
+                },
+                {
+                  "en": "3",
+                  "mk": "3"
+                },
+                {
+                  "en": "4",
+                  "mk": "4"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "PC1",
+                "mk": "PC1"
+              },
+              "choices": [
+                {
+                  "en": "PC0",
+                  "mk": "PC0"
+                },
+                {
+                  "en": "PC1",
+                  "mk": "PC1"
+                },
+                {
+                  "en": "PC2",
+                  "mk": "PC2"
+                },
+                {
+                  "en": "PC3",
+                  "mk": "PC3"
+                },
+                {
+                  "en": "Server0",
+                  "mk": "Server0"
+                },
+                {
+                  "en": "Laptop0",
+                  "mk": "Laptop0"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "4",
+                "mk": "4"
+              },
+              "choices": [
+                {
+                  "en": "1",
+                  "mk": "1"
+                },
+                {
+                  "en": "2",
+                  "mk": "2"
+                },
+                {
+                  "en": "3",
+                  "mk": "3"
+                },
+                {
+                  "en": "4",
+                  "mk": "4"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "PC1",
+                "mk": "PC1"
+              },
+              "choices": [
+                {
+                  "en": "PC0",
+                  "mk": "PC0"
+                },
+                {
+                  "en": "PC1",
+                  "mk": "PC1"
+                },
+                {
+                  "en": "PC2",
+                  "mk": "PC2"
+                },
+                {
+                  "en": "PC3",
+                  "mk": "PC3"
+                },
+                {
+                  "en": "Server0",
+                  "mk": "Server0"
+                },
+                {
+                  "en": "Laptop0",
+                  "mk": "Laptop0"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "3",
+                "mk": "3"
+              },
+              "choices": [
+                {
+                  "en": "1",
+                  "mk": "1"
+                },
+                {
+                  "en": "2",
+                  "mk": "2"
+                },
+                {
+                  "en": "3",
+                  "mk": "3"
+                },
+                {
+                  "en": "4",
+                  "mk": "4"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "PC3",
+                "mk": "PC3"
+              },
+              "choices": [
+                {
+                  "en": "PC0",
+                  "mk": "PC0"
+                },
+                {
+                  "en": "PC1",
+                  "mk": "PC1"
+                },
+                {
+                  "en": "PC2",
+                  "mk": "PC2"
+                },
+                {
+                  "en": "PC3",
+                  "mk": "PC3"
+                },
+                {
+                  "en": "Server0",
+                  "mk": "Server0"
+                },
+                {
+                  "en": "Laptop0",
+                  "mk": "Laptop0"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "3",
+                "mk": "3"
+              },
+              "choices": [
+                {
+                  "en": "1",
+                  "mk": "1"
+                },
+                {
+                  "en": "2",
+                  "mk": "2"
+                },
+                {
+                  "en": "3",
+                  "mk": "3"
+                },
+                {
+                  "en": "4",
+                  "mk": "4"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "PC3",
+                "mk": "PC3"
+              },
+              "choices": [
+                {
+                  "en": "PC0",
+                  "mk": "PC0"
+                },
+                {
+                  "en": "PC1",
+                  "mk": "PC1"
+                },
+                {
+                  "en": "PC2",
+                  "mk": "PC2"
+                },
+                {
+                  "en": "PC3",
+                  "mk": "PC3"
+                },
+                {
+                  "en": "Server0",
+                  "mk": "Server0"
+                },
+                {
+                  "en": "Laptop0",
+                  "mk": "Laptop0"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "3",
+                "mk": "3"
+              },
+              "choices": [
+                {
+                  "en": "1",
+                  "mk": "1"
+                },
+                {
+                  "en": "2",
+                  "mk": "2"
+                },
+                {
+                  "en": "3",
+                  "mk": "3"
+                },
+                {
+                  "en": "4",
+                  "mk": "4"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "–",
+                "mk": "–"
+              },
+              "choices": [
+                {
+                  "en": "PC0",
+                  "mk": "PC0"
+                },
+                {
+                  "en": "PC1",
+                  "mk": "PC1"
+                },
+                {
+                  "en": "PC2",
+                  "mk": "PC2"
+                },
+                {
+                  "en": "PC3",
+                  "mk": "PC3"
+                },
+                {
+                  "en": "Server0",
+                  "mk": "Server0"
+                },
+                {
+                  "en": "Laptop0",
+                  "mk": "Laptop0"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "–",
+                "mk": "–"
+              },
+              "choices": [
+                {
+                  "en": "1",
+                  "mk": "1"
+                },
+                {
+                  "en": "2",
+                  "mk": "2"
+                },
+                {
+                  "en": "3",
+                  "mk": "3"
+                },
+                {
+                  "en": "4",
+                  "mk": "4"
+                },
+                {
+                  "en": "–",
+                  "mk": "–"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "true_false",
+          "question": {
+            "en": "PC3 sees the second frame (PC1 → PC2).",
+            "mk": "PC3 ја гледа втората рамка (PC1 → PC2)."
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** who gets frame 2.\n\n**Answer:** false: SW2 already knows that PC2 is behind port 2, so it doesn't flood.\n\n**Watch out:** it did see the **first** frame, because that one was flooded.",
+            "mk": "**Што се бара:** кој ја добива рамката 2.\n\n**Одговор:** неточно: SW2 веќе знае дека PC2 е зад портата 2, па не преплавува.\n\n**Внимавај:** **првата** рамка ја видела, бидејќи таа беше преплавена."
+          },
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "The ARP caches are:\n\n- A: empty\n- B: 72.16.5.1 ↔ MAC_R2\n- R: 72.16.5.72 ↔ MAC_B\n\nCount **all** frames on both links, ARP included.",
+        "mk": "ARP табелите се:\n\n- A: празна\n- B: 72.16.5.1 ↔ MAC_R2\n- R: 72.16.5.72 ↔ MAC_B\n\nБрој ги **сите** рамки на двата линка, вклучувајќи ARP."
+      },
+      "explanation": {
+        "en": "**Setting:** two LANs joined by R and the state of three ARP caches.\n\n**Plan:** for each link ask: does the sender know the next MAC?",
+        "mk": "**Поставка:** две LAN поврзани со R и состојбата на три ARP табели.\n\n**План:** за секој линк прашај: ја знае ли испраќачот следната MAC адреса?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_A\" value=\"A&#10;192.168.1.28/28&#10;MAC_A\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"0\" width=\"130\" height=\"56\" as=\"geometry\"/></mxCell><mxCell id=\"n_R\" value=\"R\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"442\" y=\"8\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_B\" value=\"B&#10;72.16.5.72/24&#10;MAC_B\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"816\" y=\"0\" width=\"130\" height=\"56\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_A\" target=\"n_R\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p1\" value=\"192.168.1.25/28 MAC_R1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R\" target=\"n_B\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p0\" value=\"72.16.5.1/24 MAC_R2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Two networks and a router",
+            "mk": "Две мрежи и рутер"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "How many frames are sent for one packet **B → A**?",
+            "mk": "Колку рамки се праќаат за еден пакет **B → A**?"
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** frames for B → A.\n\n**Steps:**\n\n1. B → R: the packet (B knows MAC_R2)\n2. R → everyone: ARP request for 192.168.1.28\n3. A → R: ARP reply\n4. R → A: the packet\n\n**Answer:** 4.\n\n**Watch out:** the router needs A's MAC and doesn't have it, so ARP adds two frames.",
+            "mk": "**Што се бара:** рамки за B → A.\n\n**Чекори:**\n\n1. B → R: пакетот (B ја знае MAC_R2)\n2. R → сите: ARP барање за 192.168.1.28\n3. A → R: ARP одговор\n4. R → A: пакетот\n\n**Одговор:** 4.\n\n**Внимавај:** на рутерот му треба MAC адресата на A, а ја нема, па ARP додава две рамки."
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 2,
+              "note": {
+                "en": "R has no entry for A, so an ARP request and reply are needed too.",
+                "mk": "R нема запис за A, па потребни се и ARP барање и одговор."
+              }
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The caches are as at the start again. How many frames for one packet **A → B**?",
+            "mk": "Табелите се повторно како на почетокот. Колку рамки за еден пакет **A → B**?"
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** frames for A → B.\n\n**Steps:**\n\n1. A → everyone: ARP request for 192.168.1.25\n2. R → A: ARP reply\n3. A → R: the packet\n4. R → B: the packet (R knows MAC_B)\n\n**Answer:** 4.\n\n**Watch out:** A asks for the **router's** MAC, never for B's.",
+            "mk": "**Што се бара:** рамки за A → B.\n\n**Чекори:**\n\n1. A → сите: ARP барање за 192.168.1.25\n2. R → A: ARP одговор\n3. A → R: пакетот\n4. R → B: пакетот (R ја знае MAC_B)\n\n**Одговор:** 4.\n\n**Внимавај:** A ја бара MAC адресата на **рутерот**, никогаш на B."
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 6,
+              "note": {
+                "en": "R already has B's MAC.",
+                "mk": "R веќе ја има MAC адресата на B."
+              }
+            },
+            {
+              "answer": 2,
+              "note": {
+                "en": "A's cache is empty; it must ask first.",
+                "mk": "Табелата на A е празна; мора прво да праша."
+              }
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Right after that, a second packet **A → B** is sent. How many frames now?",
+            "mk": "Веднаш потоа се праќа втор пакет **A → B**. Колку рамки сега?"
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** frames with filled caches.\n\n**Answer:** 2: A → R and R → B.\n\n**Watch out:** one packet over two links is still two frames.",
+            "mk": "**Што се бара:** рамки со пополнети табели.\n\n**Одговор:** 2: A → R и R → B.\n\n**Внимавај:** еден пакет преку два линка сепак се две рамки."
+          },
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 1,
+              "note": {
+                "en": "The router makes a new frame for the second link.",
+                "mk": "Рутерот прави нова рамка за вториот линк."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "How many collision and broadcast domains does this network have? (all links half-duplex)",
+        "mk": "Колку колизиски и бродкаст домени има оваа мрежа? (сите линкови се half-duplex)"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** domains in the diagram.\n\n**Idea:** a hub joins everything into one collision domain; every port of a switch, bridge or router starts a new one. Only a router starts a new broadcast domain.\n\n**Steps:**\n\n1. hub + A, B, C + link to the router: 1\n2. router–D and router–E: 2\n3. router–bridge: 1\n4. bridge–switch: 1\n5. switch–F, –G, –H: 3\n6. broadcast: 4 router interfaces\n\n**Answer:** 8, 4.\n\n**Watch out:** count the links between the devices too, not only those to the computers.",
+        "mk": "**Што се бара:** домените на дијаграмот.\n\n**Идеја:** хабот спојува сѐ во еден колизиски домен; секоја порта на преклопник, мост или рутер почнува нов. Само рутерот почнува нов бродкаст домен.\n\n**Чекори:**\n\n1. хаб + A, B, C + линкот до рутерот: 1\n2. рутер–D и рутер–E: 2\n3. рутер–мост: 1\n4. мост–преклопник: 1\n5. преклопник–F, –G, –H: 3\n6. бродкаст: 4 интерфејси на рутерот\n\n**Одговор:** 8, 4.\n\n**Внимавај:** број ги и линковите меѓу уредите, не само оние до компјутерите."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_A\" value=\"A\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"70\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_B\" value=\"B\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"90\" y=\"0\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_C\" value=\"C\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"90\" y=\"150\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_D\" value=\"D\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"230\" y=\"0\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_E\" value=\"E\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"230\" y=\"150\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_F\" value=\"F\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"520\" y=\"0\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_G\" value=\"G\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"520\" y=\"150\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_H\" value=\"H\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"630\" y=\"70\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_hub\" value=\"Hub\" style=\"rounded=0;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"75\" y=\"64\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_r\" value=\"Router\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"215\" y=\"64\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_br\" value=\"Bridge\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"360\" y=\"64\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_sw\" value=\"Switch\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"500\" y=\"64\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_A\" target=\"n_hub\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_B\" target=\"n_hub\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_C\" target=\"n_hub\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_hub\" target=\"n_r\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_D\" target=\"n_r\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_E\" target=\"n_r\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_r\" target=\"n_br\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_br\" target=\"n_sw\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_sw\" target=\"n_F\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e9\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_sw\" target=\"n_G\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e10\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_sw\" target=\"n_H\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Hub, router, bridge and switch",
+            "mk": "Хаб, рутер, мост и преклопник"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Collision domains:",
+            "mk": "Колизиски домени:"
+          },
+          "textAfter": "",
+          "answer": 8,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 11,
+              "note": {
+                "en": "The hub's links are one single domain.",
+                "mk": "Линковите на хабот се еден единствен домен."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "broadcast domains:",
+            "mk": "бродкаст домени:"
+          },
+          "textAfter": "",
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "How many collision and broadcast domains does this network have? (all links half-duplex)",
+        "mk": "Колку колизиски и бродкаст домени има оваа мрежа? (сите линкови се half-duplex)"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** domains in the diagram.\n\n**Idea:** a hub joins everything into one collision domain; every port of a switch, bridge or router starts a new one. Only a router starts a new broadcast domain.\n\n**Steps:**\n\n1. everything on the hub, with the link to e0: 1\n2. router–switch: 1\n3. switch–D, –E, –F: 3\n4. broadcast: e0 and e1\n\n**Answer:** 5, 2.\n\n**Watch out:** count the links between the devices too, not only those to the computers.",
+        "mk": "**Што се бара:** домените на дијаграмот.\n\n**Идеја:** хабот спојува сѐ во еден колизиски домен; секоја порта на преклопник, мост или рутер почнува нов. Само рутерот почнува нов бродкаст домен.\n\n**Чекори:**\n\n1. сѐ на хабот, со линкот до e0: 1\n2. рутер–преклопник: 1\n3. преклопник–D, –E, –F: 3\n4. бродкаст: e0 и e1\n\n**Одговор:** 5, 2.\n\n**Внимавај:** број ги и линковите меѓу уредите, не само оние до компјутерите."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_A\" value=\"A\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"150\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_B\" value=\"B\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"60\" y=\"150\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_C\" value=\"C\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"120\" y=\"150\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_D\" value=\"D\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"230\" y=\"150\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_E\" value=\"E\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"290\" y=\"150\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_F\" value=\"F\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"350\" y=\"150\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_r\" value=\"Router\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"155\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_hub\" value=\"Hub\" style=\"rounded=0;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"40\" y=\"70\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_sw\" value=\"Switch\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"270\" y=\"70\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_r\" target=\"n_hub\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p0\" value=\"e0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_r\" target=\"n_sw\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p0\" value=\"e1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_hub\" target=\"n_A\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_hub\" target=\"n_B\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_hub\" target=\"n_C\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_sw\" target=\"n_D\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_sw\" target=\"n_E\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_sw\" target=\"n_F\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Sales (left) and Production (right)",
+            "mk": "Продажба (лево) и Производство (десно)"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Collision domains:",
+            "mk": "Колизиски домени:"
+          },
+          "textAfter": "",
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 8,
+              "note": {
+                "en": "The hub's links are one domain.",
+                "mk": "Линковите на хабот се еден домен."
+              }
+            },
+            {
+              "answer": 4,
+              "note": {
+                "en": "Count the link router–switch too.",
+                "mk": "Број го и линкот рутер–преклопник."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "broadcast domains:",
+            "mk": "бродкаст домени:"
+          },
+          "textAfter": "",
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "How many collision and broadcast domains does this network have? (all links half-duplex)",
+        "mk": "Колку колизиски и бродкаст домени има оваа мрежа? (сите линкови се half-duplex)"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** domains in the diagram.\n\n**Idea:** a hub joins everything into one collision domain; every port of a switch, bridge or router starts a new one. Only a router starts a new broadcast domain.\n\n**Steps:**\n\n1. port to hub 1: 1\n2. port to hub 2: 1\n3. no router: 1 broadcast domain\n\n**Answer:** 2, 1.\n\n**Watch out:** count the links between the devices too, not only those to the computers.",
+        "mk": "**Што се бара:** домените на дијаграмот.\n\n**Идеја:** хабот спојува сѐ во еден колизиски домен; секоја порта на преклопник, мост или рутер почнува нов. Само рутерот почнува нов бродкаст домен.\n\n**Чекори:**\n\n1. порта кон хаб 1: 1\n2. порта кон хаб 2: 1\n3. нема рутер: 1 бродкаст домен\n\n**Одговор:** 2, 1.\n\n**Внимавај:** број ги и линковите меѓу уредите, не само оние до компјутерите."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_A\" value=\"A\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"0\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_B\" value=\"B\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"60\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_C\" value=\"C\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"120\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_D\" value=\"D\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"480\" y=\"0\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_E\" value=\"E\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"480\" y=\"60\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_F\" value=\"F\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"480\" y=\"120\" width=\"50\" height=\"26\" as=\"geometry\"/></mxCell><mxCell id=\"n_h1\" value=\"Hub 1\" style=\"rounded=0;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"110\" y=\"54\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_sw\" value=\"Switch\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"235\" y=\"54\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_h2\" value=\"Hub 2\" style=\"rounded=0;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"360\" y=\"54\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_A\" target=\"n_h1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_B\" target=\"n_h1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_C\" target=\"n_h1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_h1\" target=\"n_sw\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_sw\" target=\"n_h2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_h2\" target=\"n_D\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_h2\" target=\"n_E\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_h2\" target=\"n_F\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Two hubs on a switch",
+            "mk": "Два хаба на преклопник"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Collision domains:",
+            "mk": "Колизиски домени:"
+          },
+          "textAfter": "",
+          "answer": 2,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 8,
+              "note": {
+                "en": "All links of a hub share one domain.",
+                "mk": "Сите линкови на хаб делат еден домен."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "broadcast domains:",
+            "mk": "бродкаст домени:"
+          },
+          "textAfter": "",
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "The network in the diagram shows port names, IP addresses and shortened MAC addresses (4 hexadecimal digits). The interfaces of the routers are in the table.",
+        "mk": "На дијаграмот е дадена мрежа со имиња на порти, IP адреси и скратени MAC адреси (4 хексадецимални цифри). Интерфејсите на рутерите се во табелата."
+      },
+      "explanation": {
+        "en": "**Setting:** hosts, switches and routers with all their addresses.\n\n**Plan:** first find the networks and the path of the packet; the MAC, routing and ARP tables all follow from it.",
+        "mk": "**Поставка:** хостови, преклопници и рутери со сите адреси.\n\n**План:** прво најди ги мрежите и патот на пакетот; MAC, рутирачките и ARP табелите следуваат од него."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_PC1\" value=\"PC1&#10;3.3.3.35/27&#10;a331\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"560\" y=\"250\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_PC2\" value=\"PC2&#10;3.3.3.36/27&#10;a332\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"440\" y=\"250\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_PC3\" value=\"PC3&#10;6.6.6.12/24&#10;a661\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"310\" y=\"330\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_PC4\" value=\"PC4&#10;6.6.6.13/24&#10;a662\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"190\" y=\"330\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_PC5\" value=\"PC5&#10;6.6.6.14/24&#10;a663\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"70\" y=\"250\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Server1\" value=\"Server1&#10;1.1.1.10/25&#10;b111\" style=\"rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"720\" y=\"250\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Server2\" value=\"Server2&#10;5.5.5.10/29&#10;b551\" style=\"rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"320\" y=\"120\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_R3\" value=\"R3\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"330\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R2\" value=\"R2\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"530\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R1\" value=\"R1\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"740\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_SW1\" value=\"SW1\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"530\" y=\"130\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_SW2\" value=\"SW2\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"200\" y=\"210\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_SW3\" value=\"SW3\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"80\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_PC5\" target=\"n_SW3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p1\" value=\"e3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW3\" target=\"n_SW2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p0\" value=\"e2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p1\" value=\"e3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW2\" target=\"n_PC3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p0\" value=\"e1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW2\" target=\"n_PC4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p0\" value=\"e2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW3\" target=\"n_R3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p0\" value=\"e1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p1\" value=\"f3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R3\" target=\"n_Server2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p0\" value=\"f2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R3\" target=\"n_R2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6p0\" value=\"f1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e6\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6p1\" value=\"f3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e6\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R2\" target=\"n_SW1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7p0\" value=\"f2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e7\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7p1\" value=\"e3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e7\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW1\" target=\"n_PC1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8p0\" value=\"e1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e8\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e9\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW1\" target=\"n_PC2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e9p0\" value=\"e2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e9\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e10\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R2\" target=\"n_R1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e10p0\" value=\"f1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e10\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e10p1\" value=\"f2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e10\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e11\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_Server1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e11p0\" value=\"f1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e11\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Three routers, three switches",
+            "mk": "Три рутери, три преклопници"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Router interface</th><th>IP</th><th>MAC</th></tr></thead><tbody><tr><td>R3 f1</td><td>4.4.4.10/30</td><td>c442</td></tr><tr><td>R3 f2</td><td>5.5.5.9/29</td><td>c551</td></tr><tr><td>R3 f3</td><td>6.6.6.1/24</td><td>c661</td></tr><tr><td>R2 f1</td><td>2.2.2.6/30</td><td>c222</td></tr><tr><td>R2 f2</td><td>3.3.3.33/27</td><td>c331</td></tr><tr><td>R2 f3</td><td>4.4.4.9/30</td><td>c441</td></tr><tr><td>R1 f1</td><td>1.1.1.1/25</td><td>c111</td></tr><tr><td>R1 f2</td><td>2.2.2.5/30</td><td>c221</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Интерфејс на рутер</th><th>IP</th><th>MAC</th></tr></thead><tbody><tr><td>R3 f1</td><td>4.4.4.10/30</td><td>c442</td></tr><tr><td>R3 f2</td><td>5.5.5.9/29</td><td>c551</td></tr><tr><td>R3 f3</td><td>6.6.6.1/24</td><td>c661</td></tr><tr><td>R2 f1</td><td>2.2.2.6/30</td><td>c222</td></tr><tr><td>R2 f2</td><td>3.3.3.33/27</td><td>c331</td></tr><tr><td>R2 f3</td><td>4.4.4.9/30</td><td>c441</td></tr><tr><td>R1 f1</td><td>1.1.1.1/25</td><td>c111</td></tr><tr><td>R1 f2</td><td>2.2.2.5/30</td><td>c221</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**1.** All ARP and MAC tables are empty. Then PC4 successfully pings PC1. Fill in the MAC tables of the switches in the order of learning. Put / in cells that stay empty.",
+            "mk": "**1.** Сите ARP и MAC табели се празни. Потоа PC4 успешно прави ping до PC1. Пополни ги MAC табелите на преклопниците по редослед на учење. Во полињата што остануваат празни стави /."
+          },
+          "points": 6,
+          "explanation": {
+            "en": "**What's asked:** what each switch learns from the ping PC4 → PC1.\n\n**Idea:** a switch learns the **source** MAC of every frame that reaches it. ARP requests are broadcast, so they reach the whole LAN; replies and data are unicast.\n\n**Steps:**\n\n- SW1: c331 on e3, then a331 on e1\n- SW2: a662 on e2, then c661 on e3\n- SW3: a662 on e2, then c661 on e1\n\n**Watch out:** a MAC address never crosses a router: in every LAN you see only its own hosts and the router's interface there.",
+            "mk": "**Што се бара:** што учи секој преклопник од ping PC4 → PC1.\n\n**Идеја:** преклопникот ја учи **изворната** MAC на секоја рамка што стигнува до него. ARP барањата се broadcast, па стигнуваат низ целата LAN; одговорите и податоците се unicast.\n\n**Чекори:**\n\n- SW1: c331 на e3, па a331 на e1\n- SW2: a662 на e2, па c661 на e3\n- SW3: a662 на e2, па c661 на e1\n\n**Внимавај:** MAC адреса никогаш не минува преку рутер: во секоја LAN се гледаат само нејзините хостови и интерфејсот на рутерот таму."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|SW1 port,SW1 MAC,SW2 port,SW2 MAC,SW3 port,SW3 MAC|1,2",
+          "tableN": {
+            "rows": 2,
+            "columns": 6
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e3",
+                "mk": "e3"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c331",
+                "mk": "c331"
+              },
+              "choices": [
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a332",
+                  "mk": "a332"
+                },
+                {
+                  "en": "a661",
+                  "mk": "a661"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e2",
+                "mk": "e2"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a662",
+                "mk": "a662"
+              },
+              "choices": [
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a332",
+                  "mk": "a332"
+                },
+                {
+                  "en": "a661",
+                  "mk": "a661"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e2",
+                "mk": "e2"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a662",
+                "mk": "a662"
+              },
+              "choices": [
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a332",
+                  "mk": "a332"
+                },
+                {
+                  "en": "a661",
+                  "mk": "a661"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e1",
+                "mk": "e1"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a331",
+                "mk": "a331"
+              },
+              "choices": [
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a332",
+                  "mk": "a332"
+                },
+                {
+                  "en": "a661",
+                  "mk": "a661"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e3",
+                "mk": "e3"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c661",
+                "mk": "c661"
+              },
+              "choices": [
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a332",
+                  "mk": "a332"
+                },
+                {
+                  "en": "a661",
+                  "mk": "a661"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e1",
+                "mk": "e1"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c661",
+                "mk": "c661"
+              },
+              "choices": [
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a332",
+                  "mk": "a332"
+                },
+                {
+                  "en": "a661",
+                  "mk": "a661"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**2.** OSPF with one area is used. Fill in the routing table of **R2**: the last octet (x) of the network address, the next hop (0.0.0.0 for directly connected networks) and the interface.",
+            "mk": "**2.** Се користи OSPF со една област. Пополни ја рутирачката табела на **R2**: последниот октет (x) од мрежната адреса, следниот скок (0.0.0.0 за директно поврзани мрежи) и интерфејсот."
+          },
+          "points": 6,
+          "explanation": {
+            "en": "**What's asked:** four rows of R2's table.\n\n**Idea:** the next hop is the address of the **neighbour's** interface on the shared link; the interface is the router's own.\n\n**Answer:**\n\n- 1.1.1.0/25: 2.2.2.5, f1\n- 2.2.2.4/30: 0.0.0.0, f1\n- 5.5.5.8/29: 4.4.4.10, f3\n- 6.6.6.0/24: 4.4.4.10, f3\n\n**Watch out:** find the network address from the mask; for /28, /29 and /30 it rarely ends in 0.",
+            "mk": "**Што се бара:** четири реда од табелата на R2.\n\n**Идеја:** следниот скок е адресата на интерфејсот на **соседот** на заедничкиот линк; интерфејсот е сопствениот.\n\n**Одговор:**\n\n- 1.1.1.0/25: 2.2.2.5, f1\n- 2.2.2.4/30: 0.0.0.0, f1\n- 5.5.5.8/29: 4.4.4.10, f3\n- 6.6.6.0/24: 4.4.4.10, f3\n\n**Внимавај:** мрежната адреса најди ја од маската; кај /28, /29 и /30 ретко завршува на 0."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|x,Next hop,Interface|1.1.1.x/25,2.2.2.x/30,5.5.5.x/29,6.6.6.x/24",
+          "tableN": {
+            "rows": 4,
+            "columns": 3
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "2.2.2.5",
+                "mk": "2.2.2.5"
+              },
+              "choices": [
+                {
+                  "en": "0.0.0.0",
+                  "mk": "0.0.0.0"
+                },
+                {
+                  "en": "2.2.2.5",
+                  "mk": "2.2.2.5"
+                },
+                {
+                  "en": "2.2.2.6",
+                  "mk": "2.2.2.6"
+                },
+                {
+                  "en": "4.4.4.10",
+                  "mk": "4.4.4.10"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "f1",
+                "mk": "f1"
+              },
+              "choices": [
+                {
+                  "en": "f1",
+                  "mk": "f1"
+                },
+                {
+                  "en": "f2",
+                  "mk": "f2"
+                },
+                {
+                  "en": "f3",
+                  "mk": "f3"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 4,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0.0.0.0",
+                "mk": "0.0.0.0"
+              },
+              "choices": [
+                {
+                  "en": "0.0.0.0",
+                  "mk": "0.0.0.0"
+                },
+                {
+                  "en": "2.2.2.5",
+                  "mk": "2.2.2.5"
+                },
+                {
+                  "en": "2.2.2.6",
+                  "mk": "2.2.2.6"
+                },
+                {
+                  "en": "4.4.4.10",
+                  "mk": "4.4.4.10"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "f1",
+                "mk": "f1"
+              },
+              "choices": [
+                {
+                  "en": "f1",
+                  "mk": "f1"
+                },
+                {
+                  "en": "f2",
+                  "mk": "f2"
+                },
+                {
+                  "en": "f3",
+                  "mk": "f3"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 8,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "4.4.4.10",
+                "mk": "4.4.4.10"
+              },
+              "choices": [
+                {
+                  "en": "0.0.0.0",
+                  "mk": "0.0.0.0"
+                },
+                {
+                  "en": "2.2.2.5",
+                  "mk": "2.2.2.5"
+                },
+                {
+                  "en": "2.2.2.6",
+                  "mk": "2.2.2.6"
+                },
+                {
+                  "en": "4.4.4.10",
+                  "mk": "4.4.4.10"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "f3",
+                "mk": "f3"
+              },
+              "choices": [
+                {
+                  "en": "f1",
+                  "mk": "f1"
+                },
+                {
+                  "en": "f2",
+                  "mk": "f2"
+                },
+                {
+                  "en": "f3",
+                  "mk": "f3"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "4.4.4.10",
+                "mk": "4.4.4.10"
+              },
+              "choices": [
+                {
+                  "en": "0.0.0.0",
+                  "mk": "0.0.0.0"
+                },
+                {
+                  "en": "2.2.2.5",
+                  "mk": "2.2.2.5"
+                },
+                {
+                  "en": "2.2.2.6",
+                  "mk": "2.2.2.6"
+                },
+                {
+                  "en": "4.4.4.10",
+                  "mk": "4.4.4.10"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "f3",
+                "mk": "f3"
+              },
+              "choices": [
+                {
+                  "en": "f1",
+                  "mk": "f1"
+                },
+                {
+                  "en": "f2",
+                  "mk": "f2"
+                },
+                {
+                  "en": "f3",
+                  "mk": "f3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**3.** Fill in the addresses in the packets from PC4 to PC1 at two places.",
+            "mk": "**3.** Пополни ги адресите во пакетите од PC4 кон PC1 на две места."
+          },
+          "points": 4,
+          "explanation": {
+            "en": "**What's asked:** frame and packet headers on two links.\n\n**Idea:** IP addresses stay the same from end to end; MAC addresses change at every **router** (not at switches).\n\n**Answer:**\n\n- PC4 – SW2: MAC a662 → c661, IP 6.6.6.13 → 3.3.3.35\n- R3 – R2: MAC c442 → c441, IP 6.6.6.13 → 3.3.3.35\n\n**Watch out:** the first destination MAC is the default gateway's, not the destination host's.",
+            "mk": "**Што се бара:** заглавја на рамката и пакетот на два линка.\n\n**Идеја:** IP адресите остануваат исти од крај до крај; MAC адресите се менуваат кај секој **рутер** (не кај преклопници).\n\n**Одговор:**\n\n- PC4 – SW2: MAC a662 → c661, IP 6.6.6.13 → 3.3.3.35\n- R3 – R2: MAC c442 → c441, IP 6.6.6.13 → 3.3.3.35\n\n**Внимавај:** првата дестинациска MAC е на default gateway, а не на крајниот хост."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Src MAC,Dst MAC,Src IP,Dst IP|PC4 – SW2,R3 – R2",
+          "tableN": {
+            "rows": 2,
+            "columns": 4
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a662",
+                "mk": "a662"
+              },
+              "choices": [
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c441",
+                  "mk": "c441"
+                },
+                {
+                  "en": "c442",
+                  "mk": "c442"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c661",
+                "mk": "c661"
+              },
+              "choices": [
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c441",
+                  "mk": "c441"
+                },
+                {
+                  "en": "c442",
+                  "mk": "c442"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "6.6.6.13",
+                "mk": "6.6.6.13"
+              },
+              "choices": [
+                {
+                  "en": "3.3.3.35",
+                  "mk": "3.3.3.35"
+                },
+                {
+                  "en": "4.4.4.9",
+                  "mk": "4.4.4.9"
+                },
+                {
+                  "en": "6.6.6.1",
+                  "mk": "6.6.6.1"
+                },
+                {
+                  "en": "6.6.6.13",
+                  "mk": "6.6.6.13"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "3.3.3.35",
+                "mk": "3.3.3.35"
+              },
+              "choices": [
+                {
+                  "en": "3.3.3.35",
+                  "mk": "3.3.3.35"
+                },
+                {
+                  "en": "4.4.4.9",
+                  "mk": "4.4.4.9"
+                },
+                {
+                  "en": "6.6.6.1",
+                  "mk": "6.6.6.1"
+                },
+                {
+                  "en": "6.6.6.13",
+                  "mk": "6.6.6.13"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c442",
+                "mk": "c442"
+              },
+              "choices": [
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c441",
+                  "mk": "c441"
+                },
+                {
+                  "en": "c442",
+                  "mk": "c442"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c441",
+                "mk": "c441"
+              },
+              "choices": [
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c441",
+                  "mk": "c441"
+                },
+                {
+                  "en": "c442",
+                  "mk": "c442"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "6.6.6.13",
+                "mk": "6.6.6.13"
+              },
+              "choices": [
+                {
+                  "en": "3.3.3.35",
+                  "mk": "3.3.3.35"
+                },
+                {
+                  "en": "4.4.4.9",
+                  "mk": "4.4.4.9"
+                },
+                {
+                  "en": "6.6.6.1",
+                  "mk": "6.6.6.1"
+                },
+                {
+                  "en": "6.6.6.13",
+                  "mk": "6.6.6.13"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "3.3.3.35",
+                "mk": "3.3.3.35"
+              },
+              "choices": [
+                {
+                  "en": "3.3.3.35",
+                  "mk": "3.3.3.35"
+                },
+                {
+                  "en": "4.4.4.9",
+                  "mk": "4.4.4.9"
+                },
+                {
+                  "en": "6.6.6.1",
+                  "mk": "6.6.6.1"
+                },
+                {
+                  "en": "6.6.6.13",
+                  "mk": "6.6.6.13"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**4.** Default gateways:",
+            "mk": "**4.** Стандардни излези (default gateway):"
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** the default gateway of two devices.\n\n**Answer:** Server1: 1.1.1.1; PC2: 3.3.3.33.\n\n**Watch out:** it is the router's interface **in the same subnet** as the host.",
+            "mk": "**Што се бара:** default gateway на два уреда.\n\n**Одговор:** Server1: 1.1.1.1; PC2: 3.3.3.33.\n\n**Внимавај:** тоа е интерфејсот на рутерот **во истата подмрежа** со хостот."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "Server1:",
+                "mk": "Server1:"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "1.1.1.1",
+                "mk": "1.1.1.1"
+              },
+              "choices": [
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.10",
+                  "mk": "1.1.1.10"
+                },
+                {
+                  "en": "3.3.3.33",
+                  "mk": "3.3.3.33"
+                },
+                {
+                  "en": "5.5.5.9",
+                  "mk": "5.5.5.9"
+                },
+                {
+                  "en": "6.6.6.1",
+                  "mk": "6.6.6.1"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "PC2:",
+                "mk": "PC2:"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "3.3.3.33",
+                "mk": "3.3.3.33"
+              },
+              "choices": [
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.10",
+                  "mk": "1.1.1.10"
+                },
+                {
+                  "en": "3.3.3.33",
+                  "mk": "3.3.3.33"
+                },
+                {
+                  "en": "5.5.5.9",
+                  "mk": "5.5.5.9"
+                },
+                {
+                  "en": "6.6.6.1",
+                  "mk": "6.6.6.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**5.** Only PC1 and PC2 have requested a web page from Server1. Fill in the ARP tables of interfaces f1 and f2 of **R2**, by increasing IP address. Put / in empty cells.",
+            "mk": "**5.** Само PC1 и PC2 побарале веб страница од Server1. Пополни ги ARP табелите на интерфејсите f1 и f2 на **R2**, по растечка IP адреса. Во празните полиња стави /."
+          },
+          "points": 3,
+          "explanation": {
+            "en": "**What's asked:** what R2 knows on two interfaces.\n\n**Idea:** ARP works only inside one LAN: a router stores hosts from its own networks and its neighbouring routers.\n\n**Answer:**\n\n- f1: 2.2.2.5 ↔ c221\n- f2: 3.3.3.35 ↔ a331; 3.3.3.36 ↔ a332\n\n**Watch out:** a distant server is never in the ARP table, only the next hop towards it.",
+            "mk": "**Што се бара:** што знае R2 на два интерфејси.\n\n**Идеја:** ARP работи само внатре во една LAN: рутерот чува хостови од своите мрежи и соседните рутери.\n\n**Одговор:**\n\n- f1: 2.2.2.5 ↔ c221\n- f2: 3.3.3.35 ↔ a331; 3.3.3.36 ↔ a332\n\n**Внимавај:** далечен сервер никогаш не е во ARP табелата, туку само следниот скок кон него."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|f1 IP,f1 MAC,f2 IP,f2 MAC|1,2",
+          "tableN": {
+            "rows": 2,
+            "columns": 4
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "2.2.2.5",
+                "mk": "2.2.2.5"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "2.2.2.5",
+                  "mk": "2.2.2.5"
+                },
+                {
+                  "en": "2.2.2.6",
+                  "mk": "2.2.2.6"
+                },
+                {
+                  "en": "3.3.3.33",
+                  "mk": "3.3.3.33"
+                },
+                {
+                  "en": "3.3.3.35",
+                  "mk": "3.3.3.35"
+                },
+                {
+                  "en": "3.3.3.36",
+                  "mk": "3.3.3.36"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c221",
+                "mk": "c221"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a332",
+                  "mk": "a332"
+                },
+                {
+                  "en": "c221",
+                  "mk": "c221"
+                },
+                {
+                  "en": "c222",
+                  "mk": "c222"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "3.3.3.35",
+                "mk": "3.3.3.35"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "2.2.2.5",
+                  "mk": "2.2.2.5"
+                },
+                {
+                  "en": "2.2.2.6",
+                  "mk": "2.2.2.6"
+                },
+                {
+                  "en": "3.3.3.33",
+                  "mk": "3.3.3.33"
+                },
+                {
+                  "en": "3.3.3.35",
+                  "mk": "3.3.3.35"
+                },
+                {
+                  "en": "3.3.3.36",
+                  "mk": "3.3.3.36"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a331",
+                "mk": "a331"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a332",
+                  "mk": "a332"
+                },
+                {
+                  "en": "c221",
+                  "mk": "c221"
+                },
+                {
+                  "en": "c222",
+                  "mk": "c222"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "/",
+                "mk": "/"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "2.2.2.5",
+                  "mk": "2.2.2.5"
+                },
+                {
+                  "en": "2.2.2.6",
+                  "mk": "2.2.2.6"
+                },
+                {
+                  "en": "3.3.3.33",
+                  "mk": "3.3.3.33"
+                },
+                {
+                  "en": "3.3.3.35",
+                  "mk": "3.3.3.35"
+                },
+                {
+                  "en": "3.3.3.36",
+                  "mk": "3.3.3.36"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "/",
+                "mk": "/"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a332",
+                  "mk": "a332"
+                },
+                {
+                  "en": "c221",
+                  "mk": "c221"
+                },
+                {
+                  "en": "c222",
+                  "mk": "c222"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "3.3.3.36",
+                "mk": "3.3.3.36"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "2.2.2.5",
+                  "mk": "2.2.2.5"
+                },
+                {
+                  "en": "2.2.2.6",
+                  "mk": "2.2.2.6"
+                },
+                {
+                  "en": "3.3.3.33",
+                  "mk": "3.3.3.33"
+                },
+                {
+                  "en": "3.3.3.35",
+                  "mk": "3.3.3.35"
+                },
+                {
+                  "en": "3.3.3.36",
+                  "mk": "3.3.3.36"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a332",
+                "mk": "a332"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "a331",
+                  "mk": "a331"
+                },
+                {
+                  "en": "a332",
+                  "mk": "a332"
+                },
+                {
+                  "en": "c221",
+                  "mk": "c221"
+                },
+                {
+                  "en": "c222",
+                  "mk": "c222"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Fill in the frame and packet headers: X sends a packet to Y (first two rows), and then Y answers X (last two rows).",
+        "mk": "Пополни ги заглавјата на рамката и пакетот: X праќа пакет до Y (првите два реда), а потоа Y му одговара на X (последните два реда)."
+      },
+      "points": 6,
+      "explanation": {
+        "en": "**What's asked:** the addresses on four segments.\n\n**Idea:** IP: always the two ends; MAC: the two ends of **this link**.\n\n**Answer:** X–RTA: 0A-10 → 00-10; RTA–RTB: 00-20 → 0B-31; RTC–Y: 0B-20 → 0C-22; on the way back X–RTA: 00-10 → 0A-10.\n\n**Watch out:** RTA has two MAC addresses; take the one on the right side of the router.",
+        "mk": "**Што се бара:** адресите на четири сегменти.\n\n**Идеја:** IP: секогаш двата краја; MAC: двата краја на **овој линк**.\n\n**Одговор:** X–RTA: 0A-10 → 00-10; RTA–RTB: 00-20 → 0B-31; RTC–Y: 0B-20 → 0C-22; на враќање X–RTA: 00-10 → 0A-10.\n\n**Внимавај:** RTA има две MAC адреси; земи ја онаа од вистинската страна на рутерот."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_X\" value=\"X&#10;192.168.1.10/24&#10;0A-10\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"0\" width=\"110\" height=\"56\" as=\"geometry\"/></mxCell><mxCell id=\"n_RTA\" value=\"RTA\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"256\" y=\"8\" width=\"70\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_RTB\" value=\"RTB\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"500\" y=\"8\" width=\"70\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_RTC\" value=\"RTC\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"742\" y=\"8\" width=\"70\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_Y\" value=\"Y&#10;192.168.4.10/24&#10;0B-20\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"945\" y=\"0\" width=\"110\" height=\"56\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_X\" target=\"n_RTA\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p1\" value=\".1 00-10\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_RTA\" target=\"n_RTB\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p0\" value=\".1 00-20\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p1\" value=\".2 0B-31\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"serial\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_RTB\" target=\"n_RTC\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p0\" value=\".1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p1\" value=\".2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_RTC\" target=\"n_Y\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p0\" value=\".1 0C-22\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Networks from left to right: 192.168.1.0, 192.168.2.0, 192.168.3.0 and 192.168.4.0, all /24",
+            "mk": "Мрежи од лево надесно: 192.168.1.0, 192.168.2.0, 192.168.3.0 и 192.168.4.0, сите /24"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "tableN|Src MAC,Dst MAC,Src IP,Dst IP|X→Y on X–RTA,X→Y on RTA–RTB,Y→X on RTC–Y,Y→X on X–RTA",
+      "tableN": {
+        "rows": 4,
+        "columns": 4
+      },
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "0A-10",
+            "mk": "0A-10"
+          },
+          "choices": [
+            {
+              "en": "0A-10",
+              "mk": "0A-10"
+            },
+            {
+              "en": "00-10",
+              "mk": "00-10"
+            },
+            {
+              "en": "00-20",
+              "mk": "00-20"
+            },
+            {
+              "en": "0B-31",
+              "mk": "0B-31"
+            },
+            {
+              "en": "0C-22",
+              "mk": "0C-22"
+            },
+            {
+              "en": "0B-20",
+              "mk": "0B-20"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "00-10",
+            "mk": "00-10"
+          },
+          "choices": [
+            {
+              "en": "0A-10",
+              "mk": "0A-10"
+            },
+            {
+              "en": "00-10",
+              "mk": "00-10"
+            },
+            {
+              "en": "00-20",
+              "mk": "00-20"
+            },
+            {
+              "en": "0B-31",
+              "mk": "0B-31"
+            },
+            {
+              "en": "0C-22",
+              "mk": "0C-22"
+            },
+            {
+              "en": "0B-20",
+              "mk": "0B-20"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "192.168.1.10",
+            "mk": "192.168.1.10"
+          },
+          "choices": [
+            {
+              "en": "192.168.1.10",
+              "mk": "192.168.1.10"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.4.10",
+              "mk": "192.168.4.10"
+            },
+            {
+              "en": "192.168.4.1",
+              "mk": "192.168.4.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "192.168.4.10",
+            "mk": "192.168.4.10"
+          },
+          "choices": [
+            {
+              "en": "192.168.1.10",
+              "mk": "192.168.1.10"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.4.10",
+              "mk": "192.168.4.10"
+            },
+            {
+              "en": "192.168.4.1",
+              "mk": "192.168.4.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "00-20",
+            "mk": "00-20"
+          },
+          "choices": [
+            {
+              "en": "0A-10",
+              "mk": "0A-10"
+            },
+            {
+              "en": "00-10",
+              "mk": "00-10"
+            },
+            {
+              "en": "00-20",
+              "mk": "00-20"
+            },
+            {
+              "en": "0B-31",
+              "mk": "0B-31"
+            },
+            {
+              "en": "0C-22",
+              "mk": "0C-22"
+            },
+            {
+              "en": "0B-20",
+              "mk": "0B-20"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "0B-31",
+            "mk": "0B-31"
+          },
+          "choices": [
+            {
+              "en": "0A-10",
+              "mk": "0A-10"
+            },
+            {
+              "en": "00-10",
+              "mk": "00-10"
+            },
+            {
+              "en": "00-20",
+              "mk": "00-20"
+            },
+            {
+              "en": "0B-31",
+              "mk": "0B-31"
+            },
+            {
+              "en": "0C-22",
+              "mk": "0C-22"
+            },
+            {
+              "en": "0B-20",
+              "mk": "0B-20"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "192.168.1.10",
+            "mk": "192.168.1.10"
+          },
+          "choices": [
+            {
+              "en": "192.168.1.10",
+              "mk": "192.168.1.10"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.4.10",
+              "mk": "192.168.4.10"
+            },
+            {
+              "en": "192.168.4.1",
+              "mk": "192.168.4.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "192.168.4.10",
+            "mk": "192.168.4.10"
+          },
+          "choices": [
+            {
+              "en": "192.168.1.10",
+              "mk": "192.168.1.10"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.4.10",
+              "mk": "192.168.4.10"
+            },
+            {
+              "en": "192.168.4.1",
+              "mk": "192.168.4.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "0B-20",
+            "mk": "0B-20"
+          },
+          "choices": [
+            {
+              "en": "0A-10",
+              "mk": "0A-10"
+            },
+            {
+              "en": "00-10",
+              "mk": "00-10"
+            },
+            {
+              "en": "00-20",
+              "mk": "00-20"
+            },
+            {
+              "en": "0B-31",
+              "mk": "0B-31"
+            },
+            {
+              "en": "0C-22",
+              "mk": "0C-22"
+            },
+            {
+              "en": "0B-20",
+              "mk": "0B-20"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "0C-22",
+            "mk": "0C-22"
+          },
+          "choices": [
+            {
+              "en": "0A-10",
+              "mk": "0A-10"
+            },
+            {
+              "en": "00-10",
+              "mk": "00-10"
+            },
+            {
+              "en": "00-20",
+              "mk": "00-20"
+            },
+            {
+              "en": "0B-31",
+              "mk": "0B-31"
+            },
+            {
+              "en": "0C-22",
+              "mk": "0C-22"
+            },
+            {
+              "en": "0B-20",
+              "mk": "0B-20"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "192.168.4.10",
+            "mk": "192.168.4.10"
+          },
+          "choices": [
+            {
+              "en": "192.168.1.10",
+              "mk": "192.168.1.10"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.4.10",
+              "mk": "192.168.4.10"
+            },
+            {
+              "en": "192.168.4.1",
+              "mk": "192.168.4.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "192.168.1.10",
+            "mk": "192.168.1.10"
+          },
+          "choices": [
+            {
+              "en": "192.168.1.10",
+              "mk": "192.168.1.10"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.4.10",
+              "mk": "192.168.4.10"
+            },
+            {
+              "en": "192.168.4.1",
+              "mk": "192.168.4.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "00-10",
+            "mk": "00-10"
+          },
+          "choices": [
+            {
+              "en": "0A-10",
+              "mk": "0A-10"
+            },
+            {
+              "en": "00-10",
+              "mk": "00-10"
+            },
+            {
+              "en": "00-20",
+              "mk": "00-20"
+            },
+            {
+              "en": "0B-31",
+              "mk": "0B-31"
+            },
+            {
+              "en": "0C-22",
+              "mk": "0C-22"
+            },
+            {
+              "en": "0B-20",
+              "mk": "0B-20"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "0A-10",
+            "mk": "0A-10"
+          },
+          "choices": [
+            {
+              "en": "0A-10",
+              "mk": "0A-10"
+            },
+            {
+              "en": "00-10",
+              "mk": "00-10"
+            },
+            {
+              "en": "00-20",
+              "mk": "00-20"
+            },
+            {
+              "en": "0B-31",
+              "mk": "0B-31"
+            },
+            {
+              "en": "0C-22",
+              "mk": "0C-22"
+            },
+            {
+              "en": "0B-20",
+              "mk": "0B-20"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "192.168.4.10",
+            "mk": "192.168.4.10"
+          },
+          "choices": [
+            {
+              "en": "192.168.1.10",
+              "mk": "192.168.1.10"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.4.10",
+              "mk": "192.168.4.10"
+            },
+            {
+              "en": "192.168.4.1",
+              "mk": "192.168.4.1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "192.168.1.10",
+            "mk": "192.168.1.10"
+          },
+          "choices": [
+            {
+              "en": "192.168.1.10",
+              "mk": "192.168.1.10"
+            },
+            {
+              "en": "192.168.1.1",
+              "mk": "192.168.1.1"
+            },
+            {
+              "en": "192.168.4.10",
+              "mk": "192.168.4.10"
+            },
+            {
+              "en": "192.168.4.1",
+              "mk": "192.168.4.1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

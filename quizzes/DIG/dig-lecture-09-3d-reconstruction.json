@@ -1,0 +1,939 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "dig-lecture-09-3d-reconstruction",
+  "revision": 1,
+  "courseId": "DIG",
+  "topicId": "3d",
+  "category": "Lecture",
+  "title": {
+    "en": "DIG – Lecture 9: 3D reconstruction from images"
+  },
+  "description": {
+    "en": "Visual hull and space carving, Structure from Motion, SIFT and other descriptors, Multi-view Stereo and SLAM."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "duration": 1500,
+  "timed": false,
+  "shuffleQuestions": true,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Notes",
+    "3d"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the minimum needed to measure depth by triangulation?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Two optical centers"
+          },
+          "correct": true,
+          "why": {
+            "en": "Either two cameras, or one projector and one camera."
+          }
+        },
+        {
+          "text": {
+            "en": "One camera and a strong lamp"
+          },
+          "correct": false,
+          "why": {
+            "en": "A lamp that isn't a calibrated projector adds light, not a second known direction."
+          }
+        },
+        {
+          "text": {
+            "en": "One camera with a high resolution"
+          },
+          "correct": false,
+          "why": {
+            "en": "One view gives only a direction to each point, not its distance."
+          }
+        },
+        {
+          "text": {
+            "en": "Three cameras with the same focal length"
+          },
+          "correct": false,
+          "why": {
+            "en": "More cameras help, but two centers are already enough."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the condition for getting depth data.\n\n**Idea:** a point lies where two known rays meet.\n\n**Answer:** two optical centers: two cameras or a one-projector-one-camera setup.\n\n**Watch out:** a projector counts as a center, because we know the direction of every ray it sends."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "From what does visual hull carving build the shape?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Shadows that the object throws on a wall"
+          },
+          "correct": false,
+          "why": {
+            "en": "A silhouette is the outline in the image, not a shadow."
+          }
+        },
+        {
+          "text": {
+            "en": "Matched features between photos"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Structure from Motion."
+          }
+        },
+        {
+          "text": {
+            "en": "Silhouettes of the object from several cameras"
+          },
+          "correct": true,
+          "why": {
+            "en": "Each outline cuts away the space where the object can't be."
+          }
+        },
+        {
+          "text": {
+            "en": "Distances measured by a laser from one position"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's laser scanning."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the input of visual hull carving.\n\n**Answer:** silhouettes from multiple camera views, combined into an approximate shape."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What does visual hull carving need, or suffer from?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "It isn't very robust to noise"
+          },
+          "correct": true,
+          "why": {
+            "en": "A mistake in one silhouette cuts away real parts."
+          }
+        },
+        {
+          "text": {
+            "en": "It needs an object with a rich texture"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only the outline matters, so plain objects work too."
+          }
+        },
+        {
+          "text": {
+            "en": "It needs an active light source"
+          },
+          "correct": false,
+          "why": {
+            "en": "Ordinary cameras are enough."
+          }
+        },
+        {
+          "text": {
+            "en": "It needs the object separated from the background"
+          },
+          "correct": true,
+          "why": {
+            "en": "Without segmentation there is no silhouette."
+          }
+        },
+        {
+          "text": {
+            "en": "It needs a calibrated setup"
+          },
+          "correct": true,
+          "why": {
+            "en": "The position of every camera must be known."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the requirements and weakness of the method.\n\n**Answer:** calibration, background and foreground segmentation, and low robustness to noise."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "With enough cameras around a cup, visual hull carving can also reconstruct the hollow inside of the cup."
+      },
+      "points": 1,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** whether silhouettes can show a hollow.\n\n**Idea:** only what changes a silhouette can be carved away.\n\n**Answer:** false: the hollow never shows in any outline, so it stays filled.\n\n**Watch out:** the result is an *approximate* shape that contains the real object."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A reconstruction starts from a full block of voxels and removes every voxel that doesn't look the same in the photos that see it. Which method is this?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Visual hull carving"
+          },
+          "correct": false,
+          "why": {
+            "en": "This uses only silhouettes, not the look of each voxel."
+          }
+        },
+        {
+          "text": {
+            "en": "SLAM"
+          },
+          "correct": false,
+          "why": {
+            "en": "This follows a moving device and builds a map."
+          }
+        },
+        {
+          "text": {
+            "en": "Marching Cubes"
+          },
+          "correct": false,
+          "why": {
+            "en": "This turns a scalar function into a mesh."
+          }
+        },
+        {
+          "text": {
+            "en": "Space carving"
+          },
+          "correct": true,
+          "why": {
+            "en": "It checks the photos themselves, so it's more exact than outlines alone."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the method that removes inconsistent voxels.\n\n**Answer:** space carving: a 3D shape from multiple images taken from different viewpoints.\n\n**Watch out:** the visual hull asks “inside all outlines?”, space carving asks “same color in all views?”."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does Structure from Motion (SfM) do?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Measures the motion of objects in a video"
+          },
+          "correct": false,
+          "why": {
+            "en": "“Motion” here is the movement of the camera."
+          }
+        },
+        {
+          "text": {
+            "en": "Creates a 3D model from 2D images taken from different angles"
+          },
+          "correct": true,
+          "why": {
+            "en": "It finds the 3D points and the camera positions together."
+          }
+        },
+        {
+          "text": {
+            "en": "Creates a 3D animation from a single 3D model"
+          },
+          "correct": false,
+          "why": {
+            "en": "The input is 2D images, and nothing is animated."
+          }
+        },
+        {
+          "text": {
+            "en": "Creates 2D images from a 3D model"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's rendering, the opposite direction."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the definition of SfM.\n\n**Answer:** 3D models from 2D images taken from different angles.\n\n**Watch out:** the scene should stand still; the camera is what moves."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which are properties of good features for matching?"
+      },
+      "points": 3,
+      "options": [
+        {
+          "text": {
+            "en": "Fast to compare"
+          },
+          "correct": true,
+          "why": {
+            "en": "There are thousands of features in each image."
+          }
+        },
+        {
+          "text": {
+            "en": "Placed evenly on a grid"
+          },
+          "correct": false,
+          "why": {
+            "en": "Good features sit at distinctive places, such as corners."
+          }
+        },
+        {
+          "text": {
+            "en": "Scale invariant"
+          },
+          "correct": true,
+          "why": {
+            "en": "The same point is found when it's closer or farther."
+          }
+        },
+        {
+          "text": {
+            "en": "Lighting invariant"
+          },
+          "correct": true,
+          "why": {
+            "en": "It's found when the light changes."
+          }
+        },
+        {
+          "text": {
+            "en": "View invariant"
+          },
+          "correct": true,
+          "why": {
+            "en": "It's found from another angle."
+          }
+        },
+        {
+          "text": {
+            "en": "Different in every photo of the same point"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then nothing could ever be matched."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** what makes a feature good.\n\n**Answer:** fast comparison and invariance to scale, view and lighting.\n\n**Watch out:** “invariant” means that the descriptor stays the same when that thing changes."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Two photos show the same building. Choose the kind of invariance that helps in each case."
+      },
+      "points": 3,
+      "layout": "tableVoneEnd-Difference between the photos,Invariance",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "One was taken from much farther away"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Scale"
+          },
+          "choices": [
+            {
+              "en": "Scale"
+            },
+            {
+              "en": "Lighting"
+            },
+            {
+              "en": "View"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "One was taken at noon, the other in the evening"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Lighting"
+          },
+          "choices": [
+            {
+              "en": "Scale"
+            },
+            {
+              "en": "Lighting"
+            },
+            {
+              "en": "View"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "One was taken from the front, the other from the side"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "View"
+          },
+          "choices": [
+            {
+              "en": "Scale"
+            },
+            {
+              "en": "Lighting"
+            },
+            {
+              "en": "View"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the invariance needed for each difference.\n\n**Answer:** distance → scale, time of day → lighting, angle → view."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which of these are feature descriptors?"
+      },
+      "points": 3,
+      "options": [
+        {
+          "text": {
+            "en": "SLAM"
+          },
+          "correct": false,
+          "why": {
+            "en": "A whole process of localization and mapping; it *uses* descriptors."
+          }
+        },
+        {
+          "text": {
+            "en": "SIFT"
+          },
+          "correct": true,
+          "why": {
+            "en": "Scale-Invariant Feature Transform."
+          }
+        },
+        {
+          "text": {
+            "en": "LIDAR"
+          },
+          "correct": false,
+          "why": {
+            "en": "An active sensor that measures with a laser."
+          }
+        },
+        {
+          "text": {
+            "en": "ORB"
+          },
+          "correct": true,
+          "why": {
+            "en": "A fast binary descriptor."
+          }
+        },
+        {
+          "text": {
+            "en": "SURF"
+          },
+          "correct": true,
+          "why": {
+            "en": "Speeded-Up Robust Features."
+          }
+        },
+        {
+          "text": {
+            "en": "FREAK"
+          },
+          "correct": true,
+          "why": {
+            "en": "Fast Retina Keypoint."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** descriptors used for matching.\n\n**Answer:** SIFT, SURF, ORB and FREAK.\n\n**Watch out:** SLAM, SfM and MVS are methods, not descriptors."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "SIFT stands for…"
+      },
+      "points": 3,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": {
+            "en": "Invariant"
+          },
+          "answer": {
+            "en": "Scale"
+          },
+          "mistakes": 1
+        },
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "Feature"
+          },
+          "mistakes": 1
+        },
+        {
+          "type": "string",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "Transform"
+          },
+          "mistakes": 1
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the full name of SIFT.\n\n**Answer:** Scale-Invariant Feature Transform."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How does SIFT find its interest points?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "With a difference of Gaussians"
+          },
+          "correct": true,
+          "why": {
+            "en": "It subtracts versions of the image that are blurred by different amounts."
+          }
+        },
+        {
+          "text": {
+            "en": "With a median filter"
+          },
+          "correct": false,
+          "why": {
+            "en": "That removes salt-and-pepper noise."
+          }
+        },
+        {
+          "text": {
+            "en": "With Otsu's threshold"
+          },
+          "correct": false,
+          "why": {
+            "en": "That splits an image into black and white."
+          }
+        },
+        {
+          "text": {
+            "en": "With a difference of two photos from two cameras"
+          },
+          "correct": false,
+          "why": {
+            "en": "It works on one image at a time."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the detector used by SIFT.\n\n**Answer:** difference of Gaussians (DoG), searched for extrema over several scales.\n\n**Watch out:** searching over scales is what makes it scale invariant."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "SIFT divides the neighborhood of a point into 16 sub-blocks and makes an 8-bin histogram of orientations for each one. How many numbers does the descriptor have?"
+      },
+      "points": 1,
+      "answer": 128,
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": 24,
+          "note": {
+            "en": "You added; every one of the 16 blocks has its own 8 numbers, so multiply."
+          }
+        },
+        {
+          "answer": 16,
+          "note": {
+            "en": "That's the number of blocks only."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the length of a SIFT descriptor.\n\n**Formula:** blocks $\\cdot$ bins.\n\n**Numbers:** $16 \\cdot 8 = 128$.\n\n**Answer:** 128.\n\n**Watch out:** the 16 blocks are a $4 \\times 4$ grid."
+      }
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "Put the steps of a photo-based 3D reconstruction in order."
+      },
+      "points": 3,
+      "layout": "verticalNumbered",
+      "items": [
+        {
+          "en": "Compute a dense reconstruction (MVS)"
+        },
+        {
+          "en": "Match the features between photos"
+        },
+        {
+          "en": "Take photos from different angles"
+        },
+        {
+          "en": "Estimate the camera poses and sparse 3D points (SfM)"
+        },
+        {
+          "en": "Detect and describe features in every photo"
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "Take photos from different angles"
+        },
+        {
+          "en": "Detect and describe features in every photo"
+        },
+        {
+          "en": "Match the features between photos"
+        },
+        {
+          "en": "Estimate the camera poses and sparse 3D points (SfM)"
+        },
+        {
+          "en": "Compute a dense reconstruction (MVS)"
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the SfM and MVS pipeline.\n\n**Answer:** photos → features → matches → SfM → MVS.\n\n**Watch out:** MVS can't start without the camera poses that SfM finds."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What does Multi-view Stereo (MVS) take from Structure from Motion?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "The 6DoF poses of the images"
+          },
+          "correct": true,
+          "why": {
+            "en": "Where each camera was and where it looked."
+          }
+        },
+        {
+          "text": {
+            "en": "A finished mesh with textures"
+          },
+          "correct": false,
+          "why": {
+            "en": "That can be made only after MVS."
+          }
+        },
+        {
+          "text": {
+            "en": "A depth value measured by a sensor"
+          },
+          "correct": false,
+          "why": {
+            "en": "MVS works with ordinary photos."
+          }
+        },
+        {
+          "text": {
+            "en": "The estimated 3D points"
+          },
+          "correct": true,
+          "why": {
+            "en": "The sparse points help to start the dense reconstruction."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the input of MVS.\n\n**Answer:** the camera poses and the estimated 3D points.\n\n**Watch out:** SfM gives a sparse cloud; MVS makes it dense."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does SLAM do?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Plans the shortest path through a known building"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's path planning, which can use the map from SLAM."
+          }
+        },
+        {
+          "text": {
+            "en": "Finds the device on a map that was made earlier"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's localization only."
+          }
+        },
+        {
+          "text": {
+            "en": "Builds a map from photos that are all collected beforehand"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's offline SfM; SLAM works while the device moves."
+          }
+        },
+        {
+          "text": {
+            "en": "Builds a map of an unknown place while tracking the device in it"
+          },
+          "correct": true,
+          "why": {
+            "en": "Both problems are solved at the same time."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the definition of SLAM.\n\n**Answer:** simultaneous localization and mapping: a map and the own position at once.\n\n**Watch out:** typical users are robots and other autonomous devices."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "SLAM or SfM + MVS?"
+      },
+      "points": 2,
+      "layout": "tableVoneEnd-Property,Method",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Small compute budget, often in real time"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "SLAM"
+          },
+          "choices": [
+            {
+              "en": "SLAM"
+            },
+            {
+              "en": "SfM + MVS"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Optimizes all photos together at the end"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "SfM + MVS"
+          },
+          "choices": [
+            {
+              "en": "SLAM"
+            },
+            {
+              "en": "SfM + MVS"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Extracts keyframes while it's running"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "SLAM"
+          },
+          "choices": [
+            {
+              "en": "SLAM"
+            },
+            {
+              "en": "SfM + MVS"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Dense model from a collection of photos, without hurry"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "SfM + MVS"
+          },
+          "choices": [
+            {
+              "en": "SLAM"
+            },
+            {
+              "en": "SfM + MVS"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the differences between the two approaches.\n\n**Answer:** SLAM has a small budget, picks keyframes dynamically and has no global optimization; SfM + MVS can take its time.\n\n**Watch out:** the idea is similar: both find camera poses and 3D points from images."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why does SLAM work with keyframes instead of every frame?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Neighbouring frames are almost the same, so it saves computation"
+          },
+          "correct": true,
+          "why": {
+            "en": "Only frames that bring something new are kept."
+          }
+        },
+        {
+          "text": {
+            "en": "Only keyframes contain color"
+          },
+          "correct": false,
+          "why": {
+            "en": "All frames come from the same camera."
+          }
+        },
+        {
+          "text": {
+            "en": "Other frames can't be used to find the position"
+          },
+          "correct": false,
+          "why": {
+            "en": "The position is tracked in every frame; keyframes build the map."
+          }
+        },
+        {
+          "text": {
+            "en": "Keyframes are taken by a second, better camera"
+          },
+          "correct": false,
+          "why": {
+            "en": "They are chosen from the same stream."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the purpose of keyframes.\n\n**Answer:** to keep the amount of computation small.\n\n**Watch out:** they are chosen dynamically, not every n-th frame by rule."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What is the basic output of SLAM?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Poses of the camera"
+          },
+          "correct": true,
+          "why": {
+            "en": "The path of the device."
+          }
+        },
+        {
+          "text": {
+            "en": "A list of silhouettes"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the input of visual hull carving."
+          }
+        },
+        {
+          "text": {
+            "en": "A sparse point cloud"
+          },
+          "correct": true,
+          "why": {
+            "en": "The map, made of the tracked points."
+          }
+        },
+        {
+          "text": {
+            "en": "A 128-dimensional vector"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's one SIFT descriptor."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** what SLAM returns.\n\n**Answer:** poses and a sparse point cloud.\n\n**Watch out:** “semi-dense” methods give a denser map, but the basic result is sparse."
+      }
+    }
+  ]
+}

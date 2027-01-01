@@ -1,0 +1,2703 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-midterm-2-2021-01-16-theory",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "past-midterm-2",
+  "category": "Midterm",
+  "title": {
+    "en": "KMiB – Second midterm 16.01.2021 (theory)",
+    "mk": "КМиБ – Втор колоквиум 16.01.2021 (теорија)"
+  },
+  "description": {
+    "en": "The theory part: the big network task, NAT with two routers, MAC protocols, confidentiality and routing algorithms. Numbers are changed.",
+    "mk": "Теоретскиот дел: големата мрежна задача, NAT со два рутера, MAC протоколи, доверливост и рутирачки алгоритми. Броевите се сменети."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 3600,
+  "timed": true,
+  "shuffleQuestions": false,
+  "markdown": true,
+  "tags": [
+    "Midterm 2",
+    "Past paper"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "The network in the diagram shows port names, IP addresses and shortened MAC addresses (4 hexadecimal digits). The interfaces of the routers are in the table.",
+        "mk": "На дијаграмот е дадена мрежа со имиња на порти, IP адреси и скратени MAC адреси (4 хексадецимални цифри). Интерфејсите на рутерите се во табелата."
+      },
+      "explanation": {
+        "en": "**Setting:** hosts, switches and routers with all their addresses.\n\n**Plan:** first find the networks and the path of the packet; the MAC, routing and ARP tables all follow from it.",
+        "mk": "**Поставка:** хостови, преклопници и рутери со сите адреси.\n\n**План:** прво најди ги мрежите и патот на пакетот; MAC, рутирачките и ARP табелите следуваат од него."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_PC1\" value=\"PC1&#10;1.1.1.12/24&#10;a112\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"290\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_PC2\" value=\"PC2&#10;1.1.1.13/24&#10;a113\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"290\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_PC3\" value=\"PC3&#10;1.1.1.14/24&#10;a114\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"290\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Server1\" value=\"Server1&#10;2.2.2.10/30&#10;b226\" style=\"rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"390\" y=\"290\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_Server2\" value=\"Server2&#10;4.4.4.20/28&#10;b442\" style=\"rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"560\" y=\"290\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_PC4\" value=\"PC4&#10;6.6.6.12/24&#10;a662\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"720\" y=\"290\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_PC5\" value=\"PC5&#10;6.6.6.13/24&#10;a663\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"850\" y=\"290\" width=\"110\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_R1\" value=\"R1\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"390\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R2\" value=\"R2\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"560\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R3\" value=\"R3\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"760\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_SW1\" value=\"SW1\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"70\" y=\"160\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_SW2\" value=\"SW2\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"180\" y=\"60\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_SW3\" value=\"SW3\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"780\" y=\"140\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW2\" target=\"n_R1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p0\" value=\"e3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p1\" value=\"f1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW2\" target=\"n_SW1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p0\" value=\"e1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p1\" value=\"e3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW2\" target=\"n_PC3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p0\" value=\"e2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW1\" target=\"n_PC1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p0\" value=\"e1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW1\" target=\"n_PC2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p0\" value=\"e2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_Server1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p0\" value=\"f2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_R2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6p0\" value=\"f3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e6\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6p1\" value=\"f1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e6\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R2\" target=\"n_Server2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7p0\" value=\"f2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e7\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R2\" target=\"n_R3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8p0\" value=\"f3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e8\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8p1\" value=\"f1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e8\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e9\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R3\" target=\"n_SW3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e9p0\" value=\"f2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e9\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e9p1\" value=\"e1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e9\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e10\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW3\" target=\"n_PC4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e10p0\" value=\"e2\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e10\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e11\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_SW3\" target=\"n_PC5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e11p0\" value=\"e3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e11\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The network of the task",
+            "mk": "Мрежата од задачата"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Router interface</th><th>IP</th><th>MAC</th></tr></thead><tbody><tr><td>R1 f1</td><td>1.1.1.1/24</td><td>c111</td></tr><tr><td>R1 f2</td><td>2.2.2.9/30</td><td>c225</td></tr><tr><td>R1 f3</td><td>3.3.3.5/30</td><td>c331</td></tr><tr><td>R2 f1</td><td>3.3.3.6/30</td><td>c332</td></tr><tr><td>R2 f2</td><td>4.4.4.17/28</td><td>c441</td></tr><tr><td>R2 f3</td><td>5.5.5.13/30</td><td>c551</td></tr><tr><td>R3 f1</td><td>5.5.5.14/30</td><td>c552</td></tr><tr><td>R3 f2</td><td>6.6.6.1/24</td><td>c661</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Интерфејс на рутер</th><th>IP</th><th>MAC</th></tr></thead><tbody><tr><td>R1 f1</td><td>1.1.1.1/24</td><td>c111</td></tr><tr><td>R1 f2</td><td>2.2.2.9/30</td><td>c225</td></tr><tr><td>R1 f3</td><td>3.3.3.5/30</td><td>c331</td></tr><tr><td>R2 f1</td><td>3.3.3.6/30</td><td>c332</td></tr><tr><td>R2 f2</td><td>4.4.4.17/28</td><td>c441</td></tr><tr><td>R2 f3</td><td>5.5.5.13/30</td><td>c551</td></tr><tr><td>R3 f1</td><td>5.5.5.14/30</td><td>c552</td></tr><tr><td>R3 f2</td><td>6.6.6.1/24</td><td>c661</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**1.** All ARP and MAC tables are empty. Then PC3 successfully pings PC4. Fill in the MAC tables of the switches in the order of learning. Put / in cells that stay empty.",
+            "mk": "**1.** Сите ARP и MAC табели се празни. Потоа PC3 успешно прави ping до PC4. Пополни ги MAC табелите на преклопниците по редослед на учење. Во полињата што остануваат празни стави /."
+          },
+          "points": 8,
+          "explanation": {
+            "en": "**What's asked:** what each switch learns from the ping PC3 → PC4.\n\n**Idea:** a switch learns the **source** MAC of every frame that reaches it. ARP requests are broadcast, so they reach the whole LAN; replies and data are unicast.\n\n**Steps:**\n\n- SW1: a114 on e3\n- SW2: a114 on e2, then c111 on e3\n- SW3: c661 on e1, then a662 on e2\n\n**Watch out:** a MAC address never crosses a router: in every LAN you see only its own hosts and the router's interface there.",
+            "mk": "**Што се бара:** што учи секој преклопник од ping PC3 → PC4.\n\n**Идеја:** преклопникот ја учи **изворната** MAC на секоја рамка што стигнува до него. ARP барањата се broadcast, па стигнуваат низ целата LAN; одговорите и податоците се unicast.\n\n**Чекори:**\n\n- SW1: a114 на e3\n- SW2: a114 на e2, па c111 на e3\n- SW3: c661 на e1, па a662 на e2\n\n**Внимавај:** MAC адреса никогаш не минува преку рутер: во секоја LAN се гледаат само нејзините хостови и интерфејсот на рутерот таму."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|SW1 port,SW1 MAC,SW2 port,SW2 MAC,SW3 port,SW3 MAC|1,2",
+          "tableN": {
+            "rows": 2,
+            "columns": 6
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e3",
+                "mk": "e3"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a114",
+                "mk": "a114"
+              },
+              "choices": [
+                {
+                  "en": "a112",
+                  "mk": "a112"
+                },
+                {
+                  "en": "a113",
+                  "mk": "a113"
+                },
+                {
+                  "en": "a114",
+                  "mk": "a114"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e2",
+                "mk": "e2"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a114",
+                "mk": "a114"
+              },
+              "choices": [
+                {
+                  "en": "a112",
+                  "mk": "a112"
+                },
+                {
+                  "en": "a113",
+                  "mk": "a113"
+                },
+                {
+                  "en": "a114",
+                  "mk": "a114"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e1",
+                "mk": "e1"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c661",
+                "mk": "c661"
+              },
+              "choices": [
+                {
+                  "en": "a112",
+                  "mk": "a112"
+                },
+                {
+                  "en": "a113",
+                  "mk": "a113"
+                },
+                {
+                  "en": "a114",
+                  "mk": "a114"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "/",
+                "mk": "/"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "/",
+                "mk": "/"
+              },
+              "choices": [
+                {
+                  "en": "a112",
+                  "mk": "a112"
+                },
+                {
+                  "en": "a113",
+                  "mk": "a113"
+                },
+                {
+                  "en": "a114",
+                  "mk": "a114"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e3",
+                "mk": "e3"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c111",
+                "mk": "c111"
+              },
+              "choices": [
+                {
+                  "en": "a112",
+                  "mk": "a112"
+                },
+                {
+                  "en": "a113",
+                  "mk": "a113"
+                },
+                {
+                  "en": "a114",
+                  "mk": "a114"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "e2",
+                "mk": "e2"
+              },
+              "choices": [
+                {
+                  "en": "e1",
+                  "mk": "e1"
+                },
+                {
+                  "en": "e2",
+                  "mk": "e2"
+                },
+                {
+                  "en": "e3",
+                  "mk": "e3"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a662",
+                "mk": "a662"
+              },
+              "choices": [
+                {
+                  "en": "a112",
+                  "mk": "a112"
+                },
+                {
+                  "en": "a113",
+                  "mk": "a113"
+                },
+                {
+                  "en": "a114",
+                  "mk": "a114"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                },
+                {
+                  "en": "/",
+                  "mk": "/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**2.** OSPF with one area is used. Fill in the routing table of **R1**: the last octet (x) of the network address, the next hop (0.0.0.0 for directly connected networks) and the interface.",
+            "mk": "**2.** Се користи OSPF со една област. Пополни ја рутирачката табела на **R1**: последниот октет (x) од мрежната адреса, следниот скок (0.0.0.0 за директно поврзани мрежи) и интерфејсот."
+          },
+          "points": 6,
+          "explanation": {
+            "en": "**What's asked:** four rows of R1's table.\n\n**Idea:** the next hop is the address of the **neighbour's** interface on the shared link; the interface is the router's own.\n\n**Answer:**\n\n- 1.1.1.0/24: 0.0.0.0, f1\n- 2.2.2.8/30: 0.0.0.0, f2\n- 4.4.4.16/28: 3.3.3.6, f3\n- 6.6.6.0/24: 3.3.3.6, f3\n\n**Watch out:** find the network address from the mask; for /28, /29 and /30 it rarely ends in 0.",
+            "mk": "**Што се бара:** четири реда од табелата на R1.\n\n**Идеја:** следниот скок е адресата на интерфејсот на **соседот** на заедничкиот линк; интерфејсот е сопствениот.\n\n**Одговор:**\n\n- 1.1.1.0/24: 0.0.0.0, f1\n- 2.2.2.8/30: 0.0.0.0, f2\n- 4.4.4.16/28: 3.3.3.6, f3\n- 6.6.6.0/24: 3.3.3.6, f3\n\n**Внимавај:** мрежната адреса најди ја од маската; кај /28, /29 и /30 ретко завршува на 0."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|x,Next hop,Interface|1.1.1.x/24,2.2.2.x/30,4.4.4.x/28,6.6.6.x/24",
+          "tableN": {
+            "rows": 4,
+            "columns": 3
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0.0.0.0",
+                "mk": "0.0.0.0"
+              },
+              "choices": [
+                {
+                  "en": "0.0.0.0",
+                  "mk": "0.0.0.0"
+                },
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "3.3.3.6",
+                  "mk": "3.3.3.6"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "f1",
+                "mk": "f1"
+              },
+              "choices": [
+                {
+                  "en": "f1",
+                  "mk": "f1"
+                },
+                {
+                  "en": "f2",
+                  "mk": "f2"
+                },
+                {
+                  "en": "f3",
+                  "mk": "f3"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 8,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0.0.0.0",
+                "mk": "0.0.0.0"
+              },
+              "choices": [
+                {
+                  "en": "0.0.0.0",
+                  "mk": "0.0.0.0"
+                },
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "3.3.3.6",
+                  "mk": "3.3.3.6"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "f2",
+                "mk": "f2"
+              },
+              "choices": [
+                {
+                  "en": "f1",
+                  "mk": "f1"
+                },
+                {
+                  "en": "f2",
+                  "mk": "f2"
+                },
+                {
+                  "en": "f3",
+                  "mk": "f3"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "3.3.3.6",
+                "mk": "3.3.3.6"
+              },
+              "choices": [
+                {
+                  "en": "0.0.0.0",
+                  "mk": "0.0.0.0"
+                },
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "3.3.3.6",
+                  "mk": "3.3.3.6"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "f3",
+                "mk": "f3"
+              },
+              "choices": [
+                {
+                  "en": "f1",
+                  "mk": "f1"
+                },
+                {
+                  "en": "f2",
+                  "mk": "f2"
+                },
+                {
+                  "en": "f3",
+                  "mk": "f3"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "3.3.3.6",
+                "mk": "3.3.3.6"
+              },
+              "choices": [
+                {
+                  "en": "0.0.0.0",
+                  "mk": "0.0.0.0"
+                },
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "3.3.3.6",
+                  "mk": "3.3.3.6"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "f3",
+                "mk": "f3"
+              },
+              "choices": [
+                {
+                  "en": "f1",
+                  "mk": "f1"
+                },
+                {
+                  "en": "f2",
+                  "mk": "f2"
+                },
+                {
+                  "en": "f3",
+                  "mk": "f3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**3.** Fill in the addresses in the packets from PC3 to PC4 at two places.",
+            "mk": "**3.** Пополни ги адресите во пакетите од PC3 кон PC4 на две места."
+          },
+          "points": 4,
+          "explanation": {
+            "en": "**What's asked:** frame and packet headers on two links.\n\n**Idea:** IP addresses stay the same from end to end; MAC addresses change at every **router** (not at switches).\n\n**Answer:**\n\n- PC3 – SW2: MAC a114 → c111, IP 1.1.1.14 → 6.6.6.12\n- R2 – R3: MAC c551 → c552, IP 1.1.1.14 → 6.6.6.12\n\n**Watch out:** the first destination MAC is the default gateway's, not the destination host's.",
+            "mk": "**Што се бара:** заглавја на рамката и пакетот на два линка.\n\n**Идеја:** IP адресите остануваат исти од крај до крај; MAC адресите се менуваат кај секој **рутер** (не кај преклопници).\n\n**Одговор:**\n\n- PC3 – SW2: MAC a114 → c111, IP 1.1.1.14 → 6.6.6.12\n- R2 – R3: MAC c551 → c552, IP 1.1.1.14 → 6.6.6.12\n\n**Внимавај:** првата дестинациска MAC е на default gateway, а не на крајниот хост."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Src MAC,Dst MAC,Src IP,Dst IP|PC3 – SW2,R2 – R3",
+          "tableN": {
+            "rows": 2,
+            "columns": 4
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a114",
+                "mk": "a114"
+              },
+              "choices": [
+                {
+                  "en": "a114",
+                  "mk": "a114"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c332",
+                  "mk": "c332"
+                },
+                {
+                  "en": "c551",
+                  "mk": "c551"
+                },
+                {
+                  "en": "c552",
+                  "mk": "c552"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c111",
+                "mk": "c111"
+              },
+              "choices": [
+                {
+                  "en": "a114",
+                  "mk": "a114"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c332",
+                  "mk": "c332"
+                },
+                {
+                  "en": "c551",
+                  "mk": "c551"
+                },
+                {
+                  "en": "c552",
+                  "mk": "c552"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "1.1.1.14",
+                "mk": "1.1.1.14"
+              },
+              "choices": [
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.14",
+                  "mk": "1.1.1.14"
+                },
+                {
+                  "en": "3.3.3.6",
+                  "mk": "3.3.3.6"
+                },
+                {
+                  "en": "5.5.5.14",
+                  "mk": "5.5.5.14"
+                },
+                {
+                  "en": "6.6.6.12",
+                  "mk": "6.6.6.12"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "6.6.6.12",
+                "mk": "6.6.6.12"
+              },
+              "choices": [
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.14",
+                  "mk": "1.1.1.14"
+                },
+                {
+                  "en": "3.3.3.6",
+                  "mk": "3.3.3.6"
+                },
+                {
+                  "en": "5.5.5.14",
+                  "mk": "5.5.5.14"
+                },
+                {
+                  "en": "6.6.6.12",
+                  "mk": "6.6.6.12"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c551",
+                "mk": "c551"
+              },
+              "choices": [
+                {
+                  "en": "a114",
+                  "mk": "a114"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c332",
+                  "mk": "c332"
+                },
+                {
+                  "en": "c551",
+                  "mk": "c551"
+                },
+                {
+                  "en": "c552",
+                  "mk": "c552"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "c552",
+                "mk": "c552"
+              },
+              "choices": [
+                {
+                  "en": "a114",
+                  "mk": "a114"
+                },
+                {
+                  "en": "a662",
+                  "mk": "a662"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c331",
+                  "mk": "c331"
+                },
+                {
+                  "en": "c332",
+                  "mk": "c332"
+                },
+                {
+                  "en": "c551",
+                  "mk": "c551"
+                },
+                {
+                  "en": "c552",
+                  "mk": "c552"
+                },
+                {
+                  "en": "c661",
+                  "mk": "c661"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "1.1.1.14",
+                "mk": "1.1.1.14"
+              },
+              "choices": [
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.14",
+                  "mk": "1.1.1.14"
+                },
+                {
+                  "en": "3.3.3.6",
+                  "mk": "3.3.3.6"
+                },
+                {
+                  "en": "5.5.5.14",
+                  "mk": "5.5.5.14"
+                },
+                {
+                  "en": "6.6.6.12",
+                  "mk": "6.6.6.12"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "6.6.6.12",
+                "mk": "6.6.6.12"
+              },
+              "choices": [
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.14",
+                  "mk": "1.1.1.14"
+                },
+                {
+                  "en": "3.3.3.6",
+                  "mk": "3.3.3.6"
+                },
+                {
+                  "en": "5.5.5.14",
+                  "mk": "5.5.5.14"
+                },
+                {
+                  "en": "6.6.6.12",
+                  "mk": "6.6.6.12"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**4.** Default gateways:",
+            "mk": "**4.** Стандардни излези (default gateway):"
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** the default gateway of two devices.\n\n**Answer:** PC3: 1.1.1.1; PC4: 6.6.6.1.\n\n**Watch out:** it is the router's interface **in the same subnet** as the host.",
+            "mk": "**Што се бара:** default gateway на два уреда.\n\n**Одговор:** PC3: 1.1.1.1; PC4: 6.6.6.1.\n\n**Внимавај:** тоа е интерфејсот на рутерот **во истата подмрежа** со хостот."
+          },
+          "fixedOrder": true,
+          "layout": "ordered",
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "PC3:",
+                "mk": "PC3:"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "1.1.1.1",
+                "mk": "1.1.1.1"
+              },
+              "choices": [
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.14",
+                  "mk": "1.1.1.14"
+                },
+                {
+                  "en": "2.2.2.9",
+                  "mk": "2.2.2.9"
+                },
+                {
+                  "en": "4.4.4.17",
+                  "mk": "4.4.4.17"
+                },
+                {
+                  "en": "6.6.6.1",
+                  "mk": "6.6.6.1"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "PC4:",
+                "mk": "PC4:"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "6.6.6.1",
+                "mk": "6.6.6.1"
+              },
+              "choices": [
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.14",
+                  "mk": "1.1.1.14"
+                },
+                {
+                  "en": "2.2.2.9",
+                  "mk": "2.2.2.9"
+                },
+                {
+                  "en": "4.4.4.17",
+                  "mk": "4.4.4.17"
+                },
+                {
+                  "en": "6.6.6.1",
+                  "mk": "6.6.6.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "**5.** Only PC1 and PC2 have requested a web page from Server1. Fill in the ARP tables of interfaces f1 and f2 of **R1**, by increasing IP address. Put / in empty cells.",
+            "mk": "**5.** Само PC1 и PC2 побарале веб страница од Server1. Пополни ги ARP табелите на интерфејсите f1 и f2 на **R1**, по растечка IP адреса. Во празните полиња стави /."
+          },
+          "points": 3,
+          "explanation": {
+            "en": "**What's asked:** what R1 knows on two interfaces.\n\n**Idea:** ARP works only inside one LAN: a router stores hosts from its own networks and its neighbouring routers.\n\n**Answer:**\n\n- f1: 1.1.1.12 ↔ a112; 1.1.1.13 ↔ a113\n- f2: 2.2.2.10 ↔ b226\n\n**Watch out:** a distant server is never in the ARP table, only the next hop towards it.",
+            "mk": "**Што се бара:** што знае R1 на два интерфејси.\n\n**Идеја:** ARP работи само внатре во една LAN: рутерот чува хостови од своите мрежи и соседните рутери.\n\n**Одговор:**\n\n- f1: 1.1.1.12 ↔ a112; 1.1.1.13 ↔ a113\n- f2: 2.2.2.10 ↔ b226\n\n**Внимавај:** далечен сервер никогаш не е во ARP табелата, туку само следниот скок кон него."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|f1 IP,f1 MAC,f2 IP,f2 MAC|1,2",
+          "tableN": {
+            "rows": 2,
+            "columns": 4
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "1.1.1.12",
+                "mk": "1.1.1.12"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.12",
+                  "mk": "1.1.1.12"
+                },
+                {
+                  "en": "1.1.1.13",
+                  "mk": "1.1.1.13"
+                },
+                {
+                  "en": "2.2.2.10",
+                  "mk": "2.2.2.10"
+                },
+                {
+                  "en": "2.2.2.9",
+                  "mk": "2.2.2.9"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a112",
+                "mk": "a112"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "a112",
+                  "mk": "a112"
+                },
+                {
+                  "en": "a113",
+                  "mk": "a113"
+                },
+                {
+                  "en": "b226",
+                  "mk": "b226"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c225",
+                  "mk": "c225"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "2.2.2.10",
+                "mk": "2.2.2.10"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.12",
+                  "mk": "1.1.1.12"
+                },
+                {
+                  "en": "1.1.1.13",
+                  "mk": "1.1.1.13"
+                },
+                {
+                  "en": "2.2.2.10",
+                  "mk": "2.2.2.10"
+                },
+                {
+                  "en": "2.2.2.9",
+                  "mk": "2.2.2.9"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "b226",
+                "mk": "b226"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "a112",
+                  "mk": "a112"
+                },
+                {
+                  "en": "a113",
+                  "mk": "a113"
+                },
+                {
+                  "en": "b226",
+                  "mk": "b226"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c225",
+                  "mk": "c225"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "1.1.1.13",
+                "mk": "1.1.1.13"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.12",
+                  "mk": "1.1.1.12"
+                },
+                {
+                  "en": "1.1.1.13",
+                  "mk": "1.1.1.13"
+                },
+                {
+                  "en": "2.2.2.10",
+                  "mk": "2.2.2.10"
+                },
+                {
+                  "en": "2.2.2.9",
+                  "mk": "2.2.2.9"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "a113",
+                "mk": "a113"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "a112",
+                  "mk": "a112"
+                },
+                {
+                  "en": "a113",
+                  "mk": "a113"
+                },
+                {
+                  "en": "b226",
+                  "mk": "b226"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c225",
+                  "mk": "c225"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "/",
+                "mk": "/"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "1.1.1.1",
+                  "mk": "1.1.1.1"
+                },
+                {
+                  "en": "1.1.1.12",
+                  "mk": "1.1.1.12"
+                },
+                {
+                  "en": "1.1.1.13",
+                  "mk": "1.1.1.13"
+                },
+                {
+                  "en": "2.2.2.10",
+                  "mk": "2.2.2.10"
+                },
+                {
+                  "en": "2.2.2.9",
+                  "mk": "2.2.2.9"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "/",
+                "mk": "/"
+              },
+              "choices": [
+                {
+                  "en": "/",
+                  "mk": "/"
+                },
+                {
+                  "en": "a112",
+                  "mk": "a112"
+                },
+                {
+                  "en": "a113",
+                  "mk": "a113"
+                },
+                {
+                  "en": "b226",
+                  "mk": "b226"
+                },
+                {
+                  "en": "c111",
+                  "mk": "c111"
+                },
+                {
+                  "en": "c225",
+                  "mk": "c225"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "R1 and R2 have NAT towards the Internet, and **each** gives ports 5000, 5001, 5002, … to new connections. First H1 opens a connection from source port 6000 to DC1, then H5 from port 7000 to DC3, and then H2 from port 8000 to DC2.",
+        "mk": "R1 и R2 имаат овозможен NAT кон Интернет и **секој** на новите конекции им доделува порти 5000, 5001, 5002, … Прво H1 отвора конекција од изворна порта 6000 со DC1, потоа H5 од порта 7000 со DC3, па H2 од порта 8000 со DC2."
+      },
+      "explanation": {
+        "en": "**Setting:** two private networks, two NAT routers, three servers.\n\n**Plan:** decide first at which router each connection is recorded.",
+        "mk": "**Поставка:** две приватни мрежи, два NAT рутери, три сервери.\n\n**План:** прво одреди кај кој рутер се запишува секоја конекција."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_DC1\" value=\"DC1&#10;11.11.11.11&#10;port 80\" style=\"rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"60\" y=\"0\" width=\"100\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_DC2\" value=\"DC2&#10;22.22.22.22&#10;port 443\" style=\"rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"200\" y=\"0\" width=\"100\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_DC3\" value=\"DC3&#10;33.33.33.33&#10;port 21\" style=\"rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"340\" y=\"0\" width=\"100\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_I\" value=\"Internet\" style=\"shape=ellipse;perimeter=ellipsePerimeter;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"190\" y=\"100\" width=\"120\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R1\" value=\"R1\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"60\" y=\"190\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R2\" value=\"R2\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"360\" y=\"190\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_H1\" value=\"H1&#10;192.168.1.1&#10;hh11\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"-20\" y=\"280\" width=\"100\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_H2\" value=\"H2&#10;192.168.1.2&#10;hh22\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"110\" y=\"280\" width=\"100\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"n_H5\" value=\"H5&#10;192.168.3.5&#10;hh55\" style=\"rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"360\" y=\"280\" width=\"100\" height=\"52\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_DC1\" target=\"n_I\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_DC2\" target=\"n_I\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_DC3\" target=\"n_I\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_I\" target=\"n_R1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p1\" value=\"i3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_I\" target=\"n_R2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p1\" value=\"i3\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_H1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p0\" value=\"i1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_H2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6p0\" value=\"i1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e6\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R2\" target=\"n_H5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7p0\" value=\"i1\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e7\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Two local networks behind NAT",
+            "mk": "Две локални мрежи зад NAT"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Interface</th><th>IP</th><th>MAC</th></tr></thead><tbody><tr><td>R1 i1</td><td>192.168.1.100</td><td>r1i1</td></tr><tr><td>R1 i3</td><td>13.13.13.13</td><td>r1i3</td></tr><tr><td>R2 i1</td><td>192.168.3.100</td><td>r2i1</td></tr><tr><td>R2 i3</td><td>23.23.23.23</td><td>r2i3</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Интерфејс</th><th>IP</th><th>MAC</th></tr></thead><tbody><tr><td>R1 i1</td><td>192.168.1.100</td><td>r1i1</td></tr><tr><td>R1 i3</td><td>13.13.13.13</td><td>r1i3</td></tr><tr><td>R2 i1</td><td>192.168.3.100</td><td>r2i1</td></tr><tr><td>R2 i3</td><td>23.23.23.23</td><td>r2i3</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "The NAT tables of both routers, in the order of creation:",
+            "mk": "NAT табелите на двата рутера, по редослед на создавање:"
+          },
+          "points": 6,
+          "explanation": {
+            "en": "**What's asked:** three rows in two tables.\n\n**Idea:** each router sees only its own hosts and numbers its ports independently.\n\n**Answer:** R1: 192.168.1.1:6000 ↔ 13.13.13.13:5000 and 192.168.1.2:8000 ↔ 13.13.13.13:5001; R2: 192.168.3.5:7000 ↔ 23.23.23.23:5000.\n\n**Watch out:** the same WAN port at two routers is no problem: the public IP addresses differ.",
+            "mk": "**Што се бара:** три реда во две табели.\n\n**Идеја:** секој рутер ги гледа само своите хостови и независно ги брои портите.\n\n**Одговор:** R1: 192.168.1.1:6000 ↔ 13.13.13.13:5000 и 192.168.1.2:8000 ↔ 13.13.13.13:5001; R2: 192.168.3.5:7000 ↔ 23.23.23.23:5000.\n\n**Внимавај:** иста WAN порта кај два рутера не е проблем: јавните IP адреси се различни."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|LAN IP,LAN port,WAN IP,WAN port|R1 row 1,R1 row 2,R2 row 1",
+          "tableN": {
+            "rows": 3,
+            "columns": 4
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "192.168.1.1",
+                "mk": "192.168.1.1"
+              },
+              "choices": [
+                {
+                  "en": "192.168.1.1",
+                  "mk": "192.168.1.1"
+                },
+                {
+                  "en": "192.168.1.2",
+                  "mk": "192.168.1.2"
+                },
+                {
+                  "en": "192.168.3.5",
+                  "mk": "192.168.3.5"
+                },
+                {
+                  "en": "13.13.13.13",
+                  "mk": "13.13.13.13"
+                },
+                {
+                  "en": "23.23.23.23",
+                  "mk": "23.23.23.23"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 6000,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "13.13.13.13",
+                "mk": "13.13.13.13"
+              },
+              "choices": [
+                {
+                  "en": "192.168.1.1",
+                  "mk": "192.168.1.1"
+                },
+                {
+                  "en": "192.168.1.2",
+                  "mk": "192.168.1.2"
+                },
+                {
+                  "en": "192.168.3.5",
+                  "mk": "192.168.3.5"
+                },
+                {
+                  "en": "13.13.13.13",
+                  "mk": "13.13.13.13"
+                },
+                {
+                  "en": "23.23.23.23",
+                  "mk": "23.23.23.23"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 5000,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "192.168.1.2",
+                "mk": "192.168.1.2"
+              },
+              "choices": [
+                {
+                  "en": "192.168.1.1",
+                  "mk": "192.168.1.1"
+                },
+                {
+                  "en": "192.168.1.2",
+                  "mk": "192.168.1.2"
+                },
+                {
+                  "en": "192.168.3.5",
+                  "mk": "192.168.3.5"
+                },
+                {
+                  "en": "13.13.13.13",
+                  "mk": "13.13.13.13"
+                },
+                {
+                  "en": "23.23.23.23",
+                  "mk": "23.23.23.23"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 8000,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "13.13.13.13",
+                "mk": "13.13.13.13"
+              },
+              "choices": [
+                {
+                  "en": "192.168.1.1",
+                  "mk": "192.168.1.1"
+                },
+                {
+                  "en": "192.168.1.2",
+                  "mk": "192.168.1.2"
+                },
+                {
+                  "en": "192.168.3.5",
+                  "mk": "192.168.3.5"
+                },
+                {
+                  "en": "13.13.13.13",
+                  "mk": "13.13.13.13"
+                },
+                {
+                  "en": "23.23.23.23",
+                  "mk": "23.23.23.23"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 5001,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 5002,
+                  "note": {
+                    "en": "H5's connection is at R2, not at R1.",
+                    "mk": "Конекцијата на H5 е кај R2, не кај R1."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "192.168.3.5",
+                "mk": "192.168.3.5"
+              },
+              "choices": [
+                {
+                  "en": "192.168.1.1",
+                  "mk": "192.168.1.1"
+                },
+                {
+                  "en": "192.168.1.2",
+                  "mk": "192.168.1.2"
+                },
+                {
+                  "en": "192.168.3.5",
+                  "mk": "192.168.3.5"
+                },
+                {
+                  "en": "13.13.13.13",
+                  "mk": "13.13.13.13"
+                },
+                {
+                  "en": "23.23.23.23",
+                  "mk": "23.23.23.23"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 7000,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "23.23.23.23",
+                "mk": "23.23.23.23"
+              },
+              "choices": [
+                {
+                  "en": "192.168.1.1",
+                  "mk": "192.168.1.1"
+                },
+                {
+                  "en": "192.168.1.2",
+                  "mk": "192.168.1.2"
+                },
+                {
+                  "en": "192.168.3.5",
+                  "mk": "192.168.3.5"
+                },
+                {
+                  "en": "13.13.13.13",
+                  "mk": "13.13.13.13"
+                },
+                {
+                  "en": "23.23.23.23",
+                  "mk": "23.23.23.23"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 5000,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 5001,
+                  "note": {
+                    "en": "R2 counts its own ports from 5000.",
+                    "mk": "R2 ги брои своите порти од 5000."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "The headers of two packets: H1 → DC1 **before** R1, and H5 → DC3 **after** interface i3 of R2. Choose 0 for a MAC address that can't be determined.",
+            "mk": "Заглавјата на два пакета: H1 → DC1 **пред** R1 и H5 → DC3 **по** интерфејсот i3 на R2. Избери 0 за MAC адреса што не може да се одреди."
+          },
+          "points": 6,
+          "explanation": {
+            "en": "**What's asked:** frame, packet and segment headers.\n\n**Steps:**\n\n1. before R1 nothing is translated; the frame goes to the gateway r1i1\n2. after R2 the source is 23.23.23.23:5000; the frame is sent by r2i3\n3. the next device on the Internet isn't shown, so its MAC is unknown (0)\n\n**Watch out:** DC3 is a file server, so the port is 21, not 80.",
+            "mk": "**Што се бара:** заглавја на рамка, пакет и сегмент.\n\n**Чекори:**\n\n1. пред R1 ништо не е преведено; рамката оди до излезот r1i1\n2. по R2 изворот е 23.23.23.23:5000; рамката ја праќа r2i3\n3. следниот уред на Интернет не е прикажан, па MAC адресата е непозната (0)\n\n**Внимавај:** DC3 е File сервер, па портата е 21, не 80."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Dst MAC,Src MAC,Src IP,Dst IP,Src port,Dst port|H1→DC1,H5→DC3",
+          "tableN": {
+            "rows": 2,
+            "columns": 6
+          },
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "r1i1",
+                "mk": "r1i1"
+              },
+              "choices": [
+                {
+                  "en": "hh11",
+                  "mk": "hh11"
+                },
+                {
+                  "en": "hh55",
+                  "mk": "hh55"
+                },
+                {
+                  "en": "r1i1",
+                  "mk": "r1i1"
+                },
+                {
+                  "en": "r1i3",
+                  "mk": "r1i3"
+                },
+                {
+                  "en": "r2i1",
+                  "mk": "r2i1"
+                },
+                {
+                  "en": "r2i3",
+                  "mk": "r2i3"
+                },
+                {
+                  "en": "0",
+                  "mk": "0"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "hh11",
+                "mk": "hh11"
+              },
+              "choices": [
+                {
+                  "en": "hh11",
+                  "mk": "hh11"
+                },
+                {
+                  "en": "hh55",
+                  "mk": "hh55"
+                },
+                {
+                  "en": "r1i1",
+                  "mk": "r1i1"
+                },
+                {
+                  "en": "r1i3",
+                  "mk": "r1i3"
+                },
+                {
+                  "en": "r2i1",
+                  "mk": "r2i1"
+                },
+                {
+                  "en": "r2i3",
+                  "mk": "r2i3"
+                },
+                {
+                  "en": "0",
+                  "mk": "0"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "192.168.1.1",
+                "mk": "192.168.1.1"
+              },
+              "choices": [
+                {
+                  "en": "192.168.1.1",
+                  "mk": "192.168.1.1"
+                },
+                {
+                  "en": "192.168.1.2",
+                  "mk": "192.168.1.2"
+                },
+                {
+                  "en": "192.168.3.5",
+                  "mk": "192.168.3.5"
+                },
+                {
+                  "en": "13.13.13.13",
+                  "mk": "13.13.13.13"
+                },
+                {
+                  "en": "23.23.23.23",
+                  "mk": "23.23.23.23"
+                },
+                {
+                  "en": "11.11.11.11",
+                  "mk": "11.11.11.11"
+                },
+                {
+                  "en": "22.22.22.22",
+                  "mk": "22.22.22.22"
+                },
+                {
+                  "en": "33.33.33.33",
+                  "mk": "33.33.33.33"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "11.11.11.11",
+                "mk": "11.11.11.11"
+              },
+              "choices": [
+                {
+                  "en": "192.168.1.1",
+                  "mk": "192.168.1.1"
+                },
+                {
+                  "en": "192.168.1.2",
+                  "mk": "192.168.1.2"
+                },
+                {
+                  "en": "192.168.3.5",
+                  "mk": "192.168.3.5"
+                },
+                {
+                  "en": "13.13.13.13",
+                  "mk": "13.13.13.13"
+                },
+                {
+                  "en": "23.23.23.23",
+                  "mk": "23.23.23.23"
+                },
+                {
+                  "en": "11.11.11.11",
+                  "mk": "11.11.11.11"
+                },
+                {
+                  "en": "22.22.22.22",
+                  "mk": "22.22.22.22"
+                },
+                {
+                  "en": "33.33.33.33",
+                  "mk": "33.33.33.33"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 6000,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 80,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "0",
+                "mk": "0"
+              },
+              "choices": [
+                {
+                  "en": "hh11",
+                  "mk": "hh11"
+                },
+                {
+                  "en": "hh55",
+                  "mk": "hh55"
+                },
+                {
+                  "en": "r1i1",
+                  "mk": "r1i1"
+                },
+                {
+                  "en": "r1i3",
+                  "mk": "r1i3"
+                },
+                {
+                  "en": "r2i1",
+                  "mk": "r2i1"
+                },
+                {
+                  "en": "r2i3",
+                  "mk": "r2i3"
+                },
+                {
+                  "en": "0",
+                  "mk": "0"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "r2i3",
+                "mk": "r2i3"
+              },
+              "choices": [
+                {
+                  "en": "hh11",
+                  "mk": "hh11"
+                },
+                {
+                  "en": "hh55",
+                  "mk": "hh55"
+                },
+                {
+                  "en": "r1i1",
+                  "mk": "r1i1"
+                },
+                {
+                  "en": "r1i3",
+                  "mk": "r1i3"
+                },
+                {
+                  "en": "r2i1",
+                  "mk": "r2i1"
+                },
+                {
+                  "en": "r2i3",
+                  "mk": "r2i3"
+                },
+                {
+                  "en": "0",
+                  "mk": "0"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "23.23.23.23",
+                "mk": "23.23.23.23"
+              },
+              "choices": [
+                {
+                  "en": "192.168.1.1",
+                  "mk": "192.168.1.1"
+                },
+                {
+                  "en": "192.168.1.2",
+                  "mk": "192.168.1.2"
+                },
+                {
+                  "en": "192.168.3.5",
+                  "mk": "192.168.3.5"
+                },
+                {
+                  "en": "13.13.13.13",
+                  "mk": "13.13.13.13"
+                },
+                {
+                  "en": "23.23.23.23",
+                  "mk": "23.23.23.23"
+                },
+                {
+                  "en": "11.11.11.11",
+                  "mk": "11.11.11.11"
+                },
+                {
+                  "en": "22.22.22.22",
+                  "mk": "22.22.22.22"
+                },
+                {
+                  "en": "33.33.33.33",
+                  "mk": "33.33.33.33"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "33.33.33.33",
+                "mk": "33.33.33.33"
+              },
+              "choices": [
+                {
+                  "en": "192.168.1.1",
+                  "mk": "192.168.1.1"
+                },
+                {
+                  "en": "192.168.1.2",
+                  "mk": "192.168.1.2"
+                },
+                {
+                  "en": "192.168.3.5",
+                  "mk": "192.168.3.5"
+                },
+                {
+                  "en": "13.13.13.13",
+                  "mk": "13.13.13.13"
+                },
+                {
+                  "en": "23.23.23.23",
+                  "mk": "23.23.23.23"
+                },
+                {
+                  "en": "11.11.11.11",
+                  "mk": "11.11.11.11"
+                },
+                {
+                  "en": "22.22.22.22",
+                  "mk": "22.22.22.22"
+                },
+                {
+                  "en": "33.33.33.33",
+                  "mk": "33.33.33.33"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 5000,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 21,
+              "tolerance": {
+                "type": "strict"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "Order the protocols by efficiency, from the **most** to the least efficient.",
+        "mk": "Подреди ги протоколите по ефикасност, од **најефикасен** до најмалку ефикасен."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** random access protocols by efficiency.\n\n**Answer:** CSMA/CD > CSMA > slotted ALOHA (1/e ≈ 37 %) > pure ALOHA (1/(2e) ≈ 18 %).\n\n**Watch out:** every improvement removes some waste: slots halve the vulnerable time, listening avoids collisions, detection shortens them.",
+        "mk": "**Што се бара:** протоколи со случаен пристап по ефикасност.\n\n**Одговор:** CSMA/CD > CSMA > slotted ALOHA (1/e ≈ 37 %) > pure ALOHA (1/(2e) ≈ 18 %).\n\n**Внимавај:** секое подобрување отстранува загуба: слотовите го преполовуваат критичното време, наслушнувањето избегнува колизии, а откривањето ги скратува."
+      },
+      "layout": "verticalNumbered",
+      "items": [
+        {
+          "en": "Pure ALOHA",
+          "mk": "Чиста ALOHA"
+        },
+        {
+          "en": "Slotted ALOHA",
+          "mk": "Slotted ALOHA"
+        },
+        {
+          "en": "CSMA",
+          "mk": "CSMA"
+        },
+        {
+          "en": "CSMA/CD",
+          "mk": "CSMA/CD"
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "CSMA/CD",
+          "mk": "CSMA/CD"
+        },
+        {
+          "en": "CSMA",
+          "mk": "CSMA"
+        },
+        {
+          "en": "Slotted ALOHA",
+          "mk": "Slotted ALOHA"
+        },
+        {
+          "en": "Pure ALOHA",
+          "mk": "Чиста ALOHA"
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "FDMA is used by 10 hosts on a channel with a maximum rate of 50 Mbps.",
+        "mk": "FDMA го користат 10 хостови на канал со максимална брзина од 50 Mbps."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** fixed shares of a channel.\n\n**Numbers:** 50 / 10 = 5.\n\n**Answer:** 5, 5.\n\n**Watch out:** only random access protocols let one host use the full 50 Mbps.",
+        "mk": "**Што се бара:** фиксни делови од канал.\n\n**Бројки:** 50 / 10 = 5.\n\n**Одговор:** 5, 5.\n\n**Внимавај:** само протоколите со случаен пристап му даваат на еден хост целосни 50 Mbps."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Ideal maximum rate per host when all have data:",
+            "mk": "Идеална максимална брзина по хост кога сите имаат податоци:"
+          },
+          "textAfter": {
+            "en": "Mbps;",
+            "mk": "Mbps;"
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "maximum rate of a host when only it has data:",
+            "mk": "максимална брзина на хост кога само тој има податоци:"
+          },
+          "textAfter": {
+            "en": "Mbps.",
+            "mk": "Mbps."
+          },
+          "answer": 5,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 50,
+              "note": {
+                "en": "In FDMA the other bands stay unused; this was the most common mistake on the exam.",
+                "mk": "Кај FDMA другите опсези остануваат неискористени; ова беше најчеста грешка на испитот."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which of these are random access protocols?",
+        "mk": "Кои од следниве протоколи се со случаен пристап?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the random access family.\n\n**Answer:** CSMA, CSMA/CA, CSMA/CD, slotted ALOHA.\n\n**Watch out:** slots in slotted ALOHA aren't assigned to anyone, unlike TDMA.",
+        "mk": "**Што се бара:** фамилијата со случаен пристап.\n\n**Одговор:** CSMA, CSMA/CA, CSMA/CD, slotted ALOHA.\n\n**Внимавај:** слотовите кај slotted ALOHA не се доделени никому, за разлика од TDMA."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "TDMA",
+            "mk": "TDMA"
+          },
+          "correct": false,
+          "why": {
+            "en": "Channel partitioning.",
+            "mk": "Поделба на каналот."
+          }
+        },
+        {
+          "text": {
+            "en": "CSMA/CA",
+            "mk": "CSMA/CA"
+          },
+          "correct": true,
+          "why": {
+            "en": "Used in Wi-Fi.",
+            "mk": "Се користи кај Wi-Fi."
+          }
+        },
+        {
+          "text": {
+            "en": "Slotted ALOHA",
+            "mk": "Slotted ALOHA"
+          },
+          "correct": true,
+          "why": {
+            "en": "Random access with time slots.",
+            "mk": "Случаен пристап со временски слотови."
+          }
+        },
+        {
+          "text": {
+            "en": "Token Ring",
+            "mk": "Token Ring"
+          },
+          "correct": false,
+          "why": {
+            "en": "Taking turns with a token.",
+            "mk": "Пристап по редослед со токен."
+          }
+        },
+        {
+          "text": {
+            "en": "CSMA",
+            "mk": "CSMA"
+          },
+          "correct": true,
+          "why": {
+            "en": "Listens, then sends when it wants.",
+            "mk": "Наслушнува, па праќа кога сака."
+          }
+        },
+        {
+          "text": {
+            "en": "CSMA/CD",
+            "mk": "CSMA/CD"
+          },
+          "correct": true,
+          "why": {
+            "en": "Used in classic Ethernet.",
+            "mk": "Се користи кај класичен Етернет."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Complete the sentence.",
+        "mk": "Дополни ја реченицата."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the definition of confidentiality.\n\n**Answer:** only the two sides understand it; by encryption.\n\n**Watch out:** \"wasn't changed\" is integrity, \"identity\" is authentication.",
+        "mk": "**Што се бара:** дефиницијата на доверливост.\n\n**Одговор:** само двете страни ја разбираат; со шифрирање.\n\n**Внимавај:** \"не е променета\" е интегритет, \"идентитет\" е автентикација."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Confidentiality means that",
+            "mk": "Доверливост значи дека"
+          },
+          "textAfter": {
+            "en": ",",
+            "mk": ","
+          },
+          "answer": {
+            "en": "only the sender and the receiver can understand the message",
+            "mk": "само испраќачот и примачот може да ја разберат пораката"
+          },
+          "choices": [
+            {
+              "en": "only the sender and the receiver can understand the message",
+              "mk": "само испраќачот и примачот може да ја разберат пораката"
+            },
+            {
+              "en": "the sender and the receiver can confirm each other's identity",
+              "mk": "испраќачот и примачот може да си го потврдат идентитетот"
+            },
+            {
+              "en": "the sender and the receiver can be sure that the message wasn't changed",
+              "mk": "испраќачот и примачот може да бидат сигурни дека пораката не е променета"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "and it is achieved by",
+            "mk": "а се обезбедува со"
+          },
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": {
+            "en": "encrypting the messages",
+            "mk": "шифрирање на содржината на пораките"
+          },
+          "choices": [
+            {
+              "en": "encrypting the messages",
+              "mk": "шифрирање на содржината на пораките"
+            },
+            {
+              "en": "using digital certificates",
+              "mk": "користење дигитални сертификати"
+            },
+            {
+              "en": "hashing the messages",
+              "mk": "HASH операција врз пораките"
+            },
+            {
+              "en": "firewalls and IDS",
+              "mk": "заштитни ѕидови и IDS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Link-state, distance-vector or neither?",
+        "mk": "Link-state, distance-vector или ниеден?"
+      },
+      "points": 5,
+      "explanation": {
+        "en": "**What's asked:** features of the two families of routing algorithms.\n\n**Idea:** link-state: **everything about my links to everyone**; distance-vector: **everything I know to my neighbours only**.\n\n**Answer:** BGP is path-vector, so neither in the strict sense.\n\n**Watch out:** don't swap what is sent and to whom.",
+        "mk": "**Што се бара:** одлики на двете фамилии рутирачки алгоритми.\n\n**Идеја:** link-state: **сѐ за моите линкови до сите**; distance-vector: **сѐ што знам само до соседите**.\n\n**Одговор:** BGP е path-vector, па строго гледано ниеден.\n\n**Внимавај:** не мешај што се праќа и на кого."
+      },
+      "fixedOrder": true,
+      "layout": "tableVoneEnd-Property,Algorithm",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Uses Dijkstra's algorithm",
+            "mk": "Го користи алгоритмот на Дијкстра"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "link-state",
+            "mk": "link-state"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Uses the Bellman–Ford equation",
+            "mk": "Ја користи равенката на Белман-Форд"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "distance-vector",
+            "mk": "distance-vector"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Every router has the same view of the whole topology",
+            "mk": "Сите рутери имаат ист поглед на целата топологија"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "link-state",
+            "mk": "link-state"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "The topology is known only from the neighbours' point of view",
+            "mk": "Топологијата се знае само од перспектива на соседите"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "distance-vector",
+            "mk": "distance-vector"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Sends information about its own links to all routers",
+            "mk": "Праќа информации за своите линкови до сите рутери"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "link-state",
+            "mk": "link-state"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Sends its whole table of distances to the neighbours",
+            "mk": "Ја праќа целата табела со растојанија до соседите"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "distance-vector",
+            "mk": "distance-vector"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "OSPF is an example",
+            "mk": "OSPF е претставник"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "link-state",
+            "mk": "link-state"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "RIP is an example",
+            "mk": "RIP е претставник"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "distance-vector",
+            "mk": "distance-vector"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "BGP is an example",
+            "mk": "BGP е претставник"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "neither",
+            "mk": "ниеден"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements about **symmetric** encryption are true?",
+        "mk": "Кои искази за **симетричната** енкрипција се вистинити?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** features of symmetric encryption.\n\n**Answer:** one key, a key-exchange problem, AES.\n\n**Watch out:** *symmetric* = the same key on both sides.",
+        "mk": "**Што се бара:** одлики на симетричната енкрипција.\n\n**Одговор:** еден клуч, проблем со размена, AES.\n\n**Внимавај:** *симетрична* = ист клуч на двете страни."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "AES is a commonly used algorithm.",
+            "mk": "AES е често користен алгоритам."
+          },
+          "correct": true,
+          "why": {
+            "en": "It replaced DES in 2001.",
+            "mk": "Го замени DES во 2001."
+          }
+        },
+        {
+          "text": {
+            "en": "RSA is a commonly used algorithm.",
+            "mk": "RSA е често користен алгоритам."
+          },
+          "correct": false,
+          "why": {
+            "en": "RSA is asymmetric.",
+            "mk": "RSA е асиметричен."
+          }
+        },
+        {
+          "text": {
+            "en": "One of the sender's keys is publicly known.",
+            "mk": "Еден од клучевите на испраќачот е јавно познат."
+          },
+          "correct": false,
+          "why": {
+            "en": "That's public-key cryptography.",
+            "mk": "Тоа е криптографија со јавен клуч."
+          }
+        },
+        {
+          "text": {
+            "en": "Both sides use the same key.",
+            "mk": "Двете страни користат ист клуч."
+          },
+          "correct": true,
+          "why": {
+            "en": "That's why it is called symmetric.",
+            "mk": "Затоа се вика симетрична."
+          }
+        },
+        {
+          "text": {
+            "en": "Exchanging the key is a serious problem.",
+            "mk": "Размената на клучот е сериозен проблем."
+          },
+          "correct": true,
+          "why": {
+            "en": "Over an open network someone could copy it.",
+            "mk": "Преку отворена мрежа некој може да го копира."
+          }
+        },
+        {
+          "text": {
+            "en": "It needs much more processing time than asymmetric encryption.",
+            "mk": "Бара многу повеќе процесирачко време од асиметричната."
+          },
+          "correct": false,
+          "why": {
+            "en": "It's the other way round.",
+            "mk": "Обратно е."
+          }
+        }
+      ]
+    }
+  ]
+}

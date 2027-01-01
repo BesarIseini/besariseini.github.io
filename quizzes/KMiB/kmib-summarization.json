@@ -1,0 +1,636 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-summarization",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "ip-addressing",
+  "category": "Practical",
+  "title": {
+    "en": "KMiB – Practice: route summarization",
+    "mk": "КМиБ – Вежби: сумаризација на рути"
+  },
+  "description": {
+    "en": "Summarise networks without covering other address space, the classic task from the practical midterm.",
+    "mk": "Сумаризација на мрежи без покривање друг адресен простор, класична задача од практичниот колоквиум."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 1500,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "summarization",
+    "cidr",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Summarise into as few networks as possible, **without covering any other address space**:\n\n- 10.0.4.0/25\n- 10.0.4.128/25\n- 10.0.6.0/24\n- 10.0.5.0/24\n- 10.0.7.0/24\n\nWhich summary routes are advertised?",
+        "mk": "Сумаризирај во што помалку мрежи, **без да се покрие друг адресен простор**:\n\n- 10.0.4.0/25\n- 10.0.4.128/25\n- 10.0.6.0/24\n- 10.0.5.0/24\n- 10.0.7.0/24\n\nКои сумарни рути се рекламираат?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the smallest exact set of summary routes.\n\n**Idea:** two neighbouring blocks of the same size join only if the lower one starts at a multiple of the **double** size.\n\n**Steps:**\n\n1. 4.0/25 + 4.128/25 → 4.0/24\n2. 4.0/24 + 5.0/24 → 4.0/23\n3. 6.0/24 + 7.0/24 → 6.0/23\n4. 4.0/23 + 6.0/23 → 4.0/22\n\n**Answer:** 10.0.4.0/22.\n\n**Watch out:** a shorter mask that also covers missing networks is over-summarisation.",
+        "mk": "**Што се бара:** најмалиот точен збир сумарни рути.\n\n**Идеја:** два соседни блока со иста големина се спојуваат само ако понискиот почнува на содржател на **двојната** големина.\n\n**Чекори:**\n\n1. 4.0/25 + 4.128/25 → 4.0/24\n2. 4.0/24 + 5.0/24 → 4.0/23\n3. 6.0/24 + 7.0/24 → 6.0/23\n4. 4.0/23 + 6.0/23 → 4.0/22\n\n**Одговор:** 10.0.4.0/22.\n\n**Внимавај:** пократка маска што покрива и мрежи што ги нема е надсумаризација."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "10.0.4.0/20",
+            "mk": "10.0.4.0/20"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 10.0.0.0–10.0.3.255 and 10.0.8.0–10.0.15.255.",
+            "mk": "Надсумаризација: ја покрива и 10.0.0.0–10.0.3.255 и 10.0.8.0–10.0.15.255."
+          }
+        },
+        {
+          "text": {
+            "en": "10.0.4.0/23",
+            "mk": "10.0.4.0/23"
+          },
+          "correct": false,
+          "why": {
+            "en": "Correct, but it can still be joined with its neighbour.",
+            "mk": "Точно, но сѐ уште може да се спои со соседот."
+          }
+        },
+        {
+          "text": {
+            "en": "10.0.4.0/24",
+            "mk": "10.0.4.0/24"
+          },
+          "correct": false,
+          "why": {
+            "en": "Correct, but it can still be joined with its neighbour.",
+            "mk": "Точно, но сѐ уште може да се спои со соседот."
+          }
+        },
+        {
+          "text": {
+            "en": "10.0.7.0/23",
+            "mk": "10.0.7.0/23"
+          },
+          "correct": false,
+          "why": {
+            "en": "7 is odd: a /23 can't start there.",
+            "mk": "7 е непарен: /23 не може да почне таму."
+          }
+        },
+        {
+          "text": {
+            "en": "10.0.4.0/22",
+            "mk": "10.0.4.0/22"
+          },
+          "correct": true,
+          "why": {
+            "en": "Exactly covers 10.0.4.0/25, 10.0.4.128/25, 10.0.6.0/24, 10.0.5.0/24, 10.0.7.0/24.",
+            "mk": "Точно ги покрива 10.0.4.0/25, 10.0.4.128/25, 10.0.6.0/24, 10.0.5.0/24, 10.0.7.0/24."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Summarise into as few networks as possible, **without covering any other address space**:\n\n- 10.10.4.0/23\n- 10.10.0.0/24\n- 10.10.7.0/24\n- 10.10.6.0/24\n- 10.10.2.0/23\n\nWhich summary routes are advertised?",
+        "mk": "Сумаризирај во што помалку мрежи, **без да се покрие друг адресен простор**:\n\n- 10.10.4.0/23\n- 10.10.0.0/24\n- 10.10.7.0/24\n- 10.10.6.0/24\n- 10.10.2.0/23\n\nКои сумарни рути се рекламираат?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the smallest exact set of summary routes.\n\n**Idea:** two neighbouring blocks of the same size join only if the lower one starts at a multiple of the **double** size.\n\n**Steps:**\n\n1. 6.0/24 + 7.0/24 → 6.0/23\n2. 4.0/23 + 6.0/23 → 4.0/22\n3. 0.0/24 has no neighbour: 1.0/24 is missing\n4. 2.0/23 would need the whole 0.0/23\n\n**Answer:** 10.10.0.0/24, 10.10.2.0/23, 10.10.4.0/22.\n\n**Watch out:** a shorter mask that also covers missing networks is over-summarisation.",
+        "mk": "**Што се бара:** најмалиот точен збир сумарни рути.\n\n**Идеја:** два соседни блока со иста големина се спојуваат само ако понискиот почнува на содржател на **двојната** големина.\n\n**Чекори:**\n\n1. 6.0/24 + 7.0/24 → 6.0/23\n2. 4.0/23 + 6.0/23 → 4.0/22\n3. 0.0/24 нема сосед: недостига 1.0/24\n4. за 2.0/23 би требало целата 0.0/23\n\n**Одговор:** 10.10.0.0/24, 10.10.2.0/23, 10.10.4.0/22.\n\n**Внимавај:** пократка маска што покрива и мрежи што ги нема е надсумаризација."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "10.10.0.0/22",
+            "mk": "10.10.0.0/22"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 10.10.1.0/24.",
+            "mk": "Надсумаризација: ја покрива и 10.10.1.0/24."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.6.0/23",
+            "mk": "10.10.6.0/23"
+          },
+          "correct": false,
+          "why": {
+            "en": "Correct, but it can still be joined with its neighbour.",
+            "mk": "Точно, но сѐ уште може да се спои со соседот."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.2.0/23",
+            "mk": "10.10.2.0/23"
+          },
+          "correct": true,
+          "why": {
+            "en": "Nothing can be joined with it, so it is advertised as it is.",
+            "mk": "Не може да се спои со ништо, па се рекламира како што е."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.0.0/24",
+            "mk": "10.10.0.0/24"
+          },
+          "correct": true,
+          "why": {
+            "en": "Nothing can be joined with it, so it is advertised as it is.",
+            "mk": "Не може да се спои со ништо, па се рекламира како што е."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.4.0/22",
+            "mk": "10.10.4.0/22"
+          },
+          "correct": true,
+          "why": {
+            "en": "Exactly covers 10.10.4.0/23, 10.10.7.0/24, 10.10.6.0/24.",
+            "mk": "Точно ги покрива 10.10.4.0/23, 10.10.7.0/24, 10.10.6.0/24."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.0.0/23",
+            "mk": "10.10.0.0/23"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 10.10.1.0/24.",
+            "mk": "Надсумаризација: ја покрива и 10.10.1.0/24."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.0.0/21",
+            "mk": "10.10.0.0/21"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 10.10.1.0/24.",
+            "mk": "Надсумаризација: ја покрива и 10.10.1.0/24."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Summarise into as few networks as possible, **without covering any other address space**:\n\n- 172.16.16.0/22\n- 172.16.20.0/22\n- 172.16.24.0/21\n- 172.16.32.0/22\n- 172.16.36.0/22\n- 172.16.40.0/21\n- 172.16.48.0/20\n- 172.16.64.0/22\n- 172.16.68.0/22\n\nWhich summary routes are advertised?",
+        "mk": "Сумаризирај во што помалку мрежи, **без да се покрие друг адресен простор**:\n\n- 172.16.16.0/22\n- 172.16.20.0/22\n- 172.16.24.0/21\n- 172.16.32.0/22\n- 172.16.36.0/22\n- 172.16.40.0/21\n- 172.16.48.0/20\n- 172.16.64.0/22\n- 172.16.68.0/22\n\nКои сумарни рути се рекламираат?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the smallest exact set of summary routes.\n\n**Idea:** two neighbouring blocks of the same size join only if the lower one starts at a multiple of the **double** size.\n\n**Steps:**\n\n1. 16.0/22 + 20.0/22 → 16.0/21; + 24.0/21 → 16.0/20\n2. 32.0/22 + 36.0/22 → 32.0/21; + 40.0/21 → 32.0/20; + 48.0/20 → 32.0/19\n3. 64.0/22 + 68.0/22 → 64.0/21\n4. 16.0/20 can't join anything: 0.0/20 is missing\n\n**Answer:** 172.16.16.0/20, 172.16.32.0/19, 172.16.64.0/21.\n\n**Watch out:** a shorter mask that also covers missing networks is over-summarisation.",
+        "mk": "**Што се бара:** најмалиот точен збир сумарни рути.\n\n**Идеја:** два соседни блока со иста големина се спојуваат само ако понискиот почнува на содржател на **двојната** големина.\n\n**Чекори:**\n\n1. 16.0/22 + 20.0/22 → 16.0/21; + 24.0/21 → 16.0/20\n2. 32.0/22 + 36.0/22 → 32.0/21; + 40.0/21 → 32.0/20; + 48.0/20 → 32.0/19\n3. 64.0/22 + 68.0/22 → 64.0/21\n4. 16.0/20 не може да се спои: недостига 0.0/20\n\n**Одговор:** 172.16.16.0/20, 172.16.32.0/19, 172.16.64.0/21.\n\n**Внимавај:** пократка маска што покрива и мрежи што ги нема е надсумаризација."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "172.16.16.0/20",
+            "mk": "172.16.16.0/20"
+          },
+          "correct": true,
+          "why": {
+            "en": "Exactly covers 172.16.16.0/22, 172.16.20.0/22, 172.16.24.0/21.",
+            "mk": "Точно ги покрива 172.16.16.0/22, 172.16.20.0/22, 172.16.24.0/21."
+          }
+        },
+        {
+          "text": {
+            "en": "172.16.16.0/21",
+            "mk": "172.16.16.0/21"
+          },
+          "correct": false,
+          "why": {
+            "en": "Correct, but it can still be joined with its neighbour.",
+            "mk": "Точно, но сѐ уште може да се спои со соседот."
+          }
+        },
+        {
+          "text": {
+            "en": "172.16.0.0/18",
+            "mk": "172.16.0.0/18"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 172.16.0.0/20.",
+            "mk": "Надсумаризација: ја покрива и 172.16.0.0/20."
+          }
+        },
+        {
+          "text": {
+            "en": "172.16.32.0/19",
+            "mk": "172.16.32.0/19"
+          },
+          "correct": true,
+          "why": {
+            "en": "Exactly covers 172.16.32.0/22, 172.16.36.0/22, 172.16.40.0/21, 172.16.48.0/20.",
+            "mk": "Точно ги покрива 172.16.32.0/22, 172.16.36.0/22, 172.16.40.0/21, 172.16.48.0/20."
+          }
+        },
+        {
+          "text": {
+            "en": "172.16.32.0/20",
+            "mk": "172.16.32.0/20"
+          },
+          "correct": false,
+          "why": {
+            "en": "Correct, but it can still be joined with its neighbour.",
+            "mk": "Точно, но сѐ уште може да се спои со соседот."
+          }
+        },
+        {
+          "text": {
+            "en": "172.16.64.0/21",
+            "mk": "172.16.64.0/21"
+          },
+          "correct": true,
+          "why": {
+            "en": "Exactly covers 172.16.64.0/22, 172.16.68.0/22.",
+            "mk": "Точно ги покрива 172.16.64.0/22, 172.16.68.0/22."
+          }
+        },
+        {
+          "text": {
+            "en": "172.16.16.0/19",
+            "mk": "172.16.16.0/19"
+          },
+          "correct": false,
+          "why": {
+            "en": "16 isn't a multiple of 32, so a /19 can't start there.",
+            "mk": "16 не е содржател на 32, па /19 не може да почне таму."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Summarise into as few networks as possible, **without covering any other address space**:\n\n- 172.164.0.0/14\n- 172.168.0.0/13\n- 172.176.0.0/12\n- 172.192.0.0/14\n- 172.196.0.0/14\n\nWhich summary routes are advertised?",
+        "mk": "Сумаризирај во што помалку мрежи, **без да се покрие друг адресен простор**:\n\n- 172.164.0.0/14\n- 172.168.0.0/13\n- 172.176.0.0/12\n- 172.192.0.0/14\n- 172.196.0.0/14\n\nКои сумарни рути се рекламираат?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the smallest exact set of summary routes.\n\n**Idea:** two neighbouring blocks of the same size join only if the lower one starts at a multiple of the **double** size.\n\n**Steps:**\n\n1. 192.0.0/14 + 196.0.0/14 → 192.0.0/13\n2. 164.0.0/14 needs 160.0.0/14, which is missing\n3. so 168.0.0/13 and 176.0.0/12 stay as they are\n\n**Answer:** 172.164.0.0/14, 172.168.0.0/13, 172.176.0.0/12, 172.192.0.0/13.\n\n**Watch out:** a shorter mask that also covers missing networks is over-summarisation.",
+        "mk": "**Што се бара:** најмалиот точен збир сумарни рути.\n\n**Идеја:** два соседни блока со иста големина се спојуваат само ако понискиот почнува на содржател на **двојната** големина.\n\n**Чекори:**\n\n1. 192.0.0/14 + 196.0.0/14 → 192.0.0/13\n2. за 164.0.0/14 треба 160.0.0/14, која недостига\n3. па 168.0.0/13 и 176.0.0/12 остануваат како што се\n\n**Одговор:** 172.164.0.0/14, 172.168.0.0/13, 172.176.0.0/12, 172.192.0.0/13.\n\n**Внимавај:** пократка маска што покрива и мрежи што ги нема е надсумаризација."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "172.168.0.0/13",
+            "mk": "172.168.0.0/13"
+          },
+          "correct": true,
+          "why": {
+            "en": "Nothing can be joined with it, so it is advertised as it is.",
+            "mk": "Не може да се спои со ништо, па се рекламира како што е."
+          }
+        },
+        {
+          "text": {
+            "en": "172.192.0.0/14",
+            "mk": "172.192.0.0/14"
+          },
+          "correct": false,
+          "why": {
+            "en": "Correct, but it can still be joined with its neighbour.",
+            "mk": "Точно, но сѐ уште може да се спои со соседот."
+          }
+        },
+        {
+          "text": {
+            "en": "172.176.0.0/12",
+            "mk": "172.176.0.0/12"
+          },
+          "correct": true,
+          "why": {
+            "en": "Nothing can be joined with it, so it is advertised as it is.",
+            "mk": "Не може да се спои со ништо, па се рекламира како што е."
+          }
+        },
+        {
+          "text": {
+            "en": "172.192.0.0/12",
+            "mk": "172.192.0.0/12"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 172.200.0.0/13.",
+            "mk": "Надсумаризација: ја покрива и 172.200.0.0/13."
+          }
+        },
+        {
+          "text": {
+            "en": "172.160.0.0/12",
+            "mk": "172.160.0.0/12"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 172.160.0.0/14.",
+            "mk": "Надсумаризација: ја покрива и 172.160.0.0/14."
+          }
+        },
+        {
+          "text": {
+            "en": "172.160.0.0/11",
+            "mk": "172.160.0.0/11"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 172.160.0.0/14.",
+            "mk": "Надсумаризација: ја покрива и 172.160.0.0/14."
+          }
+        },
+        {
+          "text": {
+            "en": "172.164.0.0/14",
+            "mk": "172.164.0.0/14"
+          },
+          "correct": true,
+          "why": {
+            "en": "Nothing can be joined with it, so it is advertised as it is.",
+            "mk": "Не може да се спои со ништо, па се рекламира како што е."
+          }
+        },
+        {
+          "text": {
+            "en": "172.192.0.0/13",
+            "mk": "172.192.0.0/13"
+          },
+          "correct": true,
+          "why": {
+            "en": "Exactly covers 172.192.0.0/14, 172.196.0.0/14.",
+            "mk": "Точно ги покрива 172.192.0.0/14, 172.196.0.0/14."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Summarise into as few networks as possible, **without covering any other address space**:\n\n- 10.10.40.0/22\n- 10.10.44.0/24\n- 10.10.39.0/24\n- 10.10.45.0/24\n- 10.10.47.0/24\n\nWhich summary routes are advertised?",
+        "mk": "Сумаризирај во што помалку мрежи, **без да се покрие друг адресен простор**:\n\n- 10.10.40.0/22\n- 10.10.44.0/24\n- 10.10.39.0/24\n- 10.10.45.0/24\n- 10.10.47.0/24\n\nКои сумарни рути се рекламираат?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the smallest exact set of summary routes.\n\n**Idea:** two neighbouring blocks of the same size join only if the lower one starts at a multiple of the **double** size.\n\n**Steps:**\n\n1. 44.0/24 + 45.0/24 → 44.0/23\n2. 47.0/24 has no neighbour: 46.0/24 is missing\n3. 39.0/24 would need 38.0/24\n4. 40.0/22 would need all of 44.0/22\n\n**Answer:** 10.10.39.0/24, 10.10.40.0/22, 10.10.44.0/23, 10.10.47.0/24.\n\n**Watch out:** a shorter mask that also covers missing networks is over-summarisation.",
+        "mk": "**Што се бара:** најмалиот точен збир сумарни рути.\n\n**Идеја:** два соседни блока со иста големина се спојуваат само ако понискиот почнува на содржател на **двојната** големина.\n\n**Чекори:**\n\n1. 44.0/24 + 45.0/24 → 44.0/23\n2. 47.0/24 нема сосед: недостига 46.0/24\n3. за 39.0/24 би требало 38.0/24\n4. за 40.0/22 би требало целата 44.0/22\n\n**Одговор:** 10.10.39.0/24, 10.10.40.0/22, 10.10.44.0/23, 10.10.47.0/24.\n\n**Внимавај:** пократка маска што покрива и мрежи што ги нема е надсумаризација."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "10.10.40.0/21",
+            "mk": "10.10.40.0/21"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 10.10.46.0/24.",
+            "mk": "Надсумаризација: ја покрива и 10.10.46.0/24."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.47.0/24",
+            "mk": "10.10.47.0/24"
+          },
+          "correct": true,
+          "why": {
+            "en": "Nothing can be joined with it, so it is advertised as it is.",
+            "mk": "Не може да се спои со ништо, па се рекламира како што е."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.44.0/23",
+            "mk": "10.10.44.0/23"
+          },
+          "correct": true,
+          "why": {
+            "en": "Exactly covers 10.10.44.0/24, 10.10.45.0/24.",
+            "mk": "Точно ги покрива 10.10.44.0/24, 10.10.45.0/24."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.39.0/23",
+            "mk": "10.10.39.0/23"
+          },
+          "correct": false,
+          "why": {
+            "en": "39 is odd: a /23 can't start there.",
+            "mk": "39 е непарен: /23 не може да почне таму."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.44.0/22",
+            "mk": "10.10.44.0/22"
+          },
+          "correct": false,
+          "why": {
+            "en": "Over-summarisation: it also covers 10.10.46.0/24.",
+            "mk": "Надсумаризација: ја покрива и 10.10.46.0/24."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.40.0/23",
+            "mk": "10.10.40.0/23"
+          },
+          "correct": false,
+          "why": {
+            "en": "Correct, but it can still be joined with its neighbour.",
+            "mk": "Точно, но сѐ уште може да се спои со соседот."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.40.0/22",
+            "mk": "10.10.40.0/22"
+          },
+          "correct": true,
+          "why": {
+            "en": "Nothing can be joined with it, so it is advertised as it is.",
+            "mk": "Не може да се спои со ништо, па се рекламира како што е."
+          }
+        },
+        {
+          "text": {
+            "en": "10.10.39.0/24",
+            "mk": "10.10.39.0/24"
+          },
+          "correct": true,
+          "why": {
+            "en": "Nothing can be joined with it, so it is advertised as it is.",
+            "mk": "Не може да се спои со ништо, па се рекламира како што е."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Write one summary route for these four consecutive networks:\n\n172.{=b}.{=z+4}.0/24, 172.{=b}.{=z+5}.0/24, 172.{=b}.{=z+6}.0/24, 172.{=b}.{=z+7}.0/24",
+        "mk": "Напиши една сумарна рута за овие четири последователни мрежи:\n\n172.{=b}.{=z+4}.0/24, 172.{=b}.{=z+5}.0/24, 172.{=b}.{=z+6}.0/24, 172.{=b}.{=z+7}.0/24"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** one route for four /24 networks.\n\n**Numbers:** 4 = 2² networks → 24 − 2 = 22; {=z+4} is a multiple of 4.\n\n**Answer:** 172.{=b}.{=z+4}.0/22.\n\n**Watch out:** check that the first number is a multiple of the number of joined networks.",
+        "mk": "**Што се бара:** една рута за четири /24 мрежи.\n\n**Бројки:** 4 = 2² мрежи → 24 − 2 = 22; {=z+4} е содржател на 4.\n\n**Одговор:** 172.{=b}.{=z+4}.0/22.\n\n**Внимавај:** провери дали првиот број е содржател на бројот на споени мрежи."
+      },
+      "vars": {
+        "b": {
+          "from": 16,
+          "to": 31
+        },
+        "g": {
+          "from": 1,
+          "to": 15
+        },
+        "z": "16*g"
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "172.{=b}.",
+            "mk": "172.{=b}."
+          },
+          "textAfter": "",
+          "answer": "=z+4",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=z",
+              "note": {
+                "en": "That block also has networks that aren't in the list.",
+                "mk": "Тој блок има и мрежи што ги нема во списокот."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": ".0 /",
+            "mk": ".0 /"
+          },
+          "textAfter": "",
+          "answer": 22,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 23,
+              "note": {
+                "en": "A /23 covers only two /24 networks.",
+                "mk": "/23 покрива само две /24 мрежи."
+              }
+            },
+            {
+              "answer": 26,
+              "note": {
+                "en": "Joining networks makes the prefix shorter: 24 − 2.",
+                "mk": "Со спојување префиксот станува пократок: 24 − 2."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the summary route for 172.16.3.0/24 and 172.16.2.0/24?",
+        "mk": "Која е сумарната рута за 172.16.3.0/24 и 172.16.2.0/24?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** joining two /24 networks.\n\n**Numbers:** 2 = 0000001·0, 3 = 0000001·1.\n\n**Answer:** 172.16.2.0/23.\n\n**Watch out:** the summary starts at the lower, even number.",
+        "mk": "**Што се бара:** спојување две /24 мрежи.\n\n**Бројки:** 2 = 0000001·0, 3 = 0000001·1.\n\n**Одговор:** 172.16.2.0/23.\n\n**Внимавај:** сумарната рута почнува од понискиот, парен број."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "172.16.3.0/23",
+            "mk": "172.16.3.0/23"
+          },
+          "correct": false,
+          "why": {
+            "en": "3 is odd, so it isn't the start of a /23.",
+            "mk": "3 е непарен, па не е почеток на /23."
+          }
+        },
+        {
+          "text": {
+            "en": "172.16.2.0/24",
+            "mk": "172.16.2.0/24"
+          },
+          "correct": false,
+          "why": {
+            "en": "Covers only one of them.",
+            "mk": "Покрива само една од нив."
+          }
+        },
+        {
+          "text": {
+            "en": "172.16.0.0/22",
+            "mk": "172.16.0.0/22"
+          },
+          "correct": false,
+          "why": {
+            "en": "Covers .0 and .1 too.",
+            "mk": "Ги покрива и .0 и .1."
+          }
+        },
+        {
+          "text": {
+            "en": "172.16.2.0/23",
+            "mk": "172.16.2.0/23"
+          },
+          "correct": true,
+          "why": {
+            "en": "Covers exactly .2 and .3.",
+            "mk": "Ги покрива точно .2 и .3."
+          }
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "The networks 192.168.1.0/24 and 192.168.2.0/24 can be summarised exactly with one /23.",
+        "mk": "Мрежите 192.168.1.0/24 и 192.168.2.0/24 може точно да се сумаризираат со една /23."
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** whether two neighbours always join.\n\n**Numbers:** the /23 blocks are (0, 1), (2, 3), …; 1 and 2 are in different ones.\n\n**Answer:** false.\n\n**Watch out:** next to each other isn't enough; the pair must start at an even number.",
+        "mk": "**Што се бара:** дали два соседа секогаш се спојуваат.\n\n**Бројки:** /23 блоковите се (0, 1), (2, 3), …; 1 и 2 се во различни.\n\n**Одговор:** неточно.\n\n**Внимавај:** не е доволно да се една до друга; парот мора да почнува со парен број."
+      },
+      "answer": false
+    }
+  ]
+}

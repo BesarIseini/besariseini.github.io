@@ -1,0 +1,2419 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-routing-practice",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "routing",
+  "category": "Practical",
+  "title": {
+    "en": "KMiB – Practice: Dijkstra, distance vector, RIP and OSPF",
+    "mk": "КМиБ – Вежби: Дијкстра, вектор на растојание, RIP и OSPF"
+  },
+  "description": {
+    "en": "Trace the algorithms and fill in RIP tables and advertisements with poison reverse, as in the practical midterms.",
+    "mk": "Следи ги алгоритмите и пополни RIP табели и реклами со poison reverse, како на практичните колоквиуми."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 3600,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "routing",
+    "rip",
+    "dijkstra",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "group",
+      "question": {
+        "en": "Run **Dijkstra's algorithm** from **u** (the link-state algorithm).",
+        "mk": "Изврши го **алгоритмот на Дијкстра** од **u** (link-state алгоритмот)."
+      },
+      "explanation": {
+        "en": "**Setting:** a graph with costs; every link works in both directions.\n\n**Plan:** trace the table step by step, then read the tree and the next hops from p(v).",
+        "mk": "**Поставка:** граф со цени; секој линк важи во двете насоки.\n\n**План:** следи ја табелата чекор по чекор, па од p(v) прочитај ги дрвото и следните скокови."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_u\" value=\"u\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"90\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_v\" value=\"v\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"0\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_x\" value=\"x\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"180\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_w\" value=\"w\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"300\" y=\"0\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_y\" value=\"y\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"300\" y=\"180\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_z\" value=\"z\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"430\" y=\"90\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"7\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_u\" target=\"n_v\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"2\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_u\" target=\"n_x\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"9\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_u\" target=\"n_w\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"3\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_v\" target=\"n_x\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"3\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_v\" target=\"n_w\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"8\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_x\" target=\"n_w\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"4\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_x\" target=\"n_y\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"4\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_w\" target=\"n_y\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8\" value=\"5\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_w\" target=\"n_z\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e9\" value=\"6\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_y\" target=\"n_z\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Numbers are link costs",
+            "mk": "Броевите се цени на линковите"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "short_text",
+          "question": {
+            "en": "In which order are the nodes added to N'? Write all of them without spaces, starting with u.",
+            "mk": "По кој редослед јазлите влегуваат во N'? Напиши ги сите без празни места, почнувајќи со u."
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** the order of finished nodes.\n\n**Idea:** always add the node with the smallest D that isn't in N' yet.\n\n**Steps:**\n\n1. N' = u: D(v) = 7, D(w) = 9, D(x) = 2, D(y) = ∞, D(z) = ∞\n2. N' = ux: D(v) = 5, D(w) = 9, D(y) = 6, D(z) = ∞\n3. N' = uxv: D(w) = 8, D(y) = 6, D(z) = ∞\n4. N' = uxvy: D(w) = 8, D(z) = 12\n5. N' = uxvyw: D(z) = 12\n\n**Answer:** uxvywz.\n\n**Watch out:** after every step update only the neighbours of the **new** node.",
+            "mk": "**Што се бара:** редоследот на завршени јазли.\n\n**Идеја:** секогаш додај го јазолот со најмало D што сѐ уште не е во N'.\n\n**Чекори:**\n\n1. N' = u: D(v) = 7, D(w) = 9, D(x) = 2, D(y) = ∞, D(z) = ∞\n2. N' = ux: D(v) = 5, D(w) = 9, D(y) = 6, D(z) = ∞\n3. N' = uxv: D(w) = 8, D(y) = 6, D(z) = ∞\n4. N' = uxvy: D(w) = 8, D(z) = 12\n5. N' = uxvyw: D(z) = 12\n\n**Одговор:** uxvywz.\n\n**Внимавај:** по секој чекор ажурирај ги само соседите на **новиот** јазол."
+          },
+          "answers": {
+            "en": [
+              "uxvywz",
+              "u x v y w z",
+              "u, x, v, y, w, z"
+            ],
+            "mk": [
+              "uxvywz",
+              "u x v y w z",
+              "u, x, v, y, w, z"
+            ]
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Fill in the final cost and the predecessor p(v) of every node.",
+            "mk": "Пополни ја конечната цена и претходникот p(v) за секој јазол."
+          },
+          "points": 5,
+          "explanation": {
+            "en": "**What's asked:** the least-cost tree.\n\n**Steps:**\n\n- v: u → x → v, 5\n- w: u → x → v → w, 8\n- x: u → x, 2\n- y: u → x → y, 6\n- z: u → x → y → z, 12\n\n**Watch out:** p(v) is the **last** node before v, not the first after the source.",
+            "mk": "**Што се бара:** дрвото со најмали цени.\n\n**Чекори:**\n\n- v: u → x → v, 5\n- w: u → x → v → w, 8\n- x: u → x, 2\n- y: u → x → y, 6\n- z: u → x → y → z, 12\n\n**Внимавај:** p(v) е **последниот** јазол пред v, а не првиот по изворот."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|D(v),p(v)|v,w,x,y,z",
+          "tableN": {
+            "rows": 5,
+            "columns": 2
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 5,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "x",
+                "mk": "x"
+              },
+              "choices": [
+                {
+                  "en": "u",
+                  "mk": "u"
+                },
+                {
+                  "en": "v",
+                  "mk": "v"
+                },
+                {
+                  "en": "w",
+                  "mk": "w"
+                },
+                {
+                  "en": "x",
+                  "mk": "x"
+                },
+                {
+                  "en": "y",
+                  "mk": "y"
+                },
+                {
+                  "en": "z",
+                  "mk": "z"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 8,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "v",
+                "mk": "v"
+              },
+              "choices": [
+                {
+                  "en": "u",
+                  "mk": "u"
+                },
+                {
+                  "en": "v",
+                  "mk": "v"
+                },
+                {
+                  "en": "w",
+                  "mk": "w"
+                },
+                {
+                  "en": "x",
+                  "mk": "x"
+                },
+                {
+                  "en": "y",
+                  "mk": "y"
+                },
+                {
+                  "en": "z",
+                  "mk": "z"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "u",
+                "mk": "u"
+              },
+              "choices": [
+                {
+                  "en": "u",
+                  "mk": "u"
+                },
+                {
+                  "en": "v",
+                  "mk": "v"
+                },
+                {
+                  "en": "w",
+                  "mk": "w"
+                },
+                {
+                  "en": "x",
+                  "mk": "x"
+                },
+                {
+                  "en": "y",
+                  "mk": "y"
+                },
+                {
+                  "en": "z",
+                  "mk": "z"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 6,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "x",
+                "mk": "x"
+              },
+              "choices": [
+                {
+                  "en": "u",
+                  "mk": "u"
+                },
+                {
+                  "en": "v",
+                  "mk": "v"
+                },
+                {
+                  "en": "w",
+                  "mk": "w"
+                },
+                {
+                  "en": "x",
+                  "mk": "x"
+                },
+                {
+                  "en": "y",
+                  "mk": "y"
+                },
+                {
+                  "en": "z",
+                  "mk": "z"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 12,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "y",
+                "mk": "y"
+              },
+              "choices": [
+                {
+                  "en": "u",
+                  "mk": "u"
+                },
+                {
+                  "en": "v",
+                  "mk": "v"
+                },
+                {
+                  "en": "w",
+                  "mk": "w"
+                },
+                {
+                  "en": "x",
+                  "mk": "x"
+                },
+                {
+                  "en": "y",
+                  "mk": "y"
+                },
+                {
+                  "en": "z",
+                  "mk": "z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Forwarding table of u: to which neighbour does it send packets for each destination?",
+            "mk": "Табела за препраќање на u: до кој сосед ги праќа пакетите за секоја дестинација?"
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** the next hop from the source.\n\n**Idea:** walk back over p(v) until the node right after the source.\n\n**Steps:**\n\n- v: u → x → v\n- w: u → x → v → w\n- x: u → x\n- y: u → x → y\n- z: u → x → y → z\n\n**Watch out:** a direct link isn't always the cheapest way.",
+            "mk": "**Што се бара:** следниот скок од изворот.\n\n**Идеја:** врати се преку p(v) до јазолот веднаш по изворот.\n\n**Чекори:**\n\n- v: u → x → v\n- w: u → x → v → w\n- x: u → x\n- y: u → x → y\n- z: u → x → y → z\n\n**Внимавај:** директниот линк не е секогаш најевтиниот пат."
+          },
+          "fixedOrder": true,
+          "layout": "tableVoneEnd-Destination,Next hop",
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "v",
+                "mk": "v"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "x",
+                "mk": "x"
+              },
+              "choices": [
+                {
+                  "en": "v",
+                  "mk": "v"
+                },
+                {
+                  "en": "w",
+                  "mk": "w"
+                },
+                {
+                  "en": "x",
+                  "mk": "x"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "w",
+                "mk": "w"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "x",
+                "mk": "x"
+              },
+              "choices": [
+                {
+                  "en": "v",
+                  "mk": "v"
+                },
+                {
+                  "en": "w",
+                  "mk": "w"
+                },
+                {
+                  "en": "x",
+                  "mk": "x"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "x",
+                "mk": "x"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "x",
+                "mk": "x"
+              },
+              "choices": [
+                {
+                  "en": "v",
+                  "mk": "v"
+                },
+                {
+                  "en": "w",
+                  "mk": "w"
+                },
+                {
+                  "en": "x",
+                  "mk": "x"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "y",
+                "mk": "y"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "x",
+                "mk": "x"
+              },
+              "choices": [
+                {
+                  "en": "v",
+                  "mk": "v"
+                },
+                {
+                  "en": "w",
+                  "mk": "w"
+                },
+                {
+                  "en": "x",
+                  "mk": "x"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "z",
+                "mk": "z"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "x",
+                "mk": "x"
+              },
+              "choices": [
+                {
+                  "en": "v",
+                  "mk": "v"
+                },
+                {
+                  "en": "w",
+                  "mk": "w"
+                },
+                {
+                  "en": "x",
+                  "mk": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Run **Dijkstra's algorithm** from **A** (the link-state algorithm).",
+        "mk": "Изврши го **алгоритмот на Дијкстра** од **A** (link-state алгоритмот)."
+      },
+      "explanation": {
+        "en": "**Setting:** a graph with costs; every link works in both directions.\n\n**Plan:** trace the table step by step, then read the tree and the next hops from p(v).",
+        "mk": "**Поставка:** граф со цени; секој линк важи во двете насоки.\n\n**План:** следи ја табелата чекор по чекор, па од p(v) прочитај ги дрвото и следните скокови."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_A\" value=\"A\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"90\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_B\" value=\"B\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"0\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_C\" value=\"C\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"180\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_D\" value=\"D\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"290\" y=\"0\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_E\" value=\"E\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"290\" y=\"180\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_F\" value=\"F\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"430\" y=\"0\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_G\" value=\"G\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"430\" y=\"180\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"4\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_A\" target=\"n_B\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_A\" target=\"n_C\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"2\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_B\" target=\"n_C\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"5\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_B\" target=\"n_D\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"9\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_C\" target=\"n_E\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_D\" target=\"n_E\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"8\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_C\" target=\"n_D\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"6\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_D\" target=\"n_F\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8\" value=\"4\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_E\" target=\"n_G\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e9\" value=\"3\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_F\" target=\"n_G\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e10\" value=\"3\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_E\" target=\"n_F\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Numbers are link costs",
+            "mk": "Броевите се цени на линковите"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "short_text",
+          "question": {
+            "en": "In which order are the nodes added to N'? Write all of them without spaces, starting with A.",
+            "mk": "По кој редослед јазлите влегуваат во N'? Напиши ги сите без празни места, почнувајќи со A."
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** the order of finished nodes.\n\n**Idea:** always add the node with the smallest D that isn't in N' yet.\n\n**Steps:**\n\n1. N' = A: D(B) = 4, D(C) = 1, D(D) = ∞, D(E) = ∞, D(F) = ∞, D(G) = ∞\n2. N' = AC: D(B) = 3, D(D) = 9, D(E) = 10, D(F) = ∞, D(G) = ∞\n3. N' = ACB: D(D) = 8, D(E) = 10, D(F) = ∞, D(G) = ∞\n4. N' = ACBD: D(E) = 9, D(F) = 14, D(G) = ∞\n5. N' = ACBDE: D(F) = 12, D(G) = 13\n6. N' = ACBDEF: D(G) = 13\n\n**Answer:** ACBDEFG.\n\n**Watch out:** after every step update only the neighbours of the **new** node.",
+            "mk": "**Што се бара:** редоследот на завршени јазли.\n\n**Идеја:** секогаш додај го јазолот со најмало D што сѐ уште не е во N'.\n\n**Чекори:**\n\n1. N' = A: D(B) = 4, D(C) = 1, D(D) = ∞, D(E) = ∞, D(F) = ∞, D(G) = ∞\n2. N' = AC: D(B) = 3, D(D) = 9, D(E) = 10, D(F) = ∞, D(G) = ∞\n3. N' = ACB: D(D) = 8, D(E) = 10, D(F) = ∞, D(G) = ∞\n4. N' = ACBD: D(E) = 9, D(F) = 14, D(G) = ∞\n5. N' = ACBDE: D(F) = 12, D(G) = 13\n6. N' = ACBDEF: D(G) = 13\n\n**Одговор:** ACBDEFG.\n\n**Внимавај:** по секој чекор ажурирај ги само соседите на **новиот** јазол."
+          },
+          "answers": {
+            "en": [
+              "ACBDEFG",
+              "A C B D E F G",
+              "A, C, B, D, E, F, G"
+            ],
+            "mk": [
+              "ACBDEFG",
+              "A C B D E F G",
+              "A, C, B, D, E, F, G"
+            ]
+          },
+          "mistakes": 0
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Fill in the final cost and the predecessor p(v) of every node.",
+            "mk": "Пополни ја конечната цена и претходникот p(v) за секој јазол."
+          },
+          "points": 6,
+          "explanation": {
+            "en": "**What's asked:** the least-cost tree.\n\n**Steps:**\n\n- B: A → C → B, 3\n- C: A → C, 1\n- D: A → C → B → D, 8\n- E: A → C → B → D → E, 9\n- F: A → C → B → D → E → F, 12\n- G: A → C → B → D → E → G, 13\n\n**Watch out:** p(v) is the **last** node before v, not the first after the source.",
+            "mk": "**Што се бара:** дрвото со најмали цени.\n\n**Чекори:**\n\n- B: A → C → B, 3\n- C: A → C, 1\n- D: A → C → B → D, 8\n- E: A → C → B → D → E, 9\n- F: A → C → B → D → E → F, 12\n- G: A → C → B → D → E → G, 13\n\n**Внимавај:** p(v) е **последниот** јазол пред v, а не првиот по изворот."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|D(v),p(v)|B,C,D,E,F,G",
+          "tableN": {
+            "rows": 6,
+            "columns": 2
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 3,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "C",
+                "mk": "C"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "A",
+                "mk": "A"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 8,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "B",
+                "mk": "B"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 9,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "D",
+                "mk": "D"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 12,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "E",
+                "mk": "E"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 13,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "E",
+                "mk": "E"
+              },
+              "choices": [
+                {
+                  "en": "A",
+                  "mk": "A"
+                },
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                },
+                {
+                  "en": "D",
+                  "mk": "D"
+                },
+                {
+                  "en": "E",
+                  "mk": "E"
+                },
+                {
+                  "en": "F",
+                  "mk": "F"
+                },
+                {
+                  "en": "G",
+                  "mk": "G"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Forwarding table of A: to which neighbour does it send packets for each destination?",
+            "mk": "Табела за препраќање на A: до кој сосед ги праќа пакетите за секоја дестинација?"
+          },
+          "points": 3,
+          "explanation": {
+            "en": "**What's asked:** the next hop from the source.\n\n**Idea:** walk back over p(v) until the node right after the source.\n\n**Steps:**\n\n- B: A → C → B\n- C: A → C\n- D: A → C → B → D\n- E: A → C → B → D → E\n- F: A → C → B → D → E → F\n- G: A → C → B → D → E → G\n\n**Watch out:** a direct link isn't always the cheapest way.",
+            "mk": "**Што се бара:** следниот скок од изворот.\n\n**Идеја:** врати се преку p(v) до јазолот веднаш по изворот.\n\n**Чекори:**\n\n- B: A → C → B\n- C: A → C\n- D: A → C → B → D\n- E: A → C → B → D → E\n- F: A → C → B → D → E → F\n- G: A → C → B → D → E → G\n\n**Внимавај:** директниот линк не е секогаш најевтиниот пат."
+          },
+          "fixedOrder": true,
+          "layout": "tableVoneEnd-Destination,Next hop",
+          "blanks": [
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "B",
+                "mk": "B"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "C",
+                "mk": "C"
+              },
+              "choices": [
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "C",
+                "mk": "C"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "C",
+                "mk": "C"
+              },
+              "choices": [
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "D",
+                "mk": "D"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "C",
+                "mk": "C"
+              },
+              "choices": [
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "E",
+                "mk": "E"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "C",
+                "mk": "C"
+              },
+              "choices": [
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "F",
+                "mk": "F"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "C",
+                "mk": "C"
+              },
+              "choices": [
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "textBefore": {
+                "en": "G",
+                "mk": "G"
+              },
+              "textAfter": "",
+              "answer": {
+                "en": "C",
+                "mk": "C"
+              },
+              "choices": [
+                {
+                  "en": "B",
+                  "mk": "B"
+                },
+                {
+                  "en": "C",
+                  "mk": "C"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Node x has the neighbours y and z: c(x, y) = {=cy}, c(x, z) = {=cz}. It has just received their distance vectors:\n\n- from y: Dy(w) = {=yw}, Dy(t) = {=yt}, Dy(z) = {=cz+5}\n- from z: Dz(w) = {=zw}, Dz(t) = {=zt}, Dz(y) = {=cz+5}",
+        "mk": "Јазолот x ги има соседите y и z: c(x, y) = {=cy}, c(x, z) = {=cz}. Штотуку ги примил нивните вектори на растојание:\n\n- од y: Dy(w) = {=yw}, Dy(t) = {=yt}, Dy(z) = {=cz+5}\n- од z: Dz(w) = {=zw}, Dz(t) = {=zt}, Dz(y) = {=cz+5}"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** one step of distance-vector at x.\n\n**Formula:** Dx(w) = min over neighbours v of c(x, v) + Dv(w) (Bellman–Ford).\n\n**Numbers:** Dx(w) = min({=cy} + {=yw}, {=cz} + {=zw}) = {=min(cy+yw, cz+zw)}; Dx(t) = min({=cy} + {=yt}, {=cz} + {=zt}) = {=min(cy+yt, cz+zt)}.\n\n**Answer:** {=min(cy+yw, cz+zw)}, {=min(cy+yt, cz+zt)}.\n\n**Watch out:** the best neighbour can be different for every destination.",
+        "mk": "**Што се бара:** еден чекор од distance-vector кај x.\n\n**Формула:** Dx(w) = минимум по соседите v од c(x, v) + Dv(w) (Белман-Форд).\n\n**Бројки:** Dx(w) = min({=cy} + {=yw}, {=cz} + {=zw}) = {=min(cy+yw, cz+zw)}; Dx(t) = min({=cy} + {=yt}, {=cz} + {=zt}) = {=min(cy+yt, cz+zt)}.\n\n**Одговор:** {=min(cy+yw, cz+zw)}, {=min(cy+yt, cz+zt)}.\n\n**Внимавај:** најдобриот сосед може да е различен за секоја дестинација."
+      },
+      "vars": {
+        "cy": {
+          "from": 1,
+          "to": 9
+        },
+        "cz": {
+          "from": 1,
+          "to": 12
+        },
+        "yw": {
+          "from": 1,
+          "to": 12
+        },
+        "zw": {
+          "from": 1,
+          "to": 12
+        },
+        "yt": {
+          "from": 1,
+          "to": 12
+        },
+        "zt": {
+          "from": 1,
+          "to": 12
+        }
+      },
+      "where": [
+        "cy + yw != cz + zw",
+        "cy + yt != cz + zt"
+      ],
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Dx(w) =",
+            "mk": "Dx(w) ="
+          },
+          "textAfter": {
+            "en": ",",
+            "mk": ","
+          },
+          "answer": "=min(cy+yw, cz+zw)",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=max(cy+yw, cz+zw)",
+              "note": {
+                "en": "Take the minimum of the two sums.",
+                "mk": "Земи го минимумот од двата збира."
+              }
+            },
+            {
+              "answer": "=min(yw, zw)",
+              "note": {
+                "en": "Add the cost of the link to the neighbour.",
+                "mk": "Додај ја цената на линкот до соседот."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "Dx(t) =",
+            "mk": "Dx(t) ="
+          },
+          "textAfter": "",
+          "answer": "=min(cy+yt, cz+zt)",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "At t = 1 node **e** receives the distance vectors of its neighbours b, d, f and h (see the table). Which components of its **new** vector will have the value **2**?",
+        "mk": "Во t = 1 јазолот **e** ги прима векторите на растојание од соседите b, d, f и h (види ја табелата). Кои компоненти од неговиот **нов** вектор ќе имаат вредност **2**?"
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the recomputed vector of e.\n\n**Formula:** De(v) = min(1 + Db(v), 1 + Dd(v), 1 + Df(v), 1 + Dh(v)).\n\n**Answer:** De = (a 2, b 1, c 2, d 1, e 0, f 1, g 2, h 1, i 2).\n\n**Watch out:** the link a–b costs 8, so the way to a goes through d.",
+        "mk": "**Што се бара:** препресметаниот вектор на e.\n\n**Формула:** De(v) = min(1 + Db(v), 1 + Dd(v), 1 + Df(v), 1 + Dh(v)).\n\n**Одговор:** De = (a 2, b 1, c 2, d 1, e 0, f 1, g 2, h 1, i 2).\n\n**Внимавај:** линкот a–b чини 8, па патот до a оди преку d."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_a\" value=\"a\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"0\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_b\" value=\"b\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"0\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_c\" value=\"c\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"0\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_d\" value=\"d\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"110\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_e\" value=\"e\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"110\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_f\" value=\"f\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"110\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_g\" value=\"g\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"220\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_h\" value=\"h\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"140\" y=\"220\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_i\" value=\"i\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"220\" width=\"44\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"8\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_a\" target=\"n_b\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_b\" target=\"n_c\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_a\" target=\"n_d\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_b\" target=\"n_e\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_d\" target=\"n_e\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_e\" target=\"n_f\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_d\" target=\"n_g\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_e\" target=\"n_h\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_f\" target=\"n_i\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e9\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_g\" target=\"n_h\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e10\" value=\"1\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_h\" target=\"n_i\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Link costs",
+            "mk": "Цени на линковите"
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><thead><tr><th>Vector</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>g</th><th>h</th><th>i</th></tr></thead><tbody><tr><td>Db</td><td>8</td><td>0</td><td>1</td><td>∞</td><td>1</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr><tr><td>Dd</td><td>1</td><td>∞</td><td>∞</td><td>0</td><td>1</td><td>∞</td><td>1</td><td>∞</td><td>∞</td></tr><tr><td>Df</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>1</td><td>0</td><td>∞</td><td>∞</td><td>1</td></tr><tr><td>Dh</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>1</td><td>∞</td><td>1</td><td>0</td><td>1</td></tr><tr><td>old De</td><td>∞</td><td>1</td><td>∞</td><td>1</td><td>0</td><td>1</td><td>∞</td><td>1</td><td>∞</td></tr></tbody></table>",
+            "mk": "<table><thead><tr><th>Вектор</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>g</th><th>h</th><th>i</th></tr></thead><tbody><tr><td>Db</td><td>8</td><td>0</td><td>1</td><td>∞</td><td>1</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr><tr><td>Dd</td><td>1</td><td>∞</td><td>∞</td><td>0</td><td>1</td><td>∞</td><td>1</td><td>∞</td><td>∞</td></tr><tr><td>Df</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>1</td><td>0</td><td>∞</td><td>∞</td><td>1</td></tr><tr><td>Dh</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>1</td><td>∞</td><td>1</td><td>0</td><td>1</td></tr><tr><td>стар De</td><td>∞</td><td>1</td><td>∞</td><td>1</td><td>0</td><td>1</td><td>∞</td><td>1</td><td>∞</td></tr></tbody></table>"
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "en": "De(a)",
+            "mk": "De(a)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Through d: 1 + 1 = 2; through b it would be 1 + 8 = 9.",
+            "mk": "Преку d: 1 + 1 = 2; преку b би било 1 + 8 = 9."
+          }
+        },
+        {
+          "text": {
+            "en": "De(b)",
+            "mk": "De(b)"
+          },
+          "correct": false,
+          "why": {
+            "en": "A direct neighbour: the cost stays 1.",
+            "mk": "Директен сосед: цената останува 1."
+          }
+        },
+        {
+          "text": {
+            "en": "De(i)",
+            "mk": "De(i)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Through f or h: 1 + 1.",
+            "mk": "Преку f или h: 1 + 1."
+          }
+        },
+        {
+          "text": {
+            "en": "De(h)",
+            "mk": "De(h)"
+          },
+          "correct": false,
+          "why": {
+            "en": "A direct neighbour: the cost stays 1.",
+            "mk": "Директен сосед: цената останува 1."
+          }
+        },
+        {
+          "text": {
+            "en": "De(d)",
+            "mk": "De(d)"
+          },
+          "correct": false,
+          "why": {
+            "en": "A direct neighbour: the cost stays 1.",
+            "mk": "Директен сосед: цената останува 1."
+          }
+        },
+        {
+          "text": {
+            "en": "De(f)",
+            "mk": "De(f)"
+          },
+          "correct": false,
+          "why": {
+            "en": "A direct neighbour: the cost stays 1.",
+            "mk": "Директен сосед: цената останува 1."
+          }
+        },
+        {
+          "text": {
+            "en": "De(c)",
+            "mk": "De(c)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Through b: 1 + 1.",
+            "mk": "Преку b: 1 + 1."
+          }
+        },
+        {
+          "text": {
+            "en": "De(g)",
+            "mk": "De(g)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Through d or h: 1 + 1.",
+            "mk": "Преку d или h: 1 + 1."
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Router **R1** uses RIPv2 with **poison reverse** and is connected to R2 (222.12.15.1/30) and R3 (194.149.138.17/30). It receives these advertisements (cost in brackets):\n\nFrom **R2** (222.12.15.1):\n\n- 172.12.15.16/28 (1)\n- 182.19.0.0/16 (5)\n- 194.149.138.0/28 (3)\n\nFrom **R3** (194.149.138.17):\n\n- 172.12.15.16/28 (3)\n- 182.19.0.0/16 (4)\n- 182.168.1.0/24 (1)\n- 194.149.138.0/28 (1)\n\nThe cost of directly connected networks is 0. A learned network keeps the advertised cost; when advertising, the router adds 1.",
+        "mk": "Рутерот **R1** користи RIPv2 со **poison reverse** и е поврзан со R2 (222.12.15.1/30) и R3 (194.149.138.17/30). Ги добива следните реклами (цената е во загради):\n\nОд **R2** (222.12.15.1):\n\n- 172.12.15.16/28 (1)\n- 182.19.0.0/16 (5)\n- 194.149.138.0/28 (3)\n\nОд **R3** (194.149.138.17):\n\n- 172.12.15.16/28 (3)\n- 182.19.0.0/16 (4)\n- 182.168.1.0/24 (1)\n- 194.149.138.0/28 (1)\n\nЦената до директно поврзаните мрежи е 0. Научената мрежа ја задржува рекламираната цена; при рекламирање рутерот додава 1."
+      },
+      "explanation": {
+        "en": "**Setting:** two neighbours advertise some of the same networks.\n\n**Plan:** build the table first, then derive the advertisement from it.",
+        "mk": "**Поставка:** два соседа рекламираат некои исти мрежи.\n\n**План:** прво состави ја табелата, па од неа изведи ја рекламата."
+      },
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Fill in the routing table of R1 (\"–\" = directly connected).",
+            "mk": "Пополни ја рутирачката табела на R1 (\"–\" = директно поврзана)."
+          },
+          "points": 6,
+          "explanation": {
+            "en": "**What's asked:** the routes R1 chooses.\n\n**Idea:** for every network take the neighbour with the **smaller** cost.\n\n**Steps:**\n\n- 172.12.15.16/28: 1, from R2\n- 182.168.1.0/24: 1, from R3\n- 182.19.0.0/16: 4, from R3\n- 194.149.138.0/28: 1, from R3\n- 194.149.138.16/30: 0, directly connected\n- 222.12.15.0/30: 0, directly connected\n\n**Watch out:** a directly connected network always wins, even if a neighbour advertises it.",
+            "mk": "**Што се бара:** рутите што ги избира R1.\n\n**Идеја:** за секоја мрежа земи го соседот со **помала** цена.\n\n**Чекори:**\n\n- 172.12.15.16/28: 1, од R2\n- 182.168.1.0/24: 1, од R3\n- 182.19.0.0/16: 4, од R3\n- 194.149.138.0/28: 1, од R3\n- 194.149.138.16/30: 0, директно поврзана\n- 222.12.15.0/30: 0, директно поврзана\n\n**Внимавај:** директно поврзаната мрежа секогаш победува, дури и ако ја рекламира сосед."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Cost,Next hop|172.12.15.16/28,182.168.1.0/24,182.19.0.0/16,194.149.138.0/28,194.149.138.16/30,222.12.15.0/30",
+          "tableN": {
+            "rows": 6,
+            "columns": 2
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "222.12.15.1",
+                "mk": "222.12.15.1"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "222.12.15.1",
+                  "mk": "222.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "194.149.138.17",
+                "mk": "194.149.138.17"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "222.12.15.1",
+                  "mk": "222.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 4,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "194.149.138.17",
+                "mk": "194.149.138.17"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "222.12.15.1",
+                  "mk": "222.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "194.149.138.17",
+                "mk": "194.149.138.17"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "222.12.15.1",
+                  "mk": "222.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "–",
+                "mk": "–"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "222.12.15.1",
+                  "mk": "222.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "–",
+                "mk": "–"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "222.12.15.1",
+                  "mk": "222.12.15.1"
+                },
+                {
+                  "en": "194.149.138.17",
+                  "mk": "194.149.138.17"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Which costs does R1 advertise to **R3**?",
+            "mk": "Кои цени ги рекламира R1 кон **R3**?"
+          },
+          "points": 4,
+          "explanation": {
+            "en": "**What's asked:** the advertisement R1 → R3.\n\n**Idea:** networks learned from R3 are sent back with cost 16; everything else with cost + 1.\n\n**Steps:**\n\n- 172.12.15.16/28: 1 + 1 = 2\n- 182.168.1.0/24: 16\n- 182.19.0.0/16: 16\n- 194.149.138.0/28: 16\n- 194.149.138.16/30: 0 + 1 = 1\n- 222.12.15.0/30: 0 + 1 = 1\n\n**Watch out:** 16 goes only to the neighbour the route came from; the other neighbour gets the real cost.",
+            "mk": "**Што се бара:** рекламата R1 → R3.\n\n**Идеја:** мрежите научени од R3 се враќаат со цена 16; сѐ друго со цена + 1.\n\n**Чекори:**\n\n- 172.12.15.16/28: 1 + 1 = 2\n- 182.168.1.0/24: 16\n- 182.19.0.0/16: 16\n- 194.149.138.0/28: 16\n- 194.149.138.16/30: 0 + 1 = 1\n- 222.12.15.0/30: 0 + 1 = 1\n\n**Внимавај:** 16 оди само до соседот од кого е рутата; другиот сосед ја добива вистинската цена."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Cost|172.12.15.16/28,182.168.1.0/24,182.19.0.0/16,194.149.138.0/28,194.149.138.16/30,222.12.15.0/30",
+          "tableN": {
+            "rows": 6,
+            "columns": 1
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 1,
+                  "note": {
+                    "en": "Add 1 when advertising.",
+                    "mk": "При рекламирање додај 1."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 2,
+                  "note": {
+                    "en": "R1 reaches this network through R3, so poison reverse advertises infinity (16).",
+                    "mk": "R1 стигнува до оваа мрежа преку R3, па poison reverse рекламира бесконечност (16)."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 5,
+                  "note": {
+                    "en": "R1 reaches this network through R3, so poison reverse advertises infinity (16).",
+                    "mk": "R1 стигнува до оваа мрежа преку R3, па poison reverse рекламира бесконечност (16)."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 2,
+                  "note": {
+                    "en": "R1 reaches this network through R3, so poison reverse advertises infinity (16).",
+                    "mk": "R1 стигнува до оваа мрежа преку R3, па poison reverse рекламира бесконечност (16)."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 0,
+                  "note": {
+                    "en": "Add 1 when advertising.",
+                    "mk": "При рекламирање додај 1."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 0,
+                  "note": {
+                    "en": "Add 1 when advertising.",
+                    "mk": "При рекламирање додај 1."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Router **Hearts** uses RIPv2 with **poison reverse** and is connected to Spade (192.168.23.3/24) and Clubs (192.168.12.1/24). It receives these advertisements (cost in brackets):\n\nFrom **Spade** (192.168.23.3):\n\n- 1.1.1.0/24 (1)\n- 192.168.12.0/24 (1)\n- 1.1.2.0/24 (3)\n- 1.1.4.0/24 (2)\n\nFrom **Clubs** (192.168.12.1):\n\n- 1.1.2.0/24 (1)\n- 192.168.23.0/24 (1)\n- 1.1.4.0/24 (4)\n\nThe cost of directly connected networks is 0. A learned network keeps the advertised cost; when advertising, the router adds 1.",
+        "mk": "Рутерот **Hearts** користи RIPv2 со **poison reverse** и е поврзан со Spade (192.168.23.3/24) и Clubs (192.168.12.1/24). Ги добива следните реклами (цената е во загради):\n\nОд **Spade** (192.168.23.3):\n\n- 1.1.1.0/24 (1)\n- 192.168.12.0/24 (1)\n- 1.1.2.0/24 (3)\n- 1.1.4.0/24 (2)\n\nОд **Clubs** (192.168.12.1):\n\n- 1.1.2.0/24 (1)\n- 192.168.23.0/24 (1)\n- 1.1.4.0/24 (4)\n\nЦената до директно поврзаните мрежи е 0. Научената мрежа ја задржува рекламираната цена; при рекламирање рутерот додава 1."
+      },
+      "explanation": {
+        "en": "**Setting:** two neighbours advertise some of the same networks.\n\n**Plan:** build the table first, then derive the advertisement from it.",
+        "mk": "**Поставка:** два соседа рекламираат некои исти мрежи.\n\n**План:** прво состави ја табелата, па од неа изведи ја рекламата."
+      },
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Fill in the routing table of Hearts (\"–\" = directly connected).",
+            "mk": "Пополни ја рутирачката табела на Hearts (\"–\" = директно поврзана)."
+          },
+          "points": 5,
+          "explanation": {
+            "en": "**What's asked:** the routes Hearts chooses.\n\n**Idea:** for every network take the neighbour with the **smaller** cost.\n\n**Steps:**\n\n- 1.1.1.0/24: 1, from Spade\n- 1.1.2.0/24: 1, from Clubs\n- 1.1.4.0/24: 2, from Spade\n- 192.168.12.0/24: 0, directly connected\n- 192.168.23.0/24: 0, directly connected\n\n**Watch out:** a directly connected network always wins, even if a neighbour advertises it.",
+            "mk": "**Што се бара:** рутите што ги избира Hearts.\n\n**Идеја:** за секоја мрежа земи го соседот со **помала** цена.\n\n**Чекори:**\n\n- 1.1.1.0/24: 1, од Spade\n- 1.1.2.0/24: 1, од Clubs\n- 1.1.4.0/24: 2, од Spade\n- 192.168.12.0/24: 0, директно поврзана\n- 192.168.23.0/24: 0, директно поврзана\n\n**Внимавај:** директно поврзаната мрежа секогаш победува, дури и ако ја рекламира сосед."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Cost,Next hop|1.1.1.0/24,1.1.2.0/24,1.1.4.0/24,192.168.12.0/24,192.168.23.0/24",
+          "tableN": {
+            "rows": 5,
+            "columns": 2
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "192.168.23.3",
+                "mk": "192.168.23.3"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "192.168.23.3",
+                  "mk": "192.168.23.3"
+                },
+                {
+                  "en": "192.168.12.1",
+                  "mk": "192.168.12.1"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "192.168.12.1",
+                "mk": "192.168.12.1"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "192.168.23.3",
+                  "mk": "192.168.23.3"
+                },
+                {
+                  "en": "192.168.12.1",
+                  "mk": "192.168.12.1"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "192.168.23.3",
+                "mk": "192.168.23.3"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "192.168.23.3",
+                  "mk": "192.168.23.3"
+                },
+                {
+                  "en": "192.168.12.1",
+                  "mk": "192.168.12.1"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "–",
+                "mk": "–"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "192.168.23.3",
+                  "mk": "192.168.23.3"
+                },
+                {
+                  "en": "192.168.12.1",
+                  "mk": "192.168.12.1"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "select",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": {
+                "en": "–",
+                "mk": "–"
+              },
+              "choices": [
+                {
+                  "en": "–",
+                  "mk": "–"
+                },
+                {
+                  "en": "192.168.23.3",
+                  "mk": "192.168.23.3"
+                },
+                {
+                  "en": "192.168.12.1",
+                  "mk": "192.168.12.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Which costs does Hearts advertise to **Clubs**?",
+            "mk": "Кои цени ги рекламира Hearts кон **Clubs**?"
+          },
+          "points": 3,
+          "explanation": {
+            "en": "**What's asked:** the advertisement Hearts → Clubs.\n\n**Idea:** networks learned from Clubs are sent back with cost 16; everything else with cost + 1.\n\n**Steps:**\n\n- 1.1.1.0/24: 1 + 1 = 2\n- 1.1.2.0/24: 16\n- 1.1.4.0/24: 2 + 1 = 3\n- 192.168.12.0/24: 0 + 1 = 1\n- 192.168.23.0/24: 0 + 1 = 1\n\n**Watch out:** 16 goes only to the neighbour the route came from; the other neighbour gets the real cost.",
+            "mk": "**Што се бара:** рекламата Hearts → Clubs.\n\n**Идеја:** мрежите научени од Clubs се враќаат со цена 16; сѐ друго со цена + 1.\n\n**Чекори:**\n\n- 1.1.1.0/24: 1 + 1 = 2\n- 1.1.2.0/24: 16\n- 1.1.4.0/24: 2 + 1 = 3\n- 192.168.12.0/24: 0 + 1 = 1\n- 192.168.23.0/24: 0 + 1 = 1\n\n**Внимавај:** 16 оди само до соседот од кого е рутата; другиот сосед ја добива вистинската цена."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Cost|1.1.1.0/24,1.1.2.0/24,1.1.4.0/24,192.168.12.0/24,192.168.23.0/24",
+          "tableN": {
+            "rows": 5,
+            "columns": 1
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 1,
+                  "note": {
+                    "en": "Add 1 when advertising.",
+                    "mk": "При рекламирање додај 1."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 2,
+                  "note": {
+                    "en": "Hearts reaches this network through Clubs, so poison reverse advertises infinity (16).",
+                    "mk": "Hearts стигнува до оваа мрежа преку Clubs, па poison reverse рекламира бесконечност (16)."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 3,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 2,
+                  "note": {
+                    "en": "Add 1 when advertising.",
+                    "mk": "При рекламирање додај 1."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 0,
+                  "note": {
+                    "en": "Add 1 when advertising.",
+                    "mk": "При рекламирање додај 1."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              },
+              "traps": [
+                {
+                  "answer": 0,
+                  "note": {
+                    "en": "Add 1 when advertising.",
+                    "mk": "При рекламирање додај 1."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Look at router **R5**. All routers run **RIP with poison reverse** on all interfaces, and the protocol has converged. In RIP tables the metric counts the routers on the way (a directly connected network has 0).",
+        "mk": "Разгледај го рутерот **R5**. Сите рутери користат **RIP со poison reverse** на сите интерфејси, а протоколот конвергирал. Во RIP табелите метриката ги брои рутерите на патот (директно поврзана мрежа има 0)."
+      },
+      "explanation": {
+        "en": "**Setting:** seven routers and six networks in the diagram.\n\n**Plan:** count the hops from R5, then apply poison reverse towards R1.",
+        "mk": "**Поставка:** седум рутери и шест мрежи на дијаграмот.\n\n**План:** изброј ги скоковите од R5, па примени poison reverse кон R1."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_R1\" value=\"R1\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"150\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R3\" value=\"R3\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"190\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R4\" value=\"R4\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"570\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R5\" value=\"R5\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"380\" y=\"150\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R2\" value=\"R2\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"190\" y=\"300\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R6\" value=\"R6\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"520\" y=\"300\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R7\" value=\"R7\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"850\" y=\"300\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"192.168.10.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_R3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p0\" value=\".10.1 f1/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p1\" value=\".10.2 f1/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"192.168.20.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R3\" target=\"n_R4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p0\" value=\".20.1 f0/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p1\" value=\".20.2 f0/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"192.168.30.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_R5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p0\" value=\".30.1 s0/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p1\" value=\".30.2 s0/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"192.168.90.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_R2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p0\" value=\".90.1 f2/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p1\" value=\".90.2 f2/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"192.168.50.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R2\" target=\"n_R6\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p0\" value=\".50.1 s1/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p1\" value=\".50.2 s1/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"192.168.60.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R6\" target=\"n_R7\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p0\" value=\".60.1 s2/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p1\" value=\".60.2 s2/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "All addresses start with 192.168",
+            "mk": "Сите адреси почнуваат со 192.168"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Fill in the metric of every network in the table of **R5**.",
+            "mk": "Пополни ја метриката за секоја мрежа во табелата на **R5**."
+          },
+          "points": 3,
+          "explanation": {
+            "en": "**What's asked:** the number of hops from R5.\n\n**Idea:** count how many routers stand between this one and the network.\n\n**Steps:**\n\n- 192.168.10.0/24: 1\n- 192.168.20.0/24: 2\n- 192.168.30.0/24: 0\n- 192.168.50.0/24: 2\n- 192.168.60.0/24: 3\n- 192.168.90.0/24: 1\n\n**Watch out:** don't count the router itself; switches don't count at all.",
+            "mk": "**Што се бара:** бројот на скокови од R5.\n\n**Идеја:** изброј колку рутери има меѓу овој и мрежата.\n\n**Чекори:**\n\n- 192.168.10.0/24: 1\n- 192.168.20.0/24: 2\n- 192.168.30.0/24: 0\n- 192.168.50.0/24: 2\n- 192.168.60.0/24: 3\n- 192.168.90.0/24: 1\n\n**Внимавај:** не го брои самиот рутер; преклопниците воопшто не се бројат."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Metric|192.168.10.0/24,192.168.20.0/24,192.168.30.0/24,192.168.50.0/24,192.168.60.0/24,192.168.90.0/24",
+          "tableN": {
+            "rows": 6,
+            "columns": 1
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 3,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Which costs are in the advertisement **R5 → R1**? Directly connected networks are advertised with 1.",
+            "mk": "Кои цени се во рекламата **R5 → R1**? Директно поврзаните мрежи се рекламираат со 1."
+          },
+          "points": 3,
+          "explanation": {
+            "en": "**What's asked:** what R5 tells R1.\n\n**Idea:** R5 reaches every other network **through R1**, so it advertises them to R1 as unreachable.\n\n**Answer:** 1 for its own networks, 16 for the rest.\n\n**Watch out:** 16 is infinity in RIP, not a real distance.",
+            "mk": "**Што се бара:** што му кажува R5 на R1.\n\n**Идеја:** R5 стигнува до сите други мрежи **преку R1**, па кон R1 ги рекламира како недостапни.\n\n**Одговор:** 1 за своите мрежи, 16 за останатите.\n\n**Внимавај:** 16 кај RIP е бесконечност, не вистинско растојание."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Cost|192.168.10.0/24,192.168.20.0/24,192.168.30.0/24,192.168.50.0/24,192.168.60.0/24,192.168.90.0/24",
+          "tableN": {
+            "rows": 6,
+            "columns": 1
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Look at router **R3**. All routers run **RIP with poison reverse** on all interfaces, and the protocol has converged. In RIP tables the metric counts the routers on the way (a directly connected network has 0).",
+        "mk": "Разгледај го рутерот **R3**. Сите рутери користат **RIP со poison reverse** на сите интерфејси, а протоколот конвергирал. Во RIP табелите метриката ги брои рутерите на патот (директно поврзана мрежа има 0)."
+      },
+      "explanation": {
+        "en": "**Setting:** seven routers and six networks in the diagram.\n\n**Plan:** count the hops from R3, then apply poison reverse towards R1.",
+        "mk": "**Поставка:** седум рутери и шест мрежи на дијаграмот.\n\n**План:** изброј ги скоковите од R3, па примени poison reverse кон R1."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_R1\" value=\"R1\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"150\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R3\" value=\"R3\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"190\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R4\" value=\"R4\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"570\" y=\"0\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R5\" value=\"R5\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"380\" y=\"150\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R2\" value=\"R2\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"190\" y=\"300\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R6\" value=\"R6\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"520\" y=\"300\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R7\" value=\"R7\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"850\" y=\"300\" width=\"90\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"192.168.10.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_R3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p0\" value=\".10.1 f1/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p1\" value=\".10.2 f1/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"192.168.20.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R3\" target=\"n_R4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p0\" value=\".20.1 f0/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p1\" value=\".20.2 f0/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"192.168.30.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_R5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p0\" value=\".30.1 s0/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p1\" value=\".30.2 s0/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"192.168.90.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_R2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p0\" value=\".90.1 f2/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p1\" value=\".90.2 f2/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"192.168.50.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R2\" target=\"n_R6\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p0\" value=\".50.1 s1/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p1\" value=\".50.2 s1/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"192.168.60.0/24\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R6\" target=\"n_R7\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p0\" value=\".60.1 s2/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p1\" value=\".60.2 s2/0\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "All addresses start with 192.168",
+            "mk": "Сите адреси почнуваат со 192.168"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Fill in the metric of every network in the table of **R3**.",
+            "mk": "Пополни ја метриката за секоја мрежа во табелата на **R3**."
+          },
+          "points": 3,
+          "explanation": {
+            "en": "**What's asked:** the number of hops from R3.\n\n**Idea:** count how many routers stand between this one and the network.\n\n**Steps:**\n\n- 192.168.10.0/24: 0\n- 192.168.20.0/24: 0\n- 192.168.30.0/24: 1\n- 192.168.50.0/24: 2\n- 192.168.60.0/24: 3\n- 192.168.90.0/24: 1\n\n**Watch out:** don't count the router itself; switches don't count at all.",
+            "mk": "**Што се бара:** бројот на скокови од R3.\n\n**Идеја:** изброј колку рутери има меѓу овој и мрежата.\n\n**Чекори:**\n\n- 192.168.10.0/24: 0\n- 192.168.20.0/24: 0\n- 192.168.30.0/24: 1\n- 192.168.50.0/24: 2\n- 192.168.60.0/24: 3\n- 192.168.90.0/24: 1\n\n**Внимавај:** не го брои самиот рутер; преклопниците воопшто не се бројат."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Metric|192.168.10.0/24,192.168.20.0/24,192.168.30.0/24,192.168.50.0/24,192.168.60.0/24,192.168.90.0/24",
+          "tableN": {
+            "rows": 6,
+            "columns": 1
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 0,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 2,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 3,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            }
+          ]
+        },
+        {
+          "type": "fill_in_the_blanks",
+          "question": {
+            "en": "Which costs are in the advertisement **R3 → R1**? Directly connected networks are advertised with 1.",
+            "mk": "Кои цени се во рекламата **R3 → R1**? Директно поврзаните мрежи се рекламираат со 1."
+          },
+          "points": 3,
+          "explanation": {
+            "en": "**What's asked:** what R3 tells R1.\n\n**Idea:** R3 reaches every other network **through R1**, so it advertises them to R1 as unreachable.\n\n**Answer:** 1 for its own networks, 16 for the rest.\n\n**Watch out:** 16 is infinity in RIP, not a real distance.",
+            "mk": "**Што се бара:** што му кажува R3 на R1.\n\n**Идеја:** R3 стигнува до сите други мрежи **преку R1**, па кон R1 ги рекламира како недостапни.\n\n**Одговор:** 1 за своите мрежи, 16 за останатите.\n\n**Внимавај:** 16 кај RIP е бесконечност, не вистинско растојание."
+          },
+          "fixedOrder": true,
+          "layout": "tableN|Cost|192.168.10.0/24,192.168.20.0/24,192.168.30.0/24,192.168.50.0/24,192.168.60.0/24,192.168.90.0/24",
+          "tableN": {
+            "rows": 6,
+            "columns": 1
+          },
+          "blanks": [
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 1,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              }
+            },
+            {
+              "type": "number",
+              "textBefore": "",
+              "textAfter": "",
+              "answer": 16,
+              "tolerance": {
+                "type": "strict"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "R1, R2 and R3 run OSPF. Which **network addresses** does each one advertise in its Router LSA? Choose them in increasing order.",
+        "mk": "R1, R2 и R3 користат OSPF. Кои **мрежни адреси** ги рекламира секој од нив во својот Router LSA? Избери ги во растечки редослед."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the networks a router is attached to.\n\n**Idea:** a Router LSA lists the router's **own** links, as networks, not as interface addresses.\n\n**Numbers:** 10.10.1.1/16 → 10.10.0.0/16; 72.16.1.17/30 → block 16–19 → 72.16.1.16/30.\n\n**Watch out:** the mask is /16, so the third octet isn't part of the network.",
+        "mk": "**Што се бара:** мрежите на кои е приклучен рутерот.\n\n**Идеја:** Router LSA ги наведува **сопствените** линкови на рутерот, како мрежи, не како адреси на интерфејси.\n\n**Бројки:** 10.10.1.1/16 → 10.10.0.0/16; 72.16.1.17/30 → блок 16–19 → 72.16.1.16/30.\n\n**Внимавај:** маската е /16, па третиот октет не е дел од мрежата."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_L\" value=\"19.16.2.0/24\" style=\"shape=ellipse;perimeter=ellipsePerimeter;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"110\" width=\"100\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R1\" value=\"R1\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"289\" y=\"110\" width=\"60\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_M\" value=\"10.10.0.0/16\" style=\"shape=ellipse;perimeter=ellipsePerimeter;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"544\" y=\"110\" width=\"110\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R2\" value=\"R2\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"884\" y=\"110\" width=\"60\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_K\" value=\"192.16.1.0/24\" style=\"shape=ellipse;perimeter=ellipsePerimeter;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"1122\" y=\"110\" width=\"110\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_R3\" value=\"R3\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"586\" y=\"0\" width=\"60\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n_O\" value=\"Another AS\" style=\"shape=ellipse;perimeter=ellipsePerimeter;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"952\" y=\"0\" width=\"110\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_L\" target=\"n_R1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e0p1\" value=\"19.16.2.1/24\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e0\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R1\" target=\"n_M\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1p0\" value=\"10.10.1.1/16\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e1\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_M\" target=\"n_R2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2p1\" value=\"10.10.2.1/16\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e2\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R2\" target=\"n_K\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3p0\" value=\"192.16.1.1/24\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e3\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_M\" target=\"n_R3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4p1\" value=\"10.10.3.1/16\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e4\"><mxGeometry x=\"0.66\" relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_R3\" target=\"n_O\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5p0\" value=\"72.16.1.17/30\" style=\"edgeLabel;html=1;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;\" vertex=\"1\" connectable=\"0\" parent=\"e5\"><mxGeometry x=\"-0.66\" relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "Interface addresses of R1, R2 and R3",
+            "mk": "Адреси на интерфејсите на R1, R2 и R3"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "tableN|1st network,2nd network|R1,R2,R3",
+      "tableN": {
+        "rows": 3,
+        "columns": 2
+      },
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "10.10.0.0/16",
+            "mk": "10.10.0.0/16"
+          },
+          "choices": [
+            {
+              "en": "10.10.0.0/16",
+              "mk": "10.10.0.0/16"
+            },
+            {
+              "en": "10.10.1.0/24",
+              "mk": "10.10.1.0/24"
+            },
+            {
+              "en": "19.16.2.0/24",
+              "mk": "19.16.2.0/24"
+            },
+            {
+              "en": "192.16.1.0/24",
+              "mk": "192.16.1.0/24"
+            },
+            {
+              "en": "72.16.1.16/30",
+              "mk": "72.16.1.16/30"
+            },
+            {
+              "en": "72.16.1.17/30",
+              "mk": "72.16.1.17/30"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "19.16.2.0/24",
+            "mk": "19.16.2.0/24"
+          },
+          "choices": [
+            {
+              "en": "10.10.0.0/16",
+              "mk": "10.10.0.0/16"
+            },
+            {
+              "en": "10.10.1.0/24",
+              "mk": "10.10.1.0/24"
+            },
+            {
+              "en": "19.16.2.0/24",
+              "mk": "19.16.2.0/24"
+            },
+            {
+              "en": "192.16.1.0/24",
+              "mk": "192.16.1.0/24"
+            },
+            {
+              "en": "72.16.1.16/30",
+              "mk": "72.16.1.16/30"
+            },
+            {
+              "en": "72.16.1.17/30",
+              "mk": "72.16.1.17/30"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "10.10.0.0/16",
+            "mk": "10.10.0.0/16"
+          },
+          "choices": [
+            {
+              "en": "10.10.0.0/16",
+              "mk": "10.10.0.0/16"
+            },
+            {
+              "en": "10.10.1.0/24",
+              "mk": "10.10.1.0/24"
+            },
+            {
+              "en": "19.16.2.0/24",
+              "mk": "19.16.2.0/24"
+            },
+            {
+              "en": "192.16.1.0/24",
+              "mk": "192.16.1.0/24"
+            },
+            {
+              "en": "72.16.1.16/30",
+              "mk": "72.16.1.16/30"
+            },
+            {
+              "en": "72.16.1.17/30",
+              "mk": "72.16.1.17/30"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "192.16.1.0/24",
+            "mk": "192.16.1.0/24"
+          },
+          "choices": [
+            {
+              "en": "10.10.0.0/16",
+              "mk": "10.10.0.0/16"
+            },
+            {
+              "en": "10.10.1.0/24",
+              "mk": "10.10.1.0/24"
+            },
+            {
+              "en": "19.16.2.0/24",
+              "mk": "19.16.2.0/24"
+            },
+            {
+              "en": "192.16.1.0/24",
+              "mk": "192.16.1.0/24"
+            },
+            {
+              "en": "72.16.1.16/30",
+              "mk": "72.16.1.16/30"
+            },
+            {
+              "en": "72.16.1.17/30",
+              "mk": "72.16.1.17/30"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "10.10.0.0/16",
+            "mk": "10.10.0.0/16"
+          },
+          "choices": [
+            {
+              "en": "10.10.0.0/16",
+              "mk": "10.10.0.0/16"
+            },
+            {
+              "en": "10.10.1.0/24",
+              "mk": "10.10.1.0/24"
+            },
+            {
+              "en": "19.16.2.0/24",
+              "mk": "19.16.2.0/24"
+            },
+            {
+              "en": "192.16.1.0/24",
+              "mk": "192.16.1.0/24"
+            },
+            {
+              "en": "72.16.1.16/30",
+              "mk": "72.16.1.16/30"
+            },
+            {
+              "en": "72.16.1.17/30",
+              "mk": "72.16.1.17/30"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": {
+            "en": "72.16.1.16/30",
+            "mk": "72.16.1.16/30"
+          },
+          "choices": [
+            {
+              "en": "10.10.0.0/16",
+              "mk": "10.10.0.0/16"
+            },
+            {
+              "en": "10.10.1.0/24",
+              "mk": "10.10.1.0/24"
+            },
+            {
+              "en": "19.16.2.0/24",
+              "mk": "19.16.2.0/24"
+            },
+            {
+              "en": "192.16.1.0/24",
+              "mk": "192.16.1.0/24"
+            },
+            {
+              "en": "72.16.1.16/30",
+              "mk": "72.16.1.16/30"
+            },
+            {
+              "en": "72.16.1.17/30",
+              "mk": "72.16.1.17/30"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

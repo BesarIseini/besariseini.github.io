@@ -1,0 +1,1137 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "dig-lecture-10-3d-scanning",
+  "revision": 1,
+  "courseId": "DIG",
+  "topicId": "3d",
+  "category": "Lecture",
+  "title": {
+    "en": "DIG – Lecture 10: 3D scanning and cameras"
+  },
+  "description": {
+    "en": "Occupancy grids, active and passive capture, stereo, baseline, Time of Flight, structured light, LIDAR and camera parameters."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": true,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Notes",
+    "3d"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is an occupancy grid in 3D?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A list of points without a fixed order"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a point cloud."
+          }
+        },
+        {
+          "text": {
+            "en": "A surface given by two parameters"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a parametric surface."
+          }
+        },
+        {
+          "text": {
+            "en": "A list of vertices and faces"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a mesh."
+          }
+        },
+        {
+          "text": {
+            "en": "A 3D array whose cells say whether the space is occupied"
+          },
+          "correct": true,
+          "why": {
+            "en": "The cells (voxels) are the 3D version of pixels."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the definition of an occupancy grid.\n\n**Answer:** a 3D array, the analog of pixels, that stores binary or probabilistic occupancy."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "The cells of an occupancy grid can store only 0 or 1."
+      },
+      "points": 1,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** what a cell may contain.\n\n**Answer:** false: grids are often binary, but they can also be probabilistic, with values between 0 and 1.\n\n**Watch out:** a probability is useful when the sensor is noisy."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "An occupancy grid has {=n} cells along each side. How many cells does it have in total?"
+      },
+      "points": 1,
+      "vars": {
+        "n": {
+          "pick": [
+            10,
+            12,
+            16,
+            20,
+            32,
+            50
+          ]
+        }
+      },
+      "answer": "=n^3",
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": "=n^2",
+          "note": {
+            "en": "That's one 2D layer. A grid in 3D has $n$ of them."
+          }
+        },
+        {
+          "answer": "=3*n",
+          "note": {
+            "en": "Multiply the three sides, don't add them."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the number of voxels in a cube-shaped grid.\n\n**Formula:** $n^3$.\n\n**Numbers:** ${=n}^3$.\n\n**Answer:** ${=n^3}$.\n\n**Watch out:** doubling $n$ makes the grid 8 times larger, which is the main weakness of voxels."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Meshes are “piecewise linear”. What does this mean?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Their vertices lie on one line"
+          },
+          "correct": false,
+          "why": {
+            "en": "The vertices are spread in 3D."
+          }
+        },
+        {
+          "text": {
+            "en": "They are made of flat pieces"
+          },
+          "correct": true,
+          "why": {
+            "en": "Each triangle is flat; a curve is only approximated by many of them."
+          }
+        },
+        {
+          "text": {
+            "en": "They can show only straight objects"
+          },
+          "correct": false,
+          "why": {
+            "en": "Curved objects are possible with enough small triangles."
+          }
+        },
+        {
+          "text": {
+            "en": "Their size grows linearly with time"
+          },
+          "correct": false,
+          "why": {
+            "en": "The term describes the geometry."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the meaning of “piecewise linear”.\n\n**Answer:** the surface is put together from flat faces, usually triangles."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Is each way of capturing 3D active or passive?"
+      },
+      "points": 3,
+      "layout": "tableVoneEnd-Method,Type",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Time of Flight (ToF)"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Active"
+          },
+          "choices": [
+            {
+              "en": "Active"
+            },
+            {
+              "en": "Passive"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Two ordinary RGB cameras (stereo)"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Passive"
+          },
+          "choices": [
+            {
+              "en": "Active"
+            },
+            {
+              "en": "Passive"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Structured light"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Active"
+          },
+          "choices": [
+            {
+              "en": "Active"
+            },
+            {
+              "en": "Passive"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "LIDAR"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Active"
+          },
+          "choices": [
+            {
+              "en": "Active"
+            },
+            {
+              "en": "Passive"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Multi-view photos"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Passive"
+          },
+          "choices": [
+            {
+              "en": "Active"
+            },
+            {
+              "en": "Passive"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** which methods send out their own signal.\n\n**Idea:** an active device emits light; a passive one only receives it.\n\n**Answer:** ToF, structured light and LIDAR are active; stereo and multi-view cameras are passive.\n\n**Watch out:** the question is who makes the light, not whether the device needs power."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "You need to scan a plain white wall indoors. Which kind of device fits better, and why?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Passive, because white surfaces reflect more light"
+          },
+          "correct": false,
+          "why": {
+            "en": "Brightness doesn't create features."
+          }
+        },
+        {
+          "text": {
+            "en": "Active, because it's the only kind that works outdoors"
+          },
+          "correct": false,
+          "why": {
+            "en": "The reason is wrong: outdoors is exactly where many active devices fail."
+          }
+        },
+        {
+          "text": {
+            "en": "Passive, because it works without special light"
+          },
+          "correct": false,
+          "why": {
+            "en": "It does, but there is nothing on a white wall to match."
+          }
+        },
+        {
+          "text": {
+            "en": "Active, because it can map regions without features"
+          },
+          "correct": true,
+          "why": {
+            "en": "It puts its own signal on the wall."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the best kind of device for a featureless surface.\n\n**Answer:** active.\n\n**Watch out:** passive devices have the advantage of working both indoors and outdoors, if the surface has texture."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the most difficult step in stereo reconstruction?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Reading the color of each pixel"
+          },
+          "correct": false,
+          "why": {
+            "en": "The camera already gives it."
+          }
+        },
+        {
+          "text": {
+            "en": "Converting the images to grayscale"
+          },
+          "correct": false,
+          "why": {
+            "en": "A trivial step."
+          }
+        },
+        {
+          "text": {
+            "en": "Calculating the distance once the match is known"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's simple geometry."
+          }
+        },
+        {
+          "text": {
+            "en": "Finding which points in the two images match"
+          },
+          "correct": true,
+          "why": {
+            "en": "This is the correspondence problem."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the main problem of stereo.\n\n**Idea:** after a match is found, triangulation with epipolar geometry gives the depth.\n\n**Answer:** finding correspondences.\n\n**Watch out:** it's also the reason why stereo is computationally expensive."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How does epipolar geometry help stereo matching?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The match always has the same pixel coordinates"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then there would be no disparity and no depth."
+          }
+        },
+        {
+          "text": {
+            "en": "The match is always in the center of the other image"
+          },
+          "correct": false,
+          "why": {
+            "en": "The position depends on the point and its depth."
+          }
+        },
+        {
+          "text": {
+            "en": "The match can be found without the other image"
+          },
+          "correct": false,
+          "why": {
+            "en": "Two views are always necessary."
+          }
+        },
+        {
+          "text": {
+            "en": "The match has to lie on one line in the other image"
+          },
+          "correct": true,
+          "why": {
+            "en": "So the search is along a line and not in the whole image."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the use of epipolar geometry.\n\n**Answer:** it limits the search for a match to a line, and it's the basis of the triangulation."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the baseline (distance between the two cameras) that has each problem."
+      },
+      "points": 3,
+      "layout": "tableVoneEnd-Problem,Baseline",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Matches are harder to find"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Wide"
+          },
+          "choices": [
+            {
+              "en": "Wide"
+            },
+            {
+              "en": "Small"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "More occlusions and distortion between the views"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Wide"
+          },
+          "choices": [
+            {
+              "en": "Wide"
+            },
+            {
+              "en": "Small"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "A small error in disparity becomes a large error in distance"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Small"
+          },
+          "choices": [
+            {
+              "en": "Wide"
+            },
+            {
+              "en": "Small"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the disadvantages of a wide and of a small baseline.\n\n**Answer:** wide: harder matching, more occlusions and distortion; small: less accurate depth.\n\n**Watch out:** there is no perfect baseline; it depends on the distance to the scene."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A stereo pair has focal length $f = {=f}$ px and baseline $B = {=B}$ m. A point has a disparity of $d = {=d}$ px. Use $Z = \\frac{f \\cdot B}{d}$. What is its depth in meters? (2 decimals)"
+      },
+      "points": 2,
+      "vars": {
+        "f": {
+          "pick": [
+            600,
+            700,
+            800
+          ]
+        },
+        "B": {
+          "pick": [
+            0.1,
+            0.12,
+            0.2
+          ]
+        },
+        "d": {
+          "pick": [
+            16,
+            20,
+            24,
+            30,
+            40
+          ]
+        }
+      },
+      "answer": "=f*B/d",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.006
+      },
+      "traps": [
+        {
+          "answer": "=f*d*B",
+          "note": {
+            "en": "You multiplied by the disparity; divide by it."
+          }
+        },
+        {
+          "answer": "=d/(f*B)",
+          "note": {
+            "en": "The fraction is upside down."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the depth of a point from its disparity.\n\n**Formula:** $Z = \\frac{f \\cdot B}{d}$.\n\n**Numbers:** $\\frac{{=f} \\cdot {=B}}{{=d}}$.\n\n**Answer:** ${=f*B/d#2}$ m.\n\n**Watch out:** near points have a large disparity, far points a small one."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What does a stereo depth camera need?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Calibrated cameras"
+          },
+          "correct": true,
+          "why": {
+            "en": "Their position to each other must be known."
+          }
+        },
+        {
+          "text": {
+            "en": "A rotating laser"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's part of many LIDAR devices."
+          }
+        },
+        {
+          "text": {
+            "en": "Two RGB cameras"
+          },
+          "correct": true,
+          "why": {
+            "en": "The two views."
+          }
+        },
+        {
+          "text": {
+            "en": "A magnetic field"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's how an MRI scanner works."
+          }
+        },
+        {
+          "text": {
+            "en": "Synchronized video capture"
+          },
+          "correct": true,
+          "why": {
+            "en": "Otherwise a moving object is in different places in the two images."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the parts of a stereo depth camera.\n\n**Answer:** two RGB cameras, synchronized capture and calibration."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A stereo camera can work in two modes."
+      },
+      "points": 2,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Active mode is used"
+          },
+          "textAfter": {
+            "en": ";"
+          },
+          "answer": {
+            "en": "at close range, indoors"
+          },
+          "choices": [
+            {
+              "en": "at close range, indoors"
+            },
+            {
+              "en": "outdoors"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "passive mode is used"
+          },
+          "textAfter": {
+            "en": "."
+          },
+          "answer": {
+            "en": "outdoors"
+          },
+          "choices": [
+            {
+              "en": "at close range, indoors"
+            },
+            {
+              "en": "outdoors"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** where each stereo mode is used.\n\n**Answer:** active: close range, indoor; passive: outdoor.\n\n**Watch out:** in active mode an extra projected pattern adds features, but sunlight makes it invisible."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why do Time of Flight and structured light cameras usually fail outdoors?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Their laser scans only one line at a time"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the laser scanner; its problem is speed."
+          }
+        },
+        {
+          "text": {
+            "en": "They often use infrared light, and sunlight drowns it out"
+          },
+          "correct": true,
+          "why": {
+            "en": "The sun sends a lot of infrared, so the sensor can't see its own signal."
+          }
+        },
+        {
+          "text": {
+            "en": "They need two RGB cameras, which overheat in the sun"
+          },
+          "correct": false,
+          "why": {
+            "en": "They don't use a stereo pair."
+          }
+        },
+        {
+          "text": {
+            "en": "They need features, and outdoor scenes have too few"
+          },
+          "correct": false,
+          "why": {
+            "en": "Active devices don't depend on features."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** why two active methods have problems outdoors.\n\n**Answer:** they often work in the IR spectrum, where sunlight is strong."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A Time of Flight sensor measures {=t} ns between sending a light pulse and receiving its echo. Light travels 0.3 m in 1 ns. How far away is the object, in meters? (2 decimals)"
+      },
+      "points": 2,
+      "vars": {
+        "t": {
+          "from": 8,
+          "to": 40,
+          "step": 2
+        }
+      },
+      "answer": "=0.3*t/2",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.006
+      },
+      "traps": [
+        {
+          "answer": "=0.3*t",
+          "note": {
+            "en": "That's the way there **and** back. Divide by 2."
+          }
+        },
+        {
+          "answer": "=t/2",
+          "note": {
+            "en": "You forgot to multiply by the speed of light, 0.3 m per ns."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the distance from a time of flight of {=t} ns.\n\n**Formula:** $d = \\frac{c \\cdot t}{2}$.\n\n**Numbers:** $\\frac{0.3 \\cdot {=t}}{2}$.\n\n**Answer:** ${=0.3*t/2#2}$ m.\n\n**Watch out:** the light travels the distance twice."
+      }
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "Match each technology with its typical weakness."
+      },
+      "points": 4,
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "Stereo and multi-view:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Needs features in the scene and a lot of computation"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Time of Flight:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Sensitive to scattering and indirect light"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Structured light:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Needs precise projector–sensor calibration"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Laser scanner:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Slow, because it captures only a small scanline"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "Needs precise projector–sensor calibration"
+        },
+        {
+          "en": "Needs features in the scene and a lot of computation"
+        },
+        {
+          "en": "Sensitive to scattering and indirect light"
+        },
+        {
+          "en": "Slow, because it captures only a small scanline"
+        },
+        {
+          "en": "Works only on moving objects"
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the main weakness of each technology.\n\n**Answer:** stereo → features and computation, ToF → scattering and indirect light, structured light → calibration, laser → slow scanlines.\n\n**Watch out:** each method is good at something else, so the scene decides."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why is a laser scanner so precise?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It compares thousands of features in every image"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's stereo, where matching is the hard part."
+          }
+        },
+        {
+          "text": {
+            "en": "It uses a very wide baseline between two RGB cameras"
+          },
+          "correct": false,
+          "why": {
+            "en": "The simple version has one camera and one laser."
+          }
+        },
+        {
+          "text": {
+            "en": "Matching is trivial: the camera looks for one bright laser line"
+          },
+          "correct": true,
+          "why": {
+            "en": "There is no doubt which point it sees."
+          }
+        },
+        {
+          "text": {
+            "en": "It captures the whole scene in one picture"
+          },
+          "correct": false,
+          "why": {
+            "en": "It sees only a small line at a time, which makes it slow."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the reason for the precision of laser scanning.\n\n**Answer:** feature matching is trivial.\n\n**Watch out:** the price is time; a faster device such as LIDAR gives only sparse points."
+      }
+    },
+    {
+      "type": "short_text",
+      "question": {
+        "en": "What does the abbreviation LIDAR stand for? (the full name in English)"
+      },
+      "points": 1,
+      "answers": {
+        "en": [
+          "Light Imaging Detection And Ranging",
+          "Light Imaging, Detection, and Ranging",
+          "Light Imaging Detection and Ranging",
+          "Laser Imaging Detection And Ranging",
+          "Laser Imaging, Detection, and Ranging",
+          "Light Detection And Ranging"
+        ]
+      },
+      "mistakes": 2,
+      "explanation": {
+        "en": "**What's asked:** the full name of LIDAR.\n\n**Answer:** Light Imaging Detection And Ranging.\n\n**Watch out:** “light detection and ranging” is also common and is accepted here."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which are **intrinsic** camera parameters?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Principal point"
+          },
+          "correct": true,
+          "why": {
+            "en": "Where the optical axis meets the image."
+          }
+        },
+        {
+          "text": {
+            "en": "Focal length"
+          },
+          "correct": true,
+          "why": {
+            "en": "It sets how wide or narrow the view is."
+          }
+        },
+        {
+          "text": {
+            "en": "Translation of the camera"
+          },
+          "correct": false,
+          "why": {
+            "en": "Extrinsic: it says where the camera is."
+          }
+        },
+        {
+          "text": {
+            "en": "Rotation of the camera"
+          },
+          "correct": false,
+          "why": {
+            "en": "Extrinsic: it says where the camera is looking."
+          }
+        },
+        {
+          "text": {
+            "en": "Skew and distortion"
+          },
+          "correct": true,
+          "why": {
+            "en": "Imperfections of the sensor and the lens."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the parameters that belong to the camera itself.\n\n**Answer:** focal length, principal point, skew and distortion.\n\n**Watch out:** intrinsic parameters stay the same when you move the camera; extrinsic ones change."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A camera pose has 6 degrees of freedom."
+      },
+      "points": 2,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": {
+            "en": "for rotation"
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 6,
+              "note": {
+                "en": "That's the total."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "and"
+          },
+          "textAfter": {
+            "en": "for translation."
+          },
+          "answer": 3,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 6,
+              "note": {
+                "en": "That's the total."
+              }
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** how 6 degrees of freedom are divided.\n\n**Answer:** 3 for rotation and 3 for translation.\n\n**Watch out:** translation is the movement along x, y and z; rotation is the turning around them."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is camera space?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The part of the scene that the camera can't see"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the area outside the field of view."
+          }
+        },
+        {
+          "text": {
+            "en": "The memory in which the camera saves its images"
+          },
+          "correct": false,
+          "why": {
+            "en": "“Space” means a coordinate system here."
+          }
+        },
+        {
+          "text": {
+            "en": "The fixed coordinate system of the whole scene"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's world space."
+          }
+        },
+        {
+          "text": {
+            "en": "The coordinate system of the camera in the current frame"
+          },
+          "correct": true,
+          "why": {
+            "en": "It moves together with the camera."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the definition of camera space.\n\n**Answer:** the coordinate system in the current frame.\n\n**Watch out:** the same point has different camera coordinates in every frame, but the same world coordinates."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A depth camera stores its data as pixel coordinates. What does each pixel need so that a 3D point can be calculated from it?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Its color and its brightness"
+          },
+          "correct": false,
+          "why": {
+            "en": "Neither contains the position or the distance."
+          }
+        },
+        {
+          "text": {
+            "en": "Its position (x, y) only"
+          },
+          "correct": false,
+          "why": {
+            "en": "This gives a whole ray, not one point."
+          }
+        },
+        {
+          "text": {
+            "en": "Its position (x, y) and its color"
+          },
+          "correct": false,
+          "why": {
+            "en": "Color doesn't say how far away the point is."
+          }
+        },
+        {
+          "text": {
+            "en": "Its position (x, y) and a depth value z"
+          },
+          "correct": true,
+          "why": {
+            "en": "With the intrinsic parameters this gives one exact 3D point."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the data behind a 3D point.\n\n**Answer:** the pixel position $(x, y)$ plus the depth $z$.\n\n**Watch out:** that's why RGBD images have a fourth channel, D for depth."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which of these are ways to obtain 3D data of a real object?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Rasterization"
+          },
+          "correct": false,
+          "why": {
+            "en": "That makes a 2D image from 3D or vector objects."
+          }
+        },
+        {
+          "text": {
+            "en": "3D scanning"
+          },
+          "correct": true,
+          "why": {
+            "en": "Depth cameras, lasers and photos measure the surface."
+          }
+        },
+        {
+          "text": {
+            "en": "Binarization"
+          },
+          "correct": false,
+          "why": {
+            "en": "That makes a black and white image for OCR."
+          }
+        },
+        {
+          "text": {
+            "en": "MRI scanning"
+          },
+          "correct": true,
+          "why": {
+            "en": "Many slices through the body together make a volume."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** sources of 3D data.\n\n**Answer:** MRI scanning and 3D scanning.\n\n**Watch out:** MRI also shows the inside of the object; a surface scan doesn't."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1314 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "dig-lecture-07-video",
+  "revision": 1,
+  "courseId": "DIG",
+  "topicId": "video",
+  "category": "Lecture",
+  "title": {
+    "en": "DIG – Lecture 7: Video and codecs"
+  },
+  "description": {
+    "en": "Pixels, bit depth, aspect ratios, scanning, bitrate, YUV, chroma subsampling, codecs, containers and CMOS."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "duration": 2100,
+  "timed": false,
+  "shuffleQuestions": true,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Notes",
+    "video"
+  ],
+  "questions": [
+    {
+      "type": "short_text",
+      "question": {
+        "en": "“Pixel” is short for which two English words?"
+      },
+      "points": 1,
+      "answers": {
+        "en": [
+          "picture element",
+          "picture elements",
+          "a picture element"
+        ]
+      },
+      "mistakes": 1,
+      "explanation": {
+        "en": "**What's asked:** the full form of “pixel”.\n\n**Answer:** picture element: the smallest dot or square that makes up an image."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "An image has a bit depth of {=b} bpp. How many different colors can one pixel have?"
+      },
+      "points": 1,
+      "vars": {
+        "b": {
+          "pick": [
+            3,
+            5,
+            6,
+            7,
+            8,
+            10
+          ]
+        }
+      },
+      "answer": "=2^b",
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": "=2*b",
+          "note": {
+            "en": "That's $2 \\cdot b$. Each extra bit **doubles** the number of values."
+          }
+        },
+        {
+          "answer": "=b^2",
+          "note": {
+            "en": "That's $b^2$; the base is 2 and the exponent is the number of bits."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the number of values that {=b} bits can represent.\n\n**Formula:** $2^{b}$, where $b$ is the number of bits per pixel.\n\n**Numbers:** $2^{{=b}} = {=2^b}$.\n\n**Answer:** ${=2^b}$ colors.\n\n**Watch out:** 24 bpp is about 16.7 million colors, by the same formula."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the difference between PAR and DAR?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "PAR is the shape of one pixel, DAR the shape of the whole picture"
+          },
+          "correct": true,
+          "why": {
+            "en": "Both are width : height ratios, but of different things."
+          }
+        },
+        {
+          "text": {
+            "en": "PAR is for progressive video, DAR for interlaced video"
+          },
+          "correct": false,
+          "why": {
+            "en": "Scanning is marked with p and i; these ratios exist for both."
+          }
+        },
+        {
+          "text": {
+            "en": "PAR is the shape of the whole picture, DAR the shape of one pixel"
+          },
+          "correct": false,
+          "why": {
+            "en": "Swapped: P stands for pixel, D for display."
+          }
+        },
+        {
+          "text": {
+            "en": "PAR counts pixels per inch, DAR counts pixels per frame"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both are ratios of width to height, not counts."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** what each aspect ratio describes.\n\n**Answer:** pixel aspect ratio = width : height of a single pixel; display aspect ratio = width : height of the shown picture.\n\n**Watch out:** pixels don't have to be square."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the ratios of a standard DVD picture."
+      },
+      "points": 2,
+      "layout": "tableVoneEnd-Ratio,Value",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Display aspect ratio (DAR)"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "4:3"
+          },
+          "choices": [
+            {
+              "en": "4:3"
+            },
+            {
+              "en": "10:11"
+            },
+            {
+              "en": "16:9"
+            },
+            {
+              "en": "1:1"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Pixel aspect ratio (PAR)"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "10:11"
+          },
+          "choices": [
+            {
+              "en": "4:3"
+            },
+            {
+              "en": "10:11"
+            },
+            {
+              "en": "16:9"
+            },
+            {
+              "en": "1:1"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** DAR and PAR of a DVD.\n\n**Answer:** DAR 4:3 and PAR 10:11.\n\n**Watch out:** a PAR of 1:1 would mean square pixels; on a DVD they are slightly narrower than tall."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A frame is stored as 704 × 480 pixels with a pixel aspect ratio of 10:11. What is its display aspect ratio?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "4:3"
+          },
+          "correct": true,
+          "why": {
+            "en": "$\\frac{704}{480} \\cdot \\frac{10}{11} = \\frac{4}{3}$."
+          }
+        },
+        {
+          "text": {
+            "en": "22:15"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's 704 : 480 alone, as if the pixels were square."
+          }
+        },
+        {
+          "text": {
+            "en": "121:75"
+          },
+          "correct": false,
+          "why": {
+            "en": "You multiplied by 11/10 instead of 10/11."
+          }
+        },
+        {
+          "text": {
+            "en": "16:9"
+          },
+          "correct": false,
+          "why": {
+            "en": "The widescreen ratio; the calculation gives about 1.33, not 1.78."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the shape of the displayed picture.\n\n**Formula:** $DAR = \\frac{\\text{width}}{\\text{height}} \\cdot PAR$.\n\n**Numbers:** $\\frac{704}{480} \\cdot \\frac{10}{11} = \\frac{7040}{5280} = \\frac{4}{3}$.\n\n**Answer:** 4:3.\n\n**Watch out:** the stored resolution gives the display shape only when pixels are square."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Read the format name **1080i**."
+      },
+      "points": 2,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "The number 1080 is the"
+          },
+          "textAfter": {
+            "en": "of the picture in pixels."
+          },
+          "answer": {
+            "en": "height"
+          },
+          "choices": [
+            {
+              "en": "width"
+            },
+            {
+              "en": "height"
+            },
+            {
+              "en": "frame rate"
+            },
+            {
+              "en": "bit rate"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "The letter i means"
+          },
+          "textAfter": {
+            "en": "scanning."
+          },
+          "answer": {
+            "en": "interlaced"
+          },
+          "choices": [
+            {
+              "en": "interlaced"
+            },
+            {
+              "en": "progressive"
+            },
+            {
+              "en": "indexed"
+            },
+            {
+              "en": "intra"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the parts of the name 1080i.\n\n**Answer:** height of 1080 pixels, interlaced.\n\n**Watch out:** the number isn't the width: a 1080p picture is usually 1920 pixels wide."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How does interlaced video differ from progressive video?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Each frame carries all lines, drawn one after the other"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's progressive scanning, the “p” in 1080p."
+          }
+        },
+        {
+          "text": {
+            "en": "Each frame stores only brightness, and color is added on playback"
+          },
+          "correct": false,
+          "why": {
+            "en": "That mixes it up with luma and chroma."
+          }
+        },
+        {
+          "text": {
+            "en": "Each field carries every second line; two fields make a full picture"
+          },
+          "correct": true,
+          "why": {
+            "en": "Odd and even lines are sent in turns."
+          }
+        },
+        {
+          "text": {
+            "en": "Each frame stores only the changes since the last key picture"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's how P-frames work, not scanning."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** what “interlaced” means.\n\n**Answer:** the lines are split into two fields (odd and even) shown alternately.\n\n**Watch out:** progressive draws the complete picture every time, so motion looks cleaner."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "With the same codec and the same video, a higher bitrate generally gives better quality and a larger file."
+      },
+      "points": 1,
+      "answer": true,
+      "explanation": {
+        "en": "**What's asked:** how bitrate relates to quality and size.\n\n**Answer:** true: more bits per second leave more room for detail, and more bits also take more space.\n\n**Watch out:** compare bitrates only within one codec: a newer codec can look as good at a lower bitrate."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the type of bitrate control described."
+      },
+      "points": 3,
+      "layout": "tableVoneEnd-Description,Type",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "The same bitrate through the whole file"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "CBR"
+          },
+          "choices": [
+            {
+              "en": "CBR"
+            },
+            {
+              "en": "VBR"
+            },
+            {
+              "en": "ABR"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "More bits for complex scenes, fewer for simple ones"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "VBR"
+          },
+          "choices": [
+            {
+              "en": "CBR"
+            },
+            {
+              "en": "VBR"
+            },
+            {
+              "en": "ABR"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Aims for a target average, between the other two"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "ABR"
+          },
+          "choices": [
+            {
+              "en": "CBR"
+            },
+            {
+              "en": "VBR"
+            },
+            {
+              "en": "ABR"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** which control each line describes.\n\n**Answer:** CBR is constant, VBR follows the complexity of the content, ABR aims for an average.\n\n**Watch out:** ABR still varies from moment to moment; only the average is fixed."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "You stream over a line with a fixed capacity and need the data rate to be predictable. Which bitrate control fits?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "ABR"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only the average is known; single moments can still go above it."
+          }
+        },
+        {
+          "text": {
+            "en": "YUV"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a color model and has nothing to do with bitrate control."
+          }
+        },
+        {
+          "text": {
+            "en": "VBR"
+          },
+          "correct": false,
+          "why": {
+            "en": "Better quality for the size, but its rate jumps in complex scenes and is hard to predict."
+          }
+        },
+        {
+          "text": {
+            "en": "CBR"
+          },
+          "correct": true,
+          "why": {
+            "en": "The rate never goes above the chosen value, so the line is never overloaded."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the control with a predictable data rate.\n\n**Idea:** predictability is CBR's strength, and VBR's weakness.\n\n**Answer:** constant bitrate (CBR).\n\n**Watch out:** the price is efficiency: simple scenes get bits they don't need."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What is true for variable bitrate (VBR) compared with constant bitrate?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "It works only for audio"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's used for both audio and video."
+          }
+        },
+        {
+          "text": {
+            "en": "The data rate is the same in every scene"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the definition of CBR."
+          }
+        },
+        {
+          "text": {
+            "en": "The file size is harder to predict"
+          },
+          "correct": true,
+          "why": {
+            "en": "It depends on how complex the content is."
+          }
+        },
+        {
+          "text": {
+            "en": "More efficient compression"
+          },
+          "correct": true,
+          "why": {
+            "en": "Simple scenes don't waste bits."
+          }
+        },
+        {
+          "text": {
+            "en": "Better overall quality for the same size"
+          },
+          "correct": true,
+          "why": {
+            "en": "Bits go to the scenes that need them."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** advantages and disadvantages of VBR.\n\n**Answer:** better quality, more efficient compression, but a less predictable size and data rate."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "An uncompressed video has frames of {=w} × {=h} pixels, {=bpp} bits per pixel and {=fps} frames per second. How many bits per second is that?"
+      },
+      "points": 2,
+      "vars": {
+        "w": {
+          "pick": [
+            4,
+            8,
+            16
+          ]
+        },
+        "h": {
+          "pick": [
+            4,
+            6,
+            8
+          ]
+        },
+        "bpp": {
+          "pick": [
+            12,
+            24
+          ]
+        },
+        "fps": {
+          "pick": [
+            24,
+            25,
+            30
+          ]
+        }
+      },
+      "answer": "=w*h*bpp*fps",
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": "=w*h*fps",
+          "note": {
+            "en": "You left out the bits per pixel."
+          }
+        },
+        {
+          "answer": "=w*h*bpp",
+          "note": {
+            "en": "That's one frame only. Multiply by the frames per second."
+          }
+        },
+        {
+          "answer": "=w*h*bpp*fps/8",
+          "note": {
+            "en": "These are bytes per second; the question asks for bits."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the bitrate of an uncompressed video.\n\n**Formula:** width $\\cdot$ height $\\cdot$ bits per pixel $\\cdot$ fps.\n\n**Numbers:** ${=w} \\cdot {=h} \\cdot {=bpp} \\cdot {=fps}$.\n\n**Answer:** ${=w*h*bpp*fps}$ bits per second.\n\n**Watch out:** with 4 × 4 pixels, 24 bpp and 30 fps the same formula gives 11,520 bits per second."
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "One hour of uncompressed 720p video is stored: 1280 × 720 pixels, 30 frames per second. Use 1 Mb = 1,000,000 bits and 1 GB = $2^{30}$ bytes."
+      },
+      "explanation": {
+        "en": "**Setting:** raw 720p video at 30 fps.\n\n**Plan:** find the bits per second, multiply by 3600 seconds, and turn bits into GB; then repeat with 12 bits per pixel."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "What is the bitrate with 24 bits per pixel, in Mb per second? (3 decimals)"
+          },
+          "points": 1,
+          "answer": 663.552,
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.01
+          },
+          "traps": [
+            {
+              "answer": 82.944,
+              "note": {
+                "en": "That's in megabytes per second. Don't divide by 8 here."
+              }
+            },
+            {
+              "answer": 27.648,
+              "note": {
+                "en": "You left out the 24 bits per pixel."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**What's asked:** the bitrate at 24 bpp.\n\n**Formula:** width $\\cdot$ height $\\cdot$ bpp $\\cdot$ fps.\n\n**Numbers:** $1280 \\cdot 720 \\cdot 24 \\cdot 30 = 663\\,552\\,000$ bits per second.\n\n**Answer:** 663.552 Mb per second."
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "How many GB does the hour take at 24 bits per pixel? (round to a whole number)"
+          },
+          "points": 1,
+          "answer": 278,
+          "tolerance": {
+            "type": "absolute",
+            "value": 1
+          },
+          "traps": [
+            {
+              "answer": 2225,
+              "note": {
+                "en": "You forgot to divide by 8 to turn bits into bytes."
+              }
+            },
+            {
+              "answer": 299,
+              "note": {
+                "en": "That's with 1 GB = $10^9$ bytes. The task says $2^{30}$."
+              }
+            },
+            {
+              "answer": 5,
+              "note": {
+                "en": "That's about one minute; an hour has 3600 seconds."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**What's asked:** the size of one hour.\n\n**Numbers:** $\\frac{663\\,552\\,000 \\cdot 3600}{8 \\cdot 2^{30}} \\approx 278.1$.\n\n**Answer:** about 278 GB.\n\n**Watch out:** an hour is 3600 seconds, and a byte is 8 bits."
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "With YUV 4:2:0 chroma subsampling each pixel needs 12 bits on average. How many GB does the hour take now? (round to a whole number)"
+          },
+          "points": 1,
+          "answer": 139,
+          "tolerance": {
+            "type": "absolute",
+            "value": 1
+          },
+          "traps": [
+            {
+              "answer": 278,
+              "note": {
+                "en": "That's the size without subsampling."
+              }
+            },
+            {
+              "answer": 149,
+              "note": {
+                "en": "That's with 1 GB = $10^9$ bytes. The task says $2^{30}$."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**What's asked:** the size at 12 bits per pixel.\n\n**Idea:** everything stays the same except the bits per pixel, and 12 is half of 24.\n\n**Answer:** about 139 GB, half of the original.\n\n**Watch out:** this half is saved before any codec has started working."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Complete the description of YUV (YCbCr)."
+      },
+      "points": 3,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Y is the"
+          },
+          "textAfter": {
+            "en": ","
+          },
+          "answer": {
+            "en": "brightness (luma)"
+          },
+          "choices": [
+            {
+              "en": "brightness (luma)"
+            },
+            {
+              "en": "yellow channel"
+            },
+            {
+              "en": "red chroma"
+            },
+            {
+              "en": "blue chroma"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "U (Cb) is the"
+          },
+          "textAfter": {
+            "en": ","
+          },
+          "answer": {
+            "en": "blue chroma"
+          },
+          "choices": [
+            {
+              "en": "brightness (luma)"
+            },
+            {
+              "en": "yellow channel"
+            },
+            {
+              "en": "red chroma"
+            },
+            {
+              "en": "blue chroma"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "and V (Cr) is the"
+          },
+          "textAfter": {
+            "en": "."
+          },
+          "answer": {
+            "en": "red chroma"
+          },
+          "choices": [
+            {
+              "en": "brightness (luma)"
+            },
+            {
+              "en": "yellow channel"
+            },
+            {
+              "en": "red chroma"
+            },
+            {
+              "en": "blue chroma"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** what the three components carry.\n\n**Answer:** Y = luma, U (Cb) = blue chroma, V (Cr) = red chroma.\n\n**Watch out:** Y isn't yellow: that's the Y of CMY."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why can chroma subsampling throw away color detail with hardly any visible loss?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The screen adds the missing color from the next frame"
+          },
+          "correct": false,
+          "why": {
+            "en": "Displays don't restore it; the values are just interpolated inside the frame."
+          }
+        },
+        {
+          "text": {
+            "en": "The eye is more sensitive to brightness than to color"
+          },
+          "correct": true,
+          "why": {
+            "en": "So luma keeps its full resolution and only chroma is reduced."
+          }
+        },
+        {
+          "text": {
+            "en": "The eye is more sensitive to color than to brightness"
+          },
+          "correct": false,
+          "why": {
+            "en": "Exactly the other way round; then luma would be the one to reduce."
+          }
+        },
+        {
+          "text": {
+            "en": "The color detail is stored separately in the container"
+          },
+          "correct": false,
+          "why": {
+            "en": "Nothing is stored elsewhere: the detail is really gone."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** why reducing chroma works.\n\n**Idea:** this is psychovisual redundancy: data the eye wouldn't miss.\n\n**Answer:** human vision notices changes in brightness much better than changes in color.\n\n**Watch out:** chroma subsampling is lossy, just hard to see."
+      }
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "Match each example with the redundancy that video compression removes there."
+      },
+      "points": 3,
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "A blue sky fills half of one frame:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Repetition within the frame"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "The background stays the same for 50 frames:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Repetition in time"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Color is stored at a lower resolution than brightness:"
+          },
+          "textAfter": {
+            "en": ""
+          },
+          "answer": {
+            "en": "Limits of human vision"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "Repetition in the audio track"
+        },
+        {
+          "en": "Repetition within the frame"
+        },
+        {
+          "en": "Limits of human vision"
+        },
+        {
+          "en": "Repetition in time"
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the kind of redundancy in each example.\n\n**Answer:** the sky repeats inside one frame (spatial), the background repeats over frames (temporal), and reduced color uses the limits of our vision.\n\n**Watch out:** “within” and “between” frames are the two words to look for."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the type of frame described."
+      },
+      "points": 3,
+      "layout": "tableVoneEnd-Description,Frame",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Complete picture, decoded without any other frame"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "I-frame"
+          },
+          "choices": [
+            {
+              "en": "I-frame"
+            },
+            {
+              "en": "P-frame"
+            },
+            {
+              "en": "B-frame"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Predicted from an earlier frame"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "P-frame"
+          },
+          "choices": [
+            {
+              "en": "I-frame"
+            },
+            {
+              "en": "P-frame"
+            },
+            {
+              "en": "B-frame"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Predicted from both earlier and later frames"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "B-frame"
+          },
+          "choices": [
+            {
+              "en": "I-frame"
+            },
+            {
+              "en": "P-frame"
+            },
+            {
+              "en": "B-frame"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the three frame types.\n\n**Answer:** I = intra (on its own), P = predicted, B = bidirectional.\n\n**Watch out:** I-frames are the largest, B-frames usually the smallest."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which of these are **codecs** rather than containers?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "MKV"
+          },
+          "correct": false,
+          "why": {
+            "en": "A container that can hold almost any stream."
+          }
+        },
+        {
+          "text": {
+            "en": "H.264 (AVC)"
+          },
+          "correct": true,
+          "why": {
+            "en": "The most widely used video codec."
+          }
+        },
+        {
+          "text": {
+            "en": "MP4"
+          },
+          "correct": false,
+          "why": {
+            "en": "A container. It often *holds* H.264 video, which is why they get mixed up."
+          }
+        },
+        {
+          "text": {
+            "en": "AV1"
+          },
+          "correct": true,
+          "why": {
+            "en": "An open codec made for the internet."
+          }
+        },
+        {
+          "text": {
+            "en": "MOV"
+          },
+          "correct": false,
+          "why": {
+            "en": "Apple's container format."
+          }
+        },
+        {
+          "text": {
+            "en": "H.265 (HEVC)"
+          },
+          "correct": true,
+          "why": {
+            "en": "The successor of H.264."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** codecs among the listed names.\n\n**Answer:** H.264, H.265 and AV1.\n\n**Watch out:** a file extension (`.mp4`, `.mkv`, `.mov`) tells you the container, not the codec inside."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is a container in digital video?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A file format that holds audio, video and metadata streams together"
+          },
+          "correct": true,
+          "why": {
+            "en": "One file, several streams."
+          }
+        },
+        {
+          "text": {
+            "en": "A program or device that encodes and decodes a stream"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a codec."
+          }
+        },
+        {
+          "text": {
+            "en": "A sensor that collects the light for each frame"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the camera's sensor, such as CMOS."
+          }
+        },
+        {
+          "text": {
+            "en": "A folder in which the frames of the video are saved as images"
+          },
+          "correct": false,
+          "why": {
+            "en": "The streams are inside one file, not in a folder of pictures."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the definition of a container.\n\n**Answer:** a file format that keeps different streams (audio, video, metadata) in a single file.\n\n**Watch out:** the container doesn't compress anything; the codec does."
+      }
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "Put the main steps of a video **encoder** in order."
+      },
+      "points": 3,
+      "layout": "verticalNumbered",
+      "items": [
+        {
+          "en": "Prediction"
+        },
+        {
+          "en": "Entropy coding"
+        },
+        {
+          "en": "Picture partitioning"
+        },
+        {
+          "en": "Transform"
+        },
+        {
+          "en": "Quantization"
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "Picture partitioning"
+        },
+        {
+          "en": "Prediction"
+        },
+        {
+          "en": "Transform"
+        },
+        {
+          "en": "Quantization"
+        },
+        {
+          "en": "Entropy coding"
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the order of encoding.\n\n**Steps:**\n\n1. The picture is split into blocks.\n2. Each block is predicted, and only the difference is kept.\n3. The difference is transformed into frequencies.\n4. The frequencies are rounded: this is where detail is lost.\n5. The result is packed without further loss.\n\n**Answer:** partitioning → prediction → transform → quantization → entropy coding.\n\n**Watch out:** the decoder goes through the steps backwards."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "H.264 is also known as…"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "AVC – Advanced Video Coding"
+          },
+          "correct": true,
+          "why": {
+            "en": "The two names mean the same standard."
+          }
+        },
+        {
+          "text": {
+            "en": "AV1 – AOMedia Video 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "A different, open codec from the Alliance for Open Media."
+          }
+        },
+        {
+          "text": {
+            "en": "HEVC – High Efficiency Video Coding"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's H.265, the next generation."
+          }
+        },
+        {
+          "text": {
+            "en": "VBR – Variable Bitrate"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a way to control the bitrate, not a codec."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the other name of H.264.\n\n**Answer:** Advanced Video Coding (AVC).\n\n**Watch out:** H.264 = AVC and H.265 = HEVC."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which properties describe AV1?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Uncompressed"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's a codec whose point is a lower bitrate at high quality."
+          }
+        },
+        {
+          "text": {
+            "en": "Scalable to modern devices at any bandwidth"
+          },
+          "correct": true,
+          "why": {
+            "en": "It works from slow to fast connections."
+          }
+        },
+        {
+          "text": {
+            "en": "Open"
+          },
+          "correct": true,
+          "why": {
+            "en": "Anyone can implement it."
+          }
+        },
+        {
+          "text": {
+            "en": "A container for audio and video"
+          },
+          "correct": false,
+          "why": {
+            "en": "AV1 is the video stream; files like MKV or MP4 hold it."
+          }
+        },
+        {
+          "text": {
+            "en": "Optimized for the internet"
+          },
+          "correct": true,
+          "why": {
+            "en": "It was made with web video in mind."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the properties of the AV1 codec.\n\n**Answer:** open and interoperable, optimized for the internet, scalable, with a low computational footprint and optimized for hardware."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What is true for CMOS sensors compared with CCD sensors?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "They are rarely used in phones and web cameras"
+          },
+          "correct": false,
+          "why": {
+            "en": "The opposite: that's where they are used the most."
+          }
+        },
+        {
+          "text": {
+            "en": "They read out data faster"
+          },
+          "correct": true,
+          "why": {
+            "en": "Useful for video and high frame rates."
+          }
+        },
+        {
+          "text": {
+            "en": "They work without light"
+          },
+          "correct": false,
+          "why": {
+            "en": "Both kinds turn light into an electrical signal."
+          }
+        },
+        {
+          "text": {
+            "en": "They are cheaper"
+          },
+          "correct": true,
+          "why": {
+            "en": "One reason they are in every phone."
+          }
+        },
+        {
+          "text": {
+            "en": "They use less power"
+          },
+          "correct": true,
+          "why": {
+            "en": "Important for devices with a battery."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the advantages of CMOS.\n\n**Answer:** cheap, low power, and faster data transfer than CCD.\n\n**Watch out:** CMOS stands for complementary metal-oxide semiconductor."
+      }
+    }
+  ]
+}

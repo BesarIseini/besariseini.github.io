@@ -1,0 +1,1915 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "aps-lecture-11",
+  "revision": 1,
+  "courseId": "APS",
+  "topicId": "graphs",
+  "category": "Lecture",
+  "title": {
+    "en": "APS 11 – Graphs"
+  },
+  "description": {
+    "en": "Midterm 2 theory: graph terminology, representations, DFS and BFS, connected components, topological sorting."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "duration": 2280,
+  "timed": false,
+  "shuffleQuestions": true,
+  "tags": [
+    "Midterm 2",
+    "Theory"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "When is a graph simple?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "When it has no cycles"
+          },
+          "correct": false,
+          "why": {
+            "en": "A simple graph can have cycles, a triangle for example."
+          }
+        },
+        {
+          "text": {
+            "en": "When it has no loops and no parallel edges"
+          },
+          "correct": true,
+          "why": {
+            "en": "At most one edge between two different vertices."
+          }
+        },
+        {
+          "text": {
+            "en": "When all its vertices have the same degree"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a regular graph."
+          }
+        },
+        {
+          "text": {
+            "en": "When each pair of vertices is connected by an edge"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a complete graph."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of a simple graph.\nA loop is an edge from a vertex to itself. Parallel edges are two or more edges between the same two vertices. A graph without both is simple.\nAnswer: no loops and no parallel edges.\nWatch out: some old lists of questions say \"no cycles and no parallel edges\"; that's wrong, a graph without cycles is a forest."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What can be modelled with graphs?"
+      },
+      "points": 1,
+      "fixedOrder": true,
+      "options": [
+        {
+          "text": {
+            "en": "Interactions between proteins"
+          },
+          "correct": false,
+          "why": {
+            "en": "True (proteins are vertices, interactions are edges), but not the only one."
+          }
+        },
+        {
+          "text": {
+            "en": "A game on a chessboard"
+          },
+          "correct": false,
+          "why": {
+            "en": "True (positions are vertices, moves are edges), but not the only one."
+          }
+        },
+        {
+          "text": {
+            "en": "A social network"
+          },
+          "correct": false,
+          "why": {
+            "en": "True (people are vertices, friendships are edges), but not the only one."
+          }
+        },
+        {
+          "text": {
+            "en": "All of the above"
+          },
+          "correct": true,
+          "why": {
+            "en": "Each of them consists of objects and connections between them."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the uses of graphs.\nWhenever there are objects and relations between pairs of them, the objects are vertices and the relations are edges. Other examples: roads, computer networks, electric circuits, currencies.\nAnswer: all of the above.\nWatch out: the first step in a graph problem is always to say what a vertex is and what an edge is."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is an isolated vertex?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A vertex that doesn't belong to any edge"
+          },
+          "correct": true,
+          "why": {
+            "en": "Its degree is 0."
+          }
+        },
+        {
+          "text": {
+            "en": "A vertex that is adjacent to exactly one vertex"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a pendant vertex."
+          }
+        },
+        {
+          "text": {
+            "en": "A vertex with an edge only to itself"
+          },
+          "correct": false,
+          "why": {
+            "en": "That edge is a loop, so the vertex belongs to an edge."
+          }
+        },
+        {
+          "text": {
+            "en": "A vertex that no edge leaves in a directed graph"
+          },
+          "correct": false,
+          "why": {
+            "en": "Edges can still enter it."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of an isolated vertex.\nA vertex that isn't the beginning or the end of any edge has no neighbours and degree 0.\nAnswer: a vertex that doesn't belong to any edge.\nWatch out: a graph with an isolated vertex and at least one more vertex isn't connected."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the degree of a vertex in an undirected simple graph?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The number of vertices that can be reached from it"
+          },
+          "correct": false,
+          "why": {
+            "en": "Reachable vertices can be many edges away."
+          }
+        },
+        {
+          "text": {
+            "en": "The number of edges in the whole graph"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only the edges that end in this vertex count."
+          }
+        },
+        {
+          "text": {
+            "en": "The number of edges in the longest path from it"
+          },
+          "correct": false,
+          "why": {
+            "en": "The degree looks only at the edges of the vertex itself."
+          }
+        },
+        {
+          "text": {
+            "en": "The number of its adjacent vertices"
+          },
+          "correct": true,
+          "why": {
+            "en": "One edge for each neighbour."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of a degree.\nEach edge at the vertex leads to one neighbour, so the number of neighbours is the degree.\nAnswer: the number of its adjacent vertices.\nWatch out: in a directed graph there are two degrees: the in-degree (edges entering) and the out-degree (edges leaving)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A walk in which no vertex is repeated is called:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "a trail"
+          },
+          "correct": false,
+          "why": {
+            "en": "In a trail no edge is repeated, but a vertex can be."
+          }
+        },
+        {
+          "text": {
+            "en": "a cycle"
+          },
+          "correct": false,
+          "why": {
+            "en": "A cycle returns to its first vertex."
+          }
+        },
+        {
+          "text": {
+            "en": "a path"
+          },
+          "correct": true,
+          "why": {
+            "en": "No repeated vertices, and so no repeated edges."
+          }
+        },
+        {
+          "text": {
+            "en": "a loop"
+          },
+          "correct": false,
+          "why": {
+            "en": "A loop is a single edge from a vertex to itself."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the name of a walk without repeated vertices.\nWalk: a sequence of vertices where every two consecutive ones are adjacent.\nTrail: a walk without repeated edges.\nPath: a walk without repeated vertices.\nCycle: a path whose first and last vertex are the same.\nAnswer: a path.\nWatch out: every path is a trail, but not every trail is a path."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "An Euler path is:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "a path that visits every vertex and has the smallest total weight"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's close to the travelling salesman problem."
+          }
+        },
+        {
+          "text": {
+            "en": "a path that uses every edge of the graph exactly once"
+          },
+          "correct": true,
+          "why": {
+            "en": "Like crossing each bridge of Königsberg once."
+          }
+        },
+        {
+          "text": {
+            "en": "a path that visits every vertex of the graph exactly once"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a Hamiltonian path."
+          }
+        },
+        {
+          "text": {
+            "en": "the shortest path between two vertices of the graph"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's found with BFS or Dijkstra's algorithm."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the definition of an Euler path.\nEuler's question from 1736: can you walk through Königsberg and cross each of the seven bridges exactly once? The bridges are the edges, so an Euler path uses each EDGE exactly once.\nAnswer: a path that uses every edge exactly once.\nWatch out: Euler – edges, Hamilton – vertices."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A graph has 8 vertices and 7 edges. What can we say about it?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It is surely not connected, because 7 < 8"
+          },
+          "correct": false,
+          "why": {
+            "en": "A tree with 8 vertices has exactly 7 edges."
+          }
+        },
+        {
+          "text": {
+            "en": "It surely has a cycle, but may not be connected"
+          },
+          "correct": false,
+          "why": {
+            "en": "A tree with 8 vertices has 7 edges and no cycle."
+          }
+        },
+        {
+          "text": {
+            "en": "It can be connected, but doesn't have to be"
+          },
+          "correct": true,
+          "why": {
+            "en": "|E| ≥ |V| − 1 is necessary, not sufficient."
+          }
+        },
+        {
+          "text": {
+            "en": "It is surely connected, because 7 = 8 − 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "The 7 edges could all be between 5 of the vertices."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: what |V| = 8, |E| = 7 tells us.\nA connected graph needs at least |V| − 1 = 7 edges, so the condition is satisfied. But with a cycle among some of the vertices, others remain without an edge.\nAnswer: it can be connected, but doesn't have to be.\nWatch out: with fewer than 7 edges it would surely not be connected."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How many edges does a complete undirected graph with 8 vertices have?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "56"
+          },
+          "correct": false,
+          "why": {
+            "en": "That counts each edge twice, once from each end."
+          }
+        },
+        {
+          "text": {
+            "en": "7"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the degree of each vertex."
+          }
+        },
+        {
+          "text": {
+            "en": "64"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the number of cells of the adjacency matrix."
+          }
+        },
+        {
+          "text": {
+            "en": "28"
+          },
+          "correct": true,
+          "why": {
+            "en": "8 · 7 / 2."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the number of edges when every pair is connected.\nEach of the n vertices is connected with the n − 1 others, and each edge is counted twice: n(n − 1) / 2 = 8 · 7 / 2 = 28.\nAnswer: 28.\nWatch out: this is also the maximum number of edges in a simple graph with 8 vertices."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the highest degree that a vertex can have in a simple graph with N vertices?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "N − 1"
+          },
+          "correct": true,
+          "why": {
+            "en": "It can be adjacent to all the other vertices, once each."
+          }
+        },
+        {
+          "text": {
+            "en": "N"
+          },
+          "correct": false,
+          "why": {
+            "en": "The vertex can't be adjacent to itself in a simple graph."
+          }
+        },
+        {
+          "text": {
+            "en": "N(N − 1) / 2"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the maximum number of edges in the whole graph."
+          }
+        },
+        {
+          "text": {
+            "en": "2N − 1"
+          },
+          "correct": false,
+          "why": {
+            "en": "Parallel edges aren't allowed in a simple graph."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the maximum degree in a simple graph.\nNo loops: the vertex isn't its own neighbour. No parallel edges: each of the other N − 1 vertices counts at most once.\nAnswer: N − 1.\nWatch out: in a complete graph every vertex has this degree."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A graph in which all the vertices have the same degree is called:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "simple"
+          },
+          "correct": false,
+          "why": {
+            "en": "Simple is about loops and parallel edges."
+          }
+        },
+        {
+          "text": {
+            "en": "regular"
+          },
+          "correct": true,
+          "why": {
+            "en": "By definition."
+          }
+        },
+        {
+          "text": {
+            "en": "complete"
+          },
+          "correct": false,
+          "why": {
+            "en": "Every complete graph is regular, but a cycle of 5 vertices is regular and not complete."
+          }
+        },
+        {
+          "text": {
+            "en": "connected"
+          },
+          "correct": false,
+          "why": {
+            "en": "A connected graph can have vertices with different degrees."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the name of a graph with equal degrees.\nIf the degrees of all the vertices are equal, the graph is regular.\nAnswer: regular.\nWatch out: complete is stronger: all the degrees are equal to n − 1."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A connected undirected graph has 10 vertices and 14 edges. How many edges have to be removed to get a spanning tree?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "5"
+          },
+          "correct": true,
+          "why": {
+            "en": "14 − (10 − 1)."
+          }
+        },
+        {
+          "text": {
+            "en": "9"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the number of edges that remain."
+          }
+        },
+        {
+          "text": {
+            "en": "14"
+          },
+          "correct": false,
+          "why": {
+            "en": "Without any edges the vertices wouldn't be connected."
+          }
+        },
+        {
+          "text": {
+            "en": "4"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's 14 − 10; a tree with 10 vertices has 9 edges, not 10."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the number of edges outside a spanning tree.\nA spanning tree contains all 10 vertices and exactly |V| − 1 = 9 edges. 14 − 9 = 5 edges are removed.\nAnswer: 5.\nWatch out: the edges can't be chosen freely: each removed edge must be on a cycle, so that the graph stays connected."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which of these facts proves that two graphs are NOT isomorphic?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Their edges cross in different places in the drawing"
+          },
+          "correct": false,
+          "why": {
+            "en": "The same graph can be drawn in many ways."
+          }
+        },
+        {
+          "text": {
+            "en": "Their adjacency matrices look different"
+          },
+          "correct": false,
+          "why": {
+            "en": "Another order of the vertices gives another matrix of the same graph."
+          }
+        },
+        {
+          "text": {
+            "en": "Their vertices have different names"
+          },
+          "correct": false,
+          "why": {
+            "en": "Names don't matter for isomorphism."
+          }
+        },
+        {
+          "text": {
+            "en": "One has a vertex of degree 4, the other doesn't"
+          },
+          "correct": true,
+          "why": {
+            "en": "Isomorphic graphs have the same list of degrees."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: a property that isomorphic graphs must share.\nTwo graphs are isomorphic if the vertices of one can be renamed so that we get exactly the other. Renaming keeps the number of vertices and edges, the degrees and the lengths of the cycles.\nAnswer: one has a vertex of degree 4, the other doesn't.\nWatch out: equal degrees aren't a proof that they ARE isomorphic; the structure has to match too."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is always true for the adjacency matrix of an undirected graph?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It has the same number of ones in each row"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only in a regular graph."
+          }
+        },
+        {
+          "text": {
+            "en": "It has more ones than zeros"
+          },
+          "correct": false,
+          "why": {
+            "en": "Sparse graphs have mostly zeros."
+          }
+        },
+        {
+          "text": {
+            "en": "It's symmetric about the main diagonal"
+          },
+          "correct": true,
+          "why": {
+            "en": "The edge (i, j) is also the edge (j, i)."
+          }
+        },
+        {
+          "text": {
+            "en": "It has ones on the main diagonal"
+          },
+          "correct": false,
+          "why": {
+            "en": "A one there means a loop."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: a property of the matrix of an undirected graph.\nIf i and j are connected, both a[i][j] and a[j][i] are 1. So row i is the same as column i.\nAnswer: it's symmetric about the main diagonal.\nWatch out: for a directed graph this usually doesn't hold: the edge u → v sets only a[u][v]."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A graph is given with the adjacency matrix below. If the graph is represented with an adjacency list, which of the following is true?"
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>1</th><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><th>2</th><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><th>3</th><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th>4</th><td>0</td><td>1</td><td>1</td><td>0</td></tr></table>"
+          }
+        }
+      ],
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "2) → 1 → 4"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are the rows with ones in column 2; row 2 has a one only in column 3."
+          }
+        },
+        {
+          "text": {
+            "en": "3) → 1 → 4"
+          },
+          "correct": true,
+          "why": {
+            "en": "Row 3 has ones in columns 1 and 4."
+          }
+        },
+        {
+          "text": {
+            "en": "4) → 1 → 3"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are the rows with ones in column 4, the vertices that lead to 4."
+          }
+        },
+        {
+          "text": {
+            "en": "1) → 2 → 3"
+          },
+          "correct": false,
+          "why": {
+            "en": "Row 1 has ones in columns 2 and 4."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the adjacency list that matches the matrix.\nThe neighbours of vertex i are the columns with a one in row i.\n1) → 2 → 4\n2) → 3\n3) → 1 → 4\n4) → 2 → 3\nAnswer: 3) → 1 → 4.\nWatch out: the matrix isn't symmetric, so the graph is directed: read the rows, not the columns."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How is the in-degree of vertex v found from the adjacency matrix of a directed graph without weights?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "By adding the values in row v"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the out-degree: the edges that leave v."
+          }
+        },
+        {
+          "text": {
+            "en": "By adding the values on the main diagonal"
+          },
+          "correct": false,
+          "why": {
+            "en": "That counts the loops in the whole graph."
+          }
+        },
+        {
+          "text": {
+            "en": "By adding the values in column v"
+          },
+          "correct": true,
+          "why": {
+            "en": "Each one in column v is an edge that enters v."
+          }
+        },
+        {
+          "text": {
+            "en": "By adding row v and column v"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the in-degree and the out-degree together."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the number of edges that enter v.\na[u][v] = 1 means an edge u → v. All the edges that enter v have v as the second index, so they are in column v.\nAnswer: by adding the values in column v.\nWatch out: with an adjacency list the in-degree is harder to find: all the lists have to be read."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "When is it least favourable to use an adjacency matrix?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "When the graph is complete"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then the matrix has no wasted cells except the diagonal."
+          }
+        },
+        {
+          "text": {
+            "en": "When there are few vertices and many edges"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the best case for a matrix: almost every cell is used."
+          }
+        },
+        {
+          "text": {
+            "en": "When we often check if two vertices are adjacent"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's O(1) with a matrix, its biggest advantage."
+          }
+        },
+        {
+          "text": {
+            "en": "When there are many vertices and few edges"
+          },
+          "correct": true,
+          "why": {
+            "en": "Almost all of the V² cells would be zeros."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the worst case for an adjacency matrix.\nThe matrix always needs V² cells, however few edges there are. For a large sparse graph almost all of them are zeros.\nAnswer: when there are many vertices and few edges.\nWatch out: real graphs are usually sparse, which is why adjacency lists are used the most in practice."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "An adjacency matrix is most favourable if we have:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "as few vertices and as many edges as possible"
+          },
+          "correct": true,
+          "why": {
+            "en": "A small, dense graph uses almost all of the V² cells."
+          }
+        },
+        {
+          "text": {
+            "en": "as many vertices and as many edges as possible"
+          },
+          "correct": false,
+          "why": {
+            "en": "A large V makes V² huge; few vertices are better."
+          }
+        },
+        {
+          "text": {
+            "en": "as many vertices and as few edges as possible"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the least favourable case."
+          }
+        },
+        {
+          "text": {
+            "en": "as few vertices and as few edges as possible"
+          },
+          "correct": false,
+          "why": {
+            "en": "Small, but most of the cells are still zeros."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the best case for an adjacency matrix.\nMemory is V², so V should be small. The more edges there are, the fewer cells are wasted.\nAnswer: few vertices, many edges.\nWatch out: the closer E is to V², the better the matrix compares with the list, which needs E + V."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "An undirected graph has 1000 vertices and 3000 edges. How many cells does its adjacency matrix have, and how many neighbour nodes do its adjacency lists have in total?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "1 000 000 and 6000"
+          },
+          "correct": true,
+          "why": {
+            "en": "V² cells, and every edge is in two lists."
+          }
+        },
+        {
+          "text": {
+            "en": "1 000 000 and 4000"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's V + E, the order of the memory, not the number of list nodes."
+          }
+        },
+        {
+          "text": {
+            "en": "3000 and 6000"
+          },
+          "correct": false,
+          "why": {
+            "en": "The size of the matrix depends on the vertices, not on the edges."
+          }
+        },
+        {
+          "text": {
+            "en": "1 000 000 and 3000"
+          },
+          "correct": false,
+          "why": {
+            "en": "That would be a directed graph: here each edge is stored from both ends."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the memory of the two representations.\nMatrix: V · V = 1000 · 1000 = 1 000 000 cells.\nLists: the edge (u, v) puts v into the list of u and u into the list of v, so 2 · 3000 = 6000 nodes, plus 1000 heads of lists.\nAnswer: 1 000 000 and 6000.\nWatch out: the difference shows why a matrix doesn't pay off for sparse graphs."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which representation checks whether there is an edge between v and w in O(1)?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "All three, if the graph is sparse"
+          },
+          "correct": false,
+          "why": {
+            "en": "The other two still need a search."
+          }
+        },
+        {
+          "text": {
+            "en": "Adjacency matrix"
+          },
+          "correct": true,
+          "why": {
+            "en": "Reading a[v][w] is a single access."
+          }
+        },
+        {
+          "text": {
+            "en": "List of edges"
+          },
+          "correct": false,
+          "why": {
+            "en": "All the edges may have to be examined: O(E)."
+          }
+        },
+        {
+          "text": {
+            "en": "Adjacency list"
+          },
+          "correct": false,
+          "why": {
+            "en": "The list of v has to be searched: O(degree(v))."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the fastest check for an edge.\nMatrix: a[v][w], O(1).\nAdjacency list: search in the list of v, O(degree(v)).\nList of edges: search in all the edges, O(E).\nAnswer: adjacency matrix.\nWatch out: going through all the neighbours of v is the opposite: O(V) with a matrix, O(degree(v)) with a list."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the complexity of going through all the neighbours of vertex v with an adjacency matrix, and with an adjacency list?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "O(V²) and O(E)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Only one row, and only one list, is read."
+          }
+        },
+        {
+          "text": {
+            "en": "O(1) and O(degree(v))"
+          },
+          "correct": false,
+          "why": {
+            "en": "O(1) is for checking one edge, not for finding all the neighbours."
+          }
+        },
+        {
+          "text": {
+            "en": "O(V) and O(degree(v))"
+          },
+          "correct": true,
+          "why": {
+            "en": "A whole row, compared with only the real neighbours."
+          }
+        },
+        {
+          "text": {
+            "en": "O(degree(v)) and O(V)"
+          },
+          "correct": false,
+          "why": {
+            "en": "The two are swapped."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the cost of visiting the neighbours of v.\nMatrix: the whole row v has V cells, and the zeros have to be read too: O(V).\nList: it contains exactly the neighbours: O(degree(v)).\nAnswer: O(V) and O(degree(v)).\nWatch out: most graph algorithms do exactly this at every vertex, so adjacency lists are used the most."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why are the missing edges of a weighted graph usually marked with ∞ in the adjacency matrix, and not with 0?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The matrix would no longer be symmetric with zeros"
+          },
+          "correct": false,
+          "why": {
+            "en": "Zeros in both a[i][j] and a[j][i] are symmetric."
+          }
+        },
+        {
+          "text": {
+            "en": "0 takes more memory than ∞"
+          },
+          "correct": false,
+          "why": {
+            "en": "All the cells have the same size."
+          }
+        },
+        {
+          "text": {
+            "en": "A matrix with zeros can't be used for a directed graph"
+          },
+          "correct": false,
+          "why": {
+            "en": "It can, if 0 isn't a possible weight."
+          }
+        },
+        {
+          "text": {
+            "en": "0 could be a real weight, so it has to mean something else"
+          },
+          "correct": true,
+          "why": {
+            "en": "An edge with weight 0 and no edge would look the same."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the special mark for \"no edge\".\nIn a weighted graph a[i][j] is the weight of the edge. The mark for a missing edge must be a value that can't be a weight, such as ∞ or −.\nAnswer: 0 could be a real weight.\nWatch out: ∞ is also practical in shortest-path algorithms: a path through a missing edge is never shorter."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Traversing a graph is different from traversing a tree because:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "graphs can have cycles"
+          },
+          "correct": true,
+          "why": {
+            "en": "We could return to the same vertex again and again."
+          }
+        },
+        {
+          "text": {
+            "en": "trees have a root"
+          },
+          "correct": false,
+          "why": {
+            "en": "True, but not what makes the traversal different: any vertex can be the start."
+          }
+        },
+        {
+          "text": {
+            "en": "graphs can't be traversed recursively"
+          },
+          "correct": false,
+          "why": {
+            "en": "DFS is usually written recursively."
+          }
+        },
+        {
+          "text": {
+            "en": "trees aren't connected"
+          },
+          "correct": false,
+          "why": {
+            "en": "Trees are connected by definition."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: what makes the traversal of graphs harder.\nIn a tree there is one path to every node, so no node is reached twice. In a graph a cycle can lead back to a visited vertex, so we have to remember which ones were visited (marked[] or colours).\nAnswer: graphs can have cycles.\nWatch out: the traversal also has to be started again for each connected component."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which data structures do depth-first search (DFS) and breadth-first search (BFS) use?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "DFS a heap, BFS a stack"
+          },
+          "correct": false,
+          "why": {
+            "en": "Priorities are used by Dijkstra and Prim, not by DFS."
+          }
+        },
+        {
+          "text": {
+            "en": "DFS a queue, BFS a priority queue"
+          },
+          "correct": false,
+          "why": {
+            "en": "BFS needs no priorities: the order of arrival is enough."
+          }
+        },
+        {
+          "text": {
+            "en": "DFS a stack, BFS a queue"
+          },
+          "correct": true,
+          "why": {
+            "en": "The newest vertex first, or the oldest vertex first."
+          }
+        },
+        {
+          "text": {
+            "en": "DFS a queue, BFS a stack"
+          },
+          "correct": false,
+          "why": {
+            "en": "Exactly swapped."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the structure behind each traversal.\nDFS continues from the last discovered vertex: a stack (or recursion, which uses the call stack).\nBFS continues from the vertex discovered first: a queue.\nAnswer: DFS a stack, BFS a queue.\nWatch out: if the structure is replaced in the same algorithm, the order of the traversal changes."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "A directed graph is given with the adjacency matrix below. If depth-first search is applied starting from vertex 2, which of these printouts is possible?"
+      },
+      "content": [
+        {
+          "type": "table",
+          "table": {
+            "en": "<table><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><th>1</th><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><th>2</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><th>3</th><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><th>4</th><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><th>5</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table>"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "1 3 5 2"
+          },
+          "correct": false,
+          "why": {
+            "en": "The traversal starts from vertex 2, not from 1."
+          }
+        },
+        {
+          "text": {
+            "en": "2 1 3 5"
+          },
+          "correct": true,
+          "why": {
+            "en": "2 → 1 → 3 → 5, always deeper."
+          }
+        },
+        {
+          "text": {
+            "en": "2 1 3 5 4"
+          },
+          "correct": false,
+          "why": {
+            "en": "4 can't be reached from 2; the edge is 4 → 2."
+          }
+        },
+        {
+          "text": {
+            "en": "2 1 5 3"
+          },
+          "correct": false,
+          "why": {
+            "en": "After 1 we have to go on to its neighbour 3; this is the order of BFS."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: a possible DFS order from vertex 2.\nThe edges from the rows: 1 → 3, 2 → 1, 2 → 5, 3 → 5, 4 → 2.\nFrom 2 we can go to 1, from 1 to 3, from 3 to 5. 5 has no outgoing edges, and nothing else is reachable.\nAnswer: 2 1 3 5.\nWatch out: 2 5 1 3 would be possible too, because the order of the neighbours isn't given."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Breadth-first search starts from vertex S in the graph below. Neighbours are visited in alphabetical order. In which order are the vertices visited?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"S\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"90\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"A\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"20\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"D\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"F\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"20\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"C\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"90\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n5\" value=\"E\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n6\" value=\"B\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"380\" y=\"90\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n4\" target=\"n6\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "S A D B C E F"
+          },
+          "correct": false,
+          "why": {
+            "en": "B is at distance 3, so it can't come before C."
+          }
+        },
+        {
+          "text": {
+            "en": "S A D C E F B"
+          },
+          "correct": false,
+          "why": {
+            "en": "F is found from A, and E later from D, so F is before E."
+          }
+        },
+        {
+          "text": {
+            "en": "S A C B D E F"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's depth-first search: it goes deeper first."
+          }
+        },
+        {
+          "text": {
+            "en": "S A D C F E B"
+          },
+          "correct": true,
+          "why": {
+            "en": "All the vertices at distance 1, then 2, then 3."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the BFS order from S.\nQueue: S.\nS → A, D. Queue: A, D.\nA → C, F. Queue: D, C, F.\nD → E (C is already visited). Queue: C, F, E.\nC → B. Queue: F, E, B.\nAnswer: S A D C F E B.\nWatch out: inside one distance the order isn't alphabetical: it depends on who entered the queue first."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Depth-first search starts from vertex M in the graph below. Neighbours are visited in alphabetical order. In which order are the vertices visited?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"M\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"90\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"K\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"20\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"P\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"R\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"-10\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"T\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"70\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n5\" value=\"Q\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n6\" value=\"U\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"380\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n4\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n5\" target=\"n6\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "M K R T Q P U"
+          },
+          "correct": true,
+          "why": {
+            "en": "Always on to the first unvisited neighbour, and back only when there is none."
+          }
+        },
+        {
+          "text": {
+            "en": "M K P R T Q U"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's breadth-first search."
+          }
+        },
+        {
+          "text": {
+            "en": "M K T Q P U R"
+          },
+          "correct": false,
+          "why": {
+            "en": "From K the first neighbour in alphabetical order is R, not T."
+          }
+        },
+        {
+          "text": {
+            "en": "M K R T Q U P"
+          },
+          "correct": false,
+          "why": {
+            "en": "From Q the neighbour P comes before U, and it isn't visited yet."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the DFS order from M.\nM → K (before P) → R (before T) → T → Q.\nFrom Q: P is unvisited and comes before U, so Q → P. P has no unvisited neighbours, so back to Q → U.\nAnswer: M K R T Q P U.\nWatch out: P is a neighbour of the start, but DFS reaches it only through Q."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In the graph below, BFS computes the distances d[v] from vertex S. What is d[B]?"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"S\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"90\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"A\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"20\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"D\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"F\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"20\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"C\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"90\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n5\" value=\"E\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"160\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n6\" value=\"B\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"380\" y=\"90\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n5\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" style=\"html=1;endArrow=none;\" edge=\"1\" parent=\"1\" source=\"n4\" target=\"n6\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "4"
+          },
+          "correct": false,
+          "why": {
+            "en": "That counts the vertices on the path, not the edges."
+          }
+        },
+        {
+          "text": {
+            "en": "6"
+          },
+          "correct": false,
+          "why": {
+            "en": "B is the last visited vertex, but d counts edges, not the order of visiting."
+          }
+        },
+        {
+          "text": {
+            "en": "2"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the distance of C, the only neighbour of B."
+          }
+        },
+        {
+          "text": {
+            "en": "3"
+          },
+          "correct": true,
+          "why": {
+            "en": "S – A – C – B, or S – D – C – B."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the distance from S to B.\nd[S] = 0, d[A] = d[D] = 1, d[C] = d[A] + 1 = 2, d[B] = d[C] + 1 = 3.\nAnswer: 3.\nWatch out: BFS sets d[v] = d[u] + 1 when v is found from u, and that is already the smallest number of edges."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In an unweighted, undirected connected graph, the shortest path from vertex S to every other vertex is found most efficiently with:"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Kruskal's algorithm"
+          },
+          "correct": false,
+          "why": {
+            "en": "It finds a minimum spanning tree."
+          }
+        },
+        {
+          "text": {
+            "en": "Breadth-first search (BFS)"
+          },
+          "correct": true,
+          "why": {
+            "en": "It visits the vertices by distance, in O(V + E)."
+          }
+        },
+        {
+          "text": {
+            "en": "Dijkstra's algorithm"
+          },
+          "correct": false,
+          "why": {
+            "en": "Correct result, but slower because of the priority queue."
+          }
+        },
+        {
+          "text": {
+            "en": "Depth-first search (DFS)"
+          },
+          "correct": false,
+          "why": {
+            "en": "It can reach a vertex by a long way first."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the fastest algorithm when all the edges count the same.\nBFS first visits everything at distance 1, then at distance 2, and so on. The first time a vertex is reached is over the smallest number of edges.\nAnswer: breadth-first search (BFS).\nWatch out: with weights BFS isn't enough, because fewer edges don't mean a smaller sum."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the complexity of DFS and BFS in a graph represented with adjacency lists?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "O(V²)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's with an adjacency matrix, where a whole row is read for each vertex."
+          }
+        },
+        {
+          "text": {
+            "en": "O(log V)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Every vertex has to be visited, so at least O(V)."
+          }
+        },
+        {
+          "text": {
+            "en": "O(V + E)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Each vertex is visited once, each list is read once."
+          }
+        },
+        {
+          "text": {
+            "en": "O(V · E)"
+          },
+          "correct": false,
+          "why": {
+            "en": "The edges aren't read again for each vertex."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the cost of a traversal with adjacency lists.\nEach vertex is processed once: O(V). Its list is read once; the total length of all the lists is E (directed) or 2E (undirected): O(E).\nAnswer: O(V + E).\nWatch out: the algorithm is the same for both representations, but with a matrix finding the neighbours costs O(V) per vertex."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "In DFS with colours (white, grey, black), when does a vertex become black?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "When it's reached for the second time"
+          },
+          "correct": false,
+          "why": {
+            "en": "A second visit doesn't change the colour."
+          }
+        },
+        {
+          "text": {
+            "en": "When one of its neighbours becomes black"
+          },
+          "correct": false,
+          "why": {
+            "en": "All the neighbours have to be examined, not only one."
+          }
+        },
+        {
+          "text": {
+            "en": "When it's discovered for the first time"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then it becomes grey."
+          }
+        },
+        {
+          "text": {
+            "en": "When all its neighbours have been examined"
+          },
+          "correct": true,
+          "why": {
+            "en": "The vertex is finished."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the meaning of black.\nWhite: not discovered yet.\nGrey: discovered, but its neighbours are still being examined.\nBlack: all its neighbours have been examined.\nAnswer: when all its neighbours have been examined.\nWatch out: an edge to a grey vertex in a directed graph means there is a cycle."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "DFS records for each vertex the time d when it's discovered and the time f when it's finished. For vertex u they are 4/9 and for vertex v they are 5/8. What follows?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "The times are impossible, because the intervals overlap"
+          },
+          "correct": false,
+          "why": {
+            "en": "One is completely inside the other, which is normal."
+          }
+        },
+        {
+          "text": {
+            "en": "v was discovered while u was still being processed, so v is a descendant of u"
+          },
+          "correct": true,
+          "why": {
+            "en": "The interval 5–8 is inside 4–9."
+          }
+        },
+        {
+          "text": {
+            "en": "u and v are in different connected components"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then one interval would end before the other begins."
+          }
+        },
+        {
+          "text": {
+            "en": "u was discovered from v, so u is a descendant of v"
+          },
+          "correct": false,
+          "why": {
+            "en": "u was discovered earlier (4 < 5)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the relation between two DFS intervals.\nu is grey from 4 to 9. In this time v was discovered (5) and finished (8), so DFS reached v through u.\nAnswer: v is a descendant of u in the DFS tree.\nWatch out: the intervals are either separate or one inside the other, and d[u] < f[u] always holds. Something like 4/7 and 5/8 is impossible."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The line \"if (!visited[w])\" is removed from a recursive DFS, so it's always called for every neighbour w. What happens in a graph with a cycle?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The recursion never ends, and the stack overflows"
+          },
+          "correct": true,
+          "why": {
+            "en": "It goes round the cycle again and again."
+          }
+        },
+        {
+          "text": {
+            "en": "The result is the same, only slower"
+          },
+          "correct": false,
+          "why": {
+            "en": "It would never finish."
+          }
+        },
+        {
+          "text": {
+            "en": "The vertices are visited in the order of BFS"
+          },
+          "correct": false,
+          "why": {
+            "en": "The order still follows the recursion, not a queue."
+          }
+        },
+        {
+          "text": {
+            "en": "Only the vertices of the cycle are left out"
+          },
+          "correct": false,
+          "why": {
+            "en": "They are visited again and again, not left out."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the purpose of the visited check.\nOn a cycle a → b → c → a, DFS(a) calls DFS(b), which calls DFS(c), which calls DFS(a) again, and so on without an end.\nAnswer: the recursion never ends, and the stack overflows.\nWatch out: in an undirected graph one edge is enough: u calls v, and v calls u back."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "An undirected graph has the vertices 0, 1, …, 7 and the edges 0–3, 1–4, 4–6, 2–5, 5–7, 2–7. How many connected components does it have?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "1"
+          },
+          "correct": false,
+          "why": {
+            "en": "There's no path from 0 to 1, for example."
+          }
+        },
+        {
+          "text": {
+            "en": "2"
+          },
+          "correct": false,
+          "why": {
+            "en": "8 − 6 = 2 would be correct only if there were no cycle."
+          }
+        },
+        {
+          "text": {
+            "en": "3"
+          },
+          "correct": true,
+          "why": {
+            "en": "{0, 3}, {1, 4, 6} and {2, 5, 7}."
+          }
+        },
+        {
+          "text": {
+            "en": "6"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the number of edges."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the number of connected components.\nDFS from 0 visits 0, 3. The next unmarked vertex is 1: 1, 4, 6. The next one is 2: 2, 5, 7. All the vertices are marked.\nAnswer: 3.\nWatch out: V − E gives the number of components only for a forest; here 2 – 5 – 7 is a cycle."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The connected components of a graph are found in advance with DFS, and the component of each vertex is stored in an array component[]. What is the complexity of answering \"are v and w connected?\" after that?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "O(1)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Only component[v] and component[w] are compared."
+          }
+        },
+        {
+          "text": {
+            "en": "O(V + E)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the cost of the preparation, done only once."
+          }
+        },
+        {
+          "text": {
+            "en": "O(log V)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Reading an array by index doesn't need a search."
+          }
+        },
+        {
+          "text": {
+            "en": "O(V)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Nothing has to be searched."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the cost of one question after the preparation.\nThe preparation is O(E + V) with O(V) extra memory. Then v and w are connected exactly when component[v] = component[w].\nAnswer: O(1).\nWatch out: it pays off if there are many questions and the graph doesn't change."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which of the following statements is true for topological sorting?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "In each step all the edges that leave the tree built so far are considered"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Prim's algorithm."
+          }
+        },
+        {
+          "text": {
+            "en": "In each step the vertex with the smallest distance from the start is chosen"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Dijkstra's algorithm."
+          }
+        },
+        {
+          "text": {
+            "en": "The edges are checked in non-decreasing order of their weights"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Kruskal's algorithm."
+          }
+        },
+        {
+          "text": {
+            "en": "In each step a vertex without predecessors is chosen, printed and removed with all its outgoing edges"
+          },
+          "correct": true,
+          "why": {
+            "en": "Repeated until no vertices are left."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the procedure of topological sorting.\nA vertex without predecessors depends on nothing that is left, so it can be printed. Removing it with its outgoing edges may leave other vertices without predecessors.\nAnswer: a vertex without predecessors is chosen, printed and removed with its outgoing edges.\nWatch out: if several vertices have no predecessors, any of them can be chosen, so there can be several correct orders."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "For which graphs can the vertices be sorted topologically?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Undirected connected graphs"
+          },
+          "correct": false,
+          "why": {
+            "en": "Without a direction there's no \"before\" and \"after\"."
+          }
+        },
+        {
+          "text": {
+            "en": "Weighted graphs with positive weights"
+          },
+          "correct": false,
+          "why": {
+            "en": "The weights don't matter here."
+          }
+        },
+        {
+          "text": {
+            "en": "Directed graphs without cycles"
+          },
+          "correct": true,
+          "why": {
+            "en": "Then there's always a vertex without predecessors."
+          }
+        },
+        {
+          "text": {
+            "en": "Directed graphs in which every vertex has a predecessor"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then there is a cycle and there's nowhere to start."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the condition for a topological order.\nIn a topological order all the edges point from left to right. On a cycle a → b → a, a would have to be both before and after b.\nAnswer: directed graphs without cycles.\nWatch out: such graphs describe dependencies: courses with prerequisites, steps of a project, getting dressed."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which of these are correct topological orders of the graph below? (More than one answer is correct.)"
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n0\" value=\"5\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"20\" y=\"60\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n1\" value=\"1\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"0\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n2\" value=\"2\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"130\" y=\"120\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n3\" value=\"3\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"250\" y=\"60\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n4\" value=\"4\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"370\" y=\"60\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"n5\" value=\"6\" style=\"ellipse;whiteSpace=wrap;html=1;fontSize=15;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"250\" y=\"150\" width=\"40\" height=\"40\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" style=\"html=1;endArrow=classic;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n1\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" style=\"html=1;endArrow=classic;\" edge=\"1\" parent=\"1\" source=\"n0\" target=\"n2\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" style=\"html=1;endArrow=classic;\" edge=\"1\" parent=\"1\" source=\"n1\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" style=\"html=1;endArrow=classic;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n3\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" style=\"html=1;endArrow=classic;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" style=\"html=1;endArrow=classic;\" edge=\"1\" parent=\"1\" source=\"n5\" target=\"n4\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The graph"
+          }
+        }
+      ],
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "5 1 3 2 6 4"
+          },
+          "correct": false,
+          "why": {
+            "en": "3 is before 2, but there's an edge 2 → 3."
+          }
+        },
+        {
+          "text": {
+            "en": "5 2 1 3 4 6"
+          },
+          "correct": false,
+          "why": {
+            "en": "4 is before 6, but there's an edge 6 → 4."
+          }
+        },
+        {
+          "text": {
+            "en": "1 5 2 3 6 4"
+          },
+          "correct": false,
+          "why": {
+            "en": "1 is before 5, but there's an edge 5 → 1."
+          }
+        },
+        {
+          "text": {
+            "en": "5 1 2 3 6 4"
+          },
+          "correct": true,
+          "why": {
+            "en": "Every edge goes from left to right."
+          }
+        },
+        {
+          "text": {
+            "en": "6 5 2 1 3 4"
+          },
+          "correct": true,
+          "why": {
+            "en": "6 and 5 both have no predecessors, so 6 can be first."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the orders in which each edge points from left to right.\nThe edges: 5 → 1, 5 → 2, 1 → 3, 2 → 3, 3 → 4, 6 → 4.\nSo 5 is before 1 and 2, both of them are before 3, and 3 and 6 are before 4. 6 can be anywhere before 4.\nAnswer: 5 1 2 3 6 4 and 6 5 2 1 3 4.\nWatch out: check every edge; one edge from right to left is enough to reject an order."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "During topological sorting there are still vertices left, but each of them has a predecessor among the remaining ones. What does this mean?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The remaining vertices can be printed in any order"
+          },
+          "correct": false,
+          "why": {
+            "en": "Each of them still depends on another one."
+          }
+        },
+        {
+          "text": {
+            "en": "The graph has a cycle, so a topological order doesn't exist"
+          },
+          "correct": true,
+          "why": {
+            "en": "Going back from predecessor to predecessor never ends."
+          }
+        },
+        {
+          "text": {
+            "en": "The wrong vertex was chosen at the start"
+          },
+          "correct": false,
+          "why": {
+            "en": "The choice doesn't matter; with a cycle every choice ends the same way."
+          }
+        },
+        {
+          "text": {
+            "en": "The graph isn't connected, so each part has to be sorted separately"
+          },
+          "correct": false,
+          "why": {
+            "en": "Even then each part without a cycle would have a vertex without predecessors."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "What's asked: the situation in which the algorithm gets stuck.\nIf every remaining vertex has a predecessor, we can go backwards forever. The number of vertices is finite, so some vertex repeats: a cycle.\nAnswer: the graph has a cycle, so a topological order doesn't exist.\nWatch out: this makes topological sorting also a way to discover cycles in a directed graph."
+      }
+    }
+  ]
+}

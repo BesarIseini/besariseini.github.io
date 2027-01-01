@@ -1,0 +1,1497 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-link-layer-theory",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "link-layer",
+  "category": "Lecture",
+  "title": {
+    "en": "KMiB – Link layer: theory",
+    "mk": "КМиБ – Податочен слој: теорија"
+  },
+  "description": {
+    "en": "MAC protocols, addresses, ARP, Ethernet, switches, STP and VLANs: questions from second midterms and from the KM e-tests that fit this course.",
+    "mk": "MAC протоколи, адреси, ARP, Етернет, преклопници, STP и VLAN: прашања од втори колоквиуми и од е-тестовите по КМ што одговараат на овој предмет."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 2100,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "link-layer",
+    "ethernet",
+    "mac",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which services can the link layer offer?",
+        "mk": "Кои услуги може да ги нуди податочниот слој?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the job of layer 2.\n\n**Answer:** framing, medium access, error detection (and sometimes reliable delivery and flow control).\n\n**Watch out:** its responsibility is **one link**, from a node to the neighbouring node.",
+        "mk": "**Што се бара:** задачата на слој 2.\n\n**Одговор:** врамување, пристап до медиум, откривање грешки (и понекогаш сигурна испорака и контрола на проток).\n\n**Внимавај:** одговорен е за **еден линк**, од јазол до соседниот јазол."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "routing between networks",
+            "mk": "рутирање меѓу мрежи"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the network layer.",
+            "mk": "Тоа е мрежниот слој."
+          }
+        },
+        {
+          "text": {
+            "en": "framing",
+            "mk": "врамување"
+          },
+          "correct": true,
+          "why": {
+            "en": "The datagram gets a header and a trailer.",
+            "mk": "Датаграмот добива заглавје и опашка."
+          }
+        },
+        {
+          "text": {
+            "en": "access to a shared medium",
+            "mk": "пристап до заеднички медиум"
+          },
+          "correct": true,
+          "why": {
+            "en": "The MAC protocol decides who sends.",
+            "mk": "MAC протоколот одлучува кој праќа."
+          }
+        },
+        {
+          "text": {
+            "en": "delivery to the right process",
+            "mk": "испорака до вистинскиот процес"
+          },
+          "correct": false,
+          "why": {
+            "en": "Ports belong to the transport layer.",
+            "mk": "Портите се на транспортниот слој."
+          }
+        },
+        {
+          "text": {
+            "en": "error detection (e.g. CRC)",
+            "mk": "откривање грешки (на пр. CRC)"
+          },
+          "correct": true,
+          "why": {
+            "en": "The bits for it are in the trailer.",
+            "mk": "Битовите за тоа се во опашката."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Where is the link layer mostly implemented?",
+        "mk": "Каде најмногу е имплементиран податочниот слој?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** hardware or software?\n\n**Answer:** in every host's network card: hardware, software and firmware together.\n\n**Watch out:** it is where software meets hardware in the protocol stack.",
+        "mk": "**Што се бара:** хардвер или софтвер?\n\n**Одговор:** во мрежната картичка на секој хост: хардвер, софтвер и фирмвер заедно.\n\n**Внимавај:** тука софтверот и хардверот се среќаваат во стекот."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "only in routers",
+            "mk": "само во рутерите"
+          },
+          "correct": false,
+          "why": {
+            "en": "Every host has a link layer too.",
+            "mk": "И секој хост има податочен слој."
+          }
+        },
+        {
+          "text": {
+            "en": "in the network interface card (NIC)",
+            "mk": "во мрежната картичка (NIC)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Framing, CRC and medium access run in its hardware; a part is the driver.",
+            "mk": "Врамувањето, CRC и пристапот до медиумот се во нејзиниот хардвер; дел е во драјверот."
+          }
+        },
+        {
+          "text": {
+            "en": "in the DNS server",
+            "mk": "во DNS серверот"
+          },
+          "correct": false,
+          "why": {
+            "en": "DNS is an application.",
+            "mk": "DNS е апликација."
+          }
+        },
+        {
+          "text": {
+            "en": "in the browser",
+            "mk": "во прелистувачот"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the application layer.",
+            "mk": "Тоа е апликациски слој."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "For each statement choose the best matching MAC protocol.",
+        "mk": "За секое тврдење избери го најсоодветниот MAC протокол."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** recognising MAC protocols by one feature.\n\n**Idea:** three families: channel partitioning (TDM, FDM), random access (ALOHA, CSMA), taking turns (polling, token).\n\n**Watch out:** plain CSMA listens before but not **during** sending; that's the difference to CSMA/CD.",
+        "mk": "**Што се бара:** препознавање MAC протоколи по една одлика.\n\n**Идеја:** три фамилии: поделба на каналот (TDM, FDM), случаен пристап (ALOHA, CSMA), по редослед (polling, токен).\n\n**Внимавај:** обичен CSMA наслушнува пред, но не и **за време** на праќањето; тоа е разликата со CSMA/CD."
+      },
+      "fixedOrder": true,
+      "layout": "tableVoneEnd-Statement,Protocol",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Listens before sending and stops at once when it detects a collision:",
+            "mk": "Наслушнува пред праќање и веднаш прекинува кога ќе открие колизија:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "CSMA/CD",
+            "mk": "CSMA/CD"
+          },
+          "choices": [
+            {
+              "en": "TDM",
+              "mk": "TDM"
+            },
+            {
+              "en": "Poll",
+              "mk": "Poll"
+            },
+            {
+              "en": "CSMA/CD",
+              "mk": "CSMA/CD"
+            },
+            {
+              "en": "CSMA",
+              "mk": "CSMA"
+            },
+            {
+              "en": "Slotted ALOHA",
+              "mk": "Slotted ALOHA"
+            },
+            {
+              "en": "Pure (unslotted) ALOHA",
+              "mk": "Чиста (unslotted) ALOHA"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Each of N stations gets R/N however many are active:",
+            "mk": "Секоја од N станици добива R/N без разлика колку се активни:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "TDM",
+            "mk": "TDM"
+          },
+          "choices": [
+            {
+              "en": "TDM",
+              "mk": "TDM"
+            },
+            {
+              "en": "Poll",
+              "mk": "Poll"
+            },
+            {
+              "en": "CSMA/CD",
+              "mk": "CSMA/CD"
+            },
+            {
+              "en": "CSMA",
+              "mk": "CSMA"
+            },
+            {
+              "en": "Slotted ALOHA",
+              "mk": "Slotted ALOHA"
+            },
+            {
+              "en": "Pure (unslotted) ALOHA",
+              "mk": "Чиста (unslotted) ALOHA"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Has a single point of failure (the master):",
+            "mk": "Има единствена точка на пад (главниот јазол):"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Poll",
+            "mk": "Poll"
+          },
+          "choices": [
+            {
+              "en": "TDM",
+              "mk": "TDM"
+            },
+            {
+              "en": "Poll",
+              "mk": "Poll"
+            },
+            {
+              "en": "CSMA/CD",
+              "mk": "CSMA/CD"
+            },
+            {
+              "en": "CSMA",
+              "mk": "CSMA"
+            },
+            {
+              "en": "Slotted ALOHA",
+              "mk": "Slotted ALOHA"
+            },
+            {
+              "en": "Pure (unslotted) ALOHA",
+              "mk": "Чиста (unslotted) ALOHA"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Used in Bluetooth:",
+            "mk": "Се користи кај Bluetooth:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Poll",
+            "mk": "Poll"
+          },
+          "choices": [
+            {
+              "en": "TDM",
+              "mk": "TDM"
+            },
+            {
+              "en": "Poll",
+              "mk": "Poll"
+            },
+            {
+              "en": "CSMA/CD",
+              "mk": "CSMA/CD"
+            },
+            {
+              "en": "CSMA",
+              "mk": "CSMA"
+            },
+            {
+              "en": "Slotted ALOHA",
+              "mk": "Slotted ALOHA"
+            },
+            {
+              "en": "Pure (unslotted) ALOHA",
+              "mk": "Чиста (unslotted) ALOHA"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Sends only at the start of a time slot, with probability p after a collision:",
+            "mk": "Праќа само на почеток на временски слот, а по колизија со веројатност p:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Slotted ALOHA",
+            "mk": "Slotted ALOHA"
+          },
+          "choices": [
+            {
+              "en": "TDM",
+              "mk": "TDM"
+            },
+            {
+              "en": "Poll",
+              "mk": "Poll"
+            },
+            {
+              "en": "CSMA/CD",
+              "mk": "CSMA/CD"
+            },
+            {
+              "en": "CSMA",
+              "mk": "CSMA"
+            },
+            {
+              "en": "Slotted ALOHA",
+              "mk": "Slotted ALOHA"
+            },
+            {
+              "en": "Pure (unslotted) ALOHA",
+              "mk": "Чиста (unslotted) ALOHA"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Sends right away, without listening and without synchronisation:",
+            "mk": "Праќа веднаш, без наслушнување и без синхронизација:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Pure (unslotted) ALOHA",
+            "mk": "Чиста (unslotted) ALOHA"
+          },
+          "choices": [
+            {
+              "en": "TDM",
+              "mk": "TDM"
+            },
+            {
+              "en": "Poll",
+              "mk": "Poll"
+            },
+            {
+              "en": "CSMA/CD",
+              "mk": "CSMA/CD"
+            },
+            {
+              "en": "CSMA",
+              "mk": "CSMA"
+            },
+            {
+              "en": "Slotted ALOHA",
+              "mk": "Slotted ALOHA"
+            },
+            {
+              "en": "Pure (unslotted) ALOHA",
+              "mk": "Чиста (unslotted) ALOHA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "Order the protocols by efficiency, from the **most** to the least efficient.",
+        "mk": "Подреди ги протоколите по ефикасност, од **најефикасен** до најмалку ефикасен."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** random access protocols by efficiency.\n\n**Answer:** CSMA/CD > CSMA > slotted ALOHA (1/e ≈ 37 %) > pure ALOHA (1/(2e) ≈ 18 %).\n\n**Watch out:** every improvement removes some waste: slots halve the vulnerable time, listening avoids collisions, detection shortens them.",
+        "mk": "**Што се бара:** протоколи со случаен пристап по ефикасност.\n\n**Одговор:** CSMA/CD > CSMA > slotted ALOHA (1/e ≈ 37 %) > pure ALOHA (1/(2e) ≈ 18 %).\n\n**Внимавај:** секое подобрување отстранува загуба: слотовите го преполовуваат критичното време, наслушнувањето избегнува колизии, а откривањето ги скратува."
+      },
+      "layout": "verticalNumbered",
+      "items": [
+        {
+          "en": "Pure ALOHA",
+          "mk": "Чиста ALOHA"
+        },
+        {
+          "en": "Slotted ALOHA",
+          "mk": "Slotted ALOHA"
+        },
+        {
+          "en": "CSMA",
+          "mk": "CSMA"
+        },
+        {
+          "en": "CSMA/CD",
+          "mk": "CSMA/CD"
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "CSMA/CD",
+          "mk": "CSMA/CD"
+        },
+        {
+          "en": "CSMA",
+          "mk": "CSMA"
+        },
+        {
+          "en": "Slotted ALOHA",
+          "mk": "Slotted ALOHA"
+        },
+        {
+          "en": "Pure ALOHA",
+          "mk": "Чиста ALOHA"
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "In which protocols can collisions **never** happen?",
+        "mk": "Кај кои протоколи **никогаш** не може да се случи колизија?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** collision-free protocols.\n\n**Answer:** channel partitioning and taking turns.\n\n**Watch out:** CSMA listens first, but because of propagation delay collisions still occur.",
+        "mk": "**Што се бара:** протоколи без колизии.\n\n**Одговор:** поделба на каналот и пристап по редослед.\n\n**Внимавај:** CSMA прво наслушнува, но поради доцнењето на пропагација сепак има колизии."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Slotted ALOHA",
+            "mk": "Slotted ALOHA"
+          },
+          "correct": false,
+          "why": {
+            "en": "Two nodes can choose the same slot.",
+            "mk": "Два јазла може да изберат ист слот."
+          }
+        },
+        {
+          "text": {
+            "en": "polling",
+            "mk": "polling (прозивање)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Only the polled node may send.",
+            "mk": "Праќа само прозваниот јазол."
+          }
+        },
+        {
+          "text": {
+            "en": "token ring",
+            "mk": "token ring"
+          },
+          "correct": true,
+          "why": {
+            "en": "Only the holder of the token may send.",
+            "mk": "Праќа само оној што го има токенот."
+          }
+        },
+        {
+          "text": {
+            "en": "CSMA/CD",
+            "mk": "CSMA/CD"
+          },
+          "correct": false,
+          "why": {
+            "en": "Detects collisions, but doesn't prevent them.",
+            "mk": "Ги открива колизиите, но не ги спречува."
+          }
+        },
+        {
+          "text": {
+            "en": "FDMA",
+            "mk": "FDMA"
+          },
+          "correct": true,
+          "why": {
+            "en": "Everyone has their own frequency band.",
+            "mk": "Секој има свој фреквенциски опсег."
+          }
+        },
+        {
+          "text": {
+            "en": "TDMA",
+            "mk": "TDMA"
+          },
+          "correct": true,
+          "why": {
+            "en": "Everyone has their own time slot.",
+            "mk": "Секој има свој временски слот."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements about **channel partitioning** protocols are true?",
+        "mk": "Кои изјави се точни за протоколите со **поделба на каналот**?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** strengths and weaknesses of TDMA and FDMA.\n\n**Answer:** great at high load, wasteful at low load.\n\n**Watch out:** random access is the opposite: good for one active node, bad for many.",
+        "mk": "**Што се бара:** предности и недостатоци на TDMA и FDMA.\n\n**Одговор:** одлични при голем, расипнички при мал сообраќај.\n\n**Внимавај:** случајниот пристап е обратно: добар за еден активен јазол, лош за многу."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The channel can reach 100 % utilisation when only one node has frames.",
+            "mk": "Каналот може да достигне 100 % искористеност кога само еден јазол има рамки."
+          },
+          "correct": false,
+          "why": {
+            "en": "One node gets only R/N.",
+            "mk": "Еден јазол добива само R/N."
+          }
+        },
+        {
+          "text": {
+            "en": "The channel can reach 100 % utilisation when all nodes always have frames to send.",
+            "mk": "Каналот може да достигне 100 % искористеност кога сите јазли секогаш имаат рамки за праќање."
+          },
+          "correct": true,
+          "why": {
+            "en": "Then no slot is empty.",
+            "mk": "Тогаш ниеден слот не е празен."
+          }
+        },
+        {
+          "text": {
+            "en": "There can be simultaneous transmissions that end in a collision.",
+            "mk": "Може да има едновремени преноси што резултираат во колизија."
+          },
+          "correct": false,
+          "why": {
+            "en": "The parts are separate, so no collisions.",
+            "mk": "Деловите се одвоени, па нема колизии."
+          }
+        },
+        {
+          "text": {
+            "en": "The channel can be idle although some node has frames to send.",
+            "mk": "Каналот може да е неискористен иако некој јазол има рамки за праќање."
+          },
+          "correct": true,
+          "why": {
+            "en": "It must wait for its own slot.",
+            "mk": "Мора да го чека својот слот."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which are the two main features of the *binary exponential backoff* algorithm?",
+        "mk": "Кои се двете главни карактеристики на алгоритмот *binary exponential backoff*?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** how CSMA/CD waits after a collision.\n\n**Answer:** random, with a range that doubles.\n\n**Watch out:** after 10 collisions the range stops growing (0–1023).",
+        "mk": "**Што се бара:** како чека CSMA/CD по колизија.\n\n**Одговор:** случајно, со опсег што се удвојува.\n\n**Внимавај:** по 10 колизии опсегот престанува да расте (0–1023)."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It increases the range of the random delay exponentially.",
+            "mk": "Експоненцијално го зголемува опсегот на случајното доцнење."
+          },
+          "correct": true,
+          "why": {
+            "en": "After the m-th collision K is chosen from 0 to 2^m − 1.",
+            "mk": "По m-тата колизија K се бира од 0 до 2^m − 1."
+          }
+        },
+        {
+          "text": {
+            "en": "It uses a deterministic delay after a collision.",
+            "mk": "Користи детерминистичко доцнење по колизија."
+          },
+          "correct": false,
+          "why": {
+            "en": "Then both would collide again.",
+            "mk": "Тогаш двата би се судриле повторно."
+          }
+        },
+        {
+          "text": {
+            "en": "It adapts retransmissions to the estimated load.",
+            "mk": "Ги прилагодува повторните преноси на проценетиот сообраќај."
+          },
+          "correct": true,
+          "why": {
+            "en": "More collisions in a row = more active nodes = longer waiting.",
+            "mk": "Повеќе колизии по ред = повеќе активни јазли = подолго чекање."
+          }
+        },
+        {
+          "text": {
+            "en": "It uses a random delay with a fixed mean.",
+            "mk": "Користи случајно доцнење со фиксна средна вредност."
+          },
+          "correct": false,
+          "why": {
+            "en": "The mean grows with every collision.",
+            "mk": "Средната вредност расте со секоја колизија."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which properties belong **only** to MAC addresses, and not to IPv4 addresses?",
+        "mk": "Кои својства се карактеристични **само** за MAC адресите, а не и за IPv4 адресите?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** MAC against IP addresses.\n\n**Idea:** MAC is like an ID number, IP like a postal address.\n\n**Watch out:** uniqueness inside the subnet is needed for both, so it isn't *only* a MAC property.",
+        "mk": "**Што се бара:** MAC наспроти IP адреси.\n\n**Идеја:** MAC е како матичен број, IP како поштенска адреса.\n\n**Внимавај:** уникатноста во подмрежата е потребна за двете, па не е својство *само* на MAC."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "They must be unique among the hosts in a subnet.",
+            "mk": "Мора да се уникатни меѓу хостовите во подмрежата."
+          },
+          "correct": false,
+          "why": {
+            "en": "True for both kinds.",
+            "mk": "Важи за двата вида."
+          }
+        },
+        {
+          "text": {
+            "en": "DHCP assigns them.",
+            "mk": "Ги доделува DHCP."
+          },
+          "correct": false,
+          "why": {
+            "en": "DHCP assigns IP addresses.",
+            "mk": "DHCP доделува IP адреси."
+          }
+        },
+        {
+          "text": {
+            "en": "They stay the same when a host moves to another network.",
+            "mk": "Остануваат исти кога хостот се премести во друга мрежа."
+          },
+          "correct": true,
+          "why": {
+            "en": "They are flat; an IP address depends on the subnet.",
+            "mk": "Рамни се; IP адресата зависи од подмрежата."
+          }
+        },
+        {
+          "text": {
+            "en": "They are 128 bits long.",
+            "mk": "Долги се 128 бита."
+          },
+          "correct": false,
+          "why": {
+            "en": "That's IPv6.",
+            "mk": "Тоа е IPv6."
+          }
+        },
+        {
+          "text": {
+            "en": "They are 48 bits long.",
+            "mk": "Долги се 48 бита."
+          },
+          "correct": true,
+          "why": {
+            "en": "IPv4 has 32.",
+            "mk": "IPv4 има 32."
+          }
+        },
+        {
+          "text": {
+            "en": "They are link-layer addresses.",
+            "mk": "Тие се адреси на податочен слој."
+          },
+          "correct": true,
+          "why": {
+            "en": "IP addresses belong to the network layer.",
+            "mk": "IP адресите се на мрежниот слој."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which bits of a MAC address identify the manufacturer?",
+        "mk": "Кои битови од MAC адресата го идентификуваат произведувачот?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the structure of a MAC address.\n\n**Answer:** the first 24 bits (e.g. `1A-23-F9`).\n\n**Watch out:** the manufacturer says nothing about where the host is.",
+        "mk": "**Што се бара:** структурата на MAC адресата.\n\n**Одговор:** првите 24 бита (на пр. `1A-23-F9`).\n\n**Внимавај:** произведувачот не кажува ништо за тоа каде е хостот."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the last 24",
+            "mk": "последните 24"
+          },
+          "correct": false,
+          "why": {
+            "en": "The manufacturer numbers its cards with them.",
+            "mk": "Со нив произведувачот ги нумерира картичките."
+          }
+        },
+        {
+          "text": {
+            "en": "the first 8",
+            "mk": "првите 8"
+          },
+          "correct": false,
+          "why": {
+            "en": "The OUI has three bytes.",
+            "mk": "OUI има три бајти."
+          }
+        },
+        {
+          "text": {
+            "en": "all 48",
+            "mk": "сите 48"
+          },
+          "correct": false,
+          "why": {
+            "en": "The whole address identifies one card.",
+            "mk": "Целата адреса идентификува една картичка."
+          }
+        },
+        {
+          "text": {
+            "en": "the first 24",
+            "mk": "првите 24"
+          },
+          "correct": true,
+          "why": {
+            "en": "The OUI, bought from IEEE.",
+            "mk": "OUI, се купува од IEEE."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What is true about ARP?",
+        "mk": "Што е точно за ARP?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** how ARP works.\n\n**Answer:** broadcast query, unicast reply, soft state, one LAN only.\n\n**Watch out:** DNS works across the whole Internet, ARP only inside the LAN.",
+        "mk": "**Што се бара:** како работи ARP.\n\n**Одговор:** broadcast барање, unicast одговор, привремени записи, само во една LAN.\n\n**Внимавај:** DNS работи низ целиот Интернет, ARP само во LAN."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "An administrator must fill in the table.",
+            "mk": "Табелата мора да ја пополни администратор."
+          },
+          "correct": false,
+          "why": {
+            "en": "ARP is plug-and-play.",
+            "mk": "ARP е plug-and-play."
+          }
+        },
+        {
+          "text": {
+            "en": "It finds the MAC address for a known IP address in the same LAN.",
+            "mk": "Ја наоѓа MAC адресата за позната IP адреса во истата LAN."
+          },
+          "correct": true,
+          "why": {
+            "en": "That's its only job.",
+            "mk": "Тоа е неговата единствена задача."
+          }
+        },
+        {
+          "text": {
+            "en": "Entries expire after a while (TTL).",
+            "mk": "Записите истекуваат по некое време (TTL)."
+          },
+          "correct": true,
+          "why": {
+            "en": "Typically 20 minutes.",
+            "mk": "Обично 20 минути."
+          }
+        },
+        {
+          "text": {
+            "en": "The query is sent to FF-FF-FF-FF-FF-FF.",
+            "mk": "Барањето се праќа на FF-FF-FF-FF-FF-FF."
+          },
+          "correct": true,
+          "why": {
+            "en": "Everyone in the LAN must hear it.",
+            "mk": "Сите во LAN мора да го слушнат."
+          }
+        },
+        {
+          "text": {
+            "en": "The reply is unicast.",
+            "mk": "Одговорот е unicast."
+          },
+          "correct": true,
+          "why": {
+            "en": "The asker's MAC was in the query.",
+            "mk": "MAC адресата на прашувачот беше во барањето."
+          }
+        },
+        {
+          "text": {
+            "en": "It finds the MAC address of a host in another network.",
+            "mk": "Ја наоѓа MAC адресата на хост во друга мрежа."
+          },
+          "correct": false,
+          "why": {
+            "en": "For that the host asks for the default gateway's MAC.",
+            "mk": "Тогаш хостот ја бара MAC адресата на default gateway."
+          }
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "Match the Ethernet frame field with its purpose.",
+        "mk": "Поврзи го полето од Етернет рамката со неговата намена."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the fields of an Ethernet frame.\n\n**Answer:** preamble, type, CRC, destination, source.\n\n**Watch out:** the frame has **no** TTL, which is why loops between switches are so dangerous.",
+        "mk": "**Што се бара:** полињата на Етернет рамката.\n\n**Одговор:** preamble, type, CRC, destination, source.\n\n**Внимавај:** рамката **нема** TTL, затоа јамките меѓу преклопници се толку опасни."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "Synchronises the receiver's clock:",
+            "mk": "Го синхронизира часовникот на примачот:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "Preamble",
+            "mk": "Preamble"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Says which higher-layer protocol gets the data:",
+            "mk": "Кажува кој протокол од повисоко ниво ги добива податоците:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "Type",
+            "mk": "Type"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Detects errors in the frame:",
+            "mk": "Открива грешки во рамката:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "CRC (FCS)",
+            "mk": "CRC (FCS)"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "The switch forwards by this field:",
+            "mk": "Преклопникот препраќа според ова поле:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "Destination address",
+            "mk": "Destination address"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "The switch learns from this field:",
+            "mk": "Преклопникот учи од ова поле:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "Source address",
+            "mk": "Source address"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "Preamble",
+          "mk": "Preamble"
+        },
+        {
+          "en": "Source address",
+          "mk": "Source address"
+        },
+        {
+          "en": "Destination address",
+          "mk": "Destination address"
+        },
+        {
+          "en": "Time to live",
+          "mk": "Time to live"
+        },
+        {
+          "en": "Type",
+          "mk": "Type"
+        },
+        {
+          "en": "CRC (FCS)",
+          "mk": "CRC (FCS)"
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why does Ethernet have a minimum frame length?",
+        "mk": "Зошто Етернет има минимална должина на рамка?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the reason for the 64-byte minimum.\n\n**Formula:** transmission time ≥ 2 · propagation delay.\n\n**Answer:** collision detection.\n\n**Watch out:** short data is padded up to 46 bytes.",
+        "mk": "**Што се бара:** причината за минимумот од 64 бајти.\n\n**Формула:** време на пренос ≥ 2 · доцнење на пропагација.\n\n**Одговор:** откривање колизии.\n\n**Внимавај:** кратките податоци се дополнуваат до 46 бајти."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "so that a collision can always be detected",
+            "mk": "за секогаш да може да се открие колизија"
+          },
+          "correct": true,
+          "why": {
+            "en": "The sender must still be sending when the collision comes back.",
+            "mk": "Испраќачот мора сѐ уште да праќа кога колизијата ќе се врати."
+          }
+        },
+        {
+          "text": {
+            "en": "to reduce the number of collisions",
+            "mk": "за да се намали бројот на колизии"
+          },
+          "correct": false,
+          "why": {
+            "en": "The number doesn't depend on it; only detection does.",
+            "mk": "Бројот не зависи од тоа; само откривањето."
+          }
+        },
+        {
+          "text": {
+            "en": "so that one station can't occupy the network",
+            "mk": "за една станица да не ја окупира мрежата"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the reason for the **maximum** length.",
+            "mk": "Тоа е причината за **максималната** должина."
+          }
+        },
+        {
+          "text": {
+            "en": "so that the CRC can be computed",
+            "mk": "за да може да се пресмета CRC"
+          },
+          "correct": false,
+          "why": {
+            "en": "CRC works for any length.",
+            "mk": "CRC работи за која било должина."
+          }
+        }
+      ]
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "The Ethernet frame: preamble 7 B, SFD 1 B, destination address 6 B, source address 6 B, type 2 B, data, FCS 4 B. After how many received bytes can a **cut-through** switch start forwarding?",
+        "mk": "Етернет рамка: preamble 7 B, SFD 1 B, дестинациска адреса 6 B, изворна адреса 6 B, type 2 B, податоци, FCS 4 B. По колку примени бајти преклопник на принцип на прободување (**cut-through**) може да почне да препраќа?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the earliest moment to forward.\n\n**Idea:** it needs only the destination address.\n\n**Numbers:** 7 + 1 + 6 = 14.\n\n**Answer:** 14 B.\n\n**Watch out:** because it doesn't wait for the FCS, it also forwards damaged frames; store-and-forward doesn't.",
+        "mk": "**Што се бара:** најраниот момент за препраќање.\n\n**Идеја:** му треба само дестинациската адреса.\n\n**Бројки:** 7 + 1 + 6 = 14.\n\n**Одговор:** 14 B.\n\n**Внимавај:** бидејќи не го чека FCS, препраќа и оштетени рамки; store-and-forward не."
+      },
+      "answer": 14,
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": 20,
+          "note": {
+            "en": "The source address isn't needed to forward.",
+            "mk": "Изворната адреса не е потребна за препраќање."
+          }
+        },
+        {
+          "answer": 8,
+          "note": {
+            "en": "The destination address hasn't arrived yet.",
+            "mk": "Дестинациската адреса сѐ уште не е пристигната."
+          }
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "Compare the devices.",
+        "mk": "Спореди ги уредите."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** three devices on three layers.\n\n**Answer:** hub = layer 1, switch = layer 2, router = layer 3.\n\n**Watch out:** a switch separates collision domains, but not broadcast domains.",
+        "mk": "**Што се бара:** три уреди на три слоја.\n\n**Одговор:** хаб = слој 1, преклопник = слој 2, рутер = слој 3.\n\n**Внимавај:** преклопникот ги одвојува колизиските, но не и бродкаст домените."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "Repeats every bit on all ports; one collision domain:",
+            "mk": "Го повторува секој бит на сите порти; еден колизиски домен:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "hub",
+            "mk": "хаб"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Forwards frames by MAC address, learns by itself:",
+            "mk": "Препраќа рамки по MAC адреса, учи сам:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "switch",
+            "mk": "преклопник"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Forwards datagrams by IP address, separates broadcast domains:",
+            "mk": "Препраќа датаграми по IP адреса, ги одвојува бродкаст домените:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "router",
+            "mk": "рутер"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "switch",
+          "mk": "преклопник"
+        },
+        {
+          "en": "DNS server",
+          "mk": "DNS сервер"
+        },
+        {
+          "en": "router",
+          "mk": "рутер"
+        },
+        {
+          "en": "hub",
+          "mk": "хаб"
+        }
+      ]
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "A frame arrives at a switch. Put the steps of self-learning and forwarding in order.",
+        "mk": "Рамка пристигнува на преклопник. Подреди ги чекорите на самоучење и препраќање."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the algorithm of a switch.\n\n**Answer:** learn from the source, look up the destination, forward or flood.\n\n**Watch out:** learning always happens first, even when the destination is unknown.",
+        "mk": "**Што се бара:** алгоритмот на преклопникот.\n\n**Одговор:** учи од изворот, побарај ја дестинацијата, препрати или преплави.\n\n**Внимавај:** учењето секогаш е прво, дури и кога дестинацијата е непозната."
+      },
+      "layout": "verticalNumbered",
+      "items": [
+        {
+          "en": "Store the source MAC address and the incoming port in the table",
+          "mk": "Запиши ја изворната MAC адреса и влезната порта во табелата"
+        },
+        {
+          "en": "If it isn't found, send the frame to all ports except the incoming one",
+          "mk": "Ако не е најдена, прати ја рамката на сите порти освен влезната"
+        },
+        {
+          "en": "If it is found, send the frame only to that port (or drop it if it is the incoming one)",
+          "mk": "Ако е најдена, прати ја рамката само на таа порта (или отфрли ја ако е влезната)"
+        },
+        {
+          "en": "Look up the destination MAC address in the table",
+          "mk": "Побарај ја дестинациската MAC адреса во табелата"
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "Store the source MAC address and the incoming port in the table",
+          "mk": "Запиши ја изворната MAC адреса и влезната порта во табелата"
+        },
+        {
+          "en": "Look up the destination MAC address in the table",
+          "mk": "Побарај ја дестинациската MAC адреса во табелата"
+        },
+        {
+          "en": "If it is found, send the frame only to that port (or drop it if it is the incoming one)",
+          "mk": "Ако е најдена, прати ја рамката само на таа порта (или отфрли ја ако е влезната)"
+        },
+        {
+          "en": "If it isn't found, send the frame to all ports except the incoming one",
+          "mk": "Ако не е најдена, прати ја рамката на сите порти освен влезната"
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Four computers are connected to one switch (half-duplex). How many domains are there?",
+        "mk": "Четири компјутери се поврзани на еден преклопник (half-duplex). Колку домени има?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** domains of one switch.\n\n**Answer:** 4 and 1.\n\n**Watch out:** with full duplex there are no collisions at all.",
+        "mk": "**Што се бара:** домени кај еден преклопник.\n\n**Одговор:** 4 и 1.\n\n**Внимавај:** со full duplex воопшто нема колизии."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "1 collision and 1 broadcast domain",
+            "mk": "1 колизиски и 1 бродкаст домен"
+          },
+          "correct": false,
+          "why": {
+            "en": "That would be a hub.",
+            "mk": "Тоа би било хаб."
+          }
+        },
+        {
+          "text": {
+            "en": "4 collision and 1 broadcast domain",
+            "mk": "4 колизиски и 1 бродкаст домен"
+          },
+          "correct": true,
+          "why": {
+            "en": "Each port is its own collision domain.",
+            "mk": "Секоја порта е посебен колизиски домен."
+          }
+        },
+        {
+          "text": {
+            "en": "4 collision and 4 broadcast domains",
+            "mk": "4 колизиски и 4 бродкаст домени"
+          },
+          "correct": false,
+          "why": {
+            "en": "Broadcast passes through a switch.",
+            "mk": "Broadcast минува низ преклопник."
+          }
+        },
+        {
+          "text": {
+            "en": "1 collision and 4 broadcast domains",
+            "mk": "1 колизиски и 4 бродкаст домени"
+          },
+          "correct": false,
+          "why": {
+            "en": "Swapped, and never possible.",
+            "mk": "Заменети места, а и никогаш не е можно."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which two methods are most common for splitting **broadcast** domains?",
+        "mk": "Кои два методи се најчести за разбивање на **бродкаст** домени?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** what stops a broadcast.\n\n**Answer:** routers and VLANs.\n\n**Watch out:** read whether the question says broadcast or collision.",
+        "mk": "**Што се бара:** што го запира broadcast.\n\n**Одговор:** рутери и VLAN.\n\n**Внимавај:** прочитај дали прашањето вели бродкаст или колизиски."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "bridges and switches without VLANs",
+            "mk": "мостови и преклопници без VLAN"
+          },
+          "correct": false,
+          "why": {
+            "en": "They split only collision domains.",
+            "mk": "Тие ги делат само колизиските домени."
+          }
+        },
+        {
+          "text": {
+            "en": "DHCP and more servers",
+            "mk": "DHCP и повеќе сервери"
+          },
+          "correct": false,
+          "why": {
+            "en": "Services don't change the domains.",
+            "mk": "Услугите не ги менуваат домените."
+          }
+        },
+        {
+          "text": {
+            "en": "routers and VLANs",
+            "mk": "рутери и VLAN мрежи"
+          },
+          "correct": true,
+          "why": {
+            "en": "Both stop layer 2 broadcast.",
+            "mk": "И двете го запираат broadcast од слој 2."
+          }
+        },
+        {
+          "text": {
+            "en": "hubs and repeaters",
+            "mk": "хабови и повторувачи"
+          },
+          "correct": false,
+          "why": {
+            "en": "They repeat everything.",
+            "mk": "Тие повторуваат сѐ."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What describes the Spanning Tree Protocol best?",
+        "mk": "Што најдобро го опишува Spanning Tree протоколот?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the purpose of STP.\n\n**Answer:** no switching loops.\n\n**Watch out:** without STP one broadcast in a loop circles forever, because frames have no TTL.",
+        "mk": "**Што се бара:** целта на STP.\n\n**Одговор:** без јамки меѓу преклопници.\n\n**Внимавај:** без STP еден broadcast во јамка кружи вечно, бидејќи рамките немаат TTL."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it lets a switch act as a router",
+            "mk": "овозможува преклопник да работи како рутер"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a layer 3 switch.",
+            "mk": "Тоа е преклопник од слој 3."
+          }
+        },
+        {
+          "text": {
+            "en": "it finds the shortest path between any two hosts",
+            "mk": "го наоѓа најкраткиот пат меѓу секои два хоста"
+          },
+          "correct": false,
+          "why": {
+            "en": "All paths go along one tree, often not the shortest way.",
+            "mk": "Сите патишта одат по едно дрво, често не најкраткиот."
+          }
+        },
+        {
+          "text": {
+            "en": "it removes loops between switches",
+            "mk": "ги отстранува јамките меѓу преклопници"
+          },
+          "correct": true,
+          "why": {
+            "en": "Redundant links are blocked until they are needed.",
+            "mk": "Резервните линкови се блокирани додека не затребаат."
+          }
+        },
+        {
+          "text": {
+            "en": "it lets a switch choose the best switching mode",
+            "mk": "овозможува преклопник да го избере најдобриот мод"
+          },
+          "correct": false,
+          "why": {
+            "en": "Store-and-forward or cut-through isn't STP's business.",
+            "mk": "Store-and-forward или cut-through не е работа на STP."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What are the benefits of VLANs?",
+        "mk": "Кои се придобивките од VLAN?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** why VLANs are used.\n\n**Answer:** smaller broadcast domains, logical grouping.\n\n**Watch out:** traffic between VLANs needs a router.",
+        "mk": "**Што се бара:** зошто се користат VLAN.\n\n**Одговор:** помали бродкаст домени, логичко групирање.\n\n**Внимавај:** за сообраќај меѓу VLAN мрежи треба рутер."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "they segment broadcast domains",
+            "mk": "овозможуваат сегментација на бродкаст домени"
+          },
+          "correct": true,
+          "why": {
+            "en": "A broadcast stays inside its VLAN.",
+            "mk": "Broadcast останува во својата VLAN."
+          }
+        },
+        {
+          "text": {
+            "en": "they remove the need for broadcast domains",
+            "mk": "ја елиминираат потребата од бродкаст домени"
+          },
+          "correct": false,
+          "why": {
+            "en": "They create more of them.",
+            "mk": "Тие создаваат повеќе домени."
+          }
+        },
+        {
+          "text": {
+            "en": "they divide users by function only if they are on the same LAN segment",
+            "mk": "ги делат корисниците по функција само ако се на ист LAN сегмент"
+          },
+          "correct": false,
+          "why": {
+            "en": "The point is that they don't have to be.",
+            "mk": "Поентата е дека не мора да бидат."
+          }
+        },
+        {
+          "text": {
+            "en": "they divide the network logically, independently of the wiring",
+            "mk": "ја делат мрежата логички, независно од каблирањето"
+          },
+          "correct": true,
+          "why": {
+            "en": "A user can change group without changing the cable.",
+            "mk": "Корисник може да смени група без да се смени кабел."
+          }
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "Station 3333 sends a frame to station 5555, and all stations are connected through two hubs. Stations 1111, 2222 and 4444 also receive the signal.",
+        "mk": "Станицата 3333 праќа рамка до станицата 5555, а сите станици се поврзани преку два хаба. Сигналот го примаат и станиците 1111, 2222 и 4444."
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** what hubs do with a frame.\n\n**Answer:** true: a hub repeats the bits on all other ports; the other cards drop the frame because the address isn't theirs.\n\n**Watch out:** that makes listening to others' traffic easy; a switch would send it only to 5555 (after learning).",
+        "mk": "**Што се бара:** што прават хабовите со рамка.\n\n**Одговор:** точно: хабот ги повторува битовите на сите други порти; другите картички ја отфрлаат рамката бидејќи адресата не е нивна.\n\n**Внимавај:** затоа е лесно да се прислушкува туѓ сообраќај; преклопник би ја пратил само до 5555 (откако научил)."
+      },
+      "answer": true
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why are jumbo frames (e.g. 9000 B) used with Gigabit Ethernet?",
+        "mk": "Зошто се користат jumbo рамки (на пр. 9000 B) кај Gigabit Етернет?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the reason for jumbo frames.\n\n**Numbers:** the 18 B of header and trailer are 1.2 % of 1518 B, but only 0.2 % of 9018 B.\n\n**Answer:** efficiency.\n\n**Watch out:** all devices on the path in the LAN must support them.",
+        "mk": "**Што се бара:** причината за jumbo рамки.\n\n**Бројки:** 18 B заглавје и опашка се 1.2 % од 1518 B, а само 0.2 % од 9018 B.\n\n**Одговор:** ефикасност.\n\n**Внимавај:** мора да ги поддржуваат сите уреди на патот во LAN."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "to detect more errors",
+            "mk": "за да се откријат повеќе грешки"
+          },
+          "correct": false,
+          "why": {
+            "en": "A longer frame is rather harder to protect.",
+            "mk": "Подолга рамка потешко се заштитува."
+          }
+        },
+        {
+          "text": {
+            "en": "to increase the minimum frame",
+            "mk": "за да се зголеми минималната рамка"
+          },
+          "correct": false,
+          "why": {
+            "en": "They raise the maximum.",
+            "mk": "Тие го зголемуваат максимумот."
+          }
+        },
+        {
+          "text": {
+            "en": "to allow more users",
+            "mk": "за повеќе корисници"
+          },
+          "correct": false,
+          "why": {
+            "en": "The number of users doesn't depend on the frame size.",
+            "mk": "Бројот на корисници не зависи од големината на рамката."
+          }
+        },
+        {
+          "text": {
+            "en": "for higher efficiency",
+            "mk": "за поголема ефикасност"
+          },
+          "correct": true,
+          "why": {
+            "en": "Less header and fewer interrupts per byte of data.",
+            "mk": "Помалку заглавја и прекини по бајт податоци."
+          }
+        }
+      ]
+    }
+  ]
+}

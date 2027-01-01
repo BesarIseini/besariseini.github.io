@@ -1,0 +1,970 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "dig-lecture-06-audio",
+  "revision": 1,
+  "courseId": "DIG",
+  "topicId": "sound",
+  "category": "Lecture",
+  "title": {
+    "en": "DIG – Lecture 6: Audio digitization in practice"
+  },
+  "description": {
+    "en": "Nyquist, quantization error, ADPCM, MIDI, preservation and access formats, bit rates, equipment and file naming."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "duration": 1500,
+  "timed": false,
+  "shuffleQuestions": true,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Notes",
+    "audio"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which frequency range is given as the range of human hearing?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "20 Hz – 2 kHz"
+          },
+          "correct": false,
+          "why": {
+            "en": "One zero short: 2 kHz is in the middle of the range, where speech is."
+          }
+        },
+        {
+          "text": {
+            "en": "150 Hz – 17 kHz"
+          },
+          "correct": false,
+          "why": {
+            "en": "This is closer to what many people notice in practice, not the range that is quoted."
+          }
+        },
+        {
+          "text": {
+            "en": "20 kHz – 48 kHz"
+          },
+          "correct": false,
+          "why": {
+            "en": "Everything above 20 kHz is ultrasound; 48 kHz is a sampling rate."
+          }
+        },
+        {
+          "text": {
+            "en": "20 Hz – 20 kHz"
+          },
+          "correct": true,
+          "why": {
+            "en": "The textbook range; most people really hear a bit less, especially at the top."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the lowest and highest frequency people can hear.\n\n**Answer:** 20 Hz to 20 kHz.\n\n**Watch out:** in practice most people start hearing higher and stop around 17–18 kHz, but the definition uses 20 Hz and 20 kHz."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A signal has components up to {=f} kHz. What is the smallest sampling rate, in kHz, that the Nyquist theorem allows?"
+      },
+      "points": 1,
+      "vars": {
+        "f": {
+          "from": 5,
+          "to": 22
+        }
+      },
+      "answer": "=2*f",
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": "=f",
+          "note": {
+            "en": "That equals the highest frequency. Each period needs at least two samples."
+          }
+        },
+        {
+          "answer": "=f/2",
+          "note": {
+            "en": "You divided by 2. The sampling rate has to be twice the frequency, not half of it."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the minimum sampling rate for $f_{max} = {=f}$ kHz.\n\n**Formula:** $f_s \\ge 2 \\cdot f_{max}$, where $f_s$ is the sampling rate.\n\n**Numbers:** $2 \\cdot {=f} = {=2*f}$.\n\n**Answer:** ${=2*f}$ kHz.\n\n**Watch out:** a lower rate causes aliasing: high frequencies come back as false lower ones."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why do 44.1 kHz and 48 kHz work as sampling rates for everything people can hear?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Both are the rates that MP3 compresses best"
+          },
+          "correct": false,
+          "why": {
+            "en": "The reason is how sampling works, not a file format."
+          }
+        },
+        {
+          "text": {
+            "en": "Both are more than twice 20 kHz"
+          },
+          "correct": true,
+          "why": {
+            "en": "Nyquist asks for at least 2 · 20 = 40 kHz, and both rates are above it."
+          }
+        },
+        {
+          "text": {
+            "en": "Both are higher than 20 kHz"
+          },
+          "correct": false,
+          "why": {
+            "en": "True, but not enough: 30 kHz is also above 20 kHz and would still lose the highest tones."
+          }
+        },
+        {
+          "text": {
+            "en": "Both are divisible by the 24-bit depth"
+          },
+          "correct": false,
+          "why": {
+            "en": "Bit depth and sampling rate are independent; neither has to divide the other."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** how the common sampling rates relate to human hearing.\n\n**Formula:** $f_s \\ge 2 \\cdot f_{max}$.\n\n**Answer:** both exceed $2 \\cdot 20 = 40$ kHz.\n\n**Watch out:** compare with twice the highest frequency, not with the frequency itself."
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "A quantizer has levels at whole numbers only (…, 4, 5, 6, …). At the sampling moment the analog signal has the value {=v}."
+      },
+      "vars": {
+        "v": {
+          "pick": [
+            2.3,
+            3.7,
+            4.2,
+            5.4,
+            6.8,
+            7.1,
+            8.6,
+            9.3
+          ]
+        }
+      },
+      "explanation": {
+        "en": "**Setting:** one sample of value {=v} and levels 1 apart.\n\n**Plan:** find the nearest level first; the error is the distance to it."
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "Which level is stored for this sample?"
+          },
+          "points": 1,
+          "answer": "=round(v)",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=ifelse(v - floor(v) < 0.5, ceiling(v), floor(v))",
+              "note": {
+                "en": "That's the farther neighbour. The quantizer takes the nearest level."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**What's asked:** the nearest level to {=v}.\n\n**Idea:** quantization replaces the real value with the closest allowed one.\n\n**Answer:** {=round(v)}."
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "How big is the quantization error, as an absolute value? (1 decimal)"
+          },
+          "points": 1,
+          "answer": "=abs(v - round(v))",
+          "tolerance": {
+            "type": "absolute",
+            "value": 0.001
+          },
+          "traps": [
+            {
+              "answer": "=1 - abs(v - round(v))",
+              "note": {
+                "en": "That's the distance to the other neighbour, not to the nearest level."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "**What's asked:** the distance between the real value and the stored level.\n\n**Numbers:** the difference between {=v} and {=round(v)}.\n\n**Answer:** {=abs(v - round(v))#1}.\n\n**Watch out:** with steps of 1 the error can never be larger than 0.5."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does ADPCM store for each new sample?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The note, its loudness and its duration"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's MIDI, which describes music and doesn't hold samples."
+          }
+        },
+        {
+          "text": {
+            "en": "The difference between the real and the predicted value"
+          },
+          "correct": true,
+          "why": {
+            "en": "Neighbouring samples are similar, so this difference is small and needs fewer bits."
+          }
+        },
+        {
+          "text": {
+            "en": "The full value of the sample with a lower sampling rate"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's just throwing samples away; ADPCM keeps the rate and codes differences."
+          }
+        },
+        {
+          "text": {
+            "en": "The number of times the previous value repeats"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's run-length encoding (RLE)."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** what Adaptive Delta Pulse Code Modulation encodes.\n\n**Answer:** the difference between the actual sample and the one predicted from the previous samples.\n\n**Watch out:** “delta” in the name is this difference; “adaptive” means the step size follows the signal."
+      }
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "A MIDI file contains the recorded sound waves of the instruments, sampled at a fixed rate."
+      },
+      "points": 1,
+      "answer": false,
+      "explanation": {
+        "en": "**What's asked:** whether MIDI stores recorded sound.\n\n**Answer:** false: MIDI is a protocol. It carries digital messages (which note, how loud, when) that a synthesizer turns into sound.\n\n**Watch out:** that's why MIDI files are tiny and sound different on different synthesizers."
+      }
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "A musician records with MIDI. Put the events in order."
+      },
+      "points": 2,
+      "layout": "verticalNumbered",
+      "items": [
+        {
+          "en": "The synthesizer sends a MIDI message"
+        },
+        {
+          "en": "The sequencer receives and records the message"
+        },
+        {
+          "en": "The musician plays a key on the synthesizer's keyboard"
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "The musician plays a key on the synthesizer's keyboard"
+        },
+        {
+          "en": "The synthesizer sends a MIDI message"
+        },
+        {
+          "en": "The sequencer receives and records the message"
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the path of information in a MIDI recording.\n\n**Answer:** key → MIDI message → sequencer.\n\n**Watch out:** the sequencer records messages, not audio."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose what each file is used for, following the recommendations for digitized audio."
+      },
+      "points": 2,
+      "layout": "tableVoneEnd-File,Use",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "WAV, 96 kHz, 24 bits"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Preservation"
+          },
+          "choices": [
+            {
+              "en": "Preservation"
+            },
+            {
+              "en": "Access"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "MP3, 192 kbps"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Access"
+          },
+          "choices": [
+            {
+              "en": "Preservation"
+            },
+            {
+              "en": "Access"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "WAV, 48 kHz, 24 bits"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Preservation"
+          },
+          "choices": [
+            {
+              "en": "Preservation"
+            },
+            {
+              "en": "Access"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** preservation or access for each format.\n\n**Answer:** WAV at 48 or 96 kHz and 24 bits is for preservation; MP3 at 192 kbps is for access.\n\n**Watch out:** both 48 and 96 kHz are accepted for preservation: the uncompressed format and the 24 bits decide, not only the higher rate."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the MP3 bit rate recommended for each use."
+      },
+      "points": 3,
+      "layout": "tableVoneEnd-Use,Bit rate",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Oral history without music (minimum level)"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "128 kbps"
+          },
+          "choices": [
+            {
+              "en": "96 kbps"
+            },
+            {
+              "en": "128 kbps"
+            },
+            {
+              "en": "192 kbps"
+            },
+            {
+              "en": "320 kbps"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Most audio (recommended level)"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "192 kbps"
+          },
+          "choices": [
+            {
+              "en": "96 kbps"
+            },
+            {
+              "en": "128 kbps"
+            },
+            {
+              "en": "192 kbps"
+            },
+            {
+              "en": "320 kbps"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Very high fidelity required (special level)"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "320 kbps"
+          },
+          "choices": [
+            {
+              "en": "96 kbps"
+            },
+            {
+              "en": "128 kbps"
+            },
+            {
+              "en": "192 kbps"
+            },
+            {
+              "en": "320 kbps"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the three recommendation levels for MP3 access copies.\n\n**Answer:** minimum 128 kbps for speech, recommended 192 kbps for most audio, special 320 kbps for very high fidelity.\n\n**Watch out:** speech has less detail than music, so it survives a lower bit rate."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "An MP3 access copy has a constant bit rate of 192 kbps and lasts {=m} minutes. How big is the audio, in MB? Use 1 kb = 1000 bits and 1 MB = 1,000,000 bytes (2 decimals)."
+      },
+      "points": 2,
+      "vars": {
+        "m": {
+          "from": 3,
+          "to": 45
+        }
+      },
+      "answer": "=192*1000*60*m/8/1000000",
+      "tolerance": {
+        "type": "absolute",
+        "value": 0.006
+      },
+      "traps": [
+        {
+          "answer": "=192*1000*60*m/1000000",
+          "note": {
+            "en": "These are megabits. Divide by 8 to get megabytes."
+          }
+        },
+        {
+          "answer": "=192*1000*m/8/1000000",
+          "note": {
+            "en": "You used minutes as if they were seconds: multiply by 60."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the size of {=m} minutes at 192 kbps.\n\n**Formula:** size in bytes $=$ bit rate $\\cdot$ seconds $/\\ 8$.\n\n**Steps:**\n\n1. Seconds: ${=m} \\cdot 60 = {=m*60}$.\n2. Megabits: $0.192 \\cdot {=m*60} = {=0.192*m*60#2}$.\n3. Megabytes: divide by 8.\n\n**Answer:** ${=192*1000*60*m/8/1000000#2}$ MB.\n\n**Watch out:** bit rates are in **bits**, file sizes in **bytes**."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "An uncompressed WAV file is recorded in {=ch} channel(s), at {=r} kHz with {=b} bits per sample. What is its data rate in kbps (1 kb = 1000 bits)?"
+      },
+      "points": 2,
+      "vars": {
+        "r": {
+          "pick": [
+            48,
+            96
+          ]
+        },
+        "b": {
+          "pick": [
+            16,
+            24
+          ]
+        },
+        "ch": {
+          "pick": [
+            1,
+            2
+          ]
+        }
+      },
+      "answer": "=r*b*ch",
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": "=r*b*ch/8",
+          "note": {
+            "en": "That's in kilobytes per second. The question asks for kilobits."
+          }
+        },
+        {
+          "answer": "=r*b*(3 - ch)",
+          "note": {
+            "en": "Check the number of channels: every channel has its own samples."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the data rate of uncompressed audio.\n\n**Formula:** data rate $=$ sampling rate $\\cdot$ bit depth $\\cdot$ channels.\n\n**Numbers:** ${=r} \\cdot {=b} \\cdot {=ch}$.\n\n**Answer:** ${=r*b*ch}$ kbps.\n\n**Watch out:** compare it with the 192 kbps of an MP3: that's why preservation files are large."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements describe audio **preservation masters**?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "They are kept as MP3 to save space"
+          },
+          "correct": false,
+          "why": {
+            "en": "MP3 is lossy; masters are WAV."
+          }
+        },
+        {
+          "text": {
+            "en": "They are faithful, best-quality copies of the original"
+          },
+          "correct": true,
+          "why": {
+            "en": "That's their whole purpose."
+          }
+        },
+        {
+          "text": {
+            "en": "They aren't opened or shared on a regular basis"
+          },
+          "correct": true,
+          "why": {
+            "en": "Everyday use goes through the access copies, so the master stays safe."
+          }
+        },
+        {
+          "text": {
+            "en": "They are edited directly when a shorter clip is needed"
+          },
+          "correct": false,
+          "why": {
+            "en": "Edits are made on copies; the master stays unedited."
+          }
+        },
+        {
+          "text": {
+            "en": "They are large files"
+          },
+          "correct": true,
+          "why": {
+            "en": "Uncompressed audio at a high rate and bit depth takes a lot of space."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the properties of preservation masters.\n\n**Answer:** best quality and faithful, large, and not used regularly.\n\n**Watch out:** the opposite set (smaller, less detailed, easily shared) describes access copies."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "You edit digitized audio for a production. Which copies should you keep?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "The unedited originals"
+          },
+          "correct": true,
+          "why": {
+            "en": "Without them no edit could be undone or redone."
+          }
+        },
+        {
+          "text": {
+            "en": "Full-length access copies"
+          },
+          "correct": true,
+          "why": {
+            "en": "People can listen to the whole recording without touching the originals."
+          }
+        },
+        {
+          "text": {
+            "en": "A MIDI version of every recording"
+          },
+          "correct": false,
+          "why": {
+            "en": "MIDI can't hold recorded speech or sound."
+          }
+        },
+        {
+          "text": {
+            "en": "Only the last edited version"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then the original content is lost for good."
+          }
+        },
+        {
+          "text": {
+            "en": "Edited copies for a specific use"
+          },
+          "correct": true,
+          "why": {
+            "en": "These are the result of the production work."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** what to keep when editing for production.\n\n**Answer:** unedited originals, full-length access copies, and the edited copies.\n\n**Watch out:** an edited clip never replaces the full recording."
+      }
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "A cassette is being digitized. Put the equipment in the order in which the signal passes through it. One item does not belong."
+      },
+      "points": 2,
+      "layout": "verticalNumbered",
+      "items": [
+        {
+          "en": "Analog-to-digital conversion unit"
+        },
+        {
+          "en": "Synthesizer"
+        },
+        {
+          "en": "Digital capture device (computer)"
+        },
+        {
+          "en": "Cassette deck"
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "Cassette deck"
+        },
+        {
+          "en": "Analog-to-digital conversion unit"
+        },
+        {
+          "en": "Digital capture device (computer)"
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the equipment chain for digitizing audio.\n\n**Answer:** cassette deck → analog-to-digital converter → digital capture device.\n\n**Watch out:** the computer can only store the signal after it has been converted to numbers."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why keep a record of what has been done during audio digitization?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "For copyright, licensing and public access"
+          },
+          "correct": false,
+          "why": {
+            "en": "Important for publishing, but it isn't why the workflow is tracked."
+          }
+        },
+        {
+          "text": {
+            "en": "For compression, conversion and noise reduction"
+          },
+          "correct": false,
+          "why": {
+            "en": "These are processing steps, not reasons for tracking."
+          }
+        },
+        {
+          "text": {
+            "en": "For higher sampling rates and a larger bit depth"
+          },
+          "correct": false,
+          "why": {
+            "en": "These are set in the capture software; a log doesn't change them."
+          }
+        },
+        {
+          "text": {
+            "en": "For quality control, accountability and problem solving"
+          },
+          "correct": true,
+          "why": {
+            "en": "The record shows what was done, by whom, and where an error came from."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the three reasons for tracking the work.\n\n**Answer:** quality control, accountability and problem solving.\n\n**Watch out:** tracking is about the process, not about the sound itself."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Quality control makes sure that the digital files are…"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "consistent"
+          },
+          "correct": true,
+          "why": {
+            "en": "Every file follows the same specifications."
+          }
+        },
+        {
+          "text": {
+            "en": "accurate"
+          },
+          "correct": true,
+          "why": {
+            "en": "They must match the original recording."
+          }
+        },
+        {
+          "text": {
+            "en": "identical in length"
+          },
+          "correct": false,
+          "why": {
+            "en": "Recordings have different lengths; only the specifications are the same."
+          }
+        },
+        {
+          "text": {
+            "en": "high quality"
+          },
+          "correct": true,
+          "why": {
+            "en": "One of the three goals."
+          }
+        },
+        {
+          "text": {
+            "en": "as small as possible"
+          },
+          "correct": false,
+          "why": {
+            "en": "Small size is a goal for access copies, not for quality control."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** what quality control should guarantee.\n\n**Answer:** high quality, accuracy and consistency."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "In the American Folklife Center's naming system, a file is called `afc1999005_sr023.wav`. What does each part say?"
+      },
+      "points": 4,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "`afc1999005`:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "the archival collection"
+          },
+          "choices": [
+            {
+              "en": "the archival collection"
+            },
+            {
+              "en": "the format of the item"
+            },
+            {
+              "en": "the item number"
+            },
+            {
+              "en": "the digital file format"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "`sr`:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "the format of the item"
+          },
+          "choices": [
+            {
+              "en": "the archival collection"
+            },
+            {
+              "en": "the format of the item"
+            },
+            {
+              "en": "the item number"
+            },
+            {
+              "en": "the digital file format"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "`023`:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "the item number"
+          },
+          "choices": [
+            {
+              "en": "the archival collection"
+            },
+            {
+              "en": "the format of the item"
+            },
+            {
+              "en": "the item number"
+            },
+            {
+              "en": "the digital file format"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "`.wav`:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "the digital file format"
+          },
+          "choices": [
+            {
+              "en": "the archival collection"
+            },
+            {
+              "en": "the format of the item"
+            },
+            {
+              "en": "the item number"
+            },
+            {
+              "en": "the digital file format"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the meaning of each part of the name.\n\n**Answer:** collection number, general format (`sr` = sound recording), item number, and the extension for the digital format.\n\n**Watch out:** the “format of the item” is the type of the original (graphic, manuscript, sound recording), not the file type."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The digitized file can't be named like the original analog tape. What should the archive provide?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "A second copy of the file with a random name"
+          },
+          "correct": false,
+          "why": {
+            "en": "That makes the connection even harder to find."
+          }
+        },
+        {
+          "text": {
+            "en": "A concordance document linking the two names"
+          },
+          "correct": true,
+          "why": {
+            "en": "It records which digital file belongs to which original."
+          }
+        },
+        {
+          "text": {
+            "en": "A checksum calculated from the analog tape"
+          },
+          "correct": false,
+          "why": {
+            "en": "A checksum needs a digital file; a tape has none."
+          }
+        },
+        {
+          "text": {
+            "en": "A lower-quality file with the original's name"
+          },
+          "correct": false,
+          "why": {
+            "en": "Quality has nothing to do with the missing link between names."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** what to do when the names can't correspond.\n\n**Answer:** a concordance document that notes the relationship between the original and the digital file.\n\n**Watch out:** the first choice is still a digital name that follows the structure of the original's."
+      }
+    }
+  ]
+}

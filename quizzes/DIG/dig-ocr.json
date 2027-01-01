@@ -1,0 +1,1159 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "dig-ocr",
+  "revision": 1,
+  "courseId": "DIG",
+  "topicId": "ocr",
+  "category": "Lecture",
+  "title": {
+    "en": "DIG – OCR: from scan to text"
+  },
+  "description": {
+    "en": "The OCR workflow, binarization, noise, morphological operations, features, classifiers and libraries."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "duration": 1800,
+  "timed": false,
+  "shuffleQuestions": true,
+  "math": true,
+  "markdown": true,
+  "tags": [
+    "Notes",
+    "ocr"
+  ],
+  "questions": [
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does OCR do?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Converts a scan into a file of smaller size"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's compression; the text would still be only pixels."
+          }
+        },
+        {
+          "text": {
+            "en": "Converts text from one language to another"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's machine translation, possible only after OCR."
+          }
+        },
+        {
+          "text": {
+            "en": "Converts digital text into images"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's printing or rendering."
+          }
+        },
+        {
+          "text": {
+            "en": "Converts images of text into digital text"
+          },
+          "correct": true,
+          "why": {
+            "en": "The result can be searched, copied and edited."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the purpose of Optical Character Recognition.\n\n**Answer:** it turns pictures of text into digital text.\n\n**Watch out:** a scanned PDF without OCR can't be searched: it's only a picture."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which tasks can OCR help with?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Recognizing license plates"
+          },
+          "correct": true,
+          "why": {
+            "en": "The plate number becomes text."
+          }
+        },
+        {
+          "text": {
+            "en": "Building a 3D model from photos"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's Structure from Motion."
+          }
+        },
+        {
+          "text": {
+            "en": "Reading passports and ID cards"
+          },
+          "correct": true,
+          "why": {
+            "en": "The data is filled in automatically."
+          }
+        },
+        {
+          "text": {
+            "en": "Processing invoices"
+          },
+          "correct": true,
+          "why": {
+            "en": "Amounts and dates don't have to be typed."
+          }
+        },
+        {
+          "text": {
+            "en": "Raising the sampling rate of a recording"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's about audio."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** typical uses of OCR.\n\n**Answer:** license plates, passports and ID cards, invoices, and also digitizing documents and automating forms."
+      }
+    },
+    {
+      "type": "ordering",
+      "question": {
+        "en": "Put the steps of an OCR workflow in order."
+      },
+      "points": 3,
+      "layout": "verticalNumbered",
+      "items": [
+        {
+          "en": "Preprocess the image (deskew, denoise, binarize)"
+        },
+        {
+          "en": "Find the lines and characters"
+        },
+        {
+          "en": "Scan or photograph the document"
+        },
+        {
+          "en": "Extract the features of each character"
+        },
+        {
+          "en": "Correct the recognized text"
+        },
+        {
+          "en": "Classify each character"
+        }
+      ],
+      "correctOrder": [
+        {
+          "en": "Scan or photograph the document"
+        },
+        {
+          "en": "Preprocess the image (deskew, denoise, binarize)"
+        },
+        {
+          "en": "Find the lines and characters"
+        },
+        {
+          "en": "Extract the features of each character"
+        },
+        {
+          "en": "Classify each character"
+        },
+        {
+          "en": "Correct the recognized text"
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the order of a classic OCR workflow.\n\n**Answer:** capture → preprocessing → segmentation → feature extraction → classification → post-processing.\n\n**Watch out:** binarization and noise removal belong to preprocessing, before any character is recognized."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "According to the course's OCR workflow, by how much can good preprocessing raise the accuracy?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "5–10%"
+          },
+          "correct": false,
+          "why": {
+            "en": "Still less than the value given in the course."
+          }
+        },
+        {
+          "text": {
+            "en": "1–2%"
+          },
+          "correct": false,
+          "why": {
+            "en": "Far too small: noise and a bad threshold ruin whole words."
+          }
+        },
+        {
+          "text": {
+            "en": "20–40%"
+          },
+          "correct": true,
+          "why": {
+            "en": "That's why it's worth doing before choosing a better engine."
+          }
+        },
+        {
+          "text": {
+            "en": "80–90%"
+          },
+          "correct": false,
+          "why": {
+            "en": "Preprocessing helps a lot, but most of the work is still done by the recognizer."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the value given in the course for the effect of preprocessing.\n\n**Answer:** 20–40%.\n\n**Watch out:** the real gain depends on the document: a clean print gains little, an old page a lot."
+      }
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which operations belong to OCR preprocessing?"
+      },
+      "points": 2,
+      "options": [
+        {
+          "text": {
+            "en": "Deskewing"
+          },
+          "correct": true,
+          "why": {
+            "en": "Straightens a page that was scanned at an angle."
+          }
+        },
+        {
+          "text": {
+            "en": "Classification of characters"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the recognition itself."
+          }
+        },
+        {
+          "text": {
+            "en": "Noise removal"
+          },
+          "correct": true,
+          "why": {
+            "en": "Cleans dots that could look like parts of letters."
+          }
+        },
+        {
+          "text": {
+            "en": "Binarization"
+          },
+          "correct": true,
+          "why": {
+            "en": "Makes the text black and the background white."
+          }
+        },
+        {
+          "text": {
+            "en": "Spell checking with a dictionary"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's post-processing, after recognition."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the steps before recognition.\n\n**Answer:** deskewing, binarization and noise removal.\n\n**Watch out:** ask whether the step works on the picture (before) or on the text (after)."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does binarization do to a grayscale image?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Splits the image into 8 bit planes"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's bit-plane slicing, from image compression."
+          }
+        },
+        {
+          "text": {
+            "en": "Turns every pixel into black or white using a threshold"
+          },
+          "correct": true,
+          "why": {
+            "en": "This separates the text from the background."
+          }
+        },
+        {
+          "text": {
+            "en": "Saves every pixel with 8 bits"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's what a grayscale image already has; after binarization 1 bit is enough."
+          }
+        },
+        {
+          "text": {
+            "en": "Turns every pixel into the median of its neighbours"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's a median filter."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the definition of binarization.\n\n**Answer:** each pixel becomes black or white, depending on a threshold.\n\n**Watch out:** “binary” here means two colors, not the binary code of a file."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What does Otsu's method assume about the image?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "The lighting changes from one part of the page to another"
+          },
+          "correct": false,
+          "why": {
+            "en": "Then one threshold for the whole page doesn't work well; that's Otsu's weakness."
+          }
+        },
+        {
+          "text": {
+            "en": "It has two classes of pixels: dark text and a light background"
+          },
+          "correct": true,
+          "why": {
+            "en": "It looks for the threshold that separates these two groups best."
+          }
+        },
+        {
+          "text": {
+            "en": "The user has already chosen a good threshold"
+          },
+          "correct": false,
+          "why": {
+            "en": "Finding the threshold automatically is the point of the method."
+          }
+        },
+        {
+          "text": {
+            "en": "It contains only letters of one known font"
+          },
+          "correct": false,
+          "why": {
+            "en": "Otsu looks at brightness and knows nothing about letters."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the assumption behind Otsu's method.\n\n**Idea:** the method uses the histogram: two hills with a valley between them.\n\n**Answer:** two classes: text = dark, background = light.\n\n**Watch out:** Otsu gives **one** threshold for the whole image."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the better binarization method for each document."
+      },
+      "points": 2,
+      "layout": "tableVoneEnd-Document,Method",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Historical page with stains and uneven light"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Sauvola or Niblack"
+          },
+          "choices": [
+            {
+              "en": "Otsu"
+            },
+            {
+              "en": "Sauvola or Niblack"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Clean modern print with even light"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Otsu"
+          },
+          "choices": [
+            {
+              "en": "Otsu"
+            },
+            {
+              "en": "Sauvola or Niblack"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** a global or a local threshold.\n\n**Idea:** Sauvola and Niblack calculate a separate threshold around each pixel, Otsu one for the whole page.\n\n**Answer:** stains and uneven light → Sauvola or Niblack; clean and even → Otsu.\n\n**Watch out:** a local method isn't always better: it's slower and has parameters to set."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "Otsu's method chose the threshold {=t}. Pixels with a value **below** it become black. How many of these pixels become black: {=x}?"
+      },
+      "points": 1,
+      "vars": {
+        "t": {
+          "pick": [
+            110,
+            120,
+            130,
+            140
+          ]
+        },
+        "x": {
+          "pick": [
+            [
+              30,
+              45,
+              200,
+              220,
+              90,
+              240,
+              210
+            ],
+            [
+              25,
+              180,
+              60,
+              75,
+              230,
+              215,
+              100
+            ],
+            [
+              250,
+              40,
+              235,
+              205,
+              190,
+              85,
+              225
+            ],
+            [
+              15,
+              55,
+              95,
+              70,
+              245,
+              160,
+              80
+            ]
+          ]
+        }
+      },
+      "answer": "=sum(x < t)",
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": "=sum(x >= t)",
+          "note": {
+            "en": "These are the pixels that become white."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** how many values are below {=t}.\n\n**Idea:** compare each pixel with the threshold; dark pixels have small values.\n\n**Answer:** {=sum(x < t)}.\n\n**Watch out:** 0 is black and 255 is white."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "How does salt-and-pepper noise look?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Scattered single white and black pixels"
+          },
+          "correct": true,
+          "why": {
+            "en": "As if someone had spilled salt and pepper on the page."
+          }
+        },
+        {
+          "text": {
+            "en": "Wide dark stripes along one side"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's usually a shadow near the spine of a book."
+          }
+        },
+        {
+          "text": {
+            "en": "A soft blur over the whole page"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's an unfocused or moved photo."
+          }
+        },
+        {
+          "text": {
+            "en": "Square blocks around the letters"
+          },
+          "correct": false,
+          "why": {
+            "en": "Those are JPEG artifacts."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the look of salt-and-pepper noise.\n\n**Answer:** randomly scattered black and white pixels."
+      }
+    },
+    {
+      "type": "numeric",
+      "question": {
+        "en": "A median filter looks at this 3 × 3 window (row by row): {=x}. What is the new value of the pixel in the middle?"
+      },
+      "points": 2,
+      "vars": {
+        "x": {
+          "pick": [
+            [
+              120,
+              122,
+              118,
+              121,
+              255,
+              119,
+              123,
+              0,
+              124
+            ],
+            [
+              80,
+              82,
+              255,
+              79,
+              0,
+              84,
+              81,
+              83,
+              86
+            ],
+            [
+              200,
+              198,
+              201,
+              0,
+              255,
+              203,
+              199,
+              202,
+              205
+            ],
+            [
+              60,
+              0,
+              63,
+              61,
+              255,
+              64,
+              62,
+              65,
+              66
+            ]
+          ]
+        }
+      },
+      "answer": "=median(x)",
+      "tolerance": {
+        "type": "strict"
+      },
+      "traps": [
+        {
+          "answer": "=round(mean(x))",
+          "note": {
+            "en": "That's the mean. The outliers 0 and 255 pull it away, which is why the median is used."
+          }
+        },
+        {
+          "answer": "=x[5]",
+          "note": {
+            "en": "That's the old value in the middle; the filter replaces it."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the median of the nine values.\n\n**Steps:**\n\n1. Sort the values: {=sort(x)}.\n2. Take the fifth of the nine values: {=median(x)}.\n\n**Answer:** {=median(x)}.\n\n**Watch out:** sort first; the value in the middle of the window isn't the median."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Why does a median filter remove salt-and-pepper noise better than an average?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It raises the resolution of the image"
+          },
+          "correct": false,
+          "why": {
+            "en": "The number of pixels stays the same."
+          }
+        },
+        {
+          "text": {
+            "en": "It changes only the pixels that are noisy"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's applied to every pixel; it just changes most of them very little."
+          }
+        },
+        {
+          "text": {
+            "en": "Extreme values don't affect the median"
+          },
+          "correct": true,
+          "why": {
+            "en": "A single 0 or 255 ends up at the end of the sorted list."
+          }
+        },
+        {
+          "text": {
+            "en": "It calculates faster than an average"
+          },
+          "correct": false,
+          "why": {
+            "en": "Sorting is slower than adding."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the advantage of the median.\n\n**Answer:** an outlier can't move the median much, but it pulls the average towards itself."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the morphological operation described. The white (1) pixels are the shape."
+      },
+      "points": 2,
+      "layout": "tableVoneEnd-Effect,Operation",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Makes shapes thinner"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Erosion"
+          },
+          "choices": [
+            {
+              "en": "Erosion"
+            },
+            {
+              "en": "Dilation"
+            },
+            {
+              "en": "Opening"
+            },
+            {
+              "en": "Closing"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Makes shapes thicker"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Dilation"
+          },
+          "choices": [
+            {
+              "en": "Erosion"
+            },
+            {
+              "en": "Dilation"
+            },
+            {
+              "en": "Opening"
+            },
+            {
+              "en": "Closing"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Erosion, then dilation: removes small dots"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Opening"
+          },
+          "choices": [
+            {
+              "en": "Erosion"
+            },
+            {
+              "en": "Dilation"
+            },
+            {
+              "en": "Opening"
+            },
+            {
+              "en": "Closing"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Dilation, then erosion: fills small holes"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Closing"
+          },
+          "choices": [
+            {
+              "en": "Erosion"
+            },
+            {
+              "en": "Dilation"
+            },
+            {
+              "en": "Opening"
+            },
+            {
+              "en": "Closing"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the four basic morphological operations.\n\n**Answer:** erosion shrinks, dilation grows, opening removes dots, closing fills holes.\n\n**Watch out:** the name of the combination follows its result: closing closes holes."
+      }
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "One row of a binary image is `0 1 1 1 0 1 0` (1 = shape). A pixel looks at itself and its left and right neighbour; outside the row everything is 0. Write rows with spaces, like the one above."
+      },
+      "explanation": {
+        "en": "**Setting:** one binary row and a window of three pixels.\n\n**Plan:** erosion and dilation both start from the original row; opening uses the result of the erosion."
+      },
+      "questions": [
+        {
+          "type": "short_text",
+          "question": {
+            "en": "Write the row after **erosion** (a pixel stays 1 only if all three pixels are 1)."
+          },
+          "points": 1,
+          "answers": {
+            "en": [
+              "0 0 1 0 0 0 0",
+              "0010000"
+            ]
+          },
+          "mistakes": 0,
+          "explanation": {
+            "en": "**What's asked:** the eroded row.\n\n**Steps:**\n\n1. Only the third pixel has 1 on both sides.\n2. The single 1 near the end loses, as its neighbours are 0.\n\n**Answer:** `0 0 1 0 0 0 0`.\n\n**Watch out:** use the original row for every pixel, not the row you are writing."
+          }
+        },
+        {
+          "type": "short_text",
+          "question": {
+            "en": "Now apply **dilation** to the original row (a pixel becomes 1 if at least one of the three pixels is 1)."
+          },
+          "points": 1,
+          "answers": {
+            "en": [
+              "1 1 1 1 1 1 1",
+              "1111111"
+            ]
+          },
+          "mistakes": 0,
+          "explanation": {
+            "en": "**What's asked:** the dilated row.\n\n**Idea:** every pixel in this row has a 1 next to it or is 1 itself.\n\n**Answer:** `1 1 1 1 1 1 1`."
+          }
+        },
+        {
+          "type": "short_text",
+          "question": {
+            "en": "Write the row after **opening** (erosion, and then dilation of the result)."
+          },
+          "points": 1,
+          "answers": {
+            "en": [
+              "0 1 1 1 0 0 0",
+              "0111000"
+            ]
+          },
+          "mistakes": 0,
+          "explanation": {
+            "en": "**What's asked:** the row after opening.\n\n**Steps:**\n\n1. Erosion gives `0 0 1 0 0 0 0`.\n2. Dilation of that gives `0 1 1 1 0 0 0`.\n\n**Answer:** `0 1 1 1 0 0 0`.\n\n**Watch out:** the large shape is back to its size, but the single dot is gone: that's the purpose of opening."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Is each algorithm used for feature extraction or for classification in OCR?"
+      },
+      "points": 2,
+      "layout": "tableVoneEnd-Algorithm,Step",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "HOG (Histogram of Oriented Gradients)"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Feature extraction"
+          },
+          "choices": [
+            {
+              "en": "Feature extraction"
+            },
+            {
+              "en": "Classification"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "k-Nearest Neighbors (k-NN)"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Classification"
+          },
+          "choices": [
+            {
+              "en": "Feature extraction"
+            },
+            {
+              "en": "Classification"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Zernike moments"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Feature extraction"
+          },
+          "choices": [
+            {
+              "en": "Feature extraction"
+            },
+            {
+              "en": "Classification"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Support Vector Machine (SVM)"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "Classification"
+          },
+          "choices": [
+            {
+              "en": "Feature extraction"
+            },
+            {
+              "en": "Classification"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the step to which each algorithm belongs.\n\n**Answer:** HOG and Zernike moments describe a character; k-NN and SVM decide which character it is.\n\n**Watch out:** a CNN does both: it learns the features and classifies."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which kind of classifier is used the most in OCR today?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "k-Nearest Neighbors (k-NN)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Simple, but slow with many examples and sensitive to small shifts."
+          }
+        },
+        {
+          "text": {
+            "en": "Otsu's method"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's binarization, not classification."
+          }
+        },
+        {
+          "text": {
+            "en": "Support Vector Machines (SVM)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Good with hand-made features; mostly replaced by neural networks."
+          }
+        },
+        {
+          "text": {
+            "en": "Convolutional neural networks (CNN)"
+          },
+          "correct": true,
+          "why": {
+            "en": "They learn useful features from examples by themselves."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the most common modern classifier.\n\n**Answer:** neural networks, especially convolutional ones."
+      }
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Choose the OCR tool that fits each description."
+      },
+      "points": 2,
+      "layout": "tableVoneEnd-Description,Tool",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Traditional engine, fast on clean print"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "PyTesseract"
+          },
+          "choices": [
+            {
+              "en": "PyTesseract"
+            },
+            {
+              "en": "EasyOCR"
+            },
+            {
+              "en": "PaddleOCR"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Deep learning model that doesn't support Macedonian yet"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "EasyOCR"
+          },
+          "choices": [
+            {
+              "en": "PyTesseract"
+            },
+            {
+              "en": "EasyOCR"
+            },
+            {
+              "en": "PaddleOCR"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Strong on structured documents, such as tables"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "PaddleOCR"
+          },
+          "choices": [
+            {
+              "en": "PyTesseract"
+            },
+            {
+              "en": "EasyOCR"
+            },
+            {
+              "en": "PaddleOCR"
+            }
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the strengths and limits of three OCR libraries.\n\n**Answer:** PyTesseract is traditional and fast, EasyOCR lacks Macedonian, PaddleOCR is good with structured documents.\n\n**Watch out:** check the supported languages before choosing a tool."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "What is the advantage of a vision API (OpenAI, Gemini) over a local OCR library?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "It works without an internet connection"
+          },
+          "correct": false,
+          "why": {
+            "en": "A cloud API can't work offline."
+          }
+        },
+        {
+          "text": {
+            "en": "It always gives exactly the same text for the same picture"
+          },
+          "correct": false,
+          "why": {
+            "en": "Such models can give slightly different answers and even invent words."
+          }
+        },
+        {
+          "text": {
+            "en": "No local installation or preprocessing is needed"
+          },
+          "correct": true,
+          "why": {
+            "en": "You send the picture and get the text back."
+          }
+        },
+        {
+          "text": {
+            "en": "The document never leaves your computer"
+          },
+          "correct": false,
+          "why": {
+            "en": "The opposite: it's sent to a server, which matters for personal data."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the main benefit of vision APIs.\n\n**Answer:** no local installation and no preprocessing.\n\n**Watch out:** think about privacy and cost before you send scanned documents."
+      }
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which problem of Cyrillic OCR can't be solved by a better scan or better preprocessing?"
+      },
+      "points": 1,
+      "options": [
+        {
+          "text": {
+            "en": "Cyrillic letters are too small for a scanner"
+          },
+          "correct": false,
+          "why": {
+            "en": "They have the same size as Latin ones."
+          }
+        },
+        {
+          "text": {
+            "en": "Cyrillic text can't be binarized"
+          },
+          "correct": false,
+          "why": {
+            "en": "Binarization works with brightness and not with alphabets."
+          }
+        },
+        {
+          "text": {
+            "en": "Some symbols don't exist in Unicode"
+          },
+          "correct": true,
+          "why": {
+            "en": "There is no code to write, even when the symbol is recognized."
+          }
+        },
+        {
+          "text": {
+            "en": "Cyrillic is written from right to left"
+          },
+          "correct": false,
+          "why": {
+            "en": "It's written from left to right."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "**What's asked:** the main problem of Cyrillic in OCR.\n\n**Answer:** some symbols aren't in Unicode.\n\n**Watch out:** this is about rare and old symbols: the whole modern Macedonian alphabet is in Unicode."
+      }
+    }
+  ]
+}

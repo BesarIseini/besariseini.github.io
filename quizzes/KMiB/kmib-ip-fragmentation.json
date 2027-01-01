@@ -1,0 +1,627 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-ip-fragmentation",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "network-layer",
+  "category": "Practical",
+  "title": {
+    "en": "KMiB – Practice: IP fragmentation",
+    "mk": "КМиБ – Вежби: IP фрагментација"
+  },
+  "description": {
+    "en": "Fragment tables, several links with different MTU and both directions. New numbers in every attempt.",
+    "mk": "Табели со фрагменти, повеќе линкови со различен MTU и двете насоки. Нови броеви во секој обид."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 1500,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "fragmentation",
+    "ip",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A router receives an IP packet of **{=L} bytes** (header + data, the header is 20 B). The next link has an MTU of **{=M} bytes**. Fill in the table of fragments.",
+        "mk": "Рутер прима IP пакет од **{=L} бајти** (заглавје + податоци, заглавјето е 20 B). Следниот линк има MTU од **{=M} бајти**. Пополни ја табелата со фрагменти."
+      },
+      "points": 6,
+      "explanation": {
+        "en": "**What's asked:** the length, flag and offset of each fragment for L = {=L} B, MTU = {=M} B.\n\n**Formula:** data per fragment = the largest multiple of 8 that is ≤ MTU − 20; offset = data sent before / 8.\n\n**Numbers:** data = {=L} − 20 = {=L-20} B; per fragment {=M} − 20 = {=M-20}, so {=p} B. {=L-20} = 3 · {=p} + {=r}.\n\n**Answer:** three fragments of {=p+20} B with flag 1 and offsets 0, {=p/8}, {=2*p/8}; the last one of {=r+20} B with flag 0 and offset {=3*p/8}.\n\n**Watch out:** every fragment gets its own 20-byte header, so the lengths add up to more than {=L}.",
+        "mk": "**Што се бара:** должина, знаменце и offset на секој фрагмент за L = {=L} B, MTU = {=M} B.\n\n**Формула:** податоци по фрагмент = најголемиот број делив со 8 што е ≤ MTU − 20; offset = претходно пратени податоци / 8.\n\n**Бројки:** податоци = {=L} − 20 = {=L-20} B; по фрагмент {=M} − 20 = {=M-20}, значи {=p} B. {=L-20} = 3 · {=p} + {=r}.\n\n**Одговор:** три фрагменти од {=p+20} B со flag 1 и offset 0, {=p/8}, {=2*p/8}; последниот од {=r+20} B со flag 0 и offset {=3*p/8}.\n\n**Внимавај:** секој фрагмент добива свое заглавје од 20 бајти, па збирот на должините е поголем од {=L}."
+      },
+      "vars": {
+        "M": {
+          "from": 620,
+          "to": 1500,
+          "step": 20
+        },
+        "r": {
+          "from": 40,
+          "to": 480
+        },
+        "p": "(M - 20) %/% 8 * 8",
+        "L": "3*p + 20 + r"
+      },
+      "fixedOrder": true,
+      "layout": "tableN|Length,Frag flag,Offset|1,2,3,4",
+      "tableN": {
+        "rows": 4,
+        "columns": 3
+      },
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=p+20",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=p",
+              "note": {
+                "en": "Add the 20-byte header back.",
+                "mk": "Додај го назад заглавјето од 20 бајти."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=p+20",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=p/8",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=1*(M %/% 8)",
+              "note": {
+                "en": "The header isn't data: only MTU − 20 bytes of data fit, rounded down to a multiple of 8.",
+                "mk": "Заглавјето не е податок: собира само MTU − 20 бајти податоци, надолу до делив со 8."
+              }
+            },
+            {
+              "answer": "=1*p",
+              "note": {
+                "en": "That's in bytes; the offset counts units of 8 bytes.",
+                "mk": "Тоа е во бајти; offset се брои во единици од 8 бајти."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=p+20",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 1,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=2*p/8",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=2*(M %/% 8)",
+              "note": {
+                "en": "The header isn't data: only MTU − 20 bytes of data fit, rounded down to a multiple of 8.",
+                "mk": "Заглавјето не е податок: собира само MTU − 20 бајти податоци, надолу до делив со 8."
+              }
+            },
+            {
+              "answer": "=2*p",
+              "note": {
+                "en": "That's in bytes; the offset counts units of 8 bytes.",
+                "mk": "Тоа е во бајти; offset се брои во единици од 8 бајти."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=r+20",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=r",
+              "note": {
+                "en": "That's only the data; add the 20-byte header.",
+                "mk": "Тоа се само податоците; додај го заглавјето од 20 бајти."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": "",
+          "answer": "=3*p/8",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=3*(M %/% 8)",
+              "note": {
+                "en": "The header isn't data: only MTU − 20 bytes of data fit, rounded down to a multiple of 8.",
+                "mk": "Заглавјето не е податок: собира само MTU − 20 бајти податоци, надолу до делив со 8."
+              }
+            },
+            {
+              "answer": "=3*p",
+              "note": {
+                "en": "That's in bytes; the offset counts units of 8 bytes.",
+                "mk": "Тоа е во бајти; offset се брои во единици од 8 бајти."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "question": {
+        "en": "Host A sends an IP packet of **{=s[1]} B** to host B. The links on the path have MTU **{=s[2]} B, {=s[3]} B and {=s[4]} B**, in that order from A to B. The IP header is 20 B.",
+        "mk": "Хостот A праќа IP пакет од **{=s[1]} B** до хостот B. Линковите на патеката имаат MTU **{=s[2]} B, {=s[3]} B и {=s[4]} B**, по тој редослед од A до B. IP заглавјето е 20 B."
+      },
+      "explanation": {
+        "en": "**Setting:** a {=s[1]} B packet and three links with different MTU.\n\n**Plan:** fragment at the first link that is too small, then follow every fragment on its own.",
+        "mk": "**Поставка:** пакет од {=s[1]} B и три линка со различен MTU.\n\n**План:** фрагментирај на првиот премал линк, па следи го секој фрагмент посебно."
+      },
+      "vars": {
+        "s": {
+          "pick": [
+            [
+              1500,
+              500,
+              600,
+              550,
+              4,
+              500,
+              60,
+              5,
+              480
+            ],
+            [
+              3000,
+              1000,
+              1200,
+              1100,
+              4,
+              996,
+              72,
+              5,
+              976
+            ],
+            [
+              1800,
+              820,
+              850,
+              1000,
+              3,
+              820,
+              200,
+              5,
+              800
+            ],
+            [
+              2400,
+              700,
+              900,
+              800,
+              4,
+              700,
+              360,
+              7,
+              680
+            ],
+            [
+              2000,
+              620,
+              1000,
+              900,
+              4,
+              620,
+              200,
+              5,
+              600
+            ],
+            [
+              4000,
+              1300,
+              1500,
+              1400,
+              4,
+              1300,
+              160,
+              5,
+              1280
+            ]
+          ]
+        }
+      },
+      "questions": [
+        {
+          "type": "numeric",
+          "question": {
+            "en": "How many fragments does B receive?",
+            "mk": "Колку фрагменти добива B?"
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** the number of fragments in the direction A → B.\n\n**Idea:** the first link is the smallest, so everything is cut there and fits the later ones.\n\n**Numbers:** ({=s[1]} − 20) / {=s[9]} = {=(s[1]-20)/s[9]#2} → {=s[5]} fragments.\n\n**Answer:** {=s[5]}.\n\n**Watch out:** don't fragment again at the larger MTUs, and don't glue fragments together: only B reassembles.",
+            "mk": "**Што се бара:** бројот на фрагменти во насока A → B.\n\n**Идеја:** првиот линк е најмал, па сѐ се дели таму и потоа собира.\n\n**Бројки:** ({=s[1]} − 20) / {=s[9]} = {=(s[1]-20)/s[9]#2} → {=s[5]} фрагменти.\n\n**Одговор:** {=s[5]}.\n\n**Внимавај:** не фрагментирај повторно кај поголемите MTU и не спојувај фрагменти: тоа го прави само B."
+          },
+          "answer": "=s[5]",
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "What is the length of the **first** fragment (bytes)?",
+            "mk": "Колкава е должината на **првиот** фрагмент (бајти)?"
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** the size of a full fragment.\n\n**Numbers:** {=s[2]} − 20 = {=s[2]-20}, down to a multiple of 8: {=s[9]}; plus the header: {=s[6]}.\n\n**Answer:** {=s[6]} B.\n\n**Watch out:** the length includes the header.",
+            "mk": "**Што се бара:** големината на полн фрагмент.\n\n**Бројки:** {=s[2]} − 20 = {=s[2]-20}, надолу до делив со 8: {=s[9]}; плус заглавјето: {=s[6]}.\n\n**Одговор:** {=s[6]} B.\n\n**Внимавај:** должината го вклучува и заглавјето."
+          },
+          "answer": "=s[6]",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=s[9]",
+              "note": {
+                "en": "That's the data only, without the header.",
+                "mk": "Тоа се само податоците, без заглавјето."
+              }
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "What is the length of the **last** fragment (bytes)?",
+            "mk": "Колкава е должината на **последниот** фрагмент (бајти)?"
+          },
+          "points": 1,
+          "explanation": {
+            "en": "**What's asked:** what is left for the last fragment.\n\n**Numbers:** {=s[1]-20} − {=s[5]-1} · {=s[9]} = {=s[7]-20} B of data, plus 20 B.\n\n**Answer:** {=s[7]} B.\n\n**Watch out:** subtract the original header once before dividing.",
+            "mk": "**Што се бара:** што останува за последниот фрагмент.\n\n**Бројки:** {=s[1]-20} − {=s[5]-1} · {=s[9]} = {=s[7]-20} B податоци, плус 20 B.\n\n**Одговор:** {=s[7]} B.\n\n**Внимавај:** одземи го оригиналното заглавје еднаш пред да делиш."
+          },
+          "answer": "=s[7]",
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": "=s[7]-20",
+              "note": {
+                "en": "Add the 20-byte header.",
+                "mk": "Додај го заглавјето од 20 бајти."
+              }
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "question": {
+            "en": "The same packet is now sent from B to A (the links in the **opposite** order). How many fragments does A receive?",
+            "mk": "Истиот пакет сега се праќа од B до A (линковите по **обратен** редослед). Колку фрагменти добива A?"
+          },
+          "points": 2,
+          "explanation": {
+            "en": "**What's asked:** fragments when the smallest link is the last one.\n\n**Idea:** fragments that fit the first links can still be too big for the last one and are cut **again**, each on its own.\n\n**Steps:**\n\n1. cut for MTU {=s[4]}\n2. check every piece at MTU {=s[3]}\n3. cut every piece longer than {=s[2]} at the last link\n\n**Answer:** {=s[8]}.\n\n**Watch out:** the count usually differs from the other direction: small leftovers aren't merged.",
+            "mk": "**Што се бара:** фрагменти кога најмалиот линк е последен.\n\n**Идеја:** фрагментите што собираат на првите линкови може да се преголеми за последниот и се делат **повторно**, секој посебно.\n\n**Чекори:**\n\n1. подели за MTU {=s[4]}\n2. провери го секое парче кај MTU {=s[3]}\n3. подели го секое парче подолго од {=s[2]} на последниот линк\n\n**Одговор:** {=s[8]}.\n\n**Внимавај:** бројот најчесто се разликува од другата насока: малите остатоци не се спојуваат."
+          },
+          "answer": "=s[8]",
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "A network has an MTU of 1326 bytes. A packet of 4017 bytes in total arrives; its header is **22 bytes** in this task. Fill in the last fragment.",
+        "mk": "Мрежа има MTU од 1326 бајти. Пристига пакет од вкупно 4017 бајти; во оваа задача заглавјето е **22 бајти**. Пополни го последниот фрагмент."
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** the last fragment for L = 4017, MTU = 1326, header 22.\n\n**Numbers:** data: 4017 − 22 = 3995; per fragment 1326 − 22 = 1304 = 8 · 163. 3 · 1304 = 3912, left 83.\n\n**Answer:** fragment 4, length 83 + 22 = 105, offset 3912 / 8 = 489, flag 0.\n\n**Watch out:** read the header size in the task; it isn't always 20.",
+        "mk": "**Што се бара:** последниот фрагмент за L = 4017, MTU = 1326, заглавје 22.\n\n**Бројки:** податоци: 4017 − 22 = 3995; по фрагмент 1326 − 22 = 1304 = 8 · 163. 3 · 1304 = 3912, остануваат 83.\n\n**Одговор:** фрагмент 4, должина 83 + 22 = 105, offset 3912 / 8 = 489, flag 0.\n\n**Внимавај:** прочитај колкаво е заглавјето во задачата; не е секогаш 20."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "number",
+          "textBefore": {
+            "en": "It is fragment number",
+            "mk": "Тој е фрагмент број"
+          },
+          "textAfter": {
+            "en": "; length =",
+            "mk": "; должина ="
+          },
+          "answer": 4,
+          "tolerance": {
+            "type": "strict"
+          }
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": {
+            "en": "B; offset =",
+            "mk": "B; offset ="
+          },
+          "answer": 105,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 103,
+              "note": {
+                "en": "The header here is 22 B, not 20 B.",
+                "mk": "Заглавјето овде е 22 B, не 20 B."
+              }
+            },
+            {
+              "answer": 83,
+              "note": {
+                "en": "That's only the data.",
+                "mk": "Тоа се само податоците."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": {
+            "en": "; frag flag =",
+            "mk": "; frag flag ="
+          },
+          "answer": 489,
+          "tolerance": {
+            "type": "strict"
+          },
+          "traps": [
+            {
+              "answer": 3912,
+              "note": {
+                "en": "In units of 8 bytes: 3912 / 8.",
+                "mk": "Во единици од 8 бајти: 3912 / 8."
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "textBefore": "",
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": 0,
+          "tolerance": {
+            "type": "strict"
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Three fragments of one datagram arrive at the destination, and one is lost. What happens?",
+        "mk": "До дестинацијата пристигнуваат три фрагменти од еден датаграм, а еден е изгубен. Што се случува?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** losing one fragment.\n\n**Answer:** the whole datagram is lost.\n\n**Watch out:** this is one reason why IPv6 routers don't fragment.",
+        "mk": "**Што се бара:** губење на еден фрагмент.\n\n**Одговор:** се губи целиот датаграм.\n\n**Внимавај:** ова е една причина зошто IPv6 рутерите не фрагментираат."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "the destination drops the whole datagram",
+            "mk": "дестинацијата го отфрла целиот датаграм"
+          },
+          "correct": true,
+          "why": {
+            "en": "Without all the pieces it can't be reassembled; TCP (if used) sends everything again.",
+            "mk": "Без сите делови не може да се состави; TCP (ако се користи) праќа сѐ повторно."
+          }
+        },
+        {
+          "text": {
+            "en": "the three fragments are passed up to TCP",
+            "mk": "трите фрагменти се предаваат на TCP"
+          },
+          "correct": false,
+          "why": {
+            "en": "IP passes up only complete datagrams.",
+            "mk": "IP предава нагоре само комплетни датаграми."
+          }
+        },
+        {
+          "text": {
+            "en": "the destination asks IP for the lost fragment only",
+            "mk": "дестинацијата бара од IP само изгубениот фрагмент"
+          },
+          "correct": false,
+          "why": {
+            "en": "IP has no acknowledgements or retransmission.",
+            "mk": "IP нема потврди ни повторно праќање."
+          }
+        },
+        {
+          "text": {
+            "en": "the last router sends the lost fragment again",
+            "mk": "последниот рутер повторно го праќа изгубениот фрагмент"
+          },
+          "correct": false,
+          "why": {
+            "en": "Routers keep no copies of forwarded packets.",
+            "mk": "Рутерите не чуваат копии од препратените пакети."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "A fragment has flag = 1, offset = 185 and length 1500 B (20 B header). What follows from that?",
+        "mk": "Фрагмент има flag = 1, offset = 185 и должина 1500 B (заглавје 20 B). Што следува од тоа?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** reading one fragment's header.\n\n**Numbers:** 185 · 8 = 1480; 1500 − 20 = 1480 = 185 · 8.\n\n**Answer:** 1480 B before it, more follow, the next offset is 370.\n\n**Watch out:** offset × 8 gives bytes.",
+        "mk": "**Што се бара:** читање на заглавјето на еден фрагмент.\n\n**Бројки:** 185 · 8 = 1480; 1500 − 20 = 1480 = 185 · 8.\n\n**Одговор:** 1480 B пред него, следат уште, следниот offset е 370.\n\n**Внимавај:** offset × 8 дава бајти."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "it isn't the last fragment",
+            "mk": "не е последниот фрагмент"
+          },
+          "correct": true,
+          "why": {
+            "en": "Flag 1 means more fragments follow.",
+            "mk": "Flag 1 значи дека следат уште фрагменти."
+          }
+        },
+        {
+          "text": {
+            "en": "185 bytes of data come before it",
+            "mk": "пред него има 185 бајти податоци"
+          },
+          "correct": false,
+          "why": {
+            "en": "The offset counts units of 8 bytes.",
+            "mk": "Offset брои единици од 8 бајти."
+          }
+        },
+        {
+          "text": {
+            "en": "1480 bytes of data come before it",
+            "mk": "пред него има 1480 бајти податоци"
+          },
+          "correct": true,
+          "why": {
+            "en": "185 · 8 = 1480.",
+            "mk": "185 · 8 = 1480."
+          }
+        },
+        {
+          "text": {
+            "en": "the next fragment has offset 370",
+            "mk": "следниот фрагмент има offset 370"
+          },
+          "correct": true,
+          "why": {
+            "en": "It carries 1480 B = 185 units: 185 + 185.",
+            "mk": "Носи 1480 B = 185 единици: 185 + 185."
+          }
+        },
+        {
+          "text": {
+            "en": "it is the first fragment",
+            "mk": "тој е првиот фрагмент"
+          },
+          "correct": false,
+          "why": {
+            "en": "The first one has offset 0.",
+            "mk": "Првиот има offset 0."
+          }
+        }
+      ]
+    }
+  ]
+}

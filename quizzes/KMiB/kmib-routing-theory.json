@@ -1,0 +1,1391 @@
+{
+  "$schema": "../../../schema/quiz.schema.json",
+  "formatVersion": 1,
+  "key": "kmib-routing-theory",
+  "revision": 1,
+  "courseId": "KMiB",
+  "topicId": "routing",
+  "category": "Lecture",
+  "title": {
+    "en": "KMiB – Routing: theory (control plane)",
+    "mk": "КМиБ – Рутирање: теорија (контролна рамнина)"
+  },
+  "description": {
+    "en": "Link-state and distance-vector, OSPF, RIP, BGP and SDN: questions from old second midterms, with explanations.",
+    "mk": "Link-state и distance-vector, OSPF, RIP, BGP и SDN: прашања од стари втори колоквиуми, со објаснувања."
+  },
+  "date": "2027-01-01",
+  "languages": [
+    "mk",
+    "en"
+  ],
+  "defaultLanguage": "mk",
+  "duration": 2100,
+  "timed": false,
+  "shuffleQuestions": true,
+  "markdown": true,
+  "tags": [
+    "routing",
+    "ospf",
+    "bgp",
+    "Midterm 2"
+  ],
+  "questions": [
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Link-state, distance-vector or neither?",
+        "mk": "Link-state, distance-vector или ниеден?"
+      },
+      "points": 5,
+      "explanation": {
+        "en": "**What's asked:** features of the two families of routing algorithms.\n\n**Idea:** link-state: **everything about my links to everyone**; distance-vector: **everything I know to my neighbours only**.\n\n**Answer:** BGP is path-vector, so neither in the strict sense.\n\n**Watch out:** don't swap what is sent and to whom.",
+        "mk": "**Што се бара:** одлики на двете фамилии рутирачки алгоритми.\n\n**Идеја:** link-state: **сѐ за моите линкови до сите**; distance-vector: **сѐ што знам само до соседите**.\n\n**Одговор:** BGP е path-vector, па строго гледано ниеден.\n\n**Внимавај:** не мешај што се праќа и на кого."
+      },
+      "fixedOrder": true,
+      "layout": "tableVoneEnd-Property,Algorithm",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Uses Dijkstra's algorithm",
+            "mk": "Го користи алгоритмот на Дијкстра"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "link-state",
+            "mk": "link-state"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Uses the Bellman–Ford equation",
+            "mk": "Ја користи равенката на Белман-Форд"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "distance-vector",
+            "mk": "distance-vector"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Every router has the same view of the whole topology",
+            "mk": "Сите рутери имаат ист поглед на целата топологија"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "link-state",
+            "mk": "link-state"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "The topology is known only from the neighbours' point of view",
+            "mk": "Топологијата се знае само од перспектива на соседите"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "distance-vector",
+            "mk": "distance-vector"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Sends information about its own links to all routers",
+            "mk": "Праќа информации за своите линкови до сите рутери"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "link-state",
+            "mk": "link-state"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Sends its whole table of distances to the neighbours",
+            "mk": "Ја праќа целата табела со растојанија до соседите"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "distance-vector",
+            "mk": "distance-vector"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "OSPF is an example",
+            "mk": "OSPF е претставник"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "link-state",
+            "mk": "link-state"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "RIP is an example",
+            "mk": "RIP е претставник"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "distance-vector",
+            "mk": "distance-vector"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "BGP is an example",
+            "mk": "BGP е претставник"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "neither",
+            "mk": "ниеден"
+          },
+          "choices": [
+            {
+              "en": "link-state",
+              "mk": "link-state"
+            },
+            {
+              "en": "distance-vector",
+              "mk": "distance-vector"
+            },
+            {
+              "en": "neither",
+              "mk": "ниеден"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Link-state algorithms send the state of their links to …",
+        "mk": "Link-state алгоритмите ја праќаат состојбата на своите линкови до …"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** who gets the link-state information.\n\n**Answer:** all routers (in OSPF: all routers in the area).\n\n**Watch out:** the neighbours pass it on, but the content is meant for everyone.",
+        "mk": "**Што се бара:** кој ги добива информациите за линковите.\n\n**Одговор:** сите рутери (кај OSPF: сите во областа).\n\n**Внимавај:** соседите ја препраќаат, но содржината е наменета за сите."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "routers of the same manufacturer",
+            "mk": "рутерите од ист производител"
+          },
+          "correct": false,
+          "why": {
+            "en": "Open standards don't depend on the vendor.",
+            "mk": "Отворените стандарди не зависат од производителот."
+          }
+        },
+        {
+          "text": {
+            "en": "their neighbours and the neighbours' neighbours",
+            "mk": "своите соседи и соседите на соседите"
+          },
+          "correct": false,
+          "why": {
+            "en": "There is no such limit; the LSA is flooded everywhere.",
+            "mk": "Нема такво ограничување; LSA се шири насекаде."
+          }
+        },
+        {
+          "text": {
+            "en": "only their neighbours",
+            "mk": "само своите соседи"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's what distance-vector does (with its distances).",
+            "mk": "Така прави distance-vector (со своите растојанија)."
+          }
+        },
+        {
+          "text": {
+            "en": "all routers in the network",
+            "mk": "сите рутери во мрежата"
+          },
+          "correct": true,
+          "why": {
+            "en": "Flooding gives every router the full map.",
+            "mk": "Со преплавување секој рутер ја добива целата мапа."
+          }
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "Match each protocol with its type.",
+        "mk": "Поврзи го секој протокол со неговиот тип."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the class of five protocols.\n\n**Answer:** OSPF and IS-IS link-state; RIP and IGRP distance-vector; BGP path-vector.\n\n**Watch out:** IS-IS sounds like IGRP but belongs with OSPF.",
+        "mk": "**Што се бара:** класата на пет протоколи.\n\n**Одговор:** OSPF и IS-IS link-state; RIP и IGRP distance-vector; BGP path-vector.\n\n**Внимавај:** IS-IS звучи слично на IGRP, но оди со OSPF."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "OSPF:",
+            "mk": "OSPF:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "link-state",
+            "mk": "link-state"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "IS-IS:",
+            "mk": "IS-IS:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "link-state",
+            "mk": "link-state"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "RIP:",
+            "mk": "RIP:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "distance-vector",
+            "mk": "distance-vector"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "IGRP:",
+            "mk": "IGRP:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "distance-vector",
+            "mk": "distance-vector"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "BGP:",
+            "mk": "BGP:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "path-vector",
+            "mk": "path-vector"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "static routing",
+          "mk": "статичко рутирање"
+        },
+        {
+          "en": "path-vector",
+          "mk": "path-vector"
+        },
+        {
+          "en": "distance-vector",
+          "mk": "distance-vector"
+        },
+        {
+          "en": "link-state",
+          "mk": "link-state"
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "Complete the sentence.",
+        "mk": "Дополни ја реченицата."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** the typical weakness of distance-vector.\n\n**Idea:** bad news travels slowly: two routers keep believing each other's old route.\n\n**Answer:** count-to-infinity, partly, poisoned reverse.\n\n**Watch out:** poisoned reverse solves loops of **two** routers only, so the answer is *partly*.",
+        "mk": "**Што се бара:** типичната слабост на distance-vector.\n\n**Идеја:** лошите вести патуваат бавно: два рутера си ја веруваат старата рута еден на друг.\n\n**Одговор:** број-до-бесконечност, делумно, poisoned reverse.\n\n**Внимавај:** poisoned reverse ги решава само јамките со **два** рутера, затоа е *делумно*."
+      },
+      "fixedOrder": true,
+      "layout": "ordered",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "Distance-vector algorithms can suffer from the",
+            "mk": "Кај distance-vector алгоритмите може да се јави"
+          },
+          "textAfter": {
+            "en": "problem, which can be",
+            "mk": "проблемот, кој може"
+          },
+          "answer": {
+            "en": "count-to-infinity",
+            "mk": "број-до-бесконечност"
+          },
+          "choices": [
+            {
+              "en": "count-to-infinity",
+              "mk": "број-до-бесконечност"
+            },
+            {
+              "en": "broadcast storm",
+              "mk": "бродкаст бура"
+            },
+            {
+              "en": "slow start",
+              "mk": "бавен старт"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": {
+            "en": "avoided with",
+            "mk": "да се избегне со"
+          },
+          "answer": {
+            "en": "partly",
+            "mk": "делумно"
+          },
+          "choices": [
+            {
+              "en": "partly",
+              "mk": "делумно"
+            },
+            {
+              "en": "completely",
+              "mk": "целосно"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": "",
+          "textAfter": {
+            "en": ".",
+            "mk": "."
+          },
+          "answer": {
+            "en": "poisoned reverse",
+            "mk": "poisoned reverse"
+          },
+          "choices": [
+            {
+              "en": "poisoned reverse",
+              "mk": "poisoned reverse"
+            },
+            {
+              "en": "slow start",
+              "mk": "slow start"
+            },
+            {
+              "en": "longest prefix matching",
+              "mk": "longest prefix matching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "true_false",
+      "question": {
+        "en": "With poisoned reverse, a loop of three or more routers can still count to infinity.",
+        "mk": "И со poisoned reverse, јамка од три или повеќе рутери сѐ уште може да брои до бесконечност."
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the limit of poisoned reverse.\n\n**Answer:** true: each router lies only to the neighbour it routes through, and doesn't see longer loops.\n\n**Watch out:** RIP therefore also limits the cost: 16 means unreachable.",
+        "mk": "**Што се бара:** ограничувањето на poisoned reverse.\n\n**Одговор:** точно: секој рутер му го крие патот само на соседот преку кој рутира, а подолгите јамки не ги гледа.\n\n**Внимавај:** затоа RIP ја ограничува и цената: 16 значи недостапно."
+      },
+      "answer": true
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which are features of OSPF?",
+        "mk": "Кои се карактеристики на OSPF?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** what describes OSPF and not RIP.\n\n**Answer:** cost from bandwidth, classless, directly over IP.\n\n**Watch out:** \"30 seconds\" and \"15 hops\" always point to RIP.",
+        "mk": "**Што се бара:** што го опишува OSPF, а не RIP.\n\n**Одговор:** цена од пропусен опсег, бескласен, директно над IP.\n\n**Внимавај:** \"30 секунди\" и \"15 скокови\" секогаш упатуваат на RIP."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Every router broadcasts its whole table every 30 seconds.",
+            "mk": "Секој рутер на секои 30 секунди праќа broadcast со целата табела."
+          },
+          "correct": false,
+          "why": {
+            "en": "That's RIP.",
+            "mk": "Тоа е RIP."
+          }
+        },
+        {
+          "text": {
+            "en": "Its messages travel directly in IP datagrams.",
+            "mk": "Неговите пораки патуваат директно во IP датаграми."
+          },
+          "correct": true,
+          "why": {
+            "en": "No TCP or UDP; protocol number 89.",
+            "mk": "Без TCP или UDP; протокол број 89."
+          }
+        },
+        {
+          "text": {
+            "en": "The number of hops is limited to 15.",
+            "mk": "Бројот на скокови е ограничен на 15."
+          },
+          "correct": false,
+          "why": {
+            "en": "Also RIP.",
+            "mk": "И тоа е RIP."
+          }
+        },
+        {
+          "text": {
+            "en": "It uses cost as its metric, derived from the link bandwidth.",
+            "mk": "Користи цена како метрика, пресметана од пропусниот опсег на линкот."
+          },
+          "correct": true,
+          "why": {
+            "en": "By default the cost falls as bandwidth grows.",
+            "mk": "Вообичаено цената паѓа со растот на опсегот."
+          }
+        },
+        {
+          "text": {
+            "en": "It is classless and supports VLSM and CIDR.",
+            "mk": "Бескласен е и поддржува VLSM и CIDR."
+          },
+          "correct": true,
+          "why": {
+            "en": "LSAs carry the mask with every network.",
+            "mk": "LSA ја носи маската со секоја мрежа."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Which OSPF message is used to discover neighbours?",
+        "mk": "Која OSPF порака се користи за откривање соседи?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** the message for finding neighbours.\n\n**Answer:** Hello.\n\n**Watch out:** the other three exchange the database after neighbours are found.",
+        "mk": "**Што се бара:** пораката за наоѓање соседи.\n\n**Одговор:** Hello.\n\n**Внимавај:** другите три ја разменуваат базата откако соседите се пронајдени."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Link state update",
+            "mk": "Link state update"
+          },
+          "correct": false,
+          "why": {
+            "en": "Carries the LSAs themselves.",
+            "mk": "Ги носи самите LSA."
+          }
+        },
+        {
+          "text": {
+            "en": "Hello",
+            "mk": "Hello"
+          },
+          "correct": true,
+          "why": {
+            "en": "Sent periodically; it also shows that the neighbour is alive.",
+            "mk": "Се праќа периодично; покажува и дека соседот е жив."
+          }
+        },
+        {
+          "text": {
+            "en": "Link state request",
+            "mk": "Link state request"
+          },
+          "correct": false,
+          "why": {
+            "en": "Asks a neighbour for missing LSAs.",
+            "mk": "Бара од соседот LSA што недостигаат."
+          }
+        },
+        {
+          "text": {
+            "en": "Link state acknowledgment",
+            "mk": "Link state acknowledgment"
+          },
+          "correct": false,
+          "why": {
+            "en": "Confirms received LSAs.",
+            "mk": "Потврдува примени LSA."
+          }
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "Match the kind of router in hierarchical OSPF.",
+        "mk": "Поврзи го видот рутер во хиерархискиот OSPF."
+      },
+      "points": 3,
+      "explanation": {
+        "en": "**What's asked:** four roles in OSPF with areas.\n\n**Answer:** area border, backbone, AS boundary, internal.\n\n**Watch out:** *area* border stays inside the AS; *AS* boundary goes out of it.",
+        "mk": "**Што се бара:** четири улоги во OSPF со области.\n\n**Одговор:** граничен на област, 'рбетен, граничен на АС, внатрешен.\n\n**Внимавај:** граничен на *област* останува во АС; граничен на *АС* излегува од него."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "Summarises distances to networks in its area and advertises them to the backbone:",
+            "mk": "Ги сумаризира растојанијата до мрежите во својата област и ги рекламира кон 'рбетот:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "area border router",
+            "mk": "граничен рутер на област"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Runs OSPF only inside the backbone area:",
+            "mk": "Извршува OSPF само во 'рбетната област:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "backbone router",
+            "mk": "'рбетен рутер"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Connects to other autonomous systems:",
+            "mk": "Се поврзува со други автономни системи:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "AS boundary router",
+            "mk": "граничен рутер на АС"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Has all interfaces in one non-backbone area:",
+            "mk": "Ги има сите интерфејси во една област што не е 'рбетна:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "internal router",
+            "mk": "внатрешен рутер"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "backbone router",
+          "mk": "'рбетен рутер"
+        },
+        {
+          "en": "AS boundary router",
+          "mk": "граничен рутер на АС"
+        },
+        {
+          "en": "default gateway",
+          "mk": "стандарден излез"
+        },
+        {
+          "en": "area border router",
+          "mk": "граничен рутер на област"
+        },
+        {
+          "en": "internal router",
+          "mk": "внатрешен рутер"
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which statements about BGP are true?",
+        "mk": "Кои искази за BGP се точни?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the basics of BGP.\n\n**Answer:** glue of the Internet, reachability + policy, over TCP.\n\n**Watch out:** OSPF runs directly over IP, RIP over UDP and BGP over TCP.",
+        "mk": "**Што се бара:** основите на BGP.\n\n**Одговор:** лепак на Интернет, достапност + политика, преку TCP.\n\n**Внимавај:** OSPF оди директно над IP, RIP над UDP, а BGP над TCP."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It is the glue that holds the Internet together.",
+            "mk": "Тој е \"лепакот\" што го држи Интернетот заедно."
+          },
+          "correct": true,
+          "why": {
+            "en": "It is the de facto inter-AS protocol.",
+            "mk": "Тој е де факто протоколот меѓу АС."
+          }
+        },
+        {
+          "text": {
+            "en": "It is a link-state protocol.",
+            "mk": "Тој е link-state протокол."
+          },
+          "correct": false,
+          "why": {
+            "en": "It is path-vector: routes carry AS-PATH.",
+            "mk": "Тој е path-vector: рутите носат AS-PATH."
+          }
+        },
+        {
+          "text": {
+            "en": "Its messages are exchanged over TCP connections.",
+            "mk": "Неговите пораки се разменуваат преку TCP конекции."
+          },
+          "correct": true,
+          "why": {
+            "en": "Semi-permanent sessions on port 179.",
+            "mk": "Полутрајни сесии на порта 179."
+          }
+        },
+        {
+          "text": {
+            "en": "It determines good routes from reachability information and policy.",
+            "mk": "Одредува добри рути според информации за достапност и политика."
+          },
+          "correct": true,
+          "why": {
+            "en": "An AS can refuse a shorter path for business reasons.",
+            "mk": "АС може да одбие пократок пат од деловни причини."
+          }
+        },
+        {
+          "text": {
+            "en": "It won't be needed once IPv6 is fully deployed.",
+            "mk": "Нема да биде потребен кога IPv6 целосно ќе се воведе."
+          },
+          "correct": false,
+          "why": {
+            "en": "Routing between ASs is needed with any IP version.",
+            "mk": "Рутирање меѓу АС треба со која било верзија на IP."
+          }
+        }
+      ]
+    },
+    {
+      "type": "fill_in_the_blanks",
+      "question": {
+        "en": "All four ASs use OSPF inside and eBGP/iBGP between ASs. Prefix **x** is attached to AS4, and there is no link between AS2 and AS4. From which protocol does each router learn about x?",
+        "mk": "Сите четири АС користат OSPF внатре и eBGP/iBGP меѓу АС. Префиксот **x** е приклучен на AS4, а нема линк меѓу AS2 и AS4. Преку кој протокол секој рутер учи за x?"
+      },
+      "points": 4,
+      "explanation": {
+        "en": "**What's asked:** how prefix x spreads: AS4 → AS3 → AS1 → AS2.\n\n**Idea:** between routers of **different** ASs it is eBGP; inside an AS the news spreads with iBGP.\n\n**Steps:**\n\n1. 4c → 3c: eBGP\n2. 3c → 3a: iBGP\n3. 3a → 1c: eBGP\n4. 1c → 1d: iBGP\n5. 1b → 2a: eBGP\n\n**Watch out:** OSPF never brings an outside prefix; it only finds the way to the gateway router.",
+        "mk": "**Што се бара:** како се шири префиксот x: AS4 → AS3 → AS1 → AS2.\n\n**Идеја:** меѓу рутери од **различни** АС е eBGP; внатре во АС веста се шири со iBGP.\n\n**Чекори:**\n\n1. 4c → 3c: eBGP\n2. 3c → 3a: iBGP\n3. 3a → 1c: eBGP\n4. 1c → 1d: iBGP\n5. 1b → 2a: eBGP\n\n**Внимавај:** OSPF не носи надворешен префикс; само го наоѓа патот до излезниот рутер."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_4b\" value=\"4b\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"250\" y=\"0\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_4c\" value=\"4c\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"190\" y=\"60\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_4a\" value=\"4a\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"310\" y=\"60\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_x\" value=\"prefix x\" style=\"shape=ellipse;perimeter=ellipsePerimeter;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"420\" y=\"10\" width=\"70\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_3c\" value=\"3c\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"60\" y=\"110\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_3b\" value=\"3b\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"180\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_3a\" value=\"3a\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"120\" y=\"180\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_1c\" value=\"1c\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"180\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_1a\" value=\"1a\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"200\" y=\"250\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_1b\" value=\"1b\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"320\" y=\"250\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_1d\" value=\"1d\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"260\" y=\"320\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_2a\" value=\"2a\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"440\" y=\"180\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_2c\" value=\"2c\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"510\" y=\"120\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"n_2b\" value=\"2b\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"580\" y=\"180\" width=\"50\" height=\"34\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_4b\" target=\"n_4c\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_4b\" target=\"n_4a\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_4c\" target=\"n_4a\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e3\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_4a\" target=\"n_x\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e4\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_4c\" target=\"n_3c\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e5\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_3c\" target=\"n_3b\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e6\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_3c\" target=\"n_3a\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e7\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_3b\" target=\"n_3a\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e8\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_3a\" target=\"n_1c\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e9\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_1c\" target=\"n_1a\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e10\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_1c\" target=\"n_1b\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e11\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_1a\" target=\"n_1b\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e12\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_1a\" target=\"n_1d\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e13\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_1b\" target=\"n_1d\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e14\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_1b\" target=\"n_2a\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e15\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_2a\" target=\"n_2c\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e16\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_2a\" target=\"n_2b\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e17\" value=\"\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_2c\" target=\"n_2b\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The first digit is the AS: 1a–1d are in AS1, 2a–2c in AS2, 3a–3c in AS3, 4a–4c in AS4",
+            "mk": "Првата цифра е АС: 1a–1d се во AS1, 2a–2c во AS2, 3a–3c во AS3, 4a–4c во AS4"
+          }
+        }
+      ],
+      "fixedOrder": true,
+      "layout": "tableVoneEnd-Router,Protocol",
+      "blanks": [
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "3c:",
+            "mk": "3c:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "eBGP",
+            "mk": "eBGP"
+          },
+          "choices": [
+            {
+              "en": "eBGP",
+              "mk": "eBGP"
+            },
+            {
+              "en": "iBGP",
+              "mk": "iBGP"
+            },
+            {
+              "en": "OSPF",
+              "mk": "OSPF"
+            },
+            {
+              "en": "RIP",
+              "mk": "RIP"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "3a:",
+            "mk": "3a:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "iBGP",
+            "mk": "iBGP"
+          },
+          "choices": [
+            {
+              "en": "eBGP",
+              "mk": "eBGP"
+            },
+            {
+              "en": "iBGP",
+              "mk": "iBGP"
+            },
+            {
+              "en": "OSPF",
+              "mk": "OSPF"
+            },
+            {
+              "en": "RIP",
+              "mk": "RIP"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "1c:",
+            "mk": "1c:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "eBGP",
+            "mk": "eBGP"
+          },
+          "choices": [
+            {
+              "en": "eBGP",
+              "mk": "eBGP"
+            },
+            {
+              "en": "iBGP",
+              "mk": "iBGP"
+            },
+            {
+              "en": "OSPF",
+              "mk": "OSPF"
+            },
+            {
+              "en": "RIP",
+              "mk": "RIP"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "1d:",
+            "mk": "1d:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "iBGP",
+            "mk": "iBGP"
+          },
+          "choices": [
+            {
+              "en": "eBGP",
+              "mk": "eBGP"
+            },
+            {
+              "en": "iBGP",
+              "mk": "iBGP"
+            },
+            {
+              "en": "OSPF",
+              "mk": "OSPF"
+            },
+            {
+              "en": "RIP",
+              "mk": "RIP"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "textBefore": {
+            "en": "2a:",
+            "mk": "2a:"
+          },
+          "textAfter": "",
+          "answer": {
+            "en": "eBGP",
+            "mk": "eBGP"
+          },
+          "choices": [
+            {
+              "en": "eBGP",
+              "mk": "eBGP"
+            },
+            {
+              "en": "iBGP",
+              "mk": "iBGP"
+            },
+            {
+              "en": "OSPF",
+              "mk": "OSPF"
+            },
+            {
+              "en": "RIP",
+              "mk": "RIP"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "Router 1d has learned over iBGP that prefix x is reachable through two exits, 1a and 1b. It picks the exit with the smallest **intra-AS** cost. What is this called?",
+        "mk": "Рутерот 1d преку iBGP научил дека префиксот x е достапен преку два излеза, 1a и 1b. Го избира излезот со најмала цена **внатре во АС**. Како се вика ова?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** choosing the nearest exit.\n\n**Answer:** hot potato routing.\n\n**Watch out:** the chosen path may be longer in total; only the cost inside the AS counts.",
+        "mk": "**Што се бара:** избор на најблискиот излез.\n\n**Одговор:** hot potato routing.\n\n**Внимавај:** избраниот пат може да е вкупно подолг; важи само цената внатре во АС."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "poisoned reverse",
+            "mk": "poisoned reverse"
+          },
+          "correct": false,
+          "why": {
+            "en": "A distance-vector trick against loops.",
+            "mk": "Трик против јамки кај distance-vector."
+          }
+        },
+        {
+          "text": {
+            "en": "longest prefix matching",
+            "mk": "longest prefix matching"
+          },
+          "correct": false,
+          "why": {
+            "en": "How a router picks a table row, not an exit from the AS.",
+            "mk": "Така рутерот избира ред во табела, не излез од АС."
+          }
+        },
+        {
+          "text": {
+            "en": "route summarization",
+            "mk": "route summarization"
+          },
+          "correct": false,
+          "why": {
+            "en": "Joining networks into one advertisement.",
+            "mk": "Спојување мрежи во една реклама."
+          }
+        },
+        {
+          "text": {
+            "en": "hot potato routing",
+            "mk": "hot potato routing"
+          },
+          "correct": true,
+          "why": {
+            "en": "Get rid of the packet as cheaply as possible; the cost outside isn't considered.",
+            "mk": "Ослободи се од пакетот најевтино; цената надвор не се гледа."
+          }
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "Compare routing inside an AS and between ASs.",
+        "mk": "Спореди рутирање внатре во АС и меѓу АС."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** why there are two kinds of routing protocols.\n\n**Answer:** inside one administrator wants speed; between ASs policy comes first.\n\n**Watch out:** splitting into ASs also solves scale: nobody stores every router of the Internet.",
+        "mk": "**Што се бара:** зошто има два вида рутирачки протоколи.\n\n**Одговор:** внатре еден администратор сака брзина; меѓу АС прва е политиката.\n\n**Внимавај:** поделбата на АС го решава и обемот: никој не ги чува сите рутери на Интернет."
+      },
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "The main goal is performance:",
+            "mk": "Главната цел се перформансите:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "intra-AS (OSPF, RIP)",
+            "mk": "внатре во АС (OSPF, RIP)"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Policy (who may carry whose traffic) decides:",
+            "mk": "Одлучува политиката (кој чиј сообраќај смее да носи):"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "inter-AS (BGP)",
+            "mk": "меѓу АС (BGP)"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "intra-AS (OSPF, RIP)",
+          "mk": "внатре во АС (OSPF, RIP)"
+        },
+        {
+          "en": "link layer (ARP)",
+          "mk": "податочен слој (ARP)"
+        },
+        {
+          "en": "inter-AS (BGP)",
+          "mk": "меѓу АС (BGP)"
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "question": {
+        "en": "Match the names with the SDN layers (a), (b), (c).",
+        "mk": "Поврзи ги имињата со SDN слоевите (a), (b), (c)."
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the three layers of SDN.\n\n**Answer:** applications on top (a), the controller in the middle (b), switches at the bottom (c).\n\n**Watch out:** only (c) is the data plane; (a) and (b) are the control plane.",
+        "mk": "**Што се бара:** трите слоја на SDN.\n\n**Одговор:** апликациите горе (a), контролерот во средина (b), преклопниците долу (c).\n\n**Внимавај:** само (c) е податочна рамнина; (a) и (b) се контролна."
+      },
+      "content": [
+        {
+          "type": "drawio",
+          "xml": "<mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n_a\" value=\"(a) routing   access control   load balancer\" style=\"shape=ellipse;perimeter=ellipsePerimeter;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#333333;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"0\" width=\"420\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_b\" value=\"(b)\" style=\"rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"90\" width=\"420\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"n_c\" value=\"(c)   s1 – s2 – s3 – s4\" style=\"shape=ellipse;perimeter=ellipsePerimeter;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;whiteSpace=wrap;html=1;fontSize=11;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"0\" y=\"180\" width=\"420\" height=\"44\" as=\"geometry\"/></mxCell><mxCell id=\"e0\" value=\"northbound API\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_a\" target=\"n_b\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"southbound API (OpenFlow)\" style=\"endArrow=none;html=1;fontSize=11;labelBackgroundColor=#ffffff;fontColor=#333333;\" edge=\"1\" parent=\"1\" source=\"n_b\" target=\"n_c\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel>",
+          "caption": {
+            "en": "The layers of SDN",
+            "mk": "Слоевите на SDN"
+          }
+        }
+      ],
+      "layout": "ordered",
+      "slots": [
+        {
+          "textBefore": {
+            "en": "SDN-controlled switches:",
+            "mk": "SDN-контролирани преклопници:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "(c)",
+            "mk": "(c)"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "SDN controller (network operating system):",
+            "mk": "SDN контролер (мрежен оперативен систем):"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "(b)",
+            "mk": "(b)"
+          }
+        },
+        {
+          "textBefore": {
+            "en": "Network-control applications:",
+            "mk": "Апликации за контрола на мрежата:"
+          },
+          "textAfter": {
+            "en": "",
+            "mk": ""
+          },
+          "answer": {
+            "en": "(a)",
+            "mk": "(a)"
+          }
+        }
+      ],
+      "bank": [
+        {
+          "en": "(a)",
+          "mk": "(a)"
+        },
+        {
+          "en": "(c)",
+          "mk": "(c)"
+        },
+        {
+          "en": "(d)",
+          "mk": "(d)"
+        },
+        {
+          "en": "(b)",
+          "mk": "(b)"
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "Which actions happen with a **per-router** control plane (and not in SDN)?",
+        "mk": "Кои акции се случуваат кај контролна рамнина **по рутер** (а не кај SDN)?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** traditional routing against SDN.\n\n**Idea:** ask who computes the table: the router itself or a remote controller.\n\n**Answer:** router-to-router messages are the traditional way.\n\n**Watch out:** in both cases the **forwarding** itself is local.",
+        "mk": "**Што се бара:** традиционално рутирање наспроти SDN.\n\n**Идеја:** прашај кој ја пресметува табелата: самиот рутер или оддалечен контролер.\n\n**Одговор:** пораките меѓу рутери се традиционалниот начин.\n\n**Внимавај:** и во двата случаи самото **препраќање** е локално."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A router exchanges messages with another router, giving its cost to destinations.",
+            "mk": "Рутер разменува пораки со друг рутер и ја кажува цената до дестинациите."
+          },
+          "correct": true,
+          "why": {
+            "en": "That's distance-vector.",
+            "mk": "Тоа е distance-vector."
+          }
+        },
+        {
+          "text": {
+            "en": "Routers send information about their links to other routers.",
+            "mk": "Рутерите праќаат информации за своите линкови до други рутери."
+          },
+          "correct": true,
+          "why": {
+            "en": "That's classic OSPF.",
+            "mk": "Тоа е класичен OSPF."
+          }
+        },
+        {
+          "text": {
+            "en": "An agent in the router receives a complete forwarding table and installs it.",
+            "mk": "Агент во рутерот прима готова табела за препраќање и ја инсталира."
+          },
+          "correct": false,
+          "why": {
+            "en": "The table was computed by the SDN controller.",
+            "mk": "Табелата ја пресметал SDN контролерот."
+          }
+        },
+        {
+          "text": {
+            "en": "All routers send link information to a logically centralised controller.",
+            "mk": "Сите рутери праќаат информации за линковите до логички централизиран контролер."
+          },
+          "correct": false,
+          "why": {
+            "en": "That's SDN.",
+            "mk": "Тоа е SDN."
+          }
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": {
+        "en": "What does the command `show ip route` display on a router?",
+        "mk": "Што прикажува наредбата `show ip route` на рутер?"
+      },
+      "points": 2,
+      "explanation": {
+        "en": "**What's asked:** the contents of the routing table.\n\n**Answer:** connected networks and learned routes with their next hop and interface.\n\n**Watch out:** in `[120/2]` 120 is the administrative distance of RIP and 2 the number of hops.",
+        "mk": "**Што се бара:** содржината на рутирачката табела.\n\n**Одговор:** поврзани мрежи и научени рути со следен скок и интерфејс.\n\n**Внимавај:** во `[120/2]` 120 е административната дистанца на RIP, а 2 бројот на скокови."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "how many hosts each network has",
+            "mk": "колку хостови има секоја мрежа"
+          },
+          "correct": false,
+          "why": {
+            "en": "A router doesn't count hosts.",
+            "mk": "Рутерот не брои хостови."
+          }
+        },
+        {
+          "text": {
+            "en": "the networks directly connected to the router",
+            "mk": "мрежите директно поврзани на рутерот"
+          },
+          "correct": true,
+          "why": {
+            "en": "Marked with C.",
+            "mk": "Означени со C."
+          }
+        },
+        {
+          "text": {
+            "en": "through which interface and next hop learned networks are reached",
+            "mk": "преку кој интерфејс и следен скок се стигнува до научените мрежи"
+          },
+          "correct": true,
+          "why": {
+            "en": "E.g. `R 192.168.50.0/24 [120/2] via 192.168.30.1`.",
+            "mk": "На пр. `R 192.168.50.0/24 [120/2] via 192.168.30.1`."
+          }
+        },
+        {
+          "text": {
+            "en": "the MAC addresses of the neighbours",
+            "mk": "MAC адресите на соседите"
+          },
+          "correct": false,
+          "why": {
+            "en": "That's the ARP table.",
+            "mk": "Тоа е ARP табелата."
+          }
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "question": {
+        "en": "The cost of a link **falls** from 4 to 1. How does distance-vector react, compared with the case where the cost rises a lot?",
+        "mk": "Цената на линк **паѓа** од 4 на 1. Како реагира distance-vector, споредено со случајот кога цената многу расте?"
+      },
+      "points": 1,
+      "explanation": {
+        "en": "**What's asked:** good and bad news in distance-vector.\n\n**Answer:** good news travels fast, bad news slowly.\n\n**Watch out:** link-state has no such difference: everyone recomputes from the new map.",
+        "mk": "**Што се бара:** добри и лоши вести кај distance-vector.\n\n**Одговор:** добрите вести патуваат брзо, лошите бавно.\n\n**Внимавај:** кај link-state нема таква разлика: сите пресметуваат од новата мапа."
+      },
+      "options": [
+        {
+          "text": {
+            "en": "not at all until the periodic update",
+            "mk": "воопшто не до периодичното ажурирање"
+          },
+          "correct": false,
+          "why": {
+            "en": "A changed cost triggers an update right away.",
+            "mk": "Променета цена веднаш предизвикува ажурирање."
+          }
+        },
+        {
+          "text": {
+            "en": "quickly: good news travels fast",
+            "mk": "брзо: добрите вести патуваат брзо"
+          },
+          "correct": true,
+          "why": {
+            "en": "A few exchanges are enough.",
+            "mk": "Доволни се неколку размени."
+          }
+        },
+        {
+          "text": {
+            "en": "slowly: it must count to infinity",
+            "mk": "бавно: мора да брои до бесконечност"
+          },
+          "correct": false,
+          "why": {
+            "en": "That happens when the cost **rises** or a link breaks.",
+            "mk": "Тоа се случува кога цената **расте** или линк паѓа."
+          }
+        },
+        {
+          "text": {
+            "en": "the same in both cases",
+            "mk": "исто во двата случаја"
+          },
+          "correct": false,
+          "why": {
+            "en": "Bad news needs many more iterations.",
+            "mk": "Лошите вести бараат многу повеќе итерации."
+          }
+        }
+      ]
+    }
+  ]
+}
